@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Configuration Economics** is a living epistemic work that applies physics-grounded accounting to economic value. It's the 2026 application of **Distinction Physics** (2025 foundational work).
+**Configuration Economics** is a living epistemic work that applies physics-grounded accounting to economic value. It is the sibling of **Distinction Physics** (2025), not its application: the two works converged independently on the same least-action root — the cost of holding a distinction over time, against a floor that does not move, and the fact that the cheap path has to be searched for. DP reached it from learning; CE reached it from accounting. Neither is downstream of the other.
 
 **Core thesis**: Value = configurations that expand future option space under bounded energy flux.
 
@@ -91,13 +91,15 @@ Status is a *trajectory*, not a fixed label: each node carries a `statusHistory`
 
 ## Theoretical Foundation
 
-### Connection to Distinction Physics
-Configuration Economics builds on Distinction Physics (separate project at `/Users/tomcassidy/distinction-physics/`):
+### Convergence with Distinction Physics
+Configuration Economics and Distinction Physics (separate project at `/Users/tomcassidy/distinction-physics/`) are two arrivals at one root, reached by different routes:
 
 - **Distinction Physics**: Distinctions are primitive, cost energy, observers have finite budgets
 - **Configuration Economics**: Configurations (patterns of distinctions) expand or contract future distinction-making potential
 
-Per v0.2 direction (April 2026, see `PLAN.md`), CE's main argument now stands on non-equilibrium thermodynamics + ecological economics. DP is offered as preferred foundational vocabulary, not required grounding. A specific §4.2 variational bridge is worked out as one optional formalisation of option space.
+**The shared root** (ruled September 2026, CANON C4 — *convergence, not inheritance*): a bounded, persistent observer holds distinctions; holding them costs energy over time against a finite budget; every change of configuration is a path with a cost; nothing outside physics selects the cheap path for free, so it has to be searched for. DP found this shape from learning in 2025, CE from accounting in 2026. CE's maintenance cost, its observer class, its exergy floor and its rig were each found from the economics side and only then recognised as the same shape — which is why this is convergence and not derivation, in either direction.
+
+CE's main argument stands on non-equilibrium thermodynamics + ecological economics (the v0.2 direction, April 2026, see `PLAN.md`), and that remains true: a reader who rejects DP entirely still has to answer CE. But the reason is not that CE cut a cord it once depended on. CE was built on its own legs by a route that happens to meet DP's at the root, and an argument that stands on its own is worth more than one that leans on a sibling. DP is the preferred foundational vocabulary for the same root said natively, not a grounding CE needs. A specific §4.2 variational bridge is worked out as one optional formalisation of option space.
 
 ### Option Space Definition (Working)
 > **Option Space** = Future distinction-making potential
@@ -141,8 +143,8 @@ Deployed on Vercel - auto-deploys from main branch.
 
 ## Related Projects
 
-- **Distinction Physics** (`/Users/tomcassidy/distinction-physics/`) - Foundational meta-theory, actively evolving. CE treats it as preferred foundational vocabulary, not required grounding (see `PLAN.md` v0.2 direction).
-- This work is the 2026 application of that foundation, now decoupled from any single DP version.
+- **Distinction Physics** (`/Users/tomcassidy/distinction-physics/`) - Sibling meta-theory, actively evolving, sharing CE's root by convergence rather than descent (CANON C4, ruled September 2026). CE treats it as preferred foundational vocabulary for that root, not required grounding (see `PLAN.md` v0.2 direction).
+- CE is not downstream of any DP version, and DP is not downstream of CE. The two track independently; where they meet, they meet at the least-action root, not at a hierarchy.
 
 ## Style Notes
 
