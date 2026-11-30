@@ -286,3 +286,35 @@ _Added 2026-11-30._
 
 It also corrects §7. This note said that at a buffet "a little money is enough, and soon none is needed". Talking is as near the buffet as anything measured, and about a quarter of UK households still struggle to pay for it. One more plate costs almost nothing; the price pays for the hatch. So a full table still has to be paid for, and §7 was too quick. The line is left as written and stands corrected here.
 
+---
+
+## 13. Afterwards: the lake
+
+_Added 2026-11-30._
+
+<figure style="margin:2rem auto;max-width:520px"><a href="/sheets/sheet-27-the-lake.svg"><img src="/sheets/sheet-27-the-lake.svg" alt="A hand-drawn blueprint titled: one more net, good for each boat, bad for the lake. Three small boats on a lake, each with a net. A few small fish in the middle are drawn in gold: this year's new fish; take only this many and the lake goes on for ever. A better net catches more fish, so every boat gets one. If you fish hard the fish run out sooner for everybody. If you hold back alone you go without, the others don't, and the fish still run out. Two boxes: the trap, each boat does the sensible thing and the lake is emptied, nobody chose that; and the way out, the boats agree a catch the lake can grow back and can see each other keep to it." style="display:block;width:100%;height:auto" loading="lazy" /></a><figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.5rem">Sheet 27, the lake. The scene Tom asked for, drawn 2026-11-30. [ASSEMBLER]</figcaption></figure>
+
+Tom, straight after §11:
+
+> "tragedy of the commons thinking I guess - also will not be supported"
+>
+> "in fact - that kind of thinking does need a diagram scene"
+>
+> "the lake - fishing - net as new technology leading to individual overfishing - participation of all fishermen contributes to an earlier demise for all, but non-participation just means missing out earlier and still the demise of all"
+
+He pointed to Scott Alexander's essay "Meditations on Moloch" (2014) as a long treatment of the same trap.
+
+[ASSEMBLER] **Whose idea it is.** The fishing version is old: H. Scott Gordon wrote it down for fisheries in 1954, and Garrett Hardin gave it the name "the tragedy of the commons" in 1968. Alexander's essay is a modern telling of the wider pattern, with a lake of its own in it. None of it is this work's.
+
+**It is the hard case for §11, and it has to be said so.** §11 leaned on steps that people take "because it is better". The better net is exactly that: better for each boat that takes it up. Steps that are each better for the taker can add up to the cliff. So "better for the taker" was never the rule. The rule has a second half, *worse for none*, and the net fails it as soon as the lake is counted: every extra fish in one net is a fish not left to breed for everyone. `displaced-costs` (derived) is the reason this is easy to miss: the cost does not show up at the moment of the catch.
+
+**The base fact in it.** A lake grows so many new fish a year. Take that many and it is income. Take more and it is the hen (sheet 7). This is the same sentence as §11: what runs on a store stops when the store does.
+
+**What "will not be supported" does and does not do here.** It is true at the scale of the lake: the lake stops for the careful boat and the greedy boat alike. That is also its limit. The lesson arrives after the fish have gone, and it does not pick out who should have learned it. So this is a case where waiting for the base facts to do the work costs the whole village.
+
+**It is a trap, and it is not fate.** Hardin wrote as if it always ends badly. Elinor Ostrom spent a career showing that it often does not: villages around the world have kept fisheries, pastures and water going for generations, where the people could agree their own rules and see each other keep them (she is in this work's [lineage](/lineage)). The trap is real where nobody can do either.
+
+**A case with records behind it.** The cod of the Grand Banks off Newfoundland were fished for centuries, then with far better boats and nets, and the fishery was closed in 1992. It has not come back to what it was. This is the documented example §11 asked for in place of the mammoths.
+
+**What this work adds, if anything.** One thing, and it is unproven: the aim of changing the game so that holding back is not a sacrifice. The rig in this register was designed for that (`NOTES-ce-rig-v1-world-design`: a world where the co-operative move is the better move for each player without anyone having to trust anyone). Whether that can be built outside a simulation is the open question, and the lake is the test it has to pass.
+
