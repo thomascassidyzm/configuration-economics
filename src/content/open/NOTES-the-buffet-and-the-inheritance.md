@@ -284,7 +284,7 @@ _Added 2026-11-30._
 
 [ASSEMBLER] The move in §10 has had a first pass: [How far from the buffet?](/open/NOTES-how-far-from-the-buffet) reads two areas of UK life six ways. Talking to people far away comes out near the buffet. Keeping a home warm comes out far, and not for the expected reason: the hatch keeps up on the coldest day, but it is kept full by burning gas into the air.
 
-It also corrects §7. This note said that at a buffet "a little money is enough, and soon none is needed". Talking is as near the buffet as anything measured, and about a quarter of UK households still struggle to pay for it. One more plate costs almost nothing; the price pays for the hatch. So a full table still has to be paid for, and §7 was too quick. The line is left as written and stands corrected here.
+It also corrects §7. This note said that at a buffet "a little money is enough, and soon none is needed". Talking is as near the buffet as anything measured, and millions of UK households still have trouble paying for it. (_Corrected 2026-11-30: this first said "about a quarter"; that figure could not be confirmed. Ofcom's own 2022 figure was about 8 million households, 29%._) One more plate costs almost nothing; the price pays for the hatch. So a full table still has to be paid for, and §7 was too quick. The line is left as written and stands corrected here.
 
 ---
 

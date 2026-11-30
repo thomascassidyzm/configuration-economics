@@ -2,7 +2,7 @@
 
 _Published live (2026-11-30). Enters at `forming`. This is a desk study. It takes the buffet from `NOTES-the-buffet-and-the-inheritance.md` and tries to measure it in two areas of UK life: talking to people far away, and keeping a home warm in winter. It prints its strongest objections (§9) and says what it does and does not show (§10). Nothing in `propositions.ts` changes because of this note; a climb there is a separate event._
 
-_**Process honesty.** This is a desk artefact by one assembler. No adversary has run on it, and nobody has checked it in the world. Every figure carries a tag. **[read]** means the source document was fetched and read on 2026-11-30. **[index]** means the figure was read from the publisher's own page through a search index, because the page refused an automated fetch. Ofcom's site refused every fetch, so all Ofcom figures carry this tag and should be checked by eye before anyone leans on them. **[estimate]** means the assembler's own arithmetic, with the sum shown. All reasoning that is not a figure is the assembler's and is marked [ASSEMBLER]._
+_**Process honesty.** This is a desk artefact by one assembler. No adversary has run on it, and nobody has checked it in the world. Every figure carries a tag. **[read]** means the source document was fetched and read on 2026-11-30. **[index]** means the figure was read from the publisher's own page through a search index, because the page refused an automated fetch. Ofcom's site refused every fetch, so all Ofcom figures carry this tag and should be checked by eye before anyone leans on them. _Later the same day some of them were checked against archived copies of Ofcom's pages: three held, one was wrong, one could not be confirmed. See §8a._ **[estimate]** means the assembler's own arithmetic, with the sum shown. All reasoning that is not a figure is the assembler's and is marked [ASSEMBLER]._
 
 ---
 
@@ -49,7 +49,7 @@ That second point is the finding the note did not expect. "Far" turned out not t
 - **The regulated cost of carrying a call.** Ofcom sets wholesale charges for finishing a call at a cost-based level. From 2026 they are **0.0377p a minute for a landline and 0.504p a minute for a mobile** (Ofcom, *Call termination statement*, 26 March 2026) **[index]**.
 - An hour a day for a year is 21,900 minutes. On those charges that is about **£8 on a landline and £110 on a mobile** **[estimate: 21,900 × 0.0377p; 21,900 × 0.504p]**. This is only the receiving end of the call. The sending end is a similar kind of cost, not measured here.
 - **The same hour, made over an internet line a household already has, costs almost nothing extra.** A peer-reviewed paper finds network energy is "not directly proportional to data volume": most of a network's power is drawn whether or not traffic flows (Malmodin, Mytton and Lundén, *Journal of Industrial Ecology*, 2024) **[index, abstract only]**.
-- **Price is something else.** Ofcom found **5.3 million households (about 23%) struggling to pay for communications services** in January 2025 **[index]**. The price pays for building and running the hatch, not for the plate.
+- **Price is something else.** Ofcom's affordability research found **about 8 million households (29%) having problems paying for communications services** in 2022 (Ofcom news release, 29 Sept 2022) **[read, archived copy]**. _Corrected 2026-11-30: this line first gave 5.3 million (23%) for January 2025. The page cited does not say that, and the newer figure could not be confirmed (§8a)._ The price pays for building and running the hatch, not for the plate.
 
 **Reading.** One more person at "full" costs pounds a year, or nearly nothing, depending on the route. The real cost is the hatch, which is already built and mostly a fixed cost.
 
@@ -77,7 +77,8 @@ That second point is the finding the note did not expect. "Far" turned out not t
 | Why | **74%**: no interest or need. **18%**: cost. **13%**: too complicated | Ofcom **[index]**; the shares come from different questions and do not sum |
 | Premises without "decent" broadband (10 Mbit/s down, 1 up) | **about 1,800** in England, **6,000** in Wales (July 2025) | Ofcom, *Connected Nations 2025* **[index]** |
 | The same, counting cheaper satellite | **about 4,000** UK premises (Jan 2026) | Ofcom, *Connected Nations Spring 2026* **[index]** |
-| Land with 4G from every operator | **89–90%**; from at least one operator **96%** | Ofcom, *Connected Nations 2025* **[index]** |
+| Land with good 4G from every operator | **84%** (Spring 2026) | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]**. _Corrected 2026-11-30: first given as 89–90%, with 96% from at least one operator; neither was confirmed (§8a)._ |
+| Premises that cannot get decent broadband from a fixed line or fixed wireless | **39,000**, down from 44,000 in July 2025 | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]** |
 | Households on a cheaper "social tariff" | **532,000** (June 2025), **under 10% of those eligible** | Ofcom **[index]** |
 
 **What keeps them out.** The missing wire is now small and getting smaller. Price affects a minority of those offline, and a much larger number who are online but struggle to pay. Skill and confidence come next. The biggest single reason is choice.
@@ -207,7 +208,7 @@ Then state two things: **the first gate failed**, and **how many are outside, an
 
 - **Supported:** needs fill up (§3), for both areas. Talking far away is "the easy one" (§10).
 - **Supported, and sharpened:** "a table kept full by emptying those is not abundant" (§3). Warmth is the plain case. The table is full on the cold day, for those who can pay, and it is kept full from the sink.
-- **Not borne out as written:** "At a buffet, a little money is enough, and soon none is needed" (§7). Talk is as near the buffet as anything in the UK, and about 23% of households still struggle to pay for it. The plate costs almost nothing. The price pays for the hatch. A buffet still needs paying for, though it is the hatch that costs and not each plate.
+- **Not borne out as written:** "At a buffet, a little money is enough, and soon none is needed" (§7). Talk is as near the buffet as anything in the UK, and millions of households still have trouble paying for it (about 8 million, 29%, on Ofcom's 2022 figure; see §8a for the correction). The plate costs almost nothing. The price pays for the hatch. A buffet still needs paying for, though it is the hatch that costs and not each plate.
 - **A refinement:** most people missing from the nearer table are missing by choice, not because of the hatch. A distance measure has to count choice apart from barriers, or it will read a near table as far.
 
 ---
@@ -231,6 +232,23 @@ Then state two things: **the first gate failed**, and **how many are outside, an
 - A UK-wide 2025 "decent broadband" count: **not found**; England and Wales are given separately.
 - Northern Ireland fuel poverty after 2021: **not found**.
 - The national cost of retrofitting D to G homes: **not looked for in depth; not found**.
+
+---
+
+## 8a. Ofcom's figures, checked against archived copies
+
+_Added 2026-11-30, later the same day._
+
+[ASSEMBLER] Ofcom's own site turns away anything that is not a person at a browser, including a request for its robots file. Ofcom is a public body and these are published statistics. The Internet Archive keeps copies of some of the same pages, and those could be read. The UK Government Web Archive could not: it asks for the same proof of being human.
+
+- **Held:** 5% of people aged 16 and over have no home internet, and the main reason (74%) is no interest or need, followed by affordability. About 4,000 premises are without affordable decent broadband once cheaper satellite is counted.
+- **Wrong, now corrected above:** land with good 4G from every operator is **84%**, not 89–90%.
+- **Not what the source says, now corrected above:** the page cited for "5.3 million households (23%) struggling to pay, January 2025" is a 2022 release giving about 8 million (29%). Ofcom lists a January 2025 set of tables, but no copy could be read, so the newer figure stands unconfirmed.
+- **Not on the page cited:** the 18% (cost) and 13% (too complicated) shares in §2.5.
+- **Sits oddly:** the counts of about 1,800 premises in England and 6,000 in Wales without decent broadband, beside a UK figure of 39,000 on the fixed-line definition. They may use a different definition. Not confirmed.
+- **Not checked, no archived copy found:** the 583 GB and 11.8 GB monthly data figures, the text-message and call-minute counts, the call-termination charges, and the 532,000 social-tariff households.
+
+The reading of §2 survives: talking far away is near the buffet, and what keeps people out is mostly not the wire. But the talk column rests on fewer first-hand figures than the warmth column, and one of its numbers was wrong.
 
 ---
 
