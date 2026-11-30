@@ -158,6 +158,8 @@ A village can have every means of sharing a turbine and still not want to.
 
 Seen this way, "better for all, worse for none" is not only a test of whether a change is fair. It is the work's answer to willingness. A change that is worse for nobody does not need anybody overruled, persuaded against their interest, or outvoted. That is why "enrol everyone" and "worse for none" arrive in the same sentence. This reading is the assembler's and Tom has not ruled on it.
 
+_Added later the same day: Tom has now answered, and the assembler has withdrawn the fourth term. See §11. This section is left as it was written._
+
 ---
 
 ## 6. What the machines are for
@@ -211,7 +213,7 @@ So the first question about a basic income is not how to pay for it. It is which
 - Language makes "participation first" an observation about order, and does not settle shares (§2).
 - The buffet has a hatch: the thing to measure is whether the filling keeps up and what it uses up (§3).
 - Capability is reach and command is largely lead, so "better than billionaires" holds for the first and cannot hold for the second (§3).
-- Willingness is a separate term from coordination, and "worse for none" is the work's answer to it (§5).
+- ~~Willingness is a separate term from coordination, and "worse for none" is the work's answer to it (§5).~~ Withdrawn the same day; see §11.
 - Basic income is one tool, to be judged table by table; the shape that fits this work is a shared stake, not a national grant (§7).
 
 **Not settled:** whether the inheritance gives everyone a claim on things that are used up, or only on things that are not.
@@ -242,3 +244,35 @@ It adds three things in plain words that were not here before: the top brick, th
 It does not show that any area of life is at the buffet stage, that a basic income would work, or that the inheritance gives anyone a claim. It measures nothing.
 
 The move that would test it: take one area of life (talking to people far away is the easy one; warmth, food and housing are the hard ones) and work out how far it is from the buffet. What does one more person cost, can the hatch keep up, and what does it use up? That is entered in the register as something to have a pop at.
+
+---
+
+## 11. Afterwards: willingness comes back out
+
+_Added 2026-11-30, a few hours after the note went up. Appended, not edited in: §5 is left as it was written, so the correction can be seen._
+
+Tom, on reading §5:
+
+> "ok - so willingness does get a bit political - I'd prefer to argue as long as possible from base facts"
+>
+> "an economic system that works against the arrow of the universe will not be supported for long"
+>
+> "e.g. the Internal Combustion Engine, slaughtering mammoths"
+
+[ASSEMBLER] The assembler withdraws the fourth term. The equation stays at three: same atoms × constant solar flux × pattern intelligence.
+
+The reason is not only that "willingness" sounds political. It is that the work already has a way of not needing it. If every step is better for the person taking it and worse for nobody, then people take it because it is better, and nobody has to be enrolled. The engine itself is the example: nobody was persuaded to give up the horse. So "worse for none" stays, as a rule for designing each step. What goes is the idea that wanting-to is a separate ingredient that has to be supplied from somewhere.
+
+Tom's sentence then does the other half of the job, and the engine shows both halves at once:
+
+- **Why it spread.** It was better for each person who took it up. No enrolment.
+- **Why it ends.** It runs on savings (sheet 3, the jar), and it fills the place it sits in with its own waste. Anything that runs on a store stops when the store does. Anything that fouls its own sink stops. Neither needs anyone to agree.
+
+Those two sentences are the base facts, and the assembler thinks they are the form that nobody can dispute. Three cautions on the wording around them. They are the assembler's, and Tom has not answered them.
+
+1. **"The arrow of the universe" needs saying carefully.** The arrow a physicist will think of first is the one that runs things down, and burning everything quickly goes *with* that arrow, not against it. What Tom's sentence needs is the narrower fact: only what lives on income can last. `energy-income-inheritance` (derived) is that fact. Tom raised the larger thought once before and set it aside ("Worse for none" §2: "that's more philosophical than we might need").
+2. **"Not for long" has no date in it.** The fossil economy has run for many generations. Base facts make the end certain; they do not make it soon. The passenger who says the cliff is after their stop ("Worse for none" §4) is not answered by this alone.
+3. **The mammoths are argued about.** Whether hunting or a changing climate finished them is not settled among the people who study it. As a base fact it is weaker than the engine. A case with records behind it would carry the same point with less to dispute.
+
+One thing base facts do not do: they say which systems stop. They do not say that what comes next is better for everyone. That part is still the design work.
+
