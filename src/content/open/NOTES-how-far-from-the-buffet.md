@@ -306,3 +306,7 @@ Read through a search index (the page refused automated fetching), to be checked
 ---
 
 _A measurement at `forming`. Not a proposition and not on the spine. The proposal in §5 is the assembler's and has not been ruled on._
+
+---
+
+_Added 2026-11-30._ [ASSEMBLER] The test in §10 has been run on water at the tap: [How far from the buffet? A third area: water at the tap](/open/NOTES-how-far-from-the-buffet-water). The ladder did not pass: water fails the hatch gate before warmth fails the floor gate, so on the "first gate failed" rule in §5 water stands behind warmth, which a reader would not accept. The six readings still order the three areas sensibly, so they are a good description, and the water note proposes reporting all four gates with how many, how often and where in place of the first gate failed.
