@@ -2,7 +2,7 @@
 
 _Published live (2026-11-30). Enters at `forming`. This is a desk study. It takes the buffet from `NOTES-the-buffet-and-the-inheritance.md` and tries to measure it in two areas of UK life: talking to people far away, and keeping a home warm in winter. It prints its strongest objections (§9) and says what it does and does not show (§10). Nothing in `propositions.ts` changes because of this note; a climb there is a separate event._
 
-_**Process honesty.** This is a desk artefact by one assembler. No adversary has run on it, and nobody has checked it in the world. Every figure carries a tag. **[read]** means the source document was fetched and read on 2026-11-30. **[index]** means the figure was read from the publisher's own page through a search index, because the page refused an automated fetch. Ofcom's site refused every fetch, so all Ofcom figures carry this tag and should be checked by eye before anyone leans on them. _Later the same day some of them were checked against archived copies of Ofcom's pages: three held, one was wrong, one could not be confirmed. See §8a._ **[estimate]** means the assembler's own arithmetic, with the sum shown. All reasoning that is not a figure is the assembler's and is marked [ASSEMBLER]._
+_**Process honesty.** This is a desk artefact by one assembler. No adversary has run on it, and nobody has checked it in the world. Every figure carries a tag. **[read]** means the source document was fetched and read on 2026-11-30. **[read, archived copy]** means the document was read on 2026-11-30 from the Internet Archive's copy, because the publisher's own site refused an automated fetch; the copy's date is in the source list. **[index]** means the figure was read from the publisher's own page through a search index, because the page refused an automated fetch. Ofcom's site refused every fetch (see `NOTES-the-ofcom-lid.md`). _Every Ofcom figure in the body has now been read from an archived copy; the ones that could not be are out of the body and listed in §8. See §8a for what changed._ **[estimate]** means the assembler's own arithmetic, with the sum shown. All reasoning that is not a figure is the assembler's and is marked [ASSEMBLER]._
 
 ---
 
@@ -38,15 +38,15 @@ That second point is the finding the note did not expect. "Far" turned out not t
 
 - A one-to-one video call in 720p HD uses **1.2 Mbit/s up and 1.2 down**; voice alone uses **60–80 kbit/s** (Zoom's own bandwidth guidance) **[index]**.
 - An hour of HD video: 1.2 Mbit/s × 3,600 s ÷ 8 = **0.54 GB each way, about 1.1 GB both ways**. Thirty days of that is about **32 GB a month** **[estimate]**. An hour of voice is about **36 MB** **[estimate]**.
-- The average UK fixed broadband line already carries **583 GB a month** (July 2025) (Ofcom, *Communications Market Report 2026*) **[index]**. That is about **18 times** the generous ration **[estimate: 583 ÷ 32.4]**. The average mobile data user used **11.8 GB a month** in 2025 (same source) **[index]**.
+- The average UK residential fixed broadband connection already carries **583 GB a month** (July 2025) (Ofcom, *Communications Market Report 2026*, 30 June 2026) **[read, archived copy]**. That is about **18 times** the generous ration **[estimate: 583 ÷ 32.4]**. The average mobile data user used **11.8 GB a month** in 2025 (same source) **[read, archived copy]**.
 
-**Evidence that use flattens.** Talking, as such, is shrinking on the old channels rather than growing. Mobile text messages fell to **4.96 billion in Q4 2025, down 26.5% on a year earlier**. Mobile call minutes fell **4.9% to 38.36 billion** in Q3 2024 (Ofcom, *Telecommunications Market Data Update*) **[index]**. Part of that is people moving to apps, so it is not proof on its own. Total traffic is a better guide, and its growth is slowing. Openreach's network carried **103,590 PB in 2024 (up 10.5%)** (Openreach, 7 Jan 2025) **[read]** and **108,599 PB in 2025 (up 4.8%)** (Openreach figures, via ISPreview, Jan 2026) **[read, secondary]**. Openreach's busiest days came from game downloads, football and Black Friday, not from talk.
+**Evidence that use flattens.** Talking, as such, is shrinking on the old channels rather than growing. Mobile messages fell to **4.61 billion in Q1 2026, down 21.3% on a year earlier**, and mobile call minutes fell **4.6% to 36.34 billion** (Ofcom, *Telecommunications Market Data Update*, Q1 2026) **[read, archived copy]**. Across 2025, fixed and mobile call minutes together fell **7% to 164 billion** (Ofcom, *Communications Market Report 2026*) **[read, archived copy]**. _Updated 2026-11-30: this line first gave Q4 2025 messages (4.96 billion, down 26.5%) and Q3 2024 minutes (38.36 billion, down 4.9%). Both were confirmed on the archived page; the newer quarter is now used for both, so they match._ Part of that is people moving to apps, so it is not proof on its own. Total traffic is a better guide, and its growth is slowing. Openreach's network carried **103,590 PB in 2024 (up 10.5%)** (Openreach, 7 Jan 2025) **[read]** and **108,599 PB in 2025 (up 4.8%)** (Openreach figures, via ISPreview, Jan 2026) **[read, secondary]**. Openreach's busiest days came from game downloads, football and Black Friday, not from talk.
 
 **Reading.** Yes, it fills up. Talking to someone is limited by the hours in a day, not by the wire.
 
 ### 2.2 What does one more person cost?
 
-- **The regulated cost of carrying a call.** Ofcom sets wholesale charges for finishing a call at a cost-based level. From 2026 they are **0.0377p a minute for a landline and 0.504p a minute for a mobile** (Ofcom, *Call termination statement*, 26 March 2026) **[index]**.
+- **The regulated cost of carrying a call.** Ofcom sets wholesale charges for finishing a call at a cost-based level. From 1 June 2026 they are **0.0377p a minute for a landline and 0.504p a minute for a mobile** (Ofcom, *Reviews of call termination markets: statement*, 26 March 2026) **[read, archived copy]**.
 - An hour a day for a year is 21,900 minutes. On those charges that is about **£8 on a landline and £110 on a mobile** **[estimate: 21,900 × 0.0377p; 21,900 × 0.504p]**. This is only the receiving end of the call. The sending end is a similar kind of cost, not measured here.
 - **The same hour, made over an internet line a household already has, costs almost nothing extra.** A peer-reviewed paper finds network energy is "not directly proportional to data volume": most of a network's power is drawn whether or not traffic flows (Malmodin, Mytton and Lundén, *Journal of Industrial Ecology*, 2024) **[index, abstract only]**.
 - **Price is something else.** Ofcom's affordability research found **about 8 million households (29%) having problems paying for communications services** in 2022 (Ofcom news release, 29 Sept 2022) **[read, archived copy]**. _Corrected 2026-11-30: this line first gave 5.3 million (23%) for January 2025. The page cited does not say that, and the newer figure could not be confirmed (§8a)._ The price pays for building and running the hatch, not for the plate.
@@ -73,17 +73,17 @@ That second point is the finding the note did not expect. "Far" turned out not t
 
 | Who | Count | Definition and source |
 |---|---|---|
-| People with no home internet | **5% of people aged 16+** (2025) | Ofcom Technology Tracker **[index]** |
-| Why | **74%**: no interest or need. **18%**: cost. **13%**: too complicated | Ofcom **[index]**; the shares come from different questions and do not sum |
-| Premises without "decent" broadband (10 Mbit/s down, 1 up) | **about 1,800** in England, **6,000** in Wales (July 2025) | Ofcom, *Connected Nations 2025* **[index]** |
-| The same, counting cheaper satellite | **about 4,000** UK premises (Jan 2026) | Ofcom, *Connected Nations Spring 2026* **[index]** |
-| Land with good 4G from every operator | **84%** (Spring 2026) | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]**. _Corrected 2026-11-30: first given as 89–90%, with 96% from at least one operator; neither was confirmed (§8a)._ |
+| People with no home internet | **5% of people aged 16+** (2025) | Ofcom Technology Tracker, via *Barriers to household connectivity* (15 Sept 2025) and *A demographic deep dive into internet use* (Oct 2025) **[read, archived copy]** |
+| Why, among those offline who do not expect to get home internet in the next year (81% of those offline) | **74%**: no need or interest. **18%**: any reason to do with cost. **11%**: too complicated. **22%**: someone else can go online for them | Ofcom, *A demographic deep dive into internet use*, 2025 **[read, archived copy]**; people could give more than one reason, so these do not sum. _Corrected 2026-11-30: "too complicated" was first given as 13%. That is the 2024 figure; 2025 is 11%._ |
+| Premises without "decent" broadband (10 Mbit/s down, 1 up) from a fixed line or fixed wireless | **26,000** in England, **10,000** in Scotland, **about 6,000** in Wales, **about 1,800** in Northern Ireland (July 2025) | Ofcom, *Connected Nations 2025: nations report* **[read, archived copy]**. _Corrected 2026-11-30: first given as "about 1,800 in England". 1,800 is Northern Ireland's figure; England's is 26,000. The four together come to about 44,000, which matches the UK figure in the next rows._ |
 | Premises that cannot get decent broadband from a fixed line or fixed wireless | **39,000**, down from 44,000 in July 2025 | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]** |
-| Households on a cheaper "social tariff" | **532,000** (June 2025), **under 10% of those eligible** | Ofcom **[index]** |
+| The same, counting cheaper satellite | **about 4,000** UK premises (Spring 2026) | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]** |
+| Land with good 4G from every operator | **84%**; from at least one operator, **96%** (Spring 2026) | Ofcom, *Connected Nations Spring 2026* **[read, archived copy]**. _Corrected 2026-11-30: first given as 89–90%, with 96% from at least one operator. 84% is right; the 96% has since been confirmed (§8a)._ |
+| Eligible broadband customers who know social tariffs exist | **34%** (April 2026) | National Audit Office, *Regulating water, energy and broadband to protect consumers in vulnerable circumstances*, 10 June 2026 **[read]**. _Changed 2026-11-30: this row first gave Ofcom's count of households on a social tariff (532,000, June 2025, under 10% of those eligible). That could not be read first-hand and is now in §8._ |
 
 **What keeps them out.** The missing wire is now small and getting smaller. Price affects a minority of those offline, and a much larger number who are online but struggle to pay. Skill and confidence come next. The biggest single reason is choice.
 
-[ASSEMBLER] Nobody's job: social tariffs are offered by companies one by one, and fewer than one in ten eligible households use them. Nobody is responsible for making sure eligible households hear about them.
+[ASSEMBLER] Nobody's job: social tariffs are offered by companies one by one. More than 30 providers offer one, but Ofcom cannot require them to, and has asked them to since 2020 (NAO, 2026) **[read]**. About a third of eligible households have heard of them. Nobody is responsible for making sure eligible households hear about them.
 
 ### 2.6 What never fills up?
 
@@ -168,7 +168,7 @@ The four UK nations count this differently, so the numbers cannot be added up.
 | 2. One more | Pounds a year, or nearly nothing | Hundreds of pounds a home a year in energy, more if the walls leak |
 | 3. Bad day | Voice for all: easily. Video for all at once: capacity not found | Keeps up today with margin, almost all through gas pipes |
 | 4. Uses up | Tens of kWh a household; materials not measured | About 15% of UK emissions; a stock, mostly imported |
-| 5. Left out | About 5% offline, mostly by choice; a few thousand premises without the wire | 9–29% of households, by four different definitions |
+| 5. Left out | About 5% offline, mostly by choice; about 39,000 premises without a decent fixed line, about 4,000 once cheaper satellite counts | 9–29% of households, by four different definitions |
 | 6. Never fills | Attention | Little; location belongs to housing |
 
 **Was the expectation right?** Yes, and with one surprise. Warmth is far, but not on the leg everyone would guess. The hatch keeps up on the cold day. It is the floor (leg 4) and the walls and wallets (legs 2 and 5) that put it far away.
@@ -229,7 +229,8 @@ Then state two things: **the first gate failed**, and **how many are outside, an
 - UK network peak capacity (Ofcom, operators): **not found**.
 - A UK-specific e-waste figure per person from the 2024 Monitor: **not confirmed** (23.9 and 24.5 kg both appear and are attributed to different editions).
 - The gas unit rate under the October 2026 cap: **not found** in the documents fetched, so heat cost is estimated from the required-cost median instead.
-- A UK-wide 2025 "decent broadband" count: **not found**; England and Wales are given separately.
+- Households on a broadband or mobile social tariff, and their share of those eligible: **not confirmed**. A count of **532,000 (June 2025), under 10% of those eligible**, was first used in §2.5 on the strength of a search index. It is said to come from Ofcom's *Pricing and consumer engagement* report (Feb 2026). Tried: Ofcom's site (refused); the Internet Archive, which has the report's landing page and its chart-data CSV but no copy of the report itself (the CSV, read, has no take-up figure); Ofcom's social-tariff page (archived Nov 2026, read, no count); the National Audit Office's June 2026 report (read, gives awareness but not take-up); the Commons Library (refused, same challenge as Ofcom). Seen only in trade press quoting Ofcom, which is not used here.
+- Households struggling to pay for communications, January 2025 (first given as 5.3 million, 23%): **not confirmed**. Ofcom lists a set of tables; no archived copy was found, and the Internet Archive was briefly offline during the last attempt. §2.2 uses Ofcom's 2022 figure instead.
 - Northern Ireland fuel poverty after 2021: **not found**.
 - The national cost of retrofitting D to G homes: **not looked for in depth; not found**.
 
@@ -237,18 +238,18 @@ Then state two things: **the first gate failed**, and **how many are outside, an
 
 ## 8a. Ofcom's figures, checked against archived copies
 
-_Added 2026-11-30, later the same day._
+_Added 2026-11-30, later the same day; brought up to date the same evening._
 
-[ASSEMBLER] Ofcom's own site turns away anything that is not a person at a browser, including a request for its robots file. Ofcom is a public body and these are published statistics. The Internet Archive keeps copies of some of the same pages, and those could be read. The UK Government Web Archive could not: it asks for the same proof of being human.
+[ASSEMBLER] Ofcom's own site turns away anything that is not a person at a browser, including a request for its robots file. Ofcom is a public body and these are published statistics. The Internet Archive keeps copies of most of the same pages and documents, and those could be read. The UK Government Web Archive could not: it asks for the same proof of being human. What a plain request gets, and from whom, is set out in `NOTES-the-ofcom-lid.md`.
 
-- **Held:** 5% of people aged 16 and over have no home internet, and the main reason (74%) is no interest or need, followed by affordability. About 4,000 premises are without affordable decent broadband once cheaper satellite is counted.
-- **Wrong, now corrected above:** land with good 4G from every operator is **84%**, not 89–90%.
-- **Not what the source says, now corrected above:** the page cited for "5.3 million households (23%) struggling to pay, January 2025" is a 2022 release giving about 8 million (29%). Ofcom lists a January 2025 set of tables, but no copy could be read, so the newer figure stands unconfirmed.
-- **Not on the page cited:** the 18% (cost) and 13% (too complicated) shares in §2.5.
-- **Sits oddly:** the counts of about 1,800 premises in England and 6,000 in Wales without decent broadband, beside a UK figure of 39,000 on the fixed-line definition. They may use a different definition. Not confirmed.
-- **Not checked, no archived copy found:** the 583 GB and 11.8 GB monthly data figures, the text-message and call-minute counts, the call-termination charges, and the 532,000 social-tariff households.
+Every Ofcom figure in the body now rests on an archived copy of Ofcom's own document. Figures that could not be read that way are out of the body and listed in §8.
 
-The reading of §2 survives: talking far away is near the buffet, and what keeps people out is mostly not the wire. But the talk column rests on fewer first-hand figures than the warmth column, and one of its numbers was wrong.
+- **Held as first given:** 5% of people aged 16 and over have no home internet; 74% of those not planning to get it give no need or interest; 18% give a reason to do with cost. 583 GB a month per residential fixed connection and 11.8 GB per mobile data user. The text-message and call-minute figures. The call-termination charges (0.0377p and 0.504p a minute, from 1 June 2026). About 4,000 premises without affordable decent broadband once cheaper satellite is counted, and 39,000 without it from a fixed line or fixed wireless. 96% of land with good 4G from at least one operator.
+- **Wrong, now corrected above:** land with good 4G from every operator is **84%**, not 89–90%. "Too complicated" is **11%** in 2025, not 13% (13% was 2024). The "about 1,800 premises in England" without decent broadband is **Northern Ireland's** figure; England's is **26,000**. That explains why it sat oddly beside the UK figure of 44,000: the four nations add up to it.
+- **Not what the source says, now corrected above:** the page cited for "5.3 million households (23%) struggling to pay, January 2025" is a 2022 release giving about 8 million (29%). The newer figure is unconfirmed (§8).
+- **Moved out of the body:** the 532,000 social-tariff households and the under-10% eligible share (§8). In their place, a first-hand figure from the National Audit Office: 34% of eligible broadband customers know social tariffs exist.
+
+**Does the reading survive?** Yes. On first-hand figures, talking far away is still near the buffet. The corrections cut both ways and none of them moves a gate. The missing wire is bigger than first said (England's 26,000, not 1,800), but it is still about 39,000 premises out of the UK's roughly 30 million, and 4,000 once satellite is counted. Most people offline are still offline by choice. Price is still a minority reason for being offline and a large one for those online who struggle to pay. The "nobody's job" point about social tariffs now rests on awareness (a third of those eligible) instead of take-up. That is a different number making the same point.
 
 ---
 
@@ -259,7 +260,7 @@ The reading of §2 survives: talking far away is near the buffet, and what keeps
 1. **The ration is the assembler's.** "An hour of HD video a day" is a choice. Set "full" at four hours of group video and the hatch gate gets harder. The finding that talk is near survives only if full is set somewhere reasonable. Who sets it?
 2. **Marginal cost flatters the near case.** The cost of one more call is tiny because the network is already built. Count the network and talk is not free. The buffet note's hatch is exactly this, and the measure only works if the hatch's cost is reported next to the plate's.
 3. **Warmth is unfairly compared.** Talk moves information. Warmth moves energy. Physics alone puts warmth further from the buffet, whatever anyone does. This may be true, and it is a reason the measure should compare areas with themselves over time, not only with each other.
-4. **The Ofcom figures were not read first-hand.** Every Ofcom number came through a search index. If any is wrong, the talk column moves.
+4. **The Ofcom figures were not read from Ofcom.** They were first read through a search index; three were wrong and one was not what its source said. Every one left in the body has now been read from the Internet Archive's copy of Ofcom's own document (§8a). That is a copy, not the source: if Ofcom has changed a page since the copy was taken, the talk column could still move.
 5. **"Full" for warmth is a model, not a measurement.** Fuel-poverty "required costs" come from a model of how a home should be heated. People in cold homes may heat less than the model says, so the true gap could be larger or smaller.
 6. **Gate 4 can always be failed.** Every product uses some material. If gate 4 has no threshold, nothing ever passes it, and the ladder says nothing.
 
@@ -271,7 +272,7 @@ The reading of §2 survives: talking far away is near the buffet, and what keeps
 
 **It shows** that the buffet can be measured, at least roughly, from public sources. It shows that the measure separates a near area from a far one, and that it tells *why* the far one is far: the floor and the walls, not the hatch.
 
-**It does not show** that any area has reached the buffet. Talk's floor (materials) was not measured. Every threshold in §5 is still open, and so is whether the four-gate ladder would separate any other pair of areas. It is one desk pass by one assembler, with Ofcom's figures second-hand.
+**It does not show** that any area has reached the buffet. Talk's floor (materials) was not measured. Every threshold in §5 is still open, and so is whether the four-gate ladder would separate any other pair of areas. It is one desk pass by one assembler, with Ofcom's figures read from archived copies, not from Ofcom.
 
 **The next test.** Run the same six questions on a third area that sits between these two, such as food or water. If the ladder puts it between them for reasons a reader would accept, the measure is earning its keep. If not, it is a description, not a measure.
 
@@ -294,9 +295,19 @@ Fetched and read on 2026-11-30:
 - Openreach, [UK broadband use up more than 10% in record-breaking 2024](https://www.openreach.com/news-and-opinion/2025/uk-broadband-use-up-more-than-10-in-record-breaking-2024), 7 Jan 2025; 2025 totals via [ISPreview](https://www.ispreview.co.uk/index.php/2026/01/openreach-see-uk-broadband-traffic-grow-4-8-percent-in-2025-and-happy-20th-birthday.html) (secondary)
 - UNITAR/ITU, [Global E-waste Monitor 2024 press release](https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling)
 
-Read through a search index (the page refused automated fetching), to be checked by eye:
+- National Audit Office, [Regulating water, energy and broadband to protect consumers in vulnerable circumstances](https://www.nao.org.uk/wp-content/uploads/2026/06/regulating-water-energy-and-broadband-to-protect-consumers-in-vulnerable-circumstances-1.pdf), 10 June 2026
 
-- Ofcom, [Communications Market Report 2026](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/cmr/cmr26/communications-market-report-2026.pdf); [Telecoms market data updates](https://www.ofcom.org.uk/phones-and-broadband/telecoms-infrastructure/telecommunications-market-data-update); [Connected Nations 2025, nations report](https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/nations-report-2025); [Connected Nations Spring 2026](https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-update-spring-2026); [Barriers to household connectivity](https://www.ofcom.org.uk/internet-based-services/technology/barriers-to-household-connectivity); [Households struggling to pay](https://www.ofcom.org.uk/phones-and-broadband/saving-money/record-number-of-households-struggle-to-pay-bills); [Call termination statement, March 2026](https://www.ofcom.org.uk/phones-and-broadband/telecoms-infrastructure/consultation-reviews-call-termination-markets)
+Read from Internet Archive copies on 2026-11-30 (Ofcom's own site refused automated fetching; the date is when the copy was taken):
+
+- Ofcom, [Communications Market Report 2026](https://web.archive.org/web/20260808044258/https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/cmr/cmr26/communications-market-report-2026.pdf?v=420233), published 30 June 2026 (copy 8 Aug 2026)
+- Ofcom, [Telecommunications Market Data Update](https://web.archive.org/web/20260905174536/https://www.ofcom.org.uk/phones-and-broadband/telecoms-infrastructure/telecommunications-market-data-update), last updated 23 July 2026 (copy 5 Sept 2026)
+- Ofcom, [Reviews of call termination markets: statement](https://web.archive.org/web/20260326162057/https://www.ofcom.org.uk/siteassets/resources/documents/consultations/category-1-10-weeks/reviews-of-call-termination-markets-and-end-to-end-connectivity-condition/statement-documents/statement-reviews-of-call-termination-markets-and-end-to-end-connectivity-condition.pdf?v=415288), 26 March 2026 (copy 26 March 2026)
+- Ofcom, [A demographic deep dive into internet use: analysis using Ofcom's Technology Tracker 2025](https://web.archive.org/web/20260829224414/https://www.ofcom.org.uk/siteassets/resources/documents/internet-based-services/technology/digital-transitions-analysis-using-ofcoms-technology-tracker-2025.pdf?v=405242) (copy 29 Aug 2026), and [Barriers to household connectivity](https://web.archive.org/web/20260829224409/https://www.ofcom.org.uk/internet-based-services/technology/barriers-to-household-connectivity), 15 Sept 2025 (copy 29 Aug 2026)
+- Ofcom, [Connected Nations 2025: nations report](https://web.archive.org/web/20251127042317/https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/nations-report-2025), 19 Nov 2025 (copy 27 Nov 2025)
+- Ofcom, [Connected Nations update, Spring 2026](https://web.archive.org/web/20261104142603/https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-update-spring-2026), 13 May 2026 (copy 4 Nov 2026)
+- Ofcom, [Households struggling to pay](https://web.archive.org/web/20250216023423/https://www.ofcom.org.uk/phones-and-broadband/saving-money/record-number-of-households-struggle-to-pay-bills), 29 Sept 2022 (copy 16 Feb 2025)
+
+Read through a search index (the page refused automated fetching), to be checked by eye:
 - Welsh Government, [Fuel poverty modelled estimates, October 2024](https://www.gov.wales/fuel-poverty-modelled-estimates-wales-headline-results-october-2024-html)
 - NIHE, [Estimates of fuel poverty in Northern Ireland 2020 and 2021](https://www.nihe.gov.uk/getattachment/3c5adc00-3a7b-41b7-b172-a9a801937788/Estimates-fuel-poverty-Northern-Ireland-2020-2021.pdf)
 - ONS, [Families and households in the UK: 2024](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2024) and [2025](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025)
