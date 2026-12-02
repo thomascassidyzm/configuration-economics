@@ -83,6 +83,7 @@ Once you notice this, many familiar arguments begin to feel oddly misaligned.`,
     logic: {
       claim: 'Modern economies behave as though they are living on income while materially spending down finite energy stocks.',
       premises: [
+        'Energy is income if it will outlast the civilisation living on it, and savings if it will not. The sun is a fusion stock, but it will outlast the Earth, so to anyone living here it is income (Tom, 2026-12-02).',
         'Fossil fuels are finite energy accumulations formed over geological time.',
         'Their use is treated in economic accounting as part of ordinary ongoing production.',
         'Income and savings have different implications for long-term stability.'
@@ -94,7 +95,7 @@ Once you notice this, many familiar arguments begin to feel oddly misaligned.`,
       coreClaim: 'Modern economies treat spending fossil savings as if it were earning income. It isn\'t.',
       formalDefinition: 'Modern economies behave as though they are living on income while materially spending down finite energy stocks accumulated over geological time.',
       implications: 'Growth slows as stocks decline, independently of managerial or policy competence. Productivity signals mislead: what looks like earned value is partly liquidation of an inheritance.',
-      openQuestions: 'How much of recent growth is inheritance-dependent, and at what rate remaining stocks tighten, are live empirical questions.'
+      openQuestions: 'How much of recent growth is inheritance-dependent, and at what rate remaining stocks tighten, are live empirical questions. The income test is about duration; it does not settle rate. Geothermal heat, and fusion on Earth if it comes, pass the test, yet a source that lasts can still be drawn as fast as anyone likes, and every joule used ends as heat that has to go somewhere. Where that ceiling sits is open.'
     },
     linksTo: ['throughput-cost', 'value-option-space']
   },
