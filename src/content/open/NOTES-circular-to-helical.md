@@ -6,7 +6,21 @@ _Provenance. Tom Cassidy, 2026-11-24, in conversation. His words are quoted and 
 
 ---
 
-<figure style="margin:2rem auto;max-width:520px"><a href="/sheets/sheet-1-the-coil.svg"><img src="/sheets/sheet-1-the-coil.svg" alt="A hand-drawn blueprint titled: how things get better, without using more stuff. A coil of three turns climbs and ends in an arrow, labelled up equals more things you can do next. A sun at the side sends one ray to each turn, labelled turns up every day, nothing else is added. Other labels: the same stuff going round again, nothing new dug up. The lift: each time round the stuff is put together a bit better; the sun can't do this part, someone has to work it out. Each turn is wider: one better way makes the next easier to find. A box reads: the rule for every turn, better for someone, worse for no one; that's the aim, it can be hard to find. In the corner, the other two ways: use it up, goes up, runs out; round and round, lasts, gets no higher." style="display:block;width:100%;height:auto" loading="lazy" /></a><figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.5rem">Sheet 1, the coil (added 2026-11-26). The whole note as one drawing, in plain words. The rule in the box is argued in <a href="/open/NOTES-worse-for-none/">“Worse for none”</a>. [ASSEMBLER]</figcaption></figure>
+## 0. Why the coil and not the circle
+
+_Added 2026-12-02. Tom's words are quoted and marked as his; the rest is [ASSEMBLER]._
+
+The chain, start to finish. Each link rests on physics, not on anyone's politics.
+
+1. **Savings run out; income does not.** Tom: _"at some point, a civilisation needs to move from energy savings to energy income."_ What makes a source income is how long it lasts against whoever lives on it. Tom: _"the fusion of the sun will outlast the life of the earth, so 'by definition' it's income, not savings."_ (Now a premise of `energy-income-inheritance`.)
+2. **Standing still is not on offer.** Tom: _"no worse is physics, although, better is arguable based on the physics of persistence. Things which are no worse x time are using up energy to maintain, which IS worse in physics."_ [ASSEMBLER] Two things make this hold even for a loop that runs entirely on sunlight. **The circle leaks:** the same stuff never goes round perfectly; every pass scatters a little metal, washes away a little soil, wears out a part that is not fully recovered. No recycling is complete, so a loop with no rise is really a loop that sinks slowly. **The world moves:** over enough time, shocks arrive that a fixed arrangement was not built for, and whatever never improves eventually meets one it cannot survive. `complexity-maintenance` and `stability-not-stasis` each carry half of this; neither had said the whole.
+3. **So lasting means climbing.** Physics offers a coil that goes down or a coil that goes up. There is no flat circle. The only thing a civilisation has to want is to still be here, and that is barely a value at all.
+
+Configuration Economics is not the chain. The chain is the given, and anyone can accept it without accepting anything else on this site. CE is one account of how to climb: same atoms, the sun's income, and each turn put together a bit better. That is what the drawing below shows. On the sheet, the legend for the circle now reads "round and round: runs down, slowly". It first read "lasts, gets no higher", which the chain shows is wrong.
+
+---
+
+<figure style="margin:2rem auto;max-width:520px"><a href="/sheets/sheet-1-the-coil.svg"><img src="/sheets/sheet-1-the-coil.svg" alt="A hand-drawn blueprint titled: how things get better, without using more stuff. A coil of three turns climbs and ends in an arrow, labelled up equals more things you can do next. A sun at the side sends one ray to each turn, labelled turns up every day, nothing else is added. Other labels: the same stuff going round again, nothing new dug up. The lift: each time round the stuff is put together a bit better; the sun can't do this part, someone has to work it out. Each turn is wider: one better way makes the next easier to find. A box reads: the rule for every turn, better for someone, worse for no one; that's the aim, it can be hard to find. In the corner, the other two ways: use it up, goes up, runs out; round and round, runs down, slowly." style="display:block;width:100%;height:auto" loading="lazy" /></a><figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.5rem">Sheet 1, the coil (added 2026-11-26). The whole note as one drawing, in plain words. The rule in the box is argued in <a href="/open/NOTES-worse-for-none/">“Worse for none”</a>. [ASSEMBLER]</figcaption></figure>
 
 ## 1. The drawing
 
@@ -15,7 +29,7 @@ _Provenance. Tom Cassidy, 2026-11-24, in conversation. His words are quoted and 
 [ASSEMBLER] Three shapes, moving. On each one the white dots are atoms.
 
 - **Linear.** The arrow points diagonally upward, because linear growth is supposed to go up. The atoms travel along it once and fall away at the end, so new ones are always needed.
-- **Circular.** The same five atoms go round and round. Nothing is lost, and the ring stays at the same height.
+- **Circular.** The same five atoms go round and round. The ring is drawn as if nothing is lost and it stays at the same height. In the world it does not: every pass loses a little, so a real ring sinks slowly (§0).
 - **Helical.** The same five atoms go round at the same speed as on the ring, and each lap is higher than the last. The coil drawn behind them is what has been learned so far. The turns are not evenly spaced: each rises a little more than the one before, because a helix with equal steps would be a staircase, and a staircase is linear. (`configuration-generates-configuration`, contested, is the claim that the rise compounds. Real climbs are also uneven, with turns that barely lift and turns that leap; the drawing shows only the widening.)
 
 The captions beside each shape are the assembler's, drawn from Tom's words in §2; they are not yet his wording. With reduced motion switched on, the figure is still.

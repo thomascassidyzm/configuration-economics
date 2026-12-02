@@ -35,6 +35,6 @@ export default sheet({
     T(528, 792, 'THE SAME STUFF', 21) + T(528, 818, 'going round again', 19) + T(528, 841, '(nothing new dug up)', 18, soft) +
     T(50, 862, 'THE LIFT', 24) + T(50, 892, 'each time round, the stuff is', 20) + T(50, 917, 'put together a bit better.', 20) + T(50, 946, 'the sun can’t do this part.', 20, soft) + T(50, 971, 'someone has to work it out.', 20, soft) +
     T(440, 904, 'THE RULE FOR EVERY TURN', 21) + T(440, 946, 'better for someone.', 25) + T(440, 978, 'worse for no one.', 25) + T(440, 1018, 'that’s the aim.', 18, soft) + T(440, 1042, 'it can be hard to find.', 18, soft) +
-    T(50, 1016, 'THE OTHER TWO WAYS', 19, soft) + T(172, 1050, 'USE IT UP', 20) + T(172, 1074, 'goes up, runs out', 18, soft) + T(172, 1148, 'ROUND AND ROUND', 20) + T(172, 1172, 'lasts, gets no higher', 18, soft) +
+    T(50, 1016, 'THE OTHER TWO WAYS', 19, soft) + T(172, 1050, 'USE IT UP', 20) + T(172, 1074, 'goes up, runs out', 18, soft) + T(172, 1148, 'ROUND AND ROUND', 20) + T(172, 1172, 'runs down, slowly', 18, soft) +
     tb.text,
 });
