@@ -59,6 +59,11 @@ import ScopeMap from '../components/ScopeMap.astro';
       .claim { font-family: var(--font-display); font-size: 1.45rem; font-style: italic; color: var(--text-primary); line-height: 1.4; margin-bottom: 1.25rem; }
       .strap { font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); line-height: 1.35; margin-bottom: 0; }
       .line { font-family: var(--font-display); font-size: 1.7rem; font-style: italic; color: var(--accent); line-height: 1.3; margin-bottom: 0.9rem; }
+      .premises { list-style: none; margin: 0 0 1.5rem; padding: 0; counter-reset: p; }
+      .premises li { counter-increment: p; position: relative; padding-left: 1.9rem; font-size: 1rem; color: var(--text-primary); line-height: 1.55; margin-bottom: 0.55rem; }
+      .premises li::before { content: counter(p); position: absolute; left: 0; top: 0.05rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+      .coil-line { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--text-primary); margin-right: 0.4rem; }
+      .mandate { margin-top: 1.4rem; margin-bottom: 0; }
       .mark-link { color: var(--accent); text-decoration: none; }
       .note + .note { margin-top: 0.75rem; }
       .note { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
@@ -90,26 +95,26 @@ import ScopeMap from '../components/ScopeMap.astro';
         <div class="hero-head">
           <h1>Configuration Economics</h1>
           <p class="strap">A living blueprint for a world that works for everybody.</p>
+          <p class="line mandate">At some point, a civilisation needs to move from energy savings to energy income.</p>
         </div>
         <a class="hero-sheet" href="/open/NOTES-circular-to-helical">
           <img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="A hand-drawn blueprint titled: how things get better, without using more stuff. A coil of three turns climbs and ends in an arrow, labelled up equals more things you can do next. A sun at the side sends one ray to each turn, labelled turns up every day, nothing else is added. Other labels: the same stuff going round again, nothing new dug up. The lift: each time round the stuff is put together a bit better; the sun can't do this part, someone has to work it out. Each turn is wider: one better way makes the next easier to find. A box reads: the rule for every turn, better for someone, worse for no one; that's the aim, it can be hard to find. In the corner, the other two ways: use it up, goes up, runs out; round and round, lasts, gets no higher." />
         </a>
         <div class="hero-body">
-          <p class="line">Round and round, up we go.</p>
-          <p class="claim">Value is about what enables future possibilities, not what gets consumed.</p>
-          <p class="note">
-            A living epistemic work where content can be read at multiple resolutions,
-            each claim carries its epistemic status, and an embedded guide helps you
-            think through the framework at your own depth.
-          </p>
-          <p class="note"><a class="mark-link" href="/open/NOTES-circular-to-helical">What the coil means &rarr;</a></p>
+          <ol class="premises">
+            <li>Savings run out. Income keeps arriving.</li>
+            <li>The income is vast, but it is fixed: the sun sends what it sends.</li>
+            <li>So, in the end, life gets better by arranging things better, not by burning more.</li>
+          </ol>
+          <p class="claim">Value is what an arrangement makes possible next.</p>
+          <p class="note"><span class="coil-line">Round and round, up we go.</span> <a class="mark-link" href="/open/NOTES-circular-to-helical">What the coil means &rarr;</a></p>
           <p class="note"><a class="mark-link" href="/blueprint">All the blueprint sheets &rarr;</a></p>
         </div>
       </header>
 
       <ScopeMap />
 
-      <p class="side-note">Configuration Economics is my major project for 2026. After this year I'll keep it ticking along, and I hope some of you will come and share the interest.</p>
+      <p class="side-note">A living epistemic work: every claim carries its epistemic status, the argument can be read at several depths, and a guide will think it through with you at your own pace. Configuration Economics is my major project for 2026. After this year I'll keep it ticking along, and I hope some of you will come and share the interest.</p>
     </main>
   </body>
 </html>
