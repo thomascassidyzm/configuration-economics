@@ -59,11 +59,14 @@ import ScopeMap from '../components/ScopeMap.astro';
       .claim { font-family: var(--font-display); font-size: 1.45rem; font-style: italic; color: var(--text-primary); line-height: 1.4; margin-bottom: 1.25rem; }
       .strap { font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); line-height: 1.35; margin-bottom: 0; }
       .line { font-family: var(--font-display); font-size: 1.7rem; font-style: italic; color: var(--accent); line-height: 1.3; margin-bottom: 0.9rem; }
-      .mandate { margin-top: 2rem; margin-bottom: 0; font-size: 2.3rem; line-height: 1.25; }
+      .chain { list-style: none; margin: 2rem 0 0; padding: 0; }
+      .chain li { font-family: var(--font-display); font-style: italic; font-size: 1.9rem; line-height: 1.25; color: var(--text-primary); margin-bottom: 1rem; }
+      .chain .chain-end { color: var(--accent); margin-bottom: 0; }
+      .ce-line { font-size: 0.95rem; color: var(--text-secondary); margin-top: 1.5rem; }
       .strap { color: var(--text-secondary); }
       .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; align-items: baseline; margin-top: 2rem; }
       .coil-link { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; }
-      @media (max-width: 640px) { .mandate { font-size: 1.85rem; } }
+      @media (max-width: 640px) { .chain li { font-size: 1.55rem; } }
       .mark-link { color: var(--accent); text-decoration: none; }
       .note + .note { margin-top: 0.75rem; }
       .note { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
@@ -95,7 +98,12 @@ import ScopeMap from '../components/ScopeMap.astro';
         <div class="hero-head">
           <h1>Configuration Economics</h1>
           <p class="strap">A living blueprint for a world that works for everybody.</p>
-          <p class="line mandate">At some point, a civilisation needs to move from energy savings to energy income.</p>
+          <ol class="chain">
+            <li>At some point, a civilisation needs to move from energy savings to energy income.</li>
+            <li>Standing still is not on offer: over time, no worse is worse.</li>
+            <li class="chain-end">So lasting means climbing.</li>
+          </ol>
+          <p class="ce-line">Configuration Economics is one account of how to climb.</p>
         </div>
         <a class="hero-sheet" href="/open/NOTES-circular-to-helical">
           <img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="A hand-drawn blueprint titled: how things get better, without using more stuff. A coil of three turns climbs and ends in an arrow, labelled up equals more things you can do next. A sun at the side sends one ray to each turn, labelled turns up every day, nothing else is added. Other labels: the same stuff going round again, nothing new dug up. The lift: each time round the stuff is put together a bit better; the sun can't do this part, someone has to work it out. Each turn is wider: one better way makes the next easier to find. A box reads: the rule for every turn, better for someone, worse for no one; that's the aim, it can be hard to find. In the corner, the other two ways: use it up, goes up, runs out; round and round, runs down, slowly." />
