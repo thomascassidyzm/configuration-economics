@@ -8,6 +8,14 @@ _Provenance. Tom Cassidy, 2026-11-24, in conversation. His words are quoted and 
 
 ## 0. Why the coil and not the circle
 
+> If I am not for myself, who will be for me?
+> If I am only for myself, what am I?
+> And if not now, when?
+>
+> — Hillel the Elder, *Pirkei Avot* 1:14
+
+_[ASSEMBLER] Added 2026-12-05 at Tom's suggestion. The three lines map onto what follows: persisting at all (the chain); not only for ourselves (which of the reachable configurations we choose); and now, because standing still is slow decline, so every year of delay has a cost of its own._
+
 _Added 2026-12-02. Tom's words are quoted and marked as his; the rest is [ASSEMBLER]._
 
 The chain, start to finish. Each link rests on physics, not on anyone's politics.
