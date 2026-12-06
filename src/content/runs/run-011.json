@@ -1,0 +1,2412 @@
+{
+  "engine": "hats",
+  "id": "run-011",
+  "title": "UK energy 9: The gap — six hats",
+  "question": "The gap: drawing on pieces 1 to 8, how far is today's GB system from an achievable one, in cost per household and in energy wasted?",
+  "note": "src/content/open/NOTES-uk-energy-9-the-gap.md",
+  "noteSlug": "NOTES-uk-energy-9-the-gap",
+  "noteSha": "3c3b90b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic passed the checkpoint",
+  "startedAt": "2026-12-06T11:50:38.102Z",
+  "updatedAt": "2026-12-06T12:02:02.970Z",
+  "endedAt": "2026-12-06T12:02:02.970Z",
+  "spentUsd": 2.7752,
+  "spentTokens": 1002897,
+  "blueSpentUsd": 0.0305,
+  "opening": {
+    "question": "Using only sourced figures, how far is today's GB energy system from an achievable one in pounds per household per year and TWh wasted, and which of the three candidate answers (narrow, timing-driven, unsizable) does the evidence support?",
+    "text": "The room will test whether the measured losses (11.1 TWh of wind turned down, £2.0bn of constraints, and the 2030 peak) can be added without double counting, and whether any remedy cost can be sourced to turn a list of losses into a gap. White gets most of the budget to read figures and check the unconfirmed items. Black tests the arithmetic and the 'timing' framing. Yellow and Green stay lean."
+  },
+  "split": {
+    "white": {
+      "usd": 1,
+      "reason": "Largest loss is unchecked facts: remedy costs, the Scotland share, the wires-loss link, and double-counting between wind curtailed, gas burned and heat."
+    },
+    "yellow": {
+      "usd": 0.35,
+      "reason": "Value is mostly visible already; one round to find what the gap is worth closing, using the zonal estimate and the 2030 peak."
+    },
+    "black": {
+      "usd": 0.7,
+      "reason": "Own-sum arithmetic, the household share of constraint cost, discounting and the risk that any single figure is a guess need hard testing."
+    },
+    "green": {
+      "usd": 0.5,
+      "reason": "Test alternative framings of 'achievable' (a range by scenario, a bounded floor and ceiling) beyond the three candidates."
+    }
+  },
+  "pool": 0.4159,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "white",
+      "usd": 0.05,
+      "reason": "share spent ($0.95 of $1.00)",
+      "at": "2026-12-06T11:53:15.625Z"
+    },
+    {
+      "kind": "return",
+      "hat": "black",
+      "usd": 0.16,
+      "reason": "round cap: 3 rounds",
+      "at": "2026-12-06T11:57:42.722Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.21,
+      "reason": "round cap: 3 rounds",
+      "at": "2026-12-06T11:59:38.332Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 1,
+      "spentUsd": 0.9518570249999999,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 11,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 9,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 11,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.017516,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "Wind turned down was 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit (NESO workbook).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Thermal constraint cost was £2.0bn in 2025/26 across 15.4 TWh of actions (NESO outturn).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects constraint costs peaking at £6.8–7.7bn in 2030, then £1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037 (2025 prices).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "Household energy spend was £50.7bn in 2025 (electricity £29.3bn, gas £19.0bn), about £1,750 per household across 29.0 million households (own sum from DUKES 1.1.6 and ONS).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "NESO's figure for all balancing costs reaching a typical household is £41 a year, against the note's own £69 even-spread figure for thermal constraints alone.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "Ofgem's 2023 modelling put the net consumer benefit of zonal pricing at £15–31bn over 2025–2040, and the government kept a national price in July 2025; the note converts this to roughly £35–70 per household a year (own sum, undiscounted).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Total final energy use was about 1,485 TWh in 2025, of which electricity was 275.5 TWh, so turned-down wind is about 4% of electricity use (own sum).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Heat-related final energy was 573.9 TWh in 2025 and gas burned for electricity was 77.3 TWh (own sums), so piece 5's 5–15 TWh of waste heat is about 1–3% of heat.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F9",
+              "text": "No cost has been found for any remedy examined in pieces 1 to 8, which is the basis for candidate answer 3.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F10",
+              "text": "Wind curtailment, gas replacement and discarded heat may overlap, so they cannot yet be added without double counting.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F11",
+              "text": "Fuel poverty affected 2.47 million English households (9.9%) in 2024.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "I checked the note's own sums against its stated figures. They hold. 11.1 out of 275.5 TWh is 4.0%. £50.7bn over 29.0 million households is about £1,748. £2.0bn over 29.0 million is about £69. The 2030 peak of £6.8–7.7bn is 3.4 to 3.9 times £2.0bn. £15–31bn over 29.0 million households and 15 years is £34–71 a year.\n\nMismatches of scope sit inside the per-household figures:\n- Households are a UK count, but constraint costs are GB.\n- Fuel poverty covers England only.\n- Spend and energy use are calendar 2025, while wind turned down and constraint cost are 2025/26.\n- Electricity £29.3bn plus gas £19.0bn is £48.3bn. The other £2.4bn of the £50.7bn is not explained in the note.\n- The £41 is NESO's figure for all balancing costs, not thermal constraints alone, so it cannot be set directly beside the £69.\n\nThe load-bearing unknown is the household share of the £2.0bn. Neither the note nor this run has a sourced split. Candidate 1's \"tens of pounds\" rests on that share.",
+          "asks": [
+            "In the NESO 2026 Thermal Constraints Update or Outturn Balancing Costs 2025/26, what share of thermal constraint costs is stated to fall on domestic consumers?",
+            "In NESO's 2026 Thermal Constraints Update, what costs and which year does the £41 typical-household figure cover?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.044777
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "In the NESO 2026 Thermal Constraints Update or Outturn Balancing Costs 2025/26, what share of thermal constraint costs is stated to fall on domestic consumers?",
+          "line": "Neither document I checked states a domestic-consumer share of thermal constraint costs. The 2026 Thermal Constraints Update only says BSUoS (the wider balancing charge) was about 4.3% (£41 a year) of a typical domestic bill in 2025/26, and I did not open Outturn Balancing Costs 2025/26.",
+          "sources": [
+            "https://www.neso.energy/document/390091/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Thermal Constraints Update 2026 constraint costs domestic consumers share"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://www.neso.energy/document/390086/download | https://www.neso.energy/document/385101/download | https://www.neso.energy/document/388201/download | https://www.neso.energy/document/383801/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            }
+          ],
+          "costUsd": 0.23775000000000002,
+          "tokens": 105803,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "r is a string apparently (json).Fetch full doc.I found no stated share of thermal constraint costs falling on domestic consumers. I read the full text of the NESO 2026 Thermal Constraints Update (37 pages) and searched it for \"domestic\", \"household\", \"borne\", \"paid by\" and \"fall on\". I did not locate or open the Outturn Balancing Costs 2025/26 document, so that one is unchecked.\n\nThe Update does give a related figure, but it is a share of the bill, not of thermal constraint costs:\n- **BSUoS share of the bill:** In 2025/26, Balancing Services Use of System (BSUoS) charges were around 4.3% (£41 per year) of a typical domestic electricity bill. BSUoS is the wider balancing charge, and thermal constraint costs are only one part of it.\n- **Other bill components:** The report puts wholesale electricity at about £206 a year and total network costs, including BSUoS, at about £284 a year.\n- **Who bears the costs:** The report says only that constraint costs are \"ultimately borne by consumers\". It gives no domestic percentage."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "In NESO's 2026 Thermal Constraints Update, what costs and which year does the £41 typical-household figure cover?",
+          "line": "The £41 is the 2025/26 Balancing Services Use of System (BSUoS) charge, about 4.3% of a typical household's annual electricity bill. It covers all balancing costs, of which thermal constraints were about 65% (~£2bn).",
+          "sources": [
+            "https://www.neso.energy/document/390091/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Thermal Constraints Update 2026 £41 typical household constraint costs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.neso.energy/document/379411/download | https://connectingenergy.substack.com/p/uk-electricity-cost-breakdown-how | https://www.neso.energy/document/383801/download"
+            }
+          ],
+          "costUsd": 0.061134,
+          "tokens": 22867,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "In NESO's 2026 Thermal Constraints Update, the £41 figure covers Balancing Services Use of System (BSUoS) charges for 2025/26. These charges are about 4.3% of a typical domestic electricity bill. The update says this is equivalent to around £41 per year for a typical household.\n\nThe £41 is the whole BSUoS charge, not only the thermal constraint part. BSUoS recovers NESO's total balancing costs. In the same document, thermal constraints are described as the largest component of balancing costs in 2025/26, accounting for around 65% of the total, equivalent to ~£2bn. So constraints are roughly two-thirds of the cost behind the £41. That is my inference from the 65% share, not a figure the document states per household.\n\nI read the search extract of the NESO document. I did not open the full PDF to check the footnote definitions (footnotes 3 and 7)."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "White hat, building on the earlier turn and R1/R2.\n\nR2 adds a fact: £41 is the 2025/26 BSUoS charge, about 4.3% of a typical household's annual electricity bill, covering all balancing costs. Thermal constraints were about 65% of those costs (~£2bn). So all balancing costs are roughly £3.1bn (own sum: £2bn ÷ 0.65). That total is not stated in either R-result and should be read as arithmetic only.\n\nOne consequence: £41 is 4.3% of the bill, so the implied typical electricity bill is about £950 (own sum: £41 ÷ 0.043). The note's £29.3bn over 29.0 million households gives about £1,010. The two are close but not the same basis. The note does not say what \"typical\" means in NESO's figure.\n\nApplying the 65% share to £41 gives about £27 per typical household for thermal constraints. This is own arithmetic and assumes cost passes through in proportion. NESO does not state it. It sits below the note's £69 and above nothing sourced.\n\nStill not known, from any source read so far:\n- Outturn Balancing Costs 2025/26 has not been opened in this run, so the £2.0bn and 15.4 TWh are carried from the note.\n- The household share of the £2.0bn, as BSUoS is charged on both demand and generation under rules this run has not read.\n- Any cost for any remedy in pieces 1 to 8.\n- Whether wind turned down, gas burned in its place and wasted heat can be added without double counting.",
+          "asks": [
+            "In NESO's Outturn Balancing Costs 2025/26, what are the total balancing costs and the thermal constraint figure, and how is BSUoS split between demand and generation?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0181125
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Sonnet",
+          "question": "In NESO's Outturn Balancing Costs 2025/26, what are the total balancing costs and the thermal constraint figure, and how is BSUoS split between demand and generation?",
+          "line": "NESO's Outturn Balancing Costs 2025/26 report puts total balancing costs at £3.1bn (up 16%) and thermal constraints at £2.0bn (65%, up £250m, 15.4 TWh of actions), and BSUoS is charged to final demand only, with generators exempt since April 2023 under CMP308, a split the NESO report doesn't state.",
+          "sources": [
+            "https://www.neso.energy/document/390086/download",
+            "https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Outturn Balancing Costs 2025/26 total balancing costs thermal constraints BSUoS"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/388851/download | https://www.neso.energy/document/385731/download | https://www.neso.energy/document/390086/download | https://www.neso.energy/document/383031/download | https://www.neso.energy/document/390091/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO \"Outturn Balancing Costs\" 2025/26 report"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/industry-information/balancing-costs | https://www.neso.energy/document/390091/download | https://www.neso.energy/document/362561/download | https://www.neso.energy/document/383471/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "BSUoS charged to final demand only generators no longer pay since 1 April 2023 Ofgem"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf | https://www.engie.co.uk/wp-content/uploads/2024/12/BSUoS-Regs-Update.pdf | https://www.cfdallocationround.uk/news/ofgem-final-decision-on-changes-to-bsuos-charges | https://watt-logic.com/2022/06/13/network-charging-reform-3/ | https://www.ofgem.gov.uk/sites/default/files/2022-11/Call%20for%20Input%20on%20options%20to%20address%20high%20balancing%20costs.pdf"
+            }
+          ],
+          "costUsd": 0.35767000000000004,
+          "tokens": 152419,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Result seems to be a string sometimes.My parsing is clumsy; look at it directly.NESO's Outturn Balancing Costs report for 2025/26 gives the total and the thermal figure. It has no BSUoS split, so I took that from Ofgem's decision.\n\n- **Total balancing costs:** Balancing costs increased by 16% to £3.1bn in 2025/26. The report says the rise came from higher thermal, voltage and response requirements. Figures in the report are \"system costs\", which attribute each action's cost to the reason it was needed. They are not action costs, which are the direct payments to balancing mechanism units.\n- **Thermal constraints:** the cost was £2.0bn, 65% of spend. That is up £250m (15%) on the previous year. NESO took 15.4 TWh of actions to manage thermal constraints, also up 15%. The report says the cost rise tracked the volume rise. About 75% of the thermal costs linked to wind turn-down were payments to generators, typically gas, for replacement energy. Over 99% of redispatch actions are for thermal constraints, and wind makes up 95% of those actions.\n- **BSUoS split:** I found no split between demand and generation in the NESO report. It does not discuss BSUoS (Balancing Services Use of System charges). Under Ofgem's CMP308 decision, BSUoS will no longer be charged to liable generators from April 2023. The charge is paid by final demand only, so the split is effectively 100% demand and 0% generation. I did not find a 2025/26 document restating this.\n- **Cross-check on a month-by-month series:** a separate NESO BSUoS outturn file gives monthly balancing costs and an \"estimated internal BSUoS\" cost. It shows monthly BSUoS charges of about £12 to £19/MWh from October 2025 to April 2026. The file labels some months \"26\", which looks like a labelling inconsistency, so I haven't used it for the headline figures."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "White, round 1, building on the two earlier turns.\n\n**Checked against the note's own figures:** the arithmetic holds. 11.1 is 4.0% of 275.5 TWh, £50.7bn over 29.0 million is about £1,748, £2.0bn over 29.0 million is about £69, and the 2030 peak is 3.4 to 3.9 times £2.0bn. The heat share is also off-scope: 5 to 15 TWh against 573.9 TWh is 0.9% to 2.6%, and that denominator is UK-level, not GB.\n\n**Known, from R2:** the £41 is NESO's 2025/26 BSUoS figure, about 4.3% of a typical bill.\n\n**Not verified:** R3's £3.1bn total is stated as NESO's, but Sonnet derived it as £2bn ÷ 0.65. The Outturn report has not been opened in this run, so the £3.1bn is unconfirmed.\n\n**Source mismatch:** R3 cites a 2022 Ofgem CMP361 document for the demand-only charging split and the CMP308 generator exemption. That document does not establish a 2025/26 split, and CMP308 has not been read.\n\n**Scope:** households are a UK count, constraint costs are GB, and the note's £1,750 and £41 use different bases.\n\n**Not known:** whether the £27 (65% of £41) and £69 (£2.0bn spread evenly) per-household figures bracket the true household share. The range is wide, and the lower end depends on BSUoS pass-through, which is unverified.",
+          "asks": [
+            "In NESO's Outturn Balancing Costs 2025/26, what total balancing cost and what split between demand and generation are stated?",
+            "What does Ofgem's CMP308 decision say about BSUoS charging of generators from April 2023?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.001837525
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Haiku",
+          "question": "In NESO's Outturn Balancing Costs 2025/26, what total balancing cost and what split between demand and generation are stated?",
+          "line": "NESO's Outturn Balancing Costs 2025/26 states total balancing costs of £3.1bn (up 16% on 2024/25) but gives no demand/generation split, so I did not find that split in the report.",
+          "sources": [
+            "https://www.neso.energy/document/390086/download",
+            "https://www.neso.energy/industry-information/balancing-costs"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Outturn Balancing Costs 2025/26 total balancing cost"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/industry-information/balancing-costs | https://www.neso.energy/document/388851/download | https://www.neso.energy/document/385731/download | https://www.neso.energy/document/383031/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO balancing costs 2025/26 £3.1bn split demand generation per MWh 4.3%"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/news/balancing-act | https://www.neso.energy/industry-information/balancing-costs | https://watt-logic.com/2026/11/29/the-phantom-of-the-neso-soap-opera-has-neso-lost-control-of-the-grid/ | https://greenfinancefund.com/"
+            }
+          ],
+          "costUsd": 0.18636999999999998,
+          "tokens": 77113,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need the split.Decode the PDF.I found the total, but the report states no demand/generation split.\n\nThe total is in NESO's Outturn Balancing Costs: 2025/26 report. It says balancing costs rose 16% to £3.1bn in 2025/26. The NESO balancing costs page repeats £3.1bn and says it is worth 4.3% on a bill. The report also says NESO and partners delivered £891m of quantified savings.\n\nI extracted the report's full text and searched it for \"split\", \"BSUoS\", \"recover\", \"paid by\" and \"charged to\". I also checked every use of \"demand\" and \"generation\" that sat near a % or £ figure. None of them gives a demand versus generation split of the £3.1bn. The report is about the system cost of balancing actions, and it does not say who pays.\n\nThe cost components it does state are:\n- Thermal constraints: the largest component. I did not capture its figure.\n- Voltage: £366m, up £69m.\n- Response: £267m, up £71m.\n- Restoration: £66m.\n- Energy imbalance and minor components: £33m combined.\n- Inertia: £41m.\n\nI did not search other NESO or Ofgem pages for a BSUoS or charging-split statement, so a split may exist in another document."
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 9,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.02669,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "Wind turned down was 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit (NESO workbook).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Thermal constraint cost was £2.0bn in 2025/26 across 15.4 TWh of actions (NESO outturn), about 65% of £3.1bn total balancing costs.",
+              "status": "checked",
+              "by": "R3, R2"
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects constraint costs peaking at £6.8–7.7bn in 2030, then £1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037 (2025 prices).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "Household energy spend was £50.7bn in 2025 (electricity £29.3bn, gas £19.0bn), about £1,750 per household across 29.0 million households; the sum checks arithmetically but £2.4bn of the total is unexplained, and the inputs are not read in source.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "NESO's £41 a year is the 2025/26 BSUoS charge for all balancing costs, about 4.3% of a typical household's electricity bill, so it is not comparable to the note's £69 thermal-only even-spread figure.",
+              "status": "checked",
+              "by": "R2"
+            },
+            {
+              "id": "F6",
+              "text": "Ofgem's 2023 modelling put the net consumer benefit of zonal pricing at £15–31bn over 2025–2040, and the government kept a national price in July 2025; the note converts this to roughly £35–70 per household a year (own sum, undiscounted; arithmetic checks at £34–71).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Total final energy use was about 1,485 TWh in 2025, of which electricity was 275.5 TWh, so turned-down wind is about 4% of electricity use (arithmetic checks, source not opened).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Heat-related final energy was 573.9 TWh in 2025 and gas burned for electricity was 77.3 TWh (own sums), so piece 5's 5–15 TWh of waste heat is about 1–3% of heat (arithmetic checks, UK denominator).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F9",
+              "text": "No cost has been found for any remedy examined in pieces 1 to 8, which is the basis for candidate answer 3.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F10",
+              "text": "Wind curtailment, gas replacement and discarded heat may overlap, so they cannot yet be added without double counting.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F11",
+              "text": "Fuel poverty affected 2.47 million English households (9.9%) in 2024.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F12",
+              "text": "No source read states the household share of the £2.0bn thermal constraint cost; BSUoS is charged on demand, but the demand/generation split is not stated in NESO's outturn report, and the 65%-of-£41 figure (about £27) is own arithmetic.",
+              "status": "checked",
+              "by": "R1, R4"
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "Wind turned down was 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit (NESO workbook).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Thermal constraint cost was £2.0bn in 2025/26 across 15.4 TWh of actions (NESO outturn), about 65% of £3.1bn total balancing costs.",
+            "status": "checked",
+            "by": "R3, R2"
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects constraint costs peaking at £6.8–7.7bn in 2030, then £1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037 (2025 prices).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F4",
+            "text": "Household energy spend was £50.7bn in 2025 (electricity £29.3bn, gas £19.0bn), about £1,750 per household across 29.0 million households; the sum checks arithmetically but £2.4bn of the total is unexplained, and the inputs are not read in source.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "NESO's £41 a year is the 2025/26 BSUoS charge for all balancing costs, about 4.3% of a typical household's electricity bill, so it is not comparable to the note's £69 thermal-only even-spread figure.",
+            "status": "checked",
+            "by": "R2"
+          },
+          {
+            "id": "F6",
+            "text": "Ofgem's 2023 modelling put the net consumer benefit of zonal pricing at £15–31bn over 2025–2040, and the government kept a national price in July 2025; the note converts this to roughly £35–70 per household a year (own sum, undiscounted; arithmetic checks at £34–71).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "Total final energy use was about 1,485 TWh in 2025, of which electricity was 275.5 TWh, so turned-down wind is about 4% of electricity use (arithmetic checks, source not opened).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Heat-related final energy was 573.9 TWh in 2025 and gas burned for electricity was 77.3 TWh (own sums), so piece 5's 5–15 TWh of waste heat is about 1–3% of heat (arithmetic checks, UK denominator).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F9",
+            "text": "No cost has been found for any remedy examined in pieces 1 to 8, which is the basis for candidate answer 3.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F10",
+            "text": "Wind curtailment, gas replacement and discarded heat may overlap, so they cannot yet be added without double counting.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F11",
+            "text": "Fuel poverty affected 2.47 million English households (9.9%) in 2024.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F12",
+            "text": "No source read states the household share of the £2.0bn thermal constraint cost; BSUoS is charged on demand, but the demand/generation split is not stated in NESO's outturn report, and the 65%-of-£41 figure (about £27) is own arithmetic.",
+            "status": "checked",
+            "by": "R1, R4"
+          }
+        ],
+        "summary": "Confirmed: thermal constraints were £2.0bn, 65% of £3.1bn total balancing costs, and the £41 is the all-balancing BSUoS charge for 2025/26, so it differs in scope from the note's £69. Not known: the household share of the £2.0bn (bracketed only by own arithmetic at about £27 to £69), the 2030 projections and wind figures in source, any remedy cost, and whether the losses overlap.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "Wind turned down was 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit (NESO workbook).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Thermal constraint cost was £2.0bn in 2025/26 across 15.4 TWh of actions (NESO outturn), about 65% of £3.1bn total balancing costs.",
+            "status": "checked",
+            "by": "R3, R2"
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects constraint costs peaking at £6.8–7.7bn in 2030, then £1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037 (2025 prices).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F4",
+            "text": "Household energy spend was £50.7bn in 2025 (electricity £29.3bn, gas £19.0bn), about £1,750 per household across 29.0 million households; the sum checks arithmetically but £2.4bn of the total is unexplained, and the inputs are not read in source.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "NESO's £41 a year is the 2025/26 BSUoS charge for all balancing costs, about 4.3% of a typical household's electricity bill, so it is not comparable to the note's £69 thermal-only even-spread figure.",
+            "status": "checked",
+            "by": "R2"
+          },
+          {
+            "id": "F6",
+            "text": "Ofgem's 2023 modelling put the net consumer benefit of zonal pricing at £15–31bn over 2025–2040, and the government kept a national price in July 2025; the note converts this to roughly £35–70 per household a year (own sum, undiscounted; arithmetic checks at £34–71).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "Total final energy use was about 1,485 TWh in 2025, of which electricity was 275.5 TWh, so turned-down wind is about 4% of electricity use (arithmetic checks, source not opened).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Heat-related final energy was 573.9 TWh in 2025 and gas burned for electricity was 77.3 TWh (own sums), so piece 5's 5–15 TWh of waste heat is about 1–3% of heat (arithmetic checks, UK denominator).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F9",
+            "text": "No cost has been found for any remedy examined in pieces 1 to 8, which is the basis for candidate answer 3.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F10",
+            "text": "Wind curtailment, gas replacement and discarded heat may overlap, so they cannot yet be added without double counting.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F11",
+            "text": "Fuel poverty affected 2.47 million English households (9.9%) in 2024.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F12",
+            "text": "No source read states the household share of the £2.0bn thermal constraint cost; BSUoS is charged on demand, but the demand/generation split is not stated in NESO's outturn report, and the 65%-of-£41 figure (about £27) is own arithmetic.",
+            "status": "checked",
+            "by": "R1, R4"
+          }
+        ],
+        "leads": [],
+        "summary": "Confirmed: thermal constraints were £2.0bn, 65% of £3.1bn total balancing costs, and the £41 is the all-balancing BSUoS charge for 2025/26, so it differs in scope from the note's £69. Not known: the household share of the £2.0bn (bracketed only by own arithmetic at about £27 to £69), the 2030 projections and wind figures in source, any remedy cost, and whether the losses overlap.",
+        "loss": 9,
+        "baseline": 11
+      },
+      "stopReason": "share spent ($0.95 of $1.00)"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.35,
+      "spentUsd": 0.45030869,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 9,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 10,
+          "newItems": 6
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 9,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.01497,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Wind turned down (11.1 TWh, 13.0%) is a measured loss that could be recovered, about 4% of electricity use, but nobody has worked what recovering it is worth per household."
+            },
+            {
+              "id": "L2",
+              "text": "The £2.0bn thermal constraint cost in 2025/26 is about £41 to £69 per household a year, and nobody has worked how much of it the planned links remove."
+            },
+            {
+              "id": "L3",
+              "text": "The 2030 constraint peak of £6.8bn to £7.7bn falls before the links land, so the value of bridging capacity or flexible demand in the years between is unworked."
+            },
+            {
+              "id": "L4",
+              "text": "The Ofgem zonal pricing estimate of £15bn to £31bn over 2025 to 2040 (about £35 to £70 per household a year) is the only priced alternative, and its value as a benchmark for the gap is unworked."
+            },
+            {
+              "id": "L5",
+              "text": "The 5 to 15 TWh of usable waste heat, about 1 to 3% of 573.9 TWh heat demand, could offset gas, but its value in energy and pounds is unworked."
+            },
+            {
+              "id": "L6",
+              "text": "The 77.3 TWh of gas burned for electricity could be set against the 11.1 TWh of wind curtailed to test for double counting and to size the avoidable gas."
+            },
+            {
+              "id": "L7",
+              "text": "The 2.47 million fuel-poor households (9.9%) offer a place where a given per-household saving may matter most, and the distributional split is unworked."
+            },
+            {
+              "id": "L8",
+              "text": "Gaining the cost of the still-week cover options, since a 14-day spell recurs about every five years, could add the largest unpriced item to the gap."
+            },
+            {
+              "id": "L9",
+              "text": "The 28.5 TWh of wire losses (8.8% of demand) is a possible waste figure that could be confirmed by finding its source."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The note's biggest value is that it turns the missing remedy costs into a ceiling. Even without knowing what links, flexible demand or still-week cover cost, the losses it lists set the most any remedy could sensibly cost and still pay. That gives pieces 2, 4 and 8 a yardstick they lacked: an offer, a bridge or a siting arrangement is worth pursuing if it costs less than the constraint pounds it avoids.\n\nR3 sharpens who gains. Balancing Services Use of System charges (BSUoS) fall on final demand only, with generators exempt since 2023. So every pound of constraint cost avoided returns to bill-payers, households and businesses, rather than leaking to generators. The £27 to £69 bracket then becomes a real range of benefit per household, not just a measure of loss.\n\nCandidate answer 2 adds timing value. If the 2030 peak holds, each year of bridge capacity is worth billions. That gives piece 4's southern-capacity question a price to beat.\n\nFuel-poor households gain proportionally more, because a flat per-unit charge weighs more on small bills.",
+          "asks": [
+            "Does NESO's 2026 Thermal Constraints Update state a 2030 constraint-cost peak of £6.8–7.7bn in 2025 prices?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.027615599999999997
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "Does NESO's 2026 Thermal Constraints Update state a 2030 constraint-cost peak of £6.8–7.7bn in 2025 prices?",
+          "line": "Yes – NESO's 2026 Thermal Constraints Update says the three net zero pathways peak at £6.8bn–£7.7bn in 2030 (chart in £bn, real 2025), while the Falling Behind pathway is lower at £4.2bn.",
+          "sources": [
+            "https://www.neso.energy/document/390091/download",
+            "https://www.neso.energy/news/balancing-act-part-3-projections"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Thermal Constraints Update 2026 constraint costs 2030 peak £bn"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://www.neso.energy/document/362561/download | https://www.edfenergy.com/media-centre/uk-constraints-costs-2026 | https://richardlyon.substack.com/p/the-week-in-energy-13-september-2026 | https://energynewsbeat.co/grid/sweden-pauses-big-grid-hookups-and-britains-grid-chief-quits-energy-security-starts-at-home/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            }
+          ],
+          "costUsd": 0.370404,
+          "tokens": 169766,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "r is apparently a string/dict mix; inspect.I overwrote r in the loop.Yes, with one qualification. NESO's 2026 Thermal Constraints Update gives the range for the three net zero pathways only.\n\nThe document says that the three net zero pathways show projected costs peaking at between £6.8bn and £7.7bn in 2030. I read this in the PDF itself. The chart in the PDF is labelled \"£ billion, real 2025\", which matches the \"2025 prices\" basis. Its 2030 values are:\n\n| Pathway | 2030 constraint cost |\n|---|---|\n| HT | £6.9bn |\n| EE | £7.7bn |\n| HE | £6.8bn |\n| FB (Falling Behind) | £4.2bn |\n\nThe Falling Behind pathway follows a lower trajectory, so £6.8–7.7bn is not the peak for every pathway. The range also reflects NESO's current-assumptions modelling, and the document says it includes network reinforcements still awaiting approval. Some secondary sources describe the range as applying \"if network upgrades are not accelerated\", but I did not check that wording against the NESO text."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the ceiling idea, there is further value the note has not named.\n\nFirst, the note is a shared yardstick, and that has worth for the whole series. Pieces 1 to 8 each ended with a size but no price. Piece 9 puts the losses side by side in one unit, pounds per household, so a remedy can later be tested against one test: does it cost less than the loss it removes? Piece 3's non-firm connection and piece 8's narrow siting arrangement are the cheapest to test, because they mostly change rules rather than build kit.\n\nSecond, the 2030 peak makes the timing answer valuable. R5 confirms £6.8bn–£7.7bn for the net zero pathways, against £4.2bn for Falling Behind. The distance between those is itself a measure of what delivery speed is worth, though the note should say that is an observation and not a priced remedy.\n\nThird, the three candidate answers are each useful. A narrow gap is good news for bills today. A timing gap points effort at the years before 2033–34. An unsizable gap tells funders where research money buys the most: the remedy costs.\n\nFourth, the 11.1 TWh of turned-down wind is clean energy already built and paid for. Using even part of it needs no new generation, which is a gain for climate targets and for consumers.",
+          "asks": [
+            "What share of the £2.0bn thermal constraint cost in 2025/26 arose at the Scottish boundaries (B4, B6 and similar)?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0107718
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The note also gives a reason to favour lasting remedies over quick bridges. It projects constraint costs still at £1.9–2.2bn in 2031 and £3.4–5.4bn in 2037, after the planned reinforcements. A southern bridge that runs out before 2037 would pay back only part of the value, so the same pounds-per-household test favours flexible demand and storage, which keep working after the wires arrive. That widens who benefits. Households on the cheapest tariffs, which carry the same per-unit charge as everyone else, would see the benefit persist rather than fade once the 2030 peak passes.\n\nThe note also lets the series show value to people outside the energy sector. A single pounds-per-household figure lets a council, a fuel-poverty adviser or a business energy buyer see whether a local change is worth lobbying for, without reading eight pieces. That is value the series has not yet claimed.\n\nFinally, the turned-down wind is a second kind of value. Wind already built and paid for, if partly used, cuts the gas burned in its place. That gain is for climate targets and bills alike, and it has no upfront capital cost to set against it.",
+          "asks": [
+            "What share of the £2.0bn thermal constraint cost in NESO's 2025/26 outturn is paid as constraint payments to generators, and which NESO document states that split?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00087329
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 10,
+          "newItems": 6,
+          "model": "Sonnet",
+          "costUsd": 0.025674,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "The listed losses (about £2bn a year of constraint cost today, rising to a £6.8bn–£7.7bn peak in 2030) act as a ceiling: a remedy is worth pursuing if it costs less than the constraint pounds it avoids.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "Because Balancing Services Use of System charges fall only on final demand, with generators exempt since 2023, avoided constraint cost returns to households and businesses, so the per-household figure is a range of benefit as well as of loss.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y3",
+              "text": "NESO's 2030 peak is confirmed at £6.8bn–£7.7bn for the net zero pathways against £4.2bn for Falling Behind, so the gap between them is an observed (not priced) measure of what delivery speed is worth.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y4",
+              "text": "Putting every loss in pounds per household gives the series one shared test for any remedy (does it cost less than the loss it removes?), and rule-changing remedies such as piece 3's non-firm connection and piece 8's narrow siting arrangement are the cheapest to test.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y5",
+              "text": "Constraint costs persisting at £1.9–2.2bn in 2031 and £3.4–5.4bn in 2037 favour lasting remedies such as flexible demand and storage over bridges that expire before the wires arrive and pay back only part of their value.",
+              "by": "Haiku"
+            },
+            {
+              "id": "Y6",
+              "text": "A single pounds-per-household figure lets councils, fuel-poverty advisers and business energy buyers judge local changes without reading all eight pieces.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Wind turned down (11.1 TWh, 13.0%) is a measured loss that could be recovered, about 4% of electricity use, but nobody has worked what recovering it is worth per household or in gas avoided."
+            },
+            {
+              "id": "L2",
+              "text": "The £2.0bn thermal constraint cost in 2025/26 is about £41 to £69 per household a year, and nobody has worked how much of it the planned links remove."
+            },
+            {
+              "id": "L3",
+              "text": "The value of bridging capacity or flexible demand across the years before the links land in 2033–34 is unworked."
+            },
+            {
+              "id": "L4",
+              "text": "The Ofgem zonal pricing estimate of £15bn to £31bn over 2025 to 2040 (about £35 to £70 per household a year) is the only priced alternative, and its value as a benchmark for the gap is unworked."
+            },
+            {
+              "id": "L5",
+              "text": "The 5 to 15 TWh of usable waste heat, about 1 to 3% of 573.9 TWh heat demand, could offset gas, but its value in energy and pounds is unworked."
+            },
+            {
+              "id": "L6",
+              "text": "The 77.3 TWh of gas burned for electricity could be set against the 11.1 TWh of wind curtailed to test for double counting and to size the avoidable gas."
+            },
+            {
+              "id": "L7",
+              "text": "The 2.47 million fuel-poor households (9.9%) may gain proportionally more from a flat per-unit charge falling, but the distributional split is unworked."
+            },
+            {
+              "id": "L8",
+              "text": "The cost of the still-week cover options, given a 14-day spell recurs about every five years, could be the largest unpriced item in the gap."
+            },
+            {
+              "id": "L9",
+              "text": "The 28.5 TWh of wire losses (8.8% of demand) is a possible waste figure that could be confirmed by finding its source."
+            },
+            {
+              "id": "L10",
+              "text": "The value of research funding aimed at the missing remedy costs, as the way to turn an unsizable gap into a sized one, is unworked."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "The listed losses (about £2bn a year of constraint cost today, rising to a £6.8bn–£7.7bn peak in 2030) act as a ceiling: a remedy is worth pursuing if it costs less than the constraint pounds it avoids.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Because Balancing Services Use of System charges fall only on final demand, with generators exempt since 2023, avoided constraint cost returns to households and businesses, so the per-household figure is a range of benefit as well as of loss.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "NESO's 2030 peak is confirmed at £6.8bn–£7.7bn for the net zero pathways against £4.2bn for Falling Behind, so the gap between them is an observed (not priced) measure of what delivery speed is worth.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Putting every loss in pounds per household gives the series one shared test for any remedy (does it cost less than the loss it removes?), and rule-changing remedies such as piece 3's non-firm connection and piece 8's narrow siting arrangement are the cheapest to test.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Constraint costs persisting at £1.9–2.2bn in 2031 and £3.4–5.4bn in 2037 favour lasting remedies such as flexible demand and storage over bridges that expire before the wires arrive and pay back only part of their value.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y6",
+            "text": "A single pounds-per-household figure lets councils, fuel-poverty advisers and business energy buyers judge local changes without reading all eight pieces.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Wind turned down (11.1 TWh, 13.0%) is a measured loss that could be recovered, about 4% of electricity use, but nobody has worked what recovering it is worth per household or in gas avoided."
+          },
+          {
+            "id": "L2",
+            "text": "The £2.0bn thermal constraint cost in 2025/26 is about £41 to £69 per household a year, and nobody has worked how much of it the planned links remove."
+          },
+          {
+            "id": "L3",
+            "text": "The value of bridging capacity or flexible demand across the years before the links land in 2033–34 is unworked."
+          },
+          {
+            "id": "L4",
+            "text": "The Ofgem zonal pricing estimate of £15bn to £31bn over 2025 to 2040 (about £35 to £70 per household a year) is the only priced alternative, and its value as a benchmark for the gap is unworked."
+          },
+          {
+            "id": "L5",
+            "text": "The 5 to 15 TWh of usable waste heat, about 1 to 3% of 573.9 TWh heat demand, could offset gas, but its value in energy and pounds is unworked."
+          },
+          {
+            "id": "L6",
+            "text": "The 77.3 TWh of gas burned for electricity could be set against the 11.1 TWh of wind curtailed to test for double counting and to size the avoidable gas."
+          },
+          {
+            "id": "L7",
+            "text": "The 2.47 million fuel-poor households (9.9%) may gain proportionally more from a flat per-unit charge falling, but the distributional split is unworked."
+          },
+          {
+            "id": "L8",
+            "text": "The cost of the still-week cover options, given a 14-day spell recurs about every five years, could be the largest unpriced item in the gap."
+          },
+          {
+            "id": "L9",
+            "text": "The 28.5 TWh of wire losses (8.8% of demand) is a possible waste figure that could be confirmed by finding its source."
+          },
+          {
+            "id": "L10",
+            "text": "The value of research funding aimed at the missing remedy costs, as the way to turn an unsizable gap into a sized one, is unworked."
+          }
+        ],
+        "summary": "This hat has found that the note's losses work as a ceiling and a common pounds-per-household test for remedies, that avoided constraint cost returns to bill-payers, and that the confirmed 2030 peak plus persistent later costs favour lasting remedies over short bridges. The recoverable wind, waste heat, gas, wire losses and fuel-poor distribution remain named but not worked."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "The listed losses (about £2bn a year of constraint cost today, rising to a £6.8bn–£7.7bn peak in 2030) act as a ceiling: a remedy is worth pursuing if it costs less than the constraint pounds it avoids.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Because Balancing Services Use of System charges fall only on final demand, with generators exempt since 2023, avoided constraint cost returns to households and businesses, so the per-household figure is a range of benefit as well as of loss.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "NESO's 2030 peak is confirmed at £6.8bn–£7.7bn for the net zero pathways against £4.2bn for Falling Behind, so the gap between them is an observed (not priced) measure of what delivery speed is worth.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Putting every loss in pounds per household gives the series one shared test for any remedy (does it cost less than the loss it removes?), and rule-changing remedies such as piece 3's non-firm connection and piece 8's narrow siting arrangement are the cheapest to test.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Constraint costs persisting at £1.9–2.2bn in 2031 and £3.4–5.4bn in 2037 favour lasting remedies such as flexible demand and storage over bridges that expire before the wires arrive and pay back only part of their value.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y6",
+            "text": "A single pounds-per-household figure lets councils, fuel-poverty advisers and business energy buyers judge local changes without reading all eight pieces.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Wind turned down (11.1 TWh, 13.0%) is a measured loss that could be recovered, about 4% of electricity use, but nobody has worked what recovering it is worth per household or in gas avoided."
+          },
+          {
+            "id": "L2",
+            "text": "The £2.0bn thermal constraint cost in 2025/26 is about £41 to £69 per household a year, and nobody has worked how much of it the planned links remove."
+          },
+          {
+            "id": "L3",
+            "text": "The value of bridging capacity or flexible demand across the years before the links land in 2033–34 is unworked."
+          },
+          {
+            "id": "L4",
+            "text": "The Ofgem zonal pricing estimate of £15bn to £31bn over 2025 to 2040 (about £35 to £70 per household a year) is the only priced alternative, and its value as a benchmark for the gap is unworked."
+          },
+          {
+            "id": "L5",
+            "text": "The 5 to 15 TWh of usable waste heat, about 1 to 3% of 573.9 TWh heat demand, could offset gas, but its value in energy and pounds is unworked."
+          },
+          {
+            "id": "L6",
+            "text": "The 77.3 TWh of gas burned for electricity could be set against the 11.1 TWh of wind curtailed to test for double counting and to size the avoidable gas."
+          },
+          {
+            "id": "L7",
+            "text": "The 2.47 million fuel-poor households (9.9%) may gain proportionally more from a flat per-unit charge falling, but the distributional split is unworked."
+          },
+          {
+            "id": "L8",
+            "text": "The cost of the still-week cover options, given a 14-day spell recurs about every five years, could be the largest unpriced item in the gap."
+          },
+          {
+            "id": "L9",
+            "text": "The 28.5 TWh of wire losses (8.8% of demand) is a possible waste figure that could be confirmed by finding its source."
+          },
+          {
+            "id": "L10",
+            "text": "The value of research funding aimed at the missing remedy costs, as the way to turn an unsizable gap into a sized one, is unworked."
+          }
+        ],
+        "summary": "This hat has found that the note's losses work as a ceiling and a common pounds-per-household test for remedies, that avoided constraint cost returns to bill-payers, and that the confirmed 2030 peak plus persistent later costs favour lasting remedies over short bridges. The recoverable wind, waste heat, gas, wire losses and fuel-poor distribution remain named but not worked.",
+        "loss": 10,
+        "baseline": 9
+      },
+      "stopReason": "share spent ($0.45 of $0.35)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.7,
+      "spentUsd": 0.5411304699999999,
+      "state": "done",
+      "rounds": 3,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 10,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 7,
+          "newItems": 9
+        },
+        {
+          "round": 2,
+          "loss": 2,
+          "newItems": 9
+        },
+        {
+          "round": 3,
+          "loss": 2,
+          "newItems": 6
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 10,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.016158,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "The £69 per household figure divides £2.0bn by 29.0 million UK households, but NESO's £41 balancing figure and the England-only fuel poverty base suggest mixed geographies and cost bases that may not be comparable."
+            },
+            {
+              "id": "L2",
+              "text": "The zonal estimate of £15-31bn over 15 years is converted to £35-70 per household a year without discounting or the business share, and it covers an arrangement the government rejected, so it may not belong in a gap measure."
+            },
+            {
+              "id": "L3",
+              "text": "Wind turned down (11.1 TWh), gas burned in its place (77.3 TWh) and constraint cost (£2.0bn) may overlap, so adding them risks double counting, as the note itself admits."
+            },
+            {
+              "id": "L4",
+              "text": "Candidate answer 1 calls the gap small using only today's losses, while NESO's 2030 peak of £6.8-7.7bn and the 2035-37 ranges suggest a much larger figure that the narrow framing would miss."
+            },
+            {
+              "id": "L5",
+              "text": "Candidate answer 3 (cannot be sized) may be unfalsifiable: with no remedy costs, the run could always decline to give a figure, so the one figure that would change the answer might never be named."
+            },
+            {
+              "id": "L6",
+              "text": "The 'achievable system' is never defined, so the gap has no reference point and each candidate answer measures against a different baseline."
+            },
+            {
+              "id": "L7",
+              "text": "The heat comparison (5-15 TWh against 573.9 TWh) is a provisional range from piece 5 set beside a sum from ECUK, and it counts energy not usable at winter demand, so it may overstate the waste-heat gap."
+            },
+            {
+              "id": "L8",
+              "text": "The note mixes years and bases (2025 calendar year, 2025/26 financial year, 2024 fuel poverty, 2025 prices for projections), which could distort per-household comparisons."
+            },
+            {
+              "id": "L9",
+              "text": "Distribution across households, businesses, taxpayers and fuel-poor households is unknown, so a per-household average may hide who actually bears the gap."
+            },
+            {
+              "id": "L10",
+              "text": "The unconfirmed 28.5 TWh network loss figure is excluded, so a major category of energy wasted is missing from the measure."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The biggest risk is reading constraint cost as distance from an achievable system. R5 shows the slower Falling Behind pathway peaks lower, at £4.2bn in 2030, than the net zero pathways at £6.8–7.7bn. Constraint cost rises with progress, so a smaller bill can mean less wind built. Candidate 2's \"wider gap\" then measures how fast the system is improving, not how far it is from the goal. Ranking remedies by pounds of constraint avoided would wrongly reward slowing wind.\n\nA sceptical economist would add that the £2.0bn is payments to generators, not lost resources. Part of it is a transfer, and the real waste is the value of 11.1 TWh of wind lost plus the extra gas burned. Those two figures may not even cover the same actions: 15.4 TWh of actions against 11.1 TWh turned down.\n\nThe zonal £15–31bn is a priced estimate of an option the government has rejected. A per-household figure built on it is undiscounted and includes the business share, so it could overstate the gap.\n\nThe note also mixes geographies. It uses UK households and English fuel poverty for a GB system, which skews every per-household figure slightly and hides who loses most.",
+          "asks": [
+            "Does Ofgem's 2023 REMA zonal modelling state whether £15–31bn is a discounted present value, and at what rate and price base?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0354076
+        },
+        {
+          "kind": "research",
+          "label": "R6",
+          "askedBy": "Opus",
+          "question": "Does Ofgem's 2023 REMA zonal modelling state whether £15–31bn is a discounted present value, and at what rate and price base?",
+          "line": "Yes: FTI's October 2023 report for Ofgem gives the zonal consumer benefit (about £15.2bn to £30.7bn across scenarios, 2025–40) as a Net Present Value, discounted to 2024 at the Green Book 3.5% rate and expressed in 2022 prices.",
+          "sources": [
+            "https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf",
+            "https://a.storyblok.com/f/275131/x/686859d679/fti-report-for-octopus-rema-one-year-on-10-july-2026-executive-summary.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "REMA zonal pricing modelling £15-31bn savings present value Ofgem DESNZ 2023 price base discount rate"
+            },
+            {
+              "step": "results",
+              "what": "https://www.solarpowerportal.co.uk/desnz-consultations-rema/ | https://www.brevia.co.uk/news/energy/zonal-pricing-a-solution-or-a-distraction/ | https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf | https://www.solarpowerportal.co.uk/solar-technology/industry-reacts-welcome-for-second-electricity-market-consultation-dampened-by-support-for-new-gas | https://a.storyblok.com/f/275131/x/686859d679/fti-report-for-octopus-rema-one-year-on-10-july-2026-executive-summary.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf"
+            }
+          ],
+          "costUsd": 0.235012,
+          "tokens": 101578,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need discount rate in the FTI Ofgem report.Yes. The FTI Economics report for Ofgem (27 Oct 2023) says the figures are discounted present values. It gives the rate and the price base.\n\n- **Present value:** The report says the results are \"in present value terms (2022 figures)\" for a 2025–2040 modelling period. The executive summary also notes the values are Net Present Values over the 16-year period.\n- **Discount rate:** Benefits and costs are discounted back to 2024, on the assumption that 2025 is the first year of implementation. The rate is 3.5%, as stipulated in the Green Book.\n- **Price base:** All model inputs and outputs are in 2022 prices. Table 12-1 is labelled \"£bn, 2022 prices\".\n- **What the range is:** The £15–31bn figure matches the zonal consumer benefit across the scenarios. I read the table only in part. Zonal consumer benefit is £30.7bn under Leading the Way (NOA7) and £15.2bn under Consumer Transformation or System Transformation (NOA7). I read the table's \"SysTr\" label as System Transformation, and the extract I read didn't spell it out. Zonal socioeconomic welfare is lower, at £15.3bn in Leading the Way (NOA7).\n- **Caveat on the figure:** The £15–31bn is a consumer benefit, and it is largely offset by higher producer revenues. The report says this would not change socioeconomic welfare unless interventions distort market incentives. It is a transfer-heavy number, not a net saving to the economy.\n- **Later confirmation:** A 2026 FTI update for Octopus restates these figures as \"NPV, 2025-40, real 2022\"."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the point that constraint cost measures progress, not distance, R6 exposes a further risk in the note's per-household conversion. The £15–31bn is a discounted present value (3.5%, 2022 prices, discounted to 2024). The note divides it by 15 years and 29.0 million households as if it were an undiscounted flow. Discounting means the annual flows are larger than the simple division suggests, so £35–70 understates the yearly amount in that framing. The real problem is that the unit is mixed: present value in 2022 prices sits beside NESO's 2025 prices and outturn pounds. A reviewer would reject any table that puts them side by side.\n\nSecond, the note's own caveat says \"ignores discounting\", which R6 shows is wrong in kind. The source is already discounted, so the caveat is not a harmless simplification but an error that could mislead readers into thinking the figure is a conservative upper bound.\n\nThird, the zonal estimate is a modelled benefit from an option the government declined. Using it as the only priced \"achievable\" comparator lets one rejected policy stand for the whole gap. A Treasury reader would say that is not evidence of an achievable system, only of one model run.\n\nFourth, the £69 and £41 sit in the same paragraph with different scopes, and the household share of the £2.0bn is unknown. Any headline in pounds per household is therefore a bracket of about £27 to £69 built on own arithmetic, and publishing it live invites quotation as fact.",
+          "asks": [
+            "Does the FTI report for Ofgem state the zonal benefit as an annual average per household, or only as a total present value?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.013393799999999999
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Sonnet's discounting point needs one more step. Dividing a present value by 15 years is the wrong conversion, not just a low one. A present value becomes an annual sum through an annuity factor at the chosen rate, and the note applies none, so the £35–70 cannot be checked against R6 at all.\n\nA second risk cuts the other way. Constraint payments move money from bill-payers to generators, so a remedy that removes them may only relabel the cost, moving it into network or connection charges that households also pay. A regulator would ask whether the saving is real or just moved. The note's test, \"does it cost less than the constraint pounds it avoids\", assumes those pounds leave the system.\n\nWho loses: households whose costs rise under the new line will look better in a per-household average than they are. Fixed-charge and prepayment customers, who are more likely to be in fuel poverty, bear the most from any shift in charge design. The note's 9.9% fuel poverty figure is a count of households, not a share of costs, so it cannot show this.",
+          "asks": [
+            "Does NESO's 2026 Thermal Constraints Update, or any Ofgem TNUoS or BSUoS document, state which charge recovers thermal constraint costs from domestic customers, and in what share?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00140179
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 7,
+          "newItems": 9,
+          "model": "Sonnet",
+          "costUsd": 0.027396,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "Constraint cost rises with wind built (the slower Falling Behind pathway peaks at £4.2bn in 2030 against £6.8-7.7bn for net zero pathways), so Candidate 2's 'wider gap' measures speed of progress rather than distance from an achievable system, and ranking remedies by constraint pounds avoided would reward building less wind.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B2",
+              "text": "The £2.0bn constraint cost is payments to generators, partly a transfer rather than a lost resource, and the real waste is the lost wind value plus extra gas burned; the 15.4 TWh of actions and the 11.1 TWh turned down may not cover the same actions.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B3",
+              "text": "The £15-31bn zonal figure is a net present value (3.5% Green Book rate, discounted to 2024, 2022 prices), yet the note divides it by 15 years and 29.0 million households and says it 'ignores discounting', which is wrong in kind and mixes price bases with NESO's 2025 prices.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B4",
+              "text": "Converting a present value to an annual sum needs an annuity factor at the chosen rate; plain division by 15 is the wrong method, so the £35-70 per household cannot be checked against the source.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B5",
+              "text": "The zonal estimate is a model run of an option the government rejected, so using it as the only priced comparator lets one declined policy stand for the whole gap to an achievable system.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B6",
+              "text": "The £69 (even split of £2.0bn) and NESO's £41 (all balancing costs to a typical household) have different scopes and the household share is unknown, so any per-household headline is a bracket built on own arithmetic that could be quoted as fact.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "Constraint payments may be relabelled rather than removed, since a remedy could move the cost into network or connection charges that households also pay, so the test of cost against constraint pounds avoided assumes those pounds leave the system.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B8",
+              "text": "A per-household average hides who loses: fixed-charge and prepayment customers, more likely to be fuel-poor, bear most of any shift in charge design, and the 9.9% fuel poverty figure counts households rather than cost shares.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B9",
+              "text": "The note uses UK household counts and English fuel poverty against a GB system, which skews per-household figures and hides who loses most.",
+              "by": "Black (Opus)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L3",
+              "text": "Wind turned down (11.1 TWh), gas burned in its place (77.3 TWh) and constraint cost (£2.0bn) may overlap, so adding them risks double counting."
+            },
+            {
+              "id": "L4",
+              "text": "Candidate answer 1 calls the gap small using only today's losses, which may miss NESO's 2031-2037 ranges."
+            },
+            {
+              "id": "L5",
+              "text": "Candidate answer 3 (cannot be sized) may be unfalsifiable, so the one figure that would change the answer might never be named."
+            },
+            {
+              "id": "L6",
+              "text": "The 'achievable system' is never defined, so each candidate answer measures against a different baseline."
+            },
+            {
+              "id": "L7",
+              "text": "The heat comparison (5-15 TWh against 573.9 TWh) sets a provisional range beside an ECUK sum and counts heat not usable at winter demand, so it may overstate the waste-heat gap."
+            },
+            {
+              "id": "L8",
+              "text": "The note mixes calendar 2025, financial 2025/26, 2024 fuel poverty and 2025-price projections, which could distort per-household comparisons."
+            },
+            {
+              "id": "L10",
+              "text": "The unconfirmed 28.5 TWh network loss figure is excluded, so a major category of energy wasted is missing."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's point that a saving may only be moved rather than removed, the note's denominator carries its own risk. White found £2.4bn of the £50.7bn household spend unexplained, and that total has not been read in source. Candidate 1's claim of \"a few per cent of the bill\" rests on a figure nobody here has checked.\n\nSecond, the note mixes years. Wind turned down is for 2025/26, while electricity use and household spend are for calendar 2025. The \"about 4%\" divides a financial-year figure by a calendar-year one.\n\nThird, \"energy wasted\" is defined narrowly. The 28.5 TWh wire-loss figure is unsourced, yet it is larger than the 11.1 TWh of wind turned down. The conversion loss from burning 77.3 TWh of gas has no figure at all. If either is confirmed, candidate 1's headline is wrong by a wide margin.\n\nFourth, the piece is meant to cover 2040 onwards, but no figure here goes past 2037. \"Achievable\" is never defined, so every candidate answer measures a gap to a point nobody has specified.",
+          "asks": [
+            "Does DUKES table 1.1.6 show household energy spend of £50.7bn for 2025, and which fuels make up the £2.4bn beyond electricity and gas?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0452676
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Black · round 2 · Sonnet]\n\nBuilding on the undefined \"achievable\" and the missing post-2037 figures, the sharper risk is that any answer will be read as a forecast. A note published live under \"long term (2040 on)\" carries one set of numbers, all 2025/26 or 2030 projections. A Treasury reader would say that is a snapshot posing as a target gap, and the first revision of NESO's projections, or a change in gas price, would move it with no change in the system.\n\nSecond, the 2030 range is a pathway output, not an observation. R5 confirms the £6.8–7.7bn peak but the note treats it as a cost the system will pay. NESO's pathways assume reinforcements arrive on schedule. If delivery slips, as piece 4 admits no delayed-delivery case is modelled, the real peak could be higher and the note's \"three to four times today's\" would understate it. The risk runs both ways, and the note cannot say which.\n\nThird, a network operator would object to adding losses at all. Wind turned down, gas burned in its place and wire losses are partly the same event seen from different angles. White flagged the overlap, but the note's own candidate 1 sums them in spirit. A double-counted headline is worse than none, because it will be quoted.\n\nFourth, the verdict \"cannot yet be sized\" is itself a risk. Candidate 3 is safe from error but gives readers nothing to act on, and the series' pattern, that remedies are never costed, then becomes the conclusion rather than a gap to close.",
+          "asks": [
+            "Do NESO's 2030 constraint projections assume the planned reinforcements are delivered on time, and is any delayed-delivery sensitivity published?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.016103799999999998
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The pathway risk has a sharper form. R5 shows the peak depends on which pathway is taken as the reference: £6.8–7.7bn on the net zero pathways, £4.2bn on Falling Behind. Candidate 2 treats the net zero figure as the cost of the years between today and an achievable system. If that pathway is itself the thing being tested, the \"wider gap\" partly measures the chosen target, not the system's distance from it. A reader who sees \"three to four times today's\" will take the net zero path as given.\n\nWho loses from that choice? Consumers on a Falling Behind path would face lower constraint cost but slower decarbonisation. Consumers on a net zero path carry the peak, and a per-household figure averages over both without showing which household pays which.\n\nThe note's \"a few per cent of the bill\" also needs a scope check. The £41 is an all-balancing charge at about 4.3% of a typical electricity bill, a different base from the £1,750 household energy spend it is set beside. Any headline that mixes the two will be quoted as one number.",
+          "asks": [
+            "Does NESO's 2026 Thermal Constraints Update state the reinforcement delivery dates assumed behind the £6.8–7.7bn 2030 peak, and does it give a figure for the Falling Behind pathway's constraint cost in 2031 or 2037?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0010438899999999998
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 2,
+          "newItems": 9,
+          "model": "Sonnet",
+          "costUsd": 0.036114,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "Constraint cost rises with wind built (the slower Falling Behind pathway peaks at £4.2bn in 2030 against £6.8-7.7bn for net zero pathways), so Candidate 2's 'wider gap' measures speed of progress rather than distance from an achievable system, and ranking remedies by constraint pounds avoided would reward building less wind.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B2",
+              "text": "The £2.0bn constraint cost is payments to generators, partly a transfer rather than a lost resource, and the real waste is the lost wind value plus extra gas burned; the 15.4 TWh of actions and the 11.1 TWh turned down may not cover the same actions.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B3",
+              "text": "The £15-31bn zonal figure is a net present value (3.5% Green Book rate, discounted to 2024, 2022 prices), yet the note divides it by 15 years and 29.0 million households and says it 'ignores discounting', which is wrong in kind and mixes price bases with NESO's 2025 prices.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B4",
+              "text": "Converting a present value to an annual sum needs an annuity factor at the chosen rate; plain division by 15 is the wrong method, so the £35-70 per household cannot be checked against the source.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B5",
+              "text": "The zonal estimate is a model run of an option the government rejected, so using it as the only priced comparator lets one declined policy stand for the whole gap to an achievable system.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B6",
+              "text": "The £69 (even split of £2.0bn) and NESO's £41 (all balancing costs to a typical household) have different scopes and the household share is unknown, so any per-household headline is a bracket built on own arithmetic that could be quoted as fact.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "Constraint payments may be relabelled rather than removed, since a remedy could move the cost into network or connection charges that households also pay, so the test of cost against constraint pounds avoided assumes those pounds leave the system.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B8",
+              "text": "A per-household average hides who loses: fixed-charge and prepayment customers, more likely to be fuel-poor, bear most of any shift in charge design, and the 9.9% fuel poverty figure counts households rather than cost shares.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B9",
+              "text": "The note uses UK household counts and English fuel poverty against a GB system, which skews per-household figures and hides who loses most.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B10",
+              "text": "The denominator for 'a few per cent of the bill' rests on a £50.7bn household spend with £2.4bn unexplained and not read in source, so Candidate 1's proportion is unchecked.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B11",
+              "text": "The 'about 4%' divides financial-year 2025/26 wind turned down by calendar-2025 electricity use, mixing periods.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B12",
+              "text": "'Energy wasted' is defined narrowly: the unsourced 28.5 TWh wire loss exceeds the 11.1 TWh turned down, and gas conversion loss has no figure, so Candidate 1's headline could be wrong by a wide margin.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B13",
+              "text": "The piece covers 2040 on but no figure goes past 2037 and 'achievable' is undefined, so the answer is a snapshot of 2025/26 and 2030 posing as a target gap, and it would move with projection revisions or gas price changes.",
+              "by": "Black (Opus/Sonnet)"
+            },
+            {
+              "id": "B14",
+              "text": "The 2030 peak is a pathway output assuming reinforcements arrive on schedule; with no delayed-delivery case modelled, the real peak could be higher or lower and 'three to four times today's' cannot say which.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B15",
+              "text": "Summing wind turned down, replacement gas and wire losses risks double counting the same events, and a double-counted headline would be quoted.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B16",
+              "text": "Candidate 3 ('cannot yet be sized') is safe from error but gives readers nothing to act on, turning the series' uncosted-remedies pattern into the conclusion.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B17",
+              "text": "Candidate 2 takes the net zero pathway as the reference, so the gap partly measures the chosen target, and a per-household average hides which households pay under each pathway.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B18",
+              "text": "NESO's £41 is all balancing costs at about 4.3% of a typical electricity bill, a different base from the £1,750 total household energy spend it is set beside, so mixed scopes would be quoted as one number.",
+              "by": "Black (Haiku)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L7",
+              "text": "The heat comparison (5-15 TWh against 573.9 TWh) sets a provisional range beside an ECUK sum and counts heat not usable at winter demand, so it may overstate the waste-heat gap."
+            },
+            {
+              "id": "L8",
+              "text": "The note mixes 2024 fuel poverty, and 2025-price projections with outturn pounds, which could distort per-household comparisons beyond the year mismatches already found."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's point that an average hides who pays, the remedies the series favours make that worse. Piece 2's northern turn-up offer and piece 8's narrow siting arrangement pay whoever can move or site demand, out of avoided constraint cost. R3 says that cost is recovered from all final demand. So the saving is shared thinly across every bill, while the payments go to those with flexible load. If fuel-poor households are less likely to own an EV or other flexible kit, they pay into the pot and get nothing back. Nothing in the note or the research tests that link. A regulator would ask for that test before backing either design.\n\nSecond, the place a remedy is sited and the place its saving lands may differ, and nobody here can say who loses. The note admits the Scottish share of constraint cost is unknown. A remedy placed behind northern boundaries could send its gains to one region while every region pays.\n\nThird, candidate 1 rests on the 11.1 TWh and 13.0% wind figures. White marked both unchecked, because the workbook was never opened. If they are wrong, the narrow-gap headline falls with them.",
+          "asks": [
+            "Does the NESO Annual Balancing Costs Report data workbook, sheet \"Wind Generation\", state 11.1 TWh of wind turned down in 2025/26, equal to 13.0% of unconstrained wind output?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.049435599999999996
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Black · round 3 · Haiku]\n\nBuilding on Opus's point that the saving is spread thinly while the payments go to flexible-load owners, the test the regulator would want has a harder form. R3 says BSUoS falls on final demand only. So if a remedy lowers constraint cost, the saving reaches households and businesses in proportion to what they use, not in proportion to who funded the remedy. The cost of the remedy itself may then be recovered through a different charge, and the note has no figure for it. Who bears the remedy's cost and who gets the saving can differ. Yellow's \"does it cost less than the loss it removes\" test assumes one payer.\n\nSecond, the 2030 peak is a one-off in shape. R5 gives £6.8–7.7bn in 2030 and the note gives £1.9–2.2bn in 2031. A remedy sized to the 2030 spike would be built for a year that lasts twelve months, and a Treasury reader would ask what happens to the asset afterwards. The same spike could also be used to justify costs that the later years do not support.\n\nThird, the headline unit is a risk by itself. Per-household figures at UK scale, with a bracket of about £27 to £69 on own arithmetic, will be quoted as one number once published live. Nobody can withdraw it afterwards.",
+          "asks": [],
+          "readerQuestions": 0,
+          "costUsd": 0.0173398
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Haiku's point that a remedy's cost may be recovered through another charge leads to a sharper risk in Yellow's test. \"Does it cost less than the constraint pounds it avoids\" counts only the pounds. A remedy that cuts constraint payments by running more gas in place of curtailed wind would pass the test while burning more fuel. The note records 77.3 TWh of gas burned for electricity and 11.1 TWh of wind turned down, so that swap is a live possibility, and nothing in the research shows the gas burn per MWh of turn-up. The test could then reward a fuel-using fix over a wind-using one, and the headline would show a saving with no sign of the extra gas.\n\nWho loses? Households with no say in which plant runs. Fuel-poor households bear the gas price and the carbon exposure in the same bill that the test ignores. A regulator would ask for a second column beside pounds, showing MWh of gas and of wind moved, before accepting any remedy as a saving.\n\nThe risk is also in the unit. A saving in constraint pounds is recorded as a gain for every household, though it may be a fuel cost moved from one line to another. The note cannot show which, because it has no split of turn-up by fuel.",
+          "asks": [
+            "In NESO's 2025/26 outturn, what share of thermal constraint cost was turn-up of gas-fired plant to replace curtailed wind, and what gas burn per MWh does that turn-up imply?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0013025900000000002
+        },
+        {
+          "kind": "ledger",
+          "round": 3,
+          "loss": 2,
+          "newItems": 6,
+          "model": "Sonnet",
+          "costUsd": 0.045754,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "Constraint cost rises with wind built (the slower Falling Behind pathway peaks at £4.2bn in 2030 against £6.8-7.7bn for net zero pathways), so Candidate 2's 'wider gap' measures speed of progress rather than distance from an achievable system, and ranking remedies by constraint pounds avoided would reward building less wind.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B2",
+              "text": "The £2.0bn constraint cost is payments to generators, partly a transfer rather than a lost resource, and the real waste is the lost wind value plus extra gas burned; the 15.4 TWh of actions and the 11.1 TWh turned down may not cover the same actions.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B3",
+              "text": "The £15-31bn zonal figure is a net present value (3.5% Green Book rate, discounted to 2024, 2022 prices), yet the note divides it by 15 years and 29.0 million households and says it 'ignores discounting', which is wrong in kind and mixes price bases with NESO's 2025 prices.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B4",
+              "text": "Converting a present value to an annual sum needs an annuity factor at the chosen rate; plain division by 15 is the wrong method, so the £35-70 per household cannot be checked against the source.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B5",
+              "text": "The zonal estimate is a model run of an option the government rejected, so using it as the only priced comparator lets one declined policy stand for the whole gap to an achievable system.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B6",
+              "text": "The £69 (even split of £2.0bn) and NESO's £41 (all balancing costs to a typical household) have different scopes and the household share is unknown, so any per-household headline is a bracket built on own arithmetic that could be quoted as fact.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "Constraint payments may be relabelled rather than removed, since a remedy could move the cost into network or connection charges that households also pay, so the test of cost against constraint pounds avoided assumes those pounds leave the system.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B8",
+              "text": "A per-household average hides who loses: fixed-charge and prepayment customers, more likely to be fuel-poor, bear most of any shift in charge design, and the 9.9% fuel poverty figure counts households rather than cost shares.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B9",
+              "text": "The note uses UK household counts and English fuel poverty against a GB system, which skews per-household figures and hides who loses most.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B10",
+              "text": "The denominator for 'a few per cent of the bill' rests on a £50.7bn household spend with £2.4bn unexplained and not read in source, so Candidate 1's proportion is unchecked.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B11",
+              "text": "The 'about 4%' divides financial-year 2025/26 wind turned down by calendar-2025 electricity use, mixing periods.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B12",
+              "text": "'Energy wasted' is defined narrowly: the unsourced 28.5 TWh wire loss exceeds the 11.1 TWh turned down, and gas conversion loss has no figure, so Candidate 1's headline could be wrong by a wide margin.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B13",
+              "text": "The piece covers 2040 on but no figure goes past 2037 and 'achievable' is undefined, so the answer is a snapshot of 2025/26 and 2030 posing as a target gap, and it would move with projection revisions or gas price changes.",
+              "by": "Black (Opus/Sonnet)"
+            },
+            {
+              "id": "B14",
+              "text": "The 2030 peak is a pathway output assuming reinforcements arrive on schedule; with no delayed-delivery case modelled, the real peak could be higher or lower and 'three to four times today's' cannot say which.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B15",
+              "text": "Summing wind turned down, replacement gas and wire losses risks double counting the same events, and a double-counted headline would be quoted.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B16",
+              "text": "Candidate 3 ('cannot yet be sized') is safe from error but gives readers nothing to act on, turning the series' uncosted-remedies pattern into the conclusion.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B17",
+              "text": "Candidate 2 takes the net zero pathway as the reference, so the gap partly measures the chosen target, and a per-household average hides which households pay under each pathway.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B18",
+              "text": "NESO's £41 is all balancing costs at about 4.3% of a typical electricity bill, a different base from the £1,750 total household energy spend it is set beside, so mixed scopes would be quoted as one number.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B19",
+              "text": "The favoured remedies (northern turn-up offer, narrow siting arrangement) pay owners of flexible load from avoided constraint cost that is recovered from all final demand, so fuel-poor households with no flexible kit may pay in and get nothing back; this is untested.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B20",
+              "text": "A remedy's siting and the place its saving lands may differ, and with the Scottish share of constraint cost unknown, gains could go to one region while every region pays.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B21",
+              "text": "Candidate 1 rests on the 11.1 TWh and 13.0% wind figures, which were never checked against the opened workbook, so the narrow-gap headline could fall with them.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B22",
+              "text": "Constraint savings reach bill-payers in proportion to use (BSUoS falls on final demand), while a remedy's cost may be recovered through a different charge, so payer and beneficiary can differ and the cost-less-than-loss test assumes one payer.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B23",
+              "text": "The 2030 peak is a one-off spike (£6.8-7.7bn then £1.9-2.2bn in 2031), so a remedy sized to it risks stranded assets and the spike could justify costs later years do not support.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B24",
+              "text": "The cost-against-constraint-pounds test could reward a fix that runs more gas in place of curtailed wind, cutting pounds while burning more fuel; no split of turn-up by fuel exists, so a second column of MWh of gas and wind moved is needed.",
+              "by": "Black (Haiku)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L7",
+              "text": "The heat comparison (5-15 TWh against 573.9 TWh) sets a provisional range beside an ECUK sum and counts heat not usable at winter demand, so it may overstate the waste-heat gap."
+            },
+            {
+              "id": "L8",
+              "text": "The note mixes 2024 fuel poverty, and 2025-price projections with outturn pounds, which could distort per-household comparisons beyond the year mismatches already found."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "Constraint cost rises with wind built (the slower Falling Behind pathway peaks at £4.2bn in 2030 against £6.8-7.7bn for net zero pathways), so Candidate 2's 'wider gap' measures speed of progress rather than distance from an achievable system, and ranking remedies by constraint pounds avoided would reward building less wind.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B2",
+            "text": "The £2.0bn constraint cost is payments to generators, partly a transfer rather than a lost resource, and the real waste is the lost wind value plus extra gas burned; the 15.4 TWh of actions and the 11.1 TWh turned down may not cover the same actions.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B3",
+            "text": "The £15-31bn zonal figure is a net present value (3.5% Green Book rate, discounted to 2024, 2022 prices), yet the note divides it by 15 years and 29.0 million households and says it 'ignores discounting', which is wrong in kind and mixes price bases with NESO's 2025 prices.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B4",
+            "text": "Converting a present value to an annual sum needs an annuity factor at the chosen rate; plain division by 15 is the wrong method, so the £35-70 per household cannot be checked against the source.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B5",
+            "text": "The zonal estimate is a model run of an option the government rejected, so using it as the only priced comparator lets one declined policy stand for the whole gap to an achievable system.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B6",
+            "text": "The £69 (even split of £2.0bn) and NESO's £41 (all balancing costs to a typical household) have different scopes and the household share is unknown, so any per-household headline is a bracket built on own arithmetic that could be quoted as fact.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "Constraint payments may be relabelled rather than removed, since a remedy could move the cost into network or connection charges that households also pay, so the test of cost against constraint pounds avoided assumes those pounds leave the system.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B8",
+            "text": "A per-household average hides who loses: fixed-charge and prepayment customers, more likely to be fuel-poor, bear most of any shift in charge design, and the 9.9% fuel poverty figure counts households rather than cost shares.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B9",
+            "text": "The note uses UK household counts and English fuel poverty against a GB system, which skews per-household figures and hides who loses most.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B10",
+            "text": "The denominator for 'a few per cent of the bill' rests on a £50.7bn household spend with £2.4bn unexplained and not read in source, so Candidate 1's proportion is unchecked.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B11",
+            "text": "The 'about 4%' divides financial-year 2025/26 wind turned down by calendar-2025 electricity use, mixing periods.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B12",
+            "text": "'Energy wasted' is defined narrowly: the unsourced 28.5 TWh wire loss exceeds the 11.1 TWh turned down, and gas conversion loss has no figure, so Candidate 1's headline could be wrong by a wide margin.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B13",
+            "text": "The piece covers 2040 on but no figure goes past 2037 and 'achievable' is undefined, so the answer is a snapshot of 2025/26 and 2030 posing as a target gap, and it would move with projection revisions or gas price changes.",
+            "by": "Black (Opus/Sonnet)"
+          },
+          {
+            "id": "B14",
+            "text": "The 2030 peak is a pathway output assuming reinforcements arrive on schedule; with no delayed-delivery case modelled, the real peak could be higher or lower and 'three to four times today's' cannot say which.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B15",
+            "text": "Summing wind turned down, replacement gas and wire losses risks double counting the same events, and a double-counted headline would be quoted.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B16",
+            "text": "Candidate 3 ('cannot yet be sized') is safe from error but gives readers nothing to act on, turning the series' uncosted-remedies pattern into the conclusion.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B17",
+            "text": "Candidate 2 takes the net zero pathway as the reference, so the gap partly measures the chosen target, and a per-household average hides which households pay under each pathway.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B18",
+            "text": "NESO's £41 is all balancing costs at about 4.3% of a typical electricity bill, a different base from the £1,750 total household energy spend it is set beside, so mixed scopes would be quoted as one number.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B19",
+            "text": "The favoured remedies (northern turn-up offer, narrow siting arrangement) pay owners of flexible load from avoided constraint cost that is recovered from all final demand, so fuel-poor households with no flexible kit may pay in and get nothing back; this is untested.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B20",
+            "text": "A remedy's siting and the place its saving lands may differ, and with the Scottish share of constraint cost unknown, gains could go to one region while every region pays.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B21",
+            "text": "Candidate 1 rests on the 11.1 TWh and 13.0% wind figures, which were never checked against the opened workbook, so the narrow-gap headline could fall with them.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B22",
+            "text": "Constraint savings reach bill-payers in proportion to use (BSUoS falls on final demand), while a remedy's cost may be recovered through a different charge, so payer and beneficiary can differ and the cost-less-than-loss test assumes one payer.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B23",
+            "text": "The 2030 peak is a one-off spike (£6.8-7.7bn then £1.9-2.2bn in 2031), so a remedy sized to it risks stranded assets and the spike could justify costs later years do not support.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B24",
+            "text": "The cost-against-constraint-pounds test could reward a fix that runs more gas in place of curtailed wind, cutting pounds while burning more fuel; no split of turn-up by fuel exists, so a second column of MWh of gas and wind moved is needed.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L7",
+            "text": "The heat comparison (5-15 TWh against 573.9 TWh) sets a provisional range beside an ECUK sum and counts heat not usable at winter demand, so it may overstate the waste-heat gap."
+          },
+          {
+            "id": "L8",
+            "text": "The note mixes 2024 fuel poverty, and 2025-price projections with outturn pounds, which could distort per-household comparisons beyond the year mismatches already found."
+          }
+        ],
+        "summary": "Black has found 24 risks. The main ones: constraint cost is read as distance from an achievable system though it rises with wind built; the zonal present value is converted to a per-household annual figure by the wrong method; per-household averages mix scopes, years and geographies. Round 3 added distributional risks (who pays versus who gains from the favoured remedies), regional mismatch, unchecked wind figures, spike-sizing, and a test that ignores the gas burned."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "Constraint cost rises with wind built (the slower Falling Behind pathway peaks at £4.2bn in 2030 against £6.8-7.7bn for net zero pathways), so Candidate 2's 'wider gap' measures speed of progress rather than distance from an achievable system, and ranking remedies by constraint pounds avoided would reward building less wind.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B2",
+            "text": "The £2.0bn constraint cost is payments to generators, partly a transfer rather than a lost resource, and the real waste is the lost wind value plus extra gas burned; the 15.4 TWh of actions and the 11.1 TWh turned down may not cover the same actions.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B3",
+            "text": "The £15-31bn zonal figure is a net present value (3.5% Green Book rate, discounted to 2024, 2022 prices), yet the note divides it by 15 years and 29.0 million households and says it 'ignores discounting', which is wrong in kind and mixes price bases with NESO's 2025 prices.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B4",
+            "text": "Converting a present value to an annual sum needs an annuity factor at the chosen rate; plain division by 15 is the wrong method, so the £35-70 per household cannot be checked against the source.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B5",
+            "text": "The zonal estimate is a model run of an option the government rejected, so using it as the only priced comparator lets one declined policy stand for the whole gap to an achievable system.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B6",
+            "text": "The £69 (even split of £2.0bn) and NESO's £41 (all balancing costs to a typical household) have different scopes and the household share is unknown, so any per-household headline is a bracket built on own arithmetic that could be quoted as fact.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "Constraint payments may be relabelled rather than removed, since a remedy could move the cost into network or connection charges that households also pay, so the test of cost against constraint pounds avoided assumes those pounds leave the system.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B8",
+            "text": "A per-household average hides who loses: fixed-charge and prepayment customers, more likely to be fuel-poor, bear most of any shift in charge design, and the 9.9% fuel poverty figure counts households rather than cost shares.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B9",
+            "text": "The note uses UK household counts and English fuel poverty against a GB system, which skews per-household figures and hides who loses most.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B10",
+            "text": "The denominator for 'a few per cent of the bill' rests on a £50.7bn household spend with £2.4bn unexplained and not read in source, so Candidate 1's proportion is unchecked.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B11",
+            "text": "The 'about 4%' divides financial-year 2025/26 wind turned down by calendar-2025 electricity use, mixing periods.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B12",
+            "text": "'Energy wasted' is defined narrowly: the unsourced 28.5 TWh wire loss exceeds the 11.1 TWh turned down, and gas conversion loss has no figure, so Candidate 1's headline could be wrong by a wide margin.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B13",
+            "text": "The piece covers 2040 on but no figure goes past 2037 and 'achievable' is undefined, so the answer is a snapshot of 2025/26 and 2030 posing as a target gap, and it would move with projection revisions or gas price changes.",
+            "by": "Black (Opus/Sonnet)"
+          },
+          {
+            "id": "B14",
+            "text": "The 2030 peak is a pathway output assuming reinforcements arrive on schedule; with no delayed-delivery case modelled, the real peak could be higher or lower and 'three to four times today's' cannot say which.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B15",
+            "text": "Summing wind turned down, replacement gas and wire losses risks double counting the same events, and a double-counted headline would be quoted.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B16",
+            "text": "Candidate 3 ('cannot yet be sized') is safe from error but gives readers nothing to act on, turning the series' uncosted-remedies pattern into the conclusion.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B17",
+            "text": "Candidate 2 takes the net zero pathway as the reference, so the gap partly measures the chosen target, and a per-household average hides which households pay under each pathway.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B18",
+            "text": "NESO's £41 is all balancing costs at about 4.3% of a typical electricity bill, a different base from the £1,750 total household energy spend it is set beside, so mixed scopes would be quoted as one number.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B19",
+            "text": "The favoured remedies (northern turn-up offer, narrow siting arrangement) pay owners of flexible load from avoided constraint cost that is recovered from all final demand, so fuel-poor households with no flexible kit may pay in and get nothing back; this is untested.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B20",
+            "text": "A remedy's siting and the place its saving lands may differ, and with the Scottish share of constraint cost unknown, gains could go to one region while every region pays.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B21",
+            "text": "Candidate 1 rests on the 11.1 TWh and 13.0% wind figures, which were never checked against the opened workbook, so the narrow-gap headline could fall with them.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B22",
+            "text": "Constraint savings reach bill-payers in proportion to use (BSUoS falls on final demand), while a remedy's cost may be recovered through a different charge, so payer and beneficiary can differ and the cost-less-than-loss test assumes one payer.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B23",
+            "text": "The 2030 peak is a one-off spike (£6.8-7.7bn then £1.9-2.2bn in 2031), so a remedy sized to it risks stranded assets and the spike could justify costs later years do not support.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B24",
+            "text": "The cost-against-constraint-pounds test could reward a fix that runs more gas in place of curtailed wind, cutting pounds while burning more fuel; no split of turn-up by fuel exists, so a second column of MWh of gas and wind moved is needed.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L7",
+            "text": "The heat comparison (5-15 TWh against 573.9 TWh) sets a provisional range beside an ECUK sum and counts heat not usable at winter demand, so it may overstate the waste-heat gap."
+          },
+          {
+            "id": "L8",
+            "text": "The note mixes 2024 fuel poverty, and 2025-price projections with outturn pounds, which could distort per-household comparisons beyond the year mismatches already found."
+          }
+        ],
+        "summary": "Black has found 24 risks. The main ones: constraint cost is read as distance from an achievable system though it rises with wind built; the zonal present value is converted to a per-household annual figure by the wrong method; per-household averages mix scopes, years and geographies. Round 3 added distributional risks (who pays versus who gains from the favoured remedies), regional mismatch, unchecked wind figures, spike-sizing, and a test that ignores the gas burned.",
+        "loss": 2,
+        "baseline": 10
+      },
+      "stopReason": "round cap: 3 rounds"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.5,
+      "spentUsd": 0.29114847,
+      "state": "done",
+      "rounds": 3,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 0,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 0,
+          "newItems": 5
+        },
+        {
+          "round": 2,
+          "loss": 0,
+          "newItems": 4
+        },
+        {
+          "round": 3,
+          "loss": 0,
+          "newItems": 4
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 0,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008802,
+          "parseFailed": false,
+          "items": [],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "One alternative, worked through: measure the gap as an intensity, not a total. Black's main risk is that constraint pounds rise with wind built, so a bigger bill can mean faster progress. Divide instead by the wind actually delivered, and the frame changes.\n\nThe energy column already has this form. The 13.0% of wind turned down is a ratio, and an achievable system is one where that share falls while wind output grows. The pounds column can follow it.\n\nFrom the note's own figures, 11.1 TWh at 13.0% implies about 85 TWh of unconstrained wind, so about 74 TWh delivered (own sum, unchecked like its inputs). £2.0bn over that is about £27 per MWh of wind delivered (own sum). It overstates the wind-only cost, because thermal constraints are not all wind.\n\nThis gives Candidate 2 a defined target. The gap is the distance between today's intensity and a falling path, not a single spike. It does not reward building less wind. It also gives the remedies a shared test: each is judged by pounds and TWh per MWh of wind delivered.",
+          "asks": [
+            "Does NESO's 2026 Thermal Constraints Update or its Future Energy Scenarios state projected GB wind output in 2030 and 2035 for the pathways behind the £6.8–7.7bn peak?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.042295599999999996
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 1 · second agent]\n\nBuilding on the intensity idea: a ratio fixes the \"reward for building less wind\" problem, but it creates its own. If the denominator is wind delivered, a remedy that sends more wind to market also lowers the ratio through the denominator, whatever it costs. So pair it with a second ratio, so that two numbers must both fall.\n\nThe design is a two-column gap card, one row per remedy from pieces 1 to 8:\n\nColumn A: constraint pounds per MWh of wind delivered (the £27 style figure, with its caveat that thermal constraints are not all wind).\nColumn B: MWh of gas run per MWh of wind recovered. Black asked for this, since a fix could cut pounds by burning more gas in place of curtailed wind. No split of turn-up by fuel exists yet, so it starts blank, and the blank is itself a finding.\n\nA remedy passes only if both columns fall. That blocks the two traps Black named: rewarding less wind, and rewarding gas.\n\nTo widen the value: the card also gives Candidate 3 something to act on. \"Cannot yet be sized\" becomes \"here are the two cells that must be filled before any remedy is sized\". The series' pattern of known problems and unknown remedy costs turns into a short list of blanks, each with an owner under pieces 1 to 8.\n\nFixed-charge payers: add a third, qualitative column, \"who pays, who gets\", left as yes/no per remedy, so the fuel-poor risk is carried and not averaged away.",
+          "asks": [
+            "Does any NESO document split the 15.4 TWh of thermal constraint actions into turn-down of wind and turn-up of gas, in TWh?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.016641799999999998
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Here is one row of the gap card, worked through so the card can be tested before it is filled. Take the northern turn-up offer from piece 2. It passes only if pounds per MWh of wind delivered fall without gas run per MWh of wind recovered rising. Neither number exists for it yet. The starting £27 rests on two unchecked inputs: the 11.1 TWh and 13.0% from the workbook, and the whole £2.0bn, most of which is probably not wind. So the first move is not a remedy at all. It is to open the NESO workbook and see whether constraint pounds and actions split by technology. If they do not, the card's first row is a blank, and that blank is the finding.\n\nA frame-breaker: stop reading the card against one year. Give each remedy two rows, 2030 and 2031, taken from NESO's pathway figures. A remedy that only helps in the spike fails the 2031 row, and the one-off spike Black flagged becomes visible rather than averaged away. Divide to households only at the end, once the ratio has passed.",
+          "asks": [
+            "Does NESO's Annual Balancing Costs data workbook split 2025/26 thermal constraint costs and actions by technology (wind, gas, other), and what wind output does its Wind Generation sheet give for the same year?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0013021900000000002
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 0,
+          "newItems": 5,
+          "model": "Sonnet",
+          "costUsd": 0.016698,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Measure the gap as an intensity rather than a total: constraint pounds per MWh of wind delivered (about £27/MWh from £2.0bn over roughly 74 TWh, own sum, overstated because not all constraints are wind), with the energy column already in ratio form as 13.0% of wind turned down.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Use a two-column gap card, one row per remedy from pieces 1 to 8: column A is pounds per MWh of wind delivered, column B is MWh of gas run per MWh of wind recovered, and a remedy passes only if both fall; blank cells (no fuel split of turn-up exists) are themselves findings that make Candidate 3 actionable.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Add a third qualitative who-pays, who-gets column (yes/no per remedy) so fixed-charge payers and fuel-poor households are not averaged away.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G4",
+              "text": "Test the card on one row, the piece 2 northern turn-up offer, and make the first step opening the NESO workbook to see whether constraint pounds and actions split by technology; if not, the blank is the finding.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G5",
+              "text": "Give each remedy two rows, 2030 and 2031, from NESO pathway figures, so a remedy that only helps in the spike fails the 2031 row, and divide to households only after the ratio passes.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's year rows, give the card one fixed comparison row: the zonal option, though the government declined it. It would not stand for the whole gap. It would be the one priced bundle against which the narrow remedies are measured.\n\nBlack showed that dividing by 15 is the wrong method, so here is the conversion redone. R6 gives £15.2bn–£30.7bn as a present value at 3.5%, discounted to 2024, in 2022 prices. Over 15 years at 3.5% the annuity factor is about 11.5, which gives roughly £1.3bn–£2.7bn a year. Over 29.0 million households that is about £45–90 a year (own sum). It counts all consumers, not households alone. It is in 2022 prices and is unchecked against FTI's year count, so it stays a bracket.\n\nThe card then asks of pieces 3 and 8 together, the non-firm connection and the narrow siting arrangement: how much of that yearly band do they reach without a national-price change, on the 2030 and 2031 rows alike? A bundle that clears both rows, and gas column B, is the achievable system's first step. That gives Candidate 2 a priced reference point rather than only a spike.",
+          "asks": [
+            "Does FTI's October 2023 report give the zonal consumer benefit year by year, or only as a single present value?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0548316
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 2 · Sonnet]\n\nBuilding on Opus's zonal reference row, I would add a second bundle beside it so the card compares two ways of reaching a similar goal.\n\nBundle A is the zonal reference: a rule change that prices location into every trade. Bundle B is the narrow package: pieces 3 and 8 together (non-firm connection for flexible loads, narrow siting behind the worst boundaries), plus piece 2's northern turn-up offer. Bundle B changes who connects where and who is paid to turn up. It leaves the national price alone.\n\nThe card's test for B is then concrete. For each of the 2030 and 2031 rows, ask how much of the constraint bill it removes, and what share of A's yearly band that represents. Neither number exists yet. The blank is honest, and it is the next thing to fill.\n\nA design move to make B's blanks fillable: give B a built-in measurement trigger. Piece 8 already ends on a measured trigger. Extend that idea so the arrangement reports its own column A and column B figures each year: constraint pounds per MWh of wind delivered, and gas run per MWh of wind recovered, for the loads it covers. B then produces the evidence that settles whether it was worth doing, instead of waiting for a model.\n\nBlack's payer-and-beneficiary risk gets a design answer too. If flexible loads are paid from avoided constraint cost, ring-fence a visible share of the saving as a reduction in the fixed charge, so households without flexible kit see something back. The share is a free parameter and I would not set a number.",
+          "asks": [
+            "Does the 15.2–30.7bn FTI range cover exactly 2025–2040 (16 years inclusive), and which price base does Ofgem's summary use?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0194198
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on Sonnet's self-reporting idea, the weak point is the comparison. Bundle B's column A figure will fall in any year when wind output or gas prices move, so a falling number alone cannot show the arrangement did the work. A control is needed.\n\nThe design: run B on some boundaries and not others, chosen before the start. Treated boundaries get the narrow siting arrangement and the northern turn-up offer. Comparable boundaries, with similar wind and similar constraint history, keep today's rules. Each year, the card reports the change in column A and column B on treated boundaries relative to controls. The result is a difference-in-differences: the part of the fall that the arrangement caused. This also deals with the regional mismatch Black raised. If the saving lands in a different region from the siting, the boundary pairs will show it, because the cost is tracked where it is incurred.\n\nThe fixed-charge ring-fence should follow the same geography. Households on treated boundaries get the visible share back, and the control boundaries give a check on whether any fall reached them without any remedy. This leaves the share as a free parameter, as Sonnet said, but makes it testable.\n\nThe cost is that controls must be found and agreed before the trial starts. That is a real limit, and it should be stated, not hidden.",
+          "asks": [
+            "Which NESO constraint-cost outturn tables, for 2024/25 and 2025/26, split thermal constraint costs by boundary or region?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00126099
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 0,
+          "newItems": 4,
+          "model": "Sonnet",
+          "costUsd": 0.025856,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Measure the gap as an intensity rather than a total: constraint pounds per MWh of wind delivered (about £27/MWh from £2.0bn over roughly 74 TWh, own sum, overstated because not all constraints are wind), with the energy column already in ratio form as 13.0% of wind turned down.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Use a two-column gap card, one row per remedy from pieces 1 to 8: column A is pounds per MWh of wind delivered, column B is MWh of gas run per MWh of wind recovered, and a remedy passes only if both fall; blank cells (no fuel split of turn-up exists) are themselves findings that make Candidate 3 actionable.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Add a third qualitative who-pays, who-gets column (yes/no per remedy) so fixed-charge payers and fuel-poor households are not averaged away.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G4",
+              "text": "Test the card on one row, the piece 2 northern turn-up offer, and make the first step opening the NESO workbook to see whether constraint pounds and actions split by technology; if not, the blank is the finding.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G5",
+              "text": "Give each remedy two rows, 2030 and 2031, from NESO pathway figures, so a remedy that only helps in the spike fails the 2031 row, and divide to households only after the ratio passes.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G6",
+              "text": "Add a fixed zonal reference row as the one priced bundle: Ofgem/FTI £15.2bn–£30.7bn present value (3.5%, 2024, 2022 prices) annuitised over 15 years (factor about 11.5) gives roughly £1.3bn–£2.7bn a year, about £45–90 per household (own sum, all consumers, unchecked year count), replacing the divide-by-15 figure; pieces 3 and 8 are then asked how much of that band they reach on both year rows without a national-price change.",
+              "by": "Opus"
+            },
+            {
+              "id": "G7",
+              "text": "Compare two bundles on the card: A the zonal rule change, B the narrow package (pieces 3 and 8 plus piece 2's northern turn-up offer), asking for each year row what share of the constraint bill B removes and what share of A's yearly band that is.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G8",
+              "text": "Give bundle B a built-in annual self-report of column A and B figures for the loads it covers, so the arrangement generates its own evidence, and ring-fence a visible share of the avoided cost as a fixed-charge reduction for households without flexible kit (share left as a free parameter).",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G9",
+              "text": "Run B on boundaries chosen in advance with comparable control boundaries on today's rules, and report the yearly change in columns A and B on treated relative to control (difference-in-differences), with the fixed-charge ring-fence following the same geography; the limit is that controls must be agreed before the start.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's controls, I would stagger the start instead of holding boundaries back. The constrained boundaries would join the arrangement one after another, in an order fixed beforehand. Each boundary serves as a control for the others until its own turn comes. This answers the limit Haiku named. There is no need to find and agree a matched pair, because each boundary is compared with itself before and after, and with those not yet started.\n\nIt also deals with fairness. Under fixed controls, households on control boundaries wait and get nothing. Under a staggered start, every boundary gets the arrangement and the fixed-charge share, only at different times.\n\nOne risk needs a design answer. Relieving one boundary can push flows onto the next, so a boundary-by-boundary saving could be partly shifted rather than removed. The card should carry a GB-wide total of columns A and B alongside the boundary rows. A remedy counts only if both the boundary rows and the total fall.\n\nFor the note, this keeps Candidate 3 as today's answer but adds a dated path towards Candidate 2: each step of the start fills cells on the card.",
+          "asks": [
+            "Does NESO's balancing costs data split 2025/26 thermal constraint cost by named boundary?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0475516
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 3 · Sonnet]\n\nBuilding on Opus's staggered start, the order of the rollout is itself a design choice, and it can carry more value than fairness alone.\n\nStart with the boundary where piece 1's split is most likely to show a clear signal, and leave the cheapest-to-measure boundaries for later. That gives the first cells of columns A and B quickly. Then fix the order beforehand and publish it, so nobody can pick favourable boundaries after seeing results.\n\nThe card then has a third time row beside 2030 and 2031: the boundary's own before-and-after. A remedy that works on the first boundary but not the second is revealed early, while it is still cheap to stop. That answers Black's stranded-asset risk: the commitment grows only as each step passes.\n\nAdd a stop rule, stated in advance: if a step shows pounds per MWh falling while gas run per MWh of wind recovered rises, the next boundary does not start until the cause is understood. Gas is the trap Black named, so it gets the brake and not just a column.\n\nOne widening: the same rollout order can carry the fixed-charge share. Each boundary's households see their share from the day their boundary starts, and the card records it as a yes/no cell beside the pounds.\n\nThe limit is that the staggered design is only as good as the first boundary's data. Whether NESO's workbook splits actions by boundary and technology decides whether step one can be measured at all.",
+          "asks": [
+            "Does the NESO Annual Balancing Costs Report data workbook split thermal constraint actions and costs by boundary and by technology (wind, gas)?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0215558
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on Sonnet's rollout order, I would change what decides the first boundary. Choosing where the signal is \"most likely to show clearly\" could pick the boundary where the answer is most likely to look good, which is a selection bias. Order the boundaries by size instead: largest constraint cost first, fixed before the start. The first cells then cover the biggest share of the bill, and the choice is made on the bill, not on the result. Where two boundaries are close in size, draw the order by lot in advance, so nobody can reorder them after seeing data.\n\nThe before period needs the same care. A boundary's own before-and-after is confounded by that year's wind, so each step should be compared with the same months in the year before, as well as with boundaries not yet started.\n\nThe fixed-charge cell should hold a figure, not yes or no. Once the ring-fenced share is set, record the pence per household per year that each boundary's households actually see. A yes/no hides whether the amount is worth anything.\n\nThe whole staggered plan still depends on the first boundary being measurable at all, so the limit stays as Sonnet put it.",
+          "asks": [
+            "Does NESO's Annual Balancing Costs data workbook (2025/26) split thermal constraint cost and MWh turned down by boundary and by technology, and if so, what are the figures for the largest boundary?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0014450900000000002
+        },
+        {
+          "kind": "ledger",
+          "round": 3,
+          "loss": 0,
+          "newItems": 4,
+          "model": "Sonnet",
+          "costUsd": 0.033488,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Measure the gap as an intensity rather than a total: constraint pounds per MWh of wind delivered (about £27/MWh from £2.0bn over roughly 74 TWh, own sum, overstated because not all constraints are wind), with the energy column already in ratio form as 13.0% of wind turned down.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Use a two-column gap card, one row per remedy from pieces 1 to 8: column A is pounds per MWh of wind delivered, column B is MWh of gas run per MWh of wind recovered, and a remedy passes only if both fall; blank cells (no fuel split of turn-up exists) are themselves findings that make Candidate 3 actionable.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Add a third who-pays, who-gets column so fixed-charge payers and fuel-poor households are not averaged away (later refined by G13 into a pence-per-household figure).",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G4",
+              "text": "Test the card on one row, the piece 2 northern turn-up offer, and make the first step opening the NESO workbook to see whether constraint pounds and actions split by technology; if not, the blank is the finding.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G5",
+              "text": "Give each remedy two rows, 2030 and 2031, from NESO pathway figures, so a remedy that only helps in the spike fails the 2031 row, and divide to households only after the ratio passes.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G6",
+              "text": "Add a fixed zonal reference row as the one priced bundle: Ofgem/FTI £15.2bn–£30.7bn present value (3.5%, 2024, 2022 prices) annuitised over 15 years (factor about 11.5) gives roughly £1.3bn–£2.7bn a year, about £45–90 per household (own sum, all consumers, unchecked year count), replacing the divide-by-15 figure; pieces 3 and 8 are then asked how much of that band they reach on both year rows without a national-price change.",
+              "by": "Opus"
+            },
+            {
+              "id": "G7",
+              "text": "Compare two bundles on the card: A the zonal rule change, B the narrow package (pieces 3 and 8 plus piece 2's northern turn-up offer), asking for each year row what share of the constraint bill B removes and what share of A's yearly band that is.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G8",
+              "text": "Give bundle B a built-in annual self-report of column A and B figures for the loads it covers, so the arrangement generates its own evidence, and ring-fence a visible share of the avoided cost as a fixed-charge reduction for households without flexible kit (share left as a free parameter).",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G9",
+              "text": "Run B on boundaries chosen in advance with comparable control boundaries on today's rules, and report the yearly change in columns A and B on treated relative to control (difference-in-differences), with the fixed-charge ring-fence following the same geography; the limit is that controls must be agreed before the start.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G10",
+              "text": "Stagger the start instead of holding controls back: boundaries join in an order fixed beforehand, each compared with itself before and after and with boundaries not yet started, so every boundary eventually gets the arrangement and the fixed-charge share.",
+              "by": "Opus"
+            },
+            {
+              "id": "G11",
+              "text": "Carry a GB-wide total of columns A and B beside the boundary rows, so a remedy counts only if both boundary rows and the total fall, catching savings that merely shift flows to the next boundary.",
+              "by": "Opus"
+            },
+            {
+              "id": "G12",
+              "text": "Publish the rollout order in advance, add a before-and-after time row per boundary, and set a stop rule: if pounds per MWh fall while gas run per MWh of wind recovered rises, the next boundary waits until the cause is understood.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G13",
+              "text": "Order boundaries by constraint cost, largest first, with ties drawn by lot in advance, to avoid selection bias; compare each step with the same months a year earlier to strip out wind variation; record the fixed-charge cell as pence per household per year, not yes/no.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Measure the gap as an intensity rather than a total: constraint pounds per MWh of wind delivered (about £27/MWh from £2.0bn over roughly 74 TWh, own sum, overstated because not all constraints are wind), with the energy column already in ratio form as 13.0% of wind turned down.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Use a two-column gap card, one row per remedy from pieces 1 to 8: column A is pounds per MWh of wind delivered, column B is MWh of gas run per MWh of wind recovered, and a remedy passes only if both fall; blank cells (no fuel split of turn-up exists) are themselves findings that make Candidate 3 actionable.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Add a third who-pays, who-gets column so fixed-charge payers and fuel-poor households are not averaged away (later refined by G13 into a pence-per-household figure).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G4",
+            "text": "Test the card on one row, the piece 2 northern turn-up offer, and make the first step opening the NESO workbook to see whether constraint pounds and actions split by technology; if not, the blank is the finding.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G5",
+            "text": "Give each remedy two rows, 2030 and 2031, from NESO pathway figures, so a remedy that only helps in the spike fails the 2031 row, and divide to households only after the ratio passes.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G6",
+            "text": "Add a fixed zonal reference row as the one priced bundle: Ofgem/FTI £15.2bn–£30.7bn present value (3.5%, 2024, 2022 prices) annuitised over 15 years (factor about 11.5) gives roughly £1.3bn–£2.7bn a year, about £45–90 per household (own sum, all consumers, unchecked year count), replacing the divide-by-15 figure; pieces 3 and 8 are then asked how much of that band they reach on both year rows without a national-price change.",
+            "by": "Opus"
+          },
+          {
+            "id": "G7",
+            "text": "Compare two bundles on the card: A the zonal rule change, B the narrow package (pieces 3 and 8 plus piece 2's northern turn-up offer), asking for each year row what share of the constraint bill B removes and what share of A's yearly band that is.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G8",
+            "text": "Give bundle B a built-in annual self-report of column A and B figures for the loads it covers, so the arrangement generates its own evidence, and ring-fence a visible share of the avoided cost as a fixed-charge reduction for households without flexible kit (share left as a free parameter).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G9",
+            "text": "Run B on boundaries chosen in advance with comparable control boundaries on today's rules, and report the yearly change in columns A and B on treated relative to control (difference-in-differences), with the fixed-charge ring-fence following the same geography; the limit is that controls must be agreed before the start.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G10",
+            "text": "Stagger the start instead of holding controls back: boundaries join in an order fixed beforehand, each compared with itself before and after and with boundaries not yet started, so every boundary eventually gets the arrangement and the fixed-charge share.",
+            "by": "Opus"
+          },
+          {
+            "id": "G11",
+            "text": "Carry a GB-wide total of columns A and B beside the boundary rows, so a remedy counts only if both boundary rows and the total fall, catching savings that merely shift flows to the next boundary.",
+            "by": "Opus"
+          },
+          {
+            "id": "G12",
+            "text": "Publish the rollout order in advance, add a before-and-after time row per boundary, and set a stop rule: if pounds per MWh fall while gas run per MWh of wind recovered rises, the next boundary waits until the cause is understood.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G13",
+            "text": "Order boundaries by constraint cost, largest first, with ties drawn by lot in advance, to avoid selection bias; compare each step with the same months a year earlier to strip out wind variation; record the fixed-charge cell as pence per household per year, not yes/no.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [],
+        "summary": "The hat has moved from a single-year total gap to an intensity measure and a two-column gap card, with a priced zonal reference and a narrow bundle compared on 2030 and 2031 rows. Rounds 2 and 3 turned the card into a staggered, pre-ordered rollout with a GB-wide check, a gas stop rule and a pence-per-household fixed-charge cell, all dependent on whether NESO's workbook splits actions by boundary and technology."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Measure the gap as an intensity rather than a total: constraint pounds per MWh of wind delivered (about £27/MWh from £2.0bn over roughly 74 TWh, own sum, overstated because not all constraints are wind), with the energy column already in ratio form as 13.0% of wind turned down.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Use a two-column gap card, one row per remedy from pieces 1 to 8: column A is pounds per MWh of wind delivered, column B is MWh of gas run per MWh of wind recovered, and a remedy passes only if both fall; blank cells (no fuel split of turn-up exists) are themselves findings that make Candidate 3 actionable.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Add a third who-pays, who-gets column so fixed-charge payers and fuel-poor households are not averaged away (later refined by G13 into a pence-per-household figure).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G4",
+            "text": "Test the card on one row, the piece 2 northern turn-up offer, and make the first step opening the NESO workbook to see whether constraint pounds and actions split by technology; if not, the blank is the finding.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G5",
+            "text": "Give each remedy two rows, 2030 and 2031, from NESO pathway figures, so a remedy that only helps in the spike fails the 2031 row, and divide to households only after the ratio passes.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G6",
+            "text": "Add a fixed zonal reference row as the one priced bundle: Ofgem/FTI £15.2bn–£30.7bn present value (3.5%, 2024, 2022 prices) annuitised over 15 years (factor about 11.5) gives roughly £1.3bn–£2.7bn a year, about £45–90 per household (own sum, all consumers, unchecked year count), replacing the divide-by-15 figure; pieces 3 and 8 are then asked how much of that band they reach on both year rows without a national-price change.",
+            "by": "Opus"
+          },
+          {
+            "id": "G7",
+            "text": "Compare two bundles on the card: A the zonal rule change, B the narrow package (pieces 3 and 8 plus piece 2's northern turn-up offer), asking for each year row what share of the constraint bill B removes and what share of A's yearly band that is.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G8",
+            "text": "Give bundle B a built-in annual self-report of column A and B figures for the loads it covers, so the arrangement generates its own evidence, and ring-fence a visible share of the avoided cost as a fixed-charge reduction for households without flexible kit (share left as a free parameter).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G9",
+            "text": "Run B on boundaries chosen in advance with comparable control boundaries on today's rules, and report the yearly change in columns A and B on treated relative to control (difference-in-differences), with the fixed-charge ring-fence following the same geography; the limit is that controls must be agreed before the start.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G10",
+            "text": "Stagger the start instead of holding controls back: boundaries join in an order fixed beforehand, each compared with itself before and after and with boundaries not yet started, so every boundary eventually gets the arrangement and the fixed-charge share.",
+            "by": "Opus"
+          },
+          {
+            "id": "G11",
+            "text": "Carry a GB-wide total of columns A and B beside the boundary rows, so a remedy counts only if both boundary rows and the total fall, catching savings that merely shift flows to the next boundary.",
+            "by": "Opus"
+          },
+          {
+            "id": "G12",
+            "text": "Publish the rollout order in advance, add a before-and-after time row per boundary, and set a stop rule: if pounds per MWh fall while gas run per MWh of wind recovered rises, the next boundary waits until the cause is understood.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G13",
+            "text": "Order boundaries by constraint cost, largest first, with ties drawn by lot in advance, to avoid selection bias; compare each step with the same months a year earlier to strip out wind variation; record the fixed-charge cell as pence per household per year, not yes/no.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [],
+        "summary": "The hat has moved from a single-year total gap to an intensity measure and a two-column gap card, with a priced zonal reference and a narrow bundle compared on 2030 and 2031 rows. Rounds 2 and 3 turned the card into a staggered, pre-ordered rollout with a GB-wide check, a gas stop rule and a pence-per-household fixed-charge cell, all dependent on whether NESO's workbook splits actions by boundary and technology.",
+        "loss": 0,
+        "baseline": 0
+      },
+      "stopReason": "round cap: 3 rounds"
+    }
+  ],
+  "researchCount": 6,
+  "researchBase": 0,
+  "verdict": {
+    "text": "Using only sourced figures, the gap cannot be stated as a single pounds-per-household number. The sourced anchor is £2.0bn of thermal constraint cost in 2025/26 (65% of £3.1bn balancing costs), with 11.1 TWh of wind turned down (13.0% of wind, unchecked). BSUoS falls only on final demand, so avoided cost returns to bill-payers. The household share of the £2.0bn is not in any source. The £41 is all-balancing BSUoS and the £69 is own arithmetic, so they differ in scope. The zonal £15–31bn is a present value (3.5%, 2024, 2022 prices), so the note's divide-by-15 conversion is wrong. Annuitising gives roughly £45–90 per household, still own arithmetic. Constraint cost rises with wind built, so it measures progress, not distance from an achievable system. Candidate 2 therefore fails as stated. Candidate 1 rests on unchecked wind figures. Candidate 3 is the only one the evidence fully supports, but it should be made actionable: the run turned it into a gap card with a cost column, a gas-per-wind column and a who-pays column. Open: overlap between losses, the demand/generation split, remedy costs, and \"achievable\" being undefined. Next check: open the NESO workbook to see whether actions split by technology and boundary.",
+    "recommend": "Replace the note's headline per-household figure with a labelled range, correct the zonal conversion to an annuity, and adopt Candidate 3 with the gap card."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Salviati",
+        "text": "The question was how far today's GB energy system sits from an achievable one, in pounds per household and TWh wasted, using only sourced figures. The firm anchor is this. Thermal constraints cost £2.0bn in 2025/26 across 15.4 TWh of actions. That was 65% of £3.1bn in total balancing costs (R3). The note adds 11.1 TWh of wind turned down, 13.0% of what wind would have produced. That figure was never checked against the NESO workbook."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then give me the household number. What does each home pay for this?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "No source we read gives the household share of the £2.0bn (R1, R4). NESO's £41 a year is the 2025/26 BSUoS charge, about 4.3% of a typical electricity bill. But it covers all balancing costs, not thermal constraints alone (R2). Our own arithmetic gives a bracket. Taking 65% of £41 gives about £27. Splitting the £2.0bn evenly across households gives £69."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "And that bracket will be quoted as fact, though it is built on your own sums and two different scopes. The note also sets the £41, a share of the electricity bill, beside £1,750 of total household energy spend. That is a different base. The £1,750 comes from £50.7bn, of which £2.4bn is unexplained and none was read in source. The note uses UK household counts and English fuel poverty against a GB system. Every per-household figure here is skewed before we begin."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Fair. What about the future? Does the gap widen?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "NESO projects constraint costs peaking at £6.8–7.7bn in 2030 on the net zero pathways, against £4.2bn on Falling Behind (R5). The Yellow hat read these losses as a ceiling: a remedy is worth pursuing if it costs less than the constraint pounds it avoids. BSUoS falls only on final demand, and generators have been exempt since 2023 (R3). So any avoided cost returns to bill-payers."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Look at your own numbers. The slower pathway peaks lower. Constraint cost rises with wind built, so a 'wider gap' measures speed of progress, not distance from an achievable system. Rank remedies by pounds avoided and you reward building less wind. The 2030 peak also assumes reinforcements arrive on schedule, and no delayed case was modelled. It is a spike, falling to £1.9–2.2bn in 2031, so a remedy sized to it risks stranded assets. And the £2.0bn is payments to generators, partly a transfer. The real waste is lost wind and extra gas burned. Even then, the 15.4 TWh of actions and the 11.1 TWh turned down may not be the same events."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then the timing-driven answer falls?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "As stated, yes. The run's verdict agrees."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Is anything actually priced?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "One thing: zonal pricing. FTI's report for Ofgem put the consumer benefit at £15.2–30.7bn over 2025–40. That is a net present value at the Green Book 3.5% rate, discounted to 2024 and expressed in 2022 prices (R6). The note simply divided it by fifteen years, which is the wrong method. The Green hat annuitised it instead, with a factor of about 11.5. That gives roughly £1.3–2.7bn a year, or about £45–90 per household. This is still our own sum, and the year count is unchecked."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Even corrected, it is a model run of an option the government declined in July 2025. Letting one rejected policy stand for the whole gap is a choice, not a finding. Its 2022 prices sit beside NESO's 2025 prices."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "So the narrow answer is what remains?"
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "It rests on the unchecked wind figures. If they fall, it falls with them. Its 'about 4%' divides financial-year turn-down by calendar-year electricity use. The unsourced 28.5 TWh of wire losses exceeds the 11.1 TWh turned down, and gas conversion loss has no figure at all. Add these together and you risk counting the same events twice."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then 'cannot yet be sized' is safe, but it tells a reader nothing."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "That was Simplicio's charge too. The Green hat's reply is a gap card. Column A is constraint pounds per MWh of wind delivered, roughly £27 by our own sum, and overstated because not every constraint involves wind. Column B is MWh of gas run per MWh of wind recovered. A remedy passes only if both fall. A third cell records pence per household per year for those on fixed charges. Boundaries join in an order published in advance, largest cost first, with a GB-wide total alongside. A stop rule pauses the rollout if pounds fall while gas use rises. Where a cell is blank, the blank is itself a finding."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "The card records my worst objection but does not answer it. The favoured remedies pay owners of flexible load out of savings recovered from all final demand. Fuel-poor households with no flexible kit may pay in and get nothing back. The ring-fence meant to protect them has its share left open. The cost might simply move into network or connection charges that households also pay. With the Scottish share unknown, one region could gain while every region pays. None of this has been tested."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "It has not. The overlap between losses, the demand/generation split, remedy costs and the meaning of 'achievable' all remain open. The next step is to open the NESO workbook and see whether actions split by technology and boundary."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I land on the unsizable answer: the evidence cannot yet honestly give a single pounds-per-household gap, though the gap card shows what would size it, while Simplicio's fear that the poorest pay in and get nothing back remains unanswered."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.091196
+  },
+  "checkpoint": {
+    "text": "# The gap — how far is today's GB system from an achievable one\n\n_Published live (2026-12-06), at `forming`. Piece 9 of the [UK energy series](/open/NOTES-uk-energy-series), long term (2040 on). The question: drawing on pieces 1 to 8, how far is today's Great Britain energy system from an achievable one, in cost per household and in energy wasted? This note was written after the runs on pieces 1 to 8 had finished, from their verdicts. It is the starting point for its own six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-011): the single per-household headline becomes a labelled range, the zonal figure is re-converted as a present value, and Candidate 3 is adopted with a gap card that gives each remedy a cost column, a gas column and a who-pays column._\n\n---\n\n## What pieces 1 to 8 found, in one line each\n\n1. **[Turning wind off and gas on](/open/NOTES-uk-energy-1-wind-off-gas-on).** The cost is known only as a total: £2.0bn of thermal constraints in 2025/26 across 15.4 TWh of actions. The split by boundary was not read, so no single change could be named; the answer became a ranking that depends on which boundary binds.\n2. **[Demand that moves in time](/open/NOTES-uk-energy-2-demand-in-time).** Shiftable load for 2030 could not be sized. EV charging looks like the largest and cheapest to move. The run's design is a northern turn-up offer paid from avoided constraint cost, not a national price signal.\n3. **[Demand that moves in place](/open/NOTES-uk-energy-3-demand-in-place).** The run named the connection queue as the hardest barrier and a non-firm connection for flexible loads as the fix. Its critic did not pass the revision, so the note is unchanged.\n4. **[Transmission](/open/NOTES-uk-energy-4-transmission).** The named links land in 2033–34, after NESO's 2030 cost peak, and no delayed-delivery case is modelled. The question became what southern capacity is worth as a bridge until then.\n5. **[Waste heat](/open/NOTES-uk-energy-5-waste-heat).** A provisional 1–3% of GB heat demand, about 5–15 TWh a year. The likely limit is getting heat to winter demand through pipes, not the heat itself.\n6. **[New estates](/open/NOTES-uk-energy-6-new-estates).** No measured local share exists for a GB scheme of this kind. The grid stays essential in winter, including for heat, and is paid for through a fixed charge.\n7. **[The still, dark week](/open/NOTES-uk-energy-7-dark-still-week).** The weather side is sized: the longest GB low-wind spell in 72 years was about 26 days, and a 14-day spell recurs about every five years. None of the seven ways of covering it has been costed.\n8. **[Siting by default](/open/NOTES-uk-energy-8-siting-by-default).** Not as a blanket rule. A narrow arrangement for flexible loads behind the most constrained boundaries, ending on a measured trigger, with fixing the demand charge as the main alternative.\n\nAcross all eight, the same pattern: the size of the problem is often known; the cost of the remedies almost never is.\n\n## What can be measured today\n\nFigures read in the source document. Sums marked \"own sum\" are this note's arithmetic, not the source's.\n\n**Energy wasted**\n\n- **Wind turned down: 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit** (NESO Annual Balancing Costs Report data workbook, sheet \"Wind Generation\", [xlsx](https://www.neso.energy/document/390096/download)). This run did not re-check either figure against the workbook. It is not known whether these 11.1 TWh and the 15.4 TWh of thermal constraint actions cover the same events.\n- **Total final energy use: about 1,485 TWh in 2025, of which electricity 275.5 TWh** ([DESNZ energy flow chart 2025, pdf](https://assets.publishing.service.gov.uk/media/6a6795fd23e57bd0a0ea6874/Energy_Flow_Chart_TWh_2025.pdf)). The wind turned down is about 4% of electricity use (own sum). That sum divides a financial-year figure by a calendar-year one.\n- **Heat-related final energy: 573.9 TWh in 2025** — homes 326.6, services 155.4, industry 91.9, cooking included (own sum from [DESNZ ECUK 2026 end-use tables, xlsx](https://assets.publishing.service.gov.uk/media/6aac067444ec1aa417346c38/ECUK_2026_End_Use_tables.xlsx)). Piece 5's 5–15 TWh of usable waste heat is about 1–3% of it.\n- **Gas burned for electricity: 77.3 TWh in 2025**, 26.7% of the generation mix including imports (own sum from NESO's historic generation-mix data).\n\n**Cost**\n\n- **Households: 29.0 million in the UK in 2025** ([ONS](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025)). This is a UK count set against a GB system.\n- **Household spend on energy: £50.7bn in 2025** — electricity £29.3bn, gas £19.0bn ([DESNZ DUKES table 1.1.6, xlsx](https://assets.publishing.service.gov.uk/media/6a69eadd229c578debc1a85b/DUKES_1.1.6.xlsx)). About £1,750 per household (own sum). The other £2.4bn is not itemised here, and this run did not re-check the table.\n- **Thermal constraint cost: £2.0bn in 2025/26**, about 65% of £3.1bn total balancing costs ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). Balancing costs are recovered through the Balancing Services Use of System (BSUoS) charge. That charge falls on final demand only, because generators have been exempt since April 2023 under CMP308 ([Ofgem CMP361 minded-to decision, pdf](https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf)). Avoided constraint cost therefore returns to households and businesses.\n  - No source read states the household share of the £2.0bn. NESO's outturn report gives no demand/generation split ([NESO balancing costs](https://www.neso.energy/industry-information/balancing-costs)).\n  - NESO's £41 a year is the 2025/26 BSUoS charge for all balancing costs reaching a typical household. That is about 4.3% of a typical household electricity bill ([NESO 2026 Thermal Constraints Update, pdf](https://www.neso.energy/document/390091/download)).\n  - The household share of thermal constraint cost is therefore only bracketed, by own sums of different scope:\n    - about £27, which is 65% of £41;\n    - about £69, which is the £2.0bn spread evenly over 29.0 million households. This overstates the share, because businesses pay part of it.\n- **Constraint cost ahead: a peak of £6.8bn–£7.7bn in 2030** on NESO's three net zero pathways, against £4.2bn on the slower Falling Behind pathway ([NESO, Balancing act part 3](https://www.neso.energy/news/balancing-act-part-3-projections)).\n  - Even with the planned reinforcements, the cost is still **£1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037** (2025 prices; same NESO update).\n  - Because the cost is higher on the pathways that build more wind, it measures the pace of progress as much as distance from an achievable system.\n  - The pathways assume reinforcements arrive on schedule.\n  - No figure runs past 2037.\n- **One priced estimate of a different arrangement:** Ofgem's 2023 modelling put the net benefit to consumers of local (zonal) wholesale prices at £15.2bn–£30.7bn over 2025–2040. This is a net present value, discounted to 2024 at the Green Book 3.5% rate and expressed in 2022 prices ([FTI for Ofgem, October 2023, pdf](https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf)).\n  - The government chose in July 2025 to keep one national price ([REMA summer update 2025](https://www.gov.uk/government/publications/review-of-electricity-market-arrangements-rema-summer-update-2025/review-of-electricity-market-arrangements-rema-summer-update-2025-accessible-webpage)).\n  - Spreading a present value evenly over 15 years is the wrong method. As an annuity at 3.5% over 15 years (factor about 11.5), the range is roughly £1.3bn–£2.7bn a year. That is about £45–90 per household a year over 29.0 million households (own sum).\n  - This range ignores the business share, assumes 15 years, and is in 2022 prices against NESO's 2025 prices.\n  - It prices one option that was declined, not the whole gap.\n- **Fuel poverty: 2.47 million households in England in 2024, 9.9%** ([DESNZ fuel poverty statistics 2026, pdf](https://assets.publishing.service.gov.uk/media/6a733816201b38b4dc3c2854/2026-fuel-poverty-statistics-report.pdf)).\n\n## Not confirmed, and kept out of the arithmetic\n\n- Electricity lost on the wires: a figure of 28.5 TWh in 2025 (8.8% of demand) was read, but the source link was not kept, so it is not used here.\n- The share of constraint cost that falls in Scotland.\n- The household share of the £2.0bn thermal constraint cost, and the split of balancing costs between demand and generation.\n- The cost of any remedy in pieces 1 to 8: link costs per year, the price of southern generation, flexible demand, still-week cover, waste-heat networks or estate kit.\n\n## Candidate answers\n\n1. **A narrow gap, measured in what is already lost.** About 11 TWh of wind turned down and £2bn of constraint cost a year. The household share lies somewhere in a bracket of about £27–69 a year (own sums of different scope), a few per cent of the bill. Real, but small beside the £1,750 a household spends. This answer rests on wind and spend figures this run did not re-check. It also counts \"wasted\" narrowly, leaving out wire losses and gas conversion losses.\n2. **A wider gap that is mostly timing.** The constraint bill peaks in 2030 at three to four times today's, before the links arrive, and stays at billions a year after them. The gap is the cost of the years between, and it is set by how fast wires, flexible demand and storage come. As stated, this answer fails: the net zero pathways peak higher than Falling Behind's £4.2bn, so the rise measures wind built, not distance from an achievable system.\n3. **A gap that cannot yet be sized.** Every remedy the eight runs examined lacks a cost. Without them the distance to an achievable system is a list of losses with no price for closing them, so any single figure would be a guess. This is the answer the evidence supports. The gap card below makes it actionable.\n\n## The gap card\n\nEach remedy from pieces 1 to 8 gets a row, and each row has three columns:\n\n- **A: constraint pounds per MWh of wind delivered.** Today this is about £27/MWh, from £2.0bn over roughly 74 TWh delivered (own sum). That overstates the wind share, because not all constraints are wind.\n- **B: MWh of gas run per MWh of wind recovered.** No fuel split of turn-up has been found.\n- **C: who pays and who gets, in pence per household per year.**\n\nThe card is read in these ways:\n\n- **Pass test.** A remedy passes only if columns A and B both fall. This stops a fix that cuts constraint pounds by running more gas.\n- **Year rows.** Each remedy is read on a 2030 row and a 2031 row, so a remedy that only helps in the spike fails the 2031 row. Divide to households only after the ratios pass.\n- **GB-wide total.** A total row catches savings that merely shift flows to the next boundary.\n- **Blank cells.** A blank cell is itself a finding.\n- **Reference rows.** The annuitised zonal band is the one priced reference row. A narrow bundle can be set against it on both year rows: pieces 3 and 8 plus piece 2's northern turn-up offer, without a national-price change.\n\nIf the narrow bundle were tried, the run suggested:\n\n- boundaries joining in a published order, largest constraint cost first;\n- each boundary compared before and after, against boundaries not yet started, and with the same months a year earlier;\n- a stop rule: if column A falls while column B rises, the next boundary waits.\n\nRisks the card must carry:\n\n- **Ranking by pounds alone.** Ranking remedies by constraint pounds alone would reward building less wind.\n- **Relabelled cost.** A remedy may relabel cost into network or connection charges rather than remove it.\n- **Payer and beneficiary differ.** Savings reach bill-payers through BSUoS in proportion to use, while a remedy's cost may be recovered through another charge.\n- **Fuel-poor households.** The favoured remedies pay owners of flexible load from cost recovered from all final demand. Fuel-poor and fixed-charge households with no flexible kit may pay in and get nothing back, unless a visible share is returned as a fixed-charge reduction.\n- **Regional mismatch.** With the Scottish share unknown, gains may land in one region while every region pays.\n- **Stranded assets.** A remedy sized to the 2030 spike risks stranded assets.\n\n## What is not known yet\n\n- Whether today's losses — wind turned down, gas burned in its place, heat thrown away — can be added without double counting.\n- What an achievable system would cost to build, against what it would save. Only one priced comparison exists (the zonal estimate above), and it covers one change.\n- How the cost falls between households, businesses and taxpayers, and on fuel-poor households in particular.\n- What \"achievable\" means for 2040 on, when no projection runs past 2037.\n- Whether NESO's workbook splits constraint actions and pounds by technology and boundary. This is the next check, and the figure most likely to change the answer. If the workbook has no such split, the blank is the finding.\n\n## The run's job\n\nSay how far today's system is from an achievable one, in cost per household and in energy wasted, using only the figures above or new ones read in source documents. Name which of the three candidate answers the evidence supports, and the one figure that would most change it.\n\n## Sources\n\n- NESO, Outturn Balancing Costs 2025/26: https://www.neso.energy/document/390086/download\n- NESO, Annual Balancing Costs Report data workbook: https://www.neso.energy/document/390096/download\n- NESO, 2026 Thermal Constraints Update: https://www.neso.energy/document/390091/download\n- NESO, Balancing costs: https://www.neso.energy/industry-information/balancing-costs\n- NESO, Balancing act part 3, projections: https://www.neso.energy/news/balancing-act-part-3-projections\n- Ofgem, CMP361 minded-to decision: https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf\n- FTI for Ofgem, Assessment of locational wholesale electricity market design options (October 2023): https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf\n- FTI for Octopus, REMA one year on, executive summary (July 2026): https://a.storyblok.com/f/275131/x/686859d679/fti-report-for-octopus-rema-one-year-on-10-july-2026-executive-summary.pdf\n- DESNZ, Energy flow chart 2025: https://assets.publishing.service.gov.uk/media/6a6795fd23e57bd0a0ea6874/Energy_Flow_Chart_TWh_2025.pdf\n- DESNZ, ECUK 2026 end-use tables: https://assets.publishing.service.gov.uk/media/6aac067444ec1aa417346c38/ECUK_2026_End_Use_tables.xlsx\n- DESNZ, DUKES table 1.1.6: https://assets.publishing.service.gov.uk/media/6a69eadd229c578debc1a85b/DUKES_1.1.6.xlsx\n- ONS, Families and households 2025: https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025\n- DESNZ, REMA summer update 2025: https://www.gov.uk/government/publications/review-of-electricity-market-arrangements-rema-summer-update-2025/review-of-electricity-market-arrangements-rema-summer-update-2025-accessible-webpage\n- DESNZ, Fuel poverty statistics 2026: https://assets.publishing.service.gov.uk/media/6a733816201b38b4dc3c2854/2026-fuel-poverty-statistics-report.pdf\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 9 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-011): the single per-household headline becomes a labelled range, the zonal figure is re-converted as a present value, and Candidate 3 is adopted with a gap card that gives each remedy a cost column, a gas column and a who-pays column._+}\n\n@@ -26,2 +28,2 @@ Figures read in the source document. Sums marked \"own sum\" are this note's arith\n- **Wind turned down: 11.1 TWh in 2025/26, 13.0% of what wind would have produced without the limit** (NESO Annual Balancing Costs Report data workbook, sheet \"Wind Generation\", [xlsx](https://www.neso.energy/document/390096/download)). {+This run did not re-check either figure against the workbook. It is not known whether these 11.1 TWh and the 15.4 TWh of thermal constraint actions cover the same events.+}\n- **Total final energy use: about 1,485 TWh in 2025, of which electricity 275.5 TWh** ([DESNZ energy flow chart 2025, pdf](https://assets.publishing.service.gov.uk/media/6a6795fd23e57bd0a0ea6874/Energy_Flow_Chart_TWh_2025.pdf)). The wind turned down is about 4% of electricity use (own sum). {+That sum divides a financial-year figure by a calendar-year one.+}\n@@ -33,5 +35,18 @@ Figures read in the source document. Sums marked \"own sum\" are this note's arith\n- **Households: 29.0 million in the UK in 2025** ([ONS](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025)). {+This is a UK count set against a GB system.+}\n- **Household spend on energy: £50.7bn in 2025** — electricity £29.3bn, gas £19.0bn ([DESNZ DUKES table 1.1.6, xlsx](https://assets.publishing.service.gov.uk/media/6a69eadd229c578debc1a85b/DUKES_1.1.6.xlsx)). About £1,750 per household (own sum). {+The other £2.4bn is not itemised here, and this run did not re-check the table.+}\n- **Thermal constraint cost: £2.0bn in [-2025/26**-]{+2025/26**, about 65% of £3.1bn total balancing costs+} ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). [-Spread evenly it would be about £69 per household (own sum).-]{+Balancing costs are recovered through the Balancing Services Use of System (BSUoS) charge.+} That [-overstates-]{+charge falls on final demand only, because generators have been exempt since April 2023 under CMP308 ([Ofgem CMP361 minded-to decision, pdf](https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf)). Avoided constraint cost therefore returns to households and businesses.+}\n{+  - No source read states+} the household [-share, because businesses pay part-]{+share+} of [-it.-]{+the £2.0bn.+} NESO's [-own figure-]{+outturn report gives no demand/generation split ([NESO balancing costs](https://www.neso.energy/industry-information/balancing-costs)).+}\n{+  - NESO's £41 a year is the 2025/26 BSUoS charge+} for all balancing costs reaching a typical [-household-]{+household. That+} is [-£41-]{+about 4.3% of+} a [-year-]{+typical household electricity bill+} ([NESO 2026 Thermal Constraints Update, pdf](https://www.neso.energy/document/390091/download)).\n  - {+The household share of thermal constraint cost is therefore only bracketed, by own sums of different scope:+}\n{+    - about £27, which is 65% of £41;+}\n{+    - about £69, which is the £2.0bn spread evenly over 29.0 million households. This overstates the share, because businesses pay part of it.+}\n{+-+} **Constraint cost ahead: a peak of £6.8bn–£7.7bn in [-2030**, and-]{+2030** on NESO's three net zero pathways, against £4.2bn on the slower Falling Behind pathway ([NESO, Balancing act part 3](https://www.neso.energy/news/balancing-act-part-3-projections)).+}\n{+  - Even with the planned reinforcements, the cost is+} still **£1.9–2.2bn in 2031, £2.8–5.8bn in 2035 and £3.4–5.4bn in 2037**[-even with the planned reinforcements-] (2025 prices; same NESO update).\n  - {+Because the cost is higher on the pathways that build more wind, it measures the pace of progress as much as distance from an achievable system.+}\n{+  - The pathways assume reinforcements arrive on schedule.+}\n{+  - No figure runs past 2037.+}\n{+-+} **One priced estimate of a different arrangement:** Ofgem's 2023 modelling put the net benefit to consumers of local (zonal) wholesale prices at [-£15–31bn-]{+£15.2bn–£30.7bn+} over 2025–2040. {+This is a net present value, discounted to 2024 at the Green Book 3.5% rate and expressed in 2022 prices ([FTI for Ofgem, October 2023, pdf](https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf)).+}\n{+  -+} The government chose in July 2025 to keep one national price ([REMA summer update 2025](https://www.gov.uk/government/publications/review-of-electricity-market-arrangements-rema-summer-update-2025/review-of-electricity-market-arrangements-rema-summer-update-2025-accessible-webpage)).\n  [-Spread-]{+- Spreading a present value evenly+} over[-29.0 million households and-] 15 [-years,-]{+years is the wrong method. As an annuity at 3.5% over 15 years (factor about 11.5),+} the range is roughly [-£35–70-]{+£1.3bn–£2.7bn a year. That is about £45–90+} per household a year {+over 29.0 million households+} (own [-sum, and it-]{+sum).+}\n{+  - This range+} ignores[-discounting and-] the business [-share).-]{+share, assumes 15 years, and is in 2022 prices against NESO's 2025 prices.+}\n{+  - It prices one option that was declined, not the whole gap.+}\n@@ -43,0 +59 @@ Figures read in the source document. Sums marked \"own sum\" are this note's arith\n{+- The household share of the £2.0bn thermal constraint cost, and the split of balancing costs between demand and generation.+}\n@@ -48,3 +64,34 @@ Figures read in the source document. Sums marked \"own sum\" are this note's arith\n1. **A narrow gap, measured in what is already lost.** About 11 TWh of wind turned down and £2bn of constraint cost a {+year. The household share lies somewhere in a bracket of about £27–69 a+} year [-— tens-]{+(own sums+} of [-pounds per household,-]{+different scope),+} a few per cent of the bill. Real, but small beside the £1,750 a household spends. {+This answer rests on wind and spend figures this run did not re-check. It also counts \"wasted\" narrowly, leaving out wire losses and gas conversion losses.+}\n2. **A wider gap that is mostly timing.** The constraint bill peaks in 2030 at three to four times today's, before the links arrive, and stays at billions a year after them. The gap is the cost of the years between, and it is set by how fast wires, flexible demand and storage come. {+As stated, this answer fails: the net zero pathways peak higher than Falling Behind's £4.2bn, so the rise measures wind built, not distance from an achievable system.+}\n3. **A gap that cannot yet be sized.** Every remedy the eight runs examined lacks a cost. Without them the distance to an achievable system is a list of losses with no price for closing them, so any single figure would be a guess. {+This is the answer the evidence supports. The gap card below makes it actionable.+}\n\n{+## The gap card+}\n\n{+Each remedy from pieces 1 to 8 gets a row, and each row has three columns:+}\n\n{+- **A: constraint pounds per MWh of wind delivered.** Today this is about £27/MWh, from £2.0bn over roughly 74 TWh delivered (own sum). That overstates the wind share, because not all constraints are wind.+}\n{+- **B: MWh of gas run per MWh of wind recovered.** No fuel split of turn-up has been found.+}\n{+- **C: who pays and who gets, in pence per household per year.**+}\n\n{+The card is read in these ways:+}\n\n{+- **Pass test.** A remedy passes only if columns A and B both fall. This stops a fix that cuts constraint pounds by running more gas.+}\n{+- **Year rows.** Each remedy is read on a 2030 row and a 2031 row, so a remedy that only helps in the spike fails the 2031 row. Divide to households only after the ratios pass.+}\n{+- **GB-wide total.** A total row catches savings that merely shift flows to the next boundary.+}\n{+- **Blank cells.** A blank cell is itself a finding.+}\n{+- **Reference rows.** The annuitised zonal band is the one priced reference row. A narrow bundle can be set against it on both year rows: pieces 3 and 8 plus piece 2's northern turn-up offer, without a national-price change.+}\n\n{+If the narrow bundle were tried, the run suggested:+}\n\n{+- boundaries joining in a published order, largest constraint cost first;+}\n{+- each boundary compared before and after, against boundaries not yet started, and with the same months a year earlier;+}\n{+- a stop rule: if column A falls while column B rises, the next boundary waits.+}\n\n{+Risks the card must carry:+}\n\n{+- **Ranking by pounds alone.** Ranking remedies by constraint pounds alone would reward building less wind.+}\n{+- **Relabelled cost.** A remedy may relabel cost into network or connection charges rather than remove it.+}\n{+- **Payer and beneficiary differ.** Savings reach bill-payers through BSUoS in proportion to use, while a remedy's cost may be recovered through another charge.+}\n{+- **Fuel-poor households.** The favoured remedies pay owners of flexible load from cost recovered from all final demand. Fuel-poor and fixed-charge households with no flexible kit may pay in and get nothing back, unless a visible share is returned as a fixed-charge reduction.+}\n{+- **Regional mismatch.** With the Scottish share unknown, gains may land in one region while every region pays.+}\n{+- **Stranded assets.** A remedy sized to the 2030 spike risks stranded assets.+}\n@@ -56,0 +104,2 @@ Figures read in the source document. Sums marked \"own sum\" are this note's arith\n{+- What \"achievable\" means for 2040 on, when no projection runs past 2037.+}\n{+- Whether NESO's workbook splits constraint actions and pounds by technology and boundary. This is the next check, and the figure most likely to change the answer. If the workbook has no such split, the blank is the finding.+}\n@@ -66,0 +116,5 @@ Say how far today's system is from an achievable one, in cost per household and\n{+- NESO, Balancing costs: https://www.neso.energy/industry-information/balancing-costs+}\n{+- NESO, Balancing act part 3, projections: https://www.neso.energy/news/balancing-act-part-3-projections+}\n{+- Ofgem, CMP361 minded-to decision: https://www.ofgem.gov.uk/sites/default/files/2022-09/CMP361%20Minded-to%20final%20PDF%20-%20Publication.pdf+}\n{+- FTI for Ofgem, Assessment of locational wholesale electricity market design options (October 2023): https://www.ofgem.gov.uk/sites/default/files/2023-10/FINAL%20FTI%20Assessment%20of%20locational%20wholesale%20electricity%20market%20design%20options%20-%2027%20Oct%202023%205.pdf+}\n{+- FTI for Octopus, REMA one year on, executive summary (July 2026): https://a.storyblok.com/f/275131/x/686859d679/fti-report-for-octopus-rema-one-year-on-10-july-2026-executive-summary.pdf+}",
+    "changed": true,
+    "costUsd": 0.2014116,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": true,
+    "score": 7,
+    "better": [
+      "Zonal figure correctly identified as an NPV (3.5%, 2022 prices) and re-converted as an annuity; the factor (≈11.5) and the £45–90/household range check out, and the old linear spread is explicitly labelled the wrong method.",
+      "Single £69/household headline replaced by a bracket (£27–69) with both ends shown as own sums of different scope; the 65% share and the 65%×£41 arithmetic are correct.",
+      "Adds NESO's Falling Behind pathway (£4.2bn) with a source, and draws the genuine inference that higher constraint cost on net zero pathways tracks wind built rather than distance from an achievable system.",
+      "BSUoS incidence (final demand only since CMP308) is sourced and used to say where avoided cost actually returns.",
+      "Honest new unverified flags: wind figures not re-checked, financial-vs-calendar year mismatch, UK household count vs GB system, un-itemised £2.4bn of spend, no projection past 2037.",
+      "Column A (£2.0bn / ~74 TWh ≈ £27/MWh) is internally consistent with 11.1 TWh being 13% of potential.",
+      "Names a concrete next check (workbook split by technology and boundary) and states that a blank is itself a finding."
+    ],
+    "worse": [
+      "Sources list adds 'FTI for Octopus, REMA one year on (July 2026)' that is never cited in the body — a dangling source.",
+      "The gap card is almost entirely empty: column B has no data, column C has no figures, so 'makes it actionable' overstates what is on the page; it is a template, not a result.",
+      "The 2030/2031 'year rows' are asserted without saying why those two years rather than, say, 2035 or 2037 where NESO's figures are also given.",
+      "Candidate 2 is declared to 'fail' on one argument (pathway comparison) when the timing-gap framing could still hold within any given build path; slightly overclaimed.",
+      "'The run's job' section is left unchanged even though the note has now picked Candidate 3, leaving a small internal inconsistency."
+    ],
+    "unsupported": [
+      "'About 4.3% of a typical household electricity bill' — attributed to the NESO update but not visibly derived; plausible, unverifiable from the page.",
+      "The 2022-price basis for the FTI/Ofgem NPV is attributed to the FTI report; accepted as sourced but not checkable here.",
+      "The uncited FTI/Octopus July 2026 document contributes nothing visible and should either be cited or dropped."
+    ],
+    "verdict": "The revision fixes a real methodological error (treating an NPV as a flat annual stream), replaces a false-precision headline with a labelled bracket, and adds sourced context that genuinely reframes the 2030 peak, while flagging its own unverified inputs honestly. Its weaknesses are a dangling source, an arbitrary choice of year rows, and a gap card that is scaffolding rather than findings — but no true caveat is lost and no option is removed.",
+    "model": "Fable",
+    "costUsd": 0.21754
+  },
+  "published": true
+}
