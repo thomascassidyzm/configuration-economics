@@ -8,8 +8,8 @@ _Provenance. Tom Cassidy, 2026-11-24, in conversation. His words are quoted and 
 
 ## 0. Why the coil and not the circle
 
-> If I am not for myself, who will be for me?
-> If I am only for myself, what am I?
+> If I am not for myself, who will be for me?<br>
+> If I am only for myself, what am I?<br>
 > And if not now, when?
 >
 > — Hillel the Elder, *Pirkei Avot* 1:14
