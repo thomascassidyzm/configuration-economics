@@ -99,6 +99,9 @@
   --font-display: 'Newsreader', Georgia, serif;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Hand lettering: only where a drawing office would letter by hand —
+     stamps, the title block, captions, register part-names. */
+  --font-hand: 'Architects Daughter', var(--font-body);
 
   /* Page-level names, all pointing at the one palette. */
   --status-open: var(--c-teal);
