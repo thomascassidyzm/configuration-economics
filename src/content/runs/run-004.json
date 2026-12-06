@@ -1,0 +1,2277 @@
+{
+  "engine": "hats",
+  "id": "run-004",
+  "title": "UK energy 2: Demand that can move in time — six hats",
+  "question": "Demand that can move in time: which GB loads can shift by hours (EV charging, heat pumps with storage, industrial processes), how much, and what would make it pay?",
+  "note": "src/content/open/NOTES-uk-energy-2-demand-in-time.md",
+  "noteSlug": "NOTES-uk-energy-2-demand-in-time",
+  "noteSha": "0ea399b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic passed the checkpoint",
+  "startedAt": "2026-12-06T10:29:25.210Z",
+  "updatedAt": "2026-12-06T10:43:28.898Z",
+  "endedAt": "2026-12-06T10:43:28.898Z",
+  "spentUsd": 2.8723,
+  "spentTokens": 939521,
+  "blueSpentUsd": 0.0225,
+  "opening": {
+    "question": "Which GB loads (EV charging, heat pumps with storage, industrial processes) can shift by hours by 2030, by how many GW and GWh, and which mechanism would make shifting pay for both the household and the system?",
+    "text": "The note names its unknowns as gaps, so the room starts by reading the numbers first-hand: EV and heat pump counts, tariff take-up, Demand Flexibility Service volumes and prices, Capacity Market demand-side response, and negative-price hours. With those sized, the room will test what each shift is worth, what could stop it paying (including the north-south constraint question), and whether any mechanism beyond the four listed would work better."
+  },
+  "split": {
+    "white": {
+      "usd": 1.15,
+      "reason": "Nearly every figure is a named gap, so facts come first and need several research loops."
+    },
+    "yellow": {
+      "usd": 0.5,
+      "reason": "Value depends on White's numbers; a modest spend to size household and system gains per mechanism."
+    },
+    "black": {
+      "usd": 0.5,
+      "reason": "Key risks to probe: rebound peaks, low take-up, a national price that ignores location, and double-counted flexibility."
+    },
+    "green": {
+      "usd": 0.4,
+      "reason": "The four candidate mechanisms are only listed; a bounded search for alternatives and combinations is enough."
+    }
+  },
+  "pool": 0.2316,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "white",
+      "usd": 0.06,
+      "reason": "early stop: round 1 added nothing new",
+      "at": "2026-12-06T10:33:46.444Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.17,
+      "reason": "round cap: 3 rounds",
+      "at": "2026-12-06T10:41:23.100Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 1.15,
+      "spentUsd": 1.0902717500000003,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 8,
+          "newItems": 0
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008502,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 GB spent £2.0bn on thermal constraints across 15.4 TWh of actions, with three-quarters of the wind-linked cost being replacement energy, most often gas.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Ofgem's cap for January to March 2027 sets the electricity unit rate at 32.69p per kWh, up from 26.32p.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "The number of EVs and heat pumps in GB now, and the share of their demand already on time-of-use tariffs, is not known.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "The amount of load NESO's Demand Flexibility Service has actually moved, and at what price, is not known.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "The amount of demand-side response holding Capacity Market agreements is not known.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The frequency and timing of negative wholesale prices in the last year is not known.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Whether a household shift in the south relieves a northern constraint is unresolved, since the national price is the same everywhere.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Which industrial loads can shift by hours, and how much, is not quantified.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Two facts in the note carry the case, and both are sourced but not yet re-read first-hand in this run. First, NESO's 2025/26 outturn: £2.0bn on thermal constraints across 15.4 TWh of actions. The \"three-quarters\" figure applies to the wind-linked cost, not to the whole £2.0bn, and the note does not give the wind-linked total. Second, Ofgem's cap for January to March 2027 sets 32.69p per kWh, up from 26.32p. The note does not say which period the 26.32p belongs to.\n\nThe cap rate is a single flat average. It shows the price level, not the gap between peak and off-peak, and nothing in the note gives that gap. The note also states that half-hourly settlement \"makes it possible\" but gives no source for how far it has been rolled out.\n\nNot known, with no figure anywhere in the note or this run: the number of EVs and heat pumps in GB, their share on time-of-use tariffs, how much load the Demand Flexibility Service has moved and at what price, how much demand-side response holds Capacity Market agreements, how many hours had negative wholesale prices, and whether a household shift helps a constraint in another region. There are no RESEARCH SO FAR results yet.",
+          "asks": [
+            "What are the latest official GB counts of battery-electric cars and of installed heat pumps, and from which publications (DfT, DESNZ, MCS)?",
+            "How many MWh did NESO's Demand Flexibility Service deliver in winter 2025/26, and at what average £/MWh?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.028262
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "What are the latest official GB counts of battery-electric cars and of installed heat pumps, and from which publications (DfT, DESNZ, MCS)?",
+          "line": "The latest official counts I could confirm are DfT's 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025 (all types, not BEV cars alone; published 29 April 2026) and DESNZ's 51,886 retrofit heat pump installations in 2025 (MCS-based, an annual flow; the MCS page itself gives over 60,000 for 2025), while the BEV-car stock and a cumulative heat pump stock were not confirmed.",
+          "sources": [
+            "https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025",
+            "https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025",
+            "https://mcscertified.com/the-2025-low-carbon-landscape/"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "DfT vehicle licensing statistics battery electric cars licensed end of 2025 Q4"
+            },
+            {
+              "step": "results",
+              "what": "https://envirotecmagazine.com/2026/05/06/uk-electric-vehicle-registrations-pass-two-million-for-first-time/ | https://stateintegrity.org.uk/questions/motoring-and-driving | https://www.electricvehiclestatistics.com/ | https://platescout.uk/electric-cars-by-area/cornwall | https://www.freeplatecheck.co.uk/stats/ev-adoption"
+            },
+            {
+              "step": "search",
+              "what": "DfT vehicle licensing statistics battery electric cars licensed end of 2025 Q4"
+            },
+            {
+              "step": "results",
+              "what": "https://envirotecmagazine.com/2026/05/06/uk-electric-vehicle-registrations-pass-two-million-for-first-time/ | https://stateintegrity.org.uk/questions/motoring-and-driving | https://www.electricvehiclestatistics.com/ | https://platescout.uk/electric-cars-by-area/cornwall | https://www.freeplatecheck.co.uk/stats/ev-adoption"
+            },
+            {
+              "step": "search",
+              "what": "MCS heat pump installations 2025 total installed certified data"
+            },
+            {
+              "step": "results",
+              "what": "https://mcscertified.com/the-2025-low-carbon-landscape/ | https://mcscertified.com/uk-homes-installing-a-small-scale-renewable-every-90-seconds/ | https://www.pv-magazine.com/2025/02/20/record-start-to-2025-for-uk-heat-pumps-batteries-mcs-reports/ | https://axiomecohomes.co.uk/how-many-heat-pumps-were-installed-in-2025/ | https://ecosavinghub.co.uk/data/uk-heat-pump-statistics-2026/"
+            },
+            {
+              "step": "search",
+              "what": "DESNZ heat pump deployment statistics 2025 installations UK"
+            },
+            {
+              "step": "results",
+              "what": "https://www.renewableenergymagazine.com/miscellaneous/uk-heat-pump-deployment-statistics-for-2025-20260312 | https://www.pv-magazine.com/2026/06/11/uk-heat-pump-installations-stall-despite-subsidy-boost/ | https://envirotecmagazine.com/2026/09/10/uk-heat-pump-installations-fall-22/ | https://www.no2nuclearpower.org.uk/news/heat-pumps-16-12-25/ | https://westminsterbrief.co.uk/stats/department-for-energy-security-and-net-zero/heat-pump-deployment-statistics"
+            },
+            {
+              "step": "search",
+              "what": "BEV cars licensed Great Britain end 2025 vehicle licensing statistics veh0142 battery electric cars million"
+            },
+            {
+              "step": "results",
+              "what": "https://www.quotezone.co.uk/car-insurance/guides/cars-in-the-uk | https://www.smmt.co.uk/uk-new-car-market-breaches-two-million-as-almost-one-in-four-buyers-go-electric/ | https://www.voltaev.co.uk/blogs/news/electric-vehicle-statistics-uk-2025-ev-adoption-by-region-vehicle-type-make-and-model | https://roadgenius.com/cars/ev/statistics/uk/ | https://www.evinfrastructurenews.com/ev-fleet/nearly-one-in-four-cars-sold-in-the-uk-were-bevs-in-2025"
+            },
+            {
+              "step": "search",
+              "what": "DESNZ Heat pump deployment statistics 2025 Q4 gov.uk"
+            },
+            {
+              "step": "results",
+              "what": "https://www.renewableenergymagazine.com/miscellaneous/uk-heat-pump-deployment-statistics-for-2025-20260312 | https://www.elmhurstenergy.co.uk/blog/2026/04/14/rising-heat-pump-installations-highlight-growing-demand-for-heat-loss-assessors/ | https://westminsterbrief.co.uk/stats/department-for-energy-security-and-net-zero/heat-pump-deployment-statistics | https://www.data.gov.uk/dataset/b264edb9-4a78-4977-a871-c9561a3ef8cc/heat-pump-deployment | https://homeheatpumpguide.co.uk/blog/uk-heat-pump-installations-monthly-tracker"
+            },
+            {
+              "step": "search",
+              "what": "MCS cumulative heat pumps installed total UK 2025 Low Carbon Landscape"
+            },
+            {
+              "step": "results",
+              "what": "https://mcscertified.com/the-2025-low-carbon-landscape/ | https://www.eliterenewables.co.uk/blog/uk-heat-pump-installations-by-region-2026/ | https://ecosavinghub.co.uk/data/uk-heat-pump-statistics-2026/ | https://axiomecohomes.co.uk/how-many-heat-pumps-were-installed-in-2025/ | https://www.gov.uk/government/publications/warm-homes-plan/warm-homes-plan-html"
+            },
+            {
+              "step": "fetch",
+              "what": "https://envirotecmagazine.com/2026/05/06/uk-electric-vehicle-registrations-pass-two-million-for-first-time/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.renewableenergymagazine.com/miscellaneous/uk-heat-pump-deployment-statistics-for-2025-20260312"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025"
+            },
+            {
+              "step": "search",
+              "what": "Vehicle licensing statistics United Kingdom 2025 battery electric cars licensed end December 2025 Great Britain"
+            },
+            {
+              "step": "results",
+              "what": "https://www.tyresafe.org/resources/articles/vehicle-statistics/ | https://www.voltaev.co.uk/blogs/news/electric-vehicle-statistics-uk-2025-ev-adoption-by-region-vehicle-type-make-and-model | https://stateintegrity.org.uk/questions/motoring-and-driving | https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025 | https://www.smmt.co.uk/vehicle-data/electric-vehicle-registrations/"
+            }
+          ],
+          "costUsd": 0.465036,
+          "tokens": 180466,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need details; fetch the primary pages.I found the latest figures for heat pumps and for zero-emission vehicles. I did not find the DfT's battery-electric car stock figure. I could only view the DfT table through search snippets and a trade-press summary, and my search budget ran out before I could retrieve the table itself.\n\n**Battery-electric cars (DfT)**\n- The relevant publication is DfT's \"Vehicle licensing statistics, United Kingdom: 2025\", published 29 April 2026. It draws on the VEH tables.\n- The DfT said 2,012,000 zero emission vehicles were licensed in the UK at the end of December 2025, up 31.2% year-on-year.\n- That figure covers all zero-emission vehicle types, not just cars, and it is a UK total, not Great Britain.\n- 1,874,000 of those were classed as road-using vehicles.\n- In 2025, 528,000 zero emission vehicles were registered for the first time, including 473,000 zero emission cars. These are flows, not the stock.\n- The BEV-car-only licensed stock should be in DfT's VEH0132 and VEH0142 tables. I did not read those tables, so I can't give that number.\n\n**Heat pumps (DESNZ and MCS)**\n- DESNZ's \"Heat pump deployment statistics: December 2025\" gives annual flows, not a stock. The total number of retrofit heat pump installations recorded in 2025 was 51,886, a 7 percent increase on 2024 (48,677).\n- The release uses data on installations certified through the Microgeneration Certification Scheme (MCS). It excludes new-build and non-domestic installations because MCS coverage of those is incomplete.\n- MCS's own \"2025 Low Carbon Landscape\" page says there were over 60,000 MCS certified heat pump installations in 2025. That is higher than DESNZ's retrofit-only count because it includes other installation types.\n- I found no official cumulative stock of installed heat pumps. Secondary sites quote about 250,000 cumulative MCS installations, but I did not confirm that against MCS or DESNZ."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "How many MWh did NESO's Demand Flexibility Service deliver in winter 2025/26, and at what average £/MWh?",
+          "line": "Not found as an official winter 2025/26 total: the NESO Data Portal's \"DFS Utilisation Report (Archive 2025/2026)\" holds the data but I couldn't sum it, and the closest official comparator is £210/MWh average accepted bid for winter 2024/25 (NESO, July 2025).",
+          "sources": [
+            "https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026",
+            "https://www.neso.energy/document/363911/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Demand Flexibility Service winter 2025/26 MWh delivered"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/neso-announces-shakeup-new-look-demand-flexibility-service | https://www.neso.energy/nearly-2-million-households-and-businesses-registered-demand-flexibility-service-dfs-last-winter | https://www.neso.energy/industry-information/balancing-services/demand-flexibility-service-dfs | https://www.neso.energy/document/346011/download | https://www.enlit.world/library/neso-reports-3-9gwh-consumption-reduction-through-demand-flexibility"
+            },
+            {
+              "step": "search",
+              "what": "Demand Flexibility Service winter 2025/26 review MWh average price £/MWh"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/363911/download | https://energy.drax.com/intelligence/flexibility-focus-q4-2025/ | https://dso.nationalgrid.co.uk/downloads/15155/flexibility-market-insights-report-june-2026.pdf | https://commercial.nationalgrid.co.uk/downloads-view-reciteme/608984 | https://meetgeorge.co.uk/blog/turn-energy-bill-into-income-dsr"
+            },
+            {
+              "step": "search",
+              "what": "Demand Flexibility Service winter 2025/26 review MWh average price £/MWh"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/363911/download | https://energy.drax.com/intelligence/flexibility-focus-q4-2025/ | https://dso.nationalgrid.co.uk/downloads/15155/flexibility-market-insights-report-june-2026.pdf | https://commercial.nationalgrid.co.uk/downloads-view-reciteme/608984 | https://meetgeorge.co.uk/blog/turn-energy-bill-into-income-dsr"
+            },
+            {
+              "step": "search",
+              "what": "NESO Demand Flexibility Service utilisation 2025 data portal MWh cost"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/363911/download | https://www.neso.energy/document/346011/download | https://www.neso.energy/nearly-2-million-households-and-businesses-registered-demand-flexibility-service-dfs-last-winter | https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026 | https://www.neso.energy/data-portal/demand-flexibility"
+            },
+            {
+              "step": "search",
+              "what": "NESO winter review 2025/26 demand flexibility service"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/369621/download | https://www.neso.energy/document/363911/download | https://www.neso.energy/document/383456/download | https://www.neso.energy/document/387866/download | https://energy.drax.com/intelligence/demand-side-flexibility-winter-boost/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/383456/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/383456/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026"
+            },
+            {
+              "step": "search",
+              "what": "DFS Monitor Winter 2025/26 Turn Down days MWh avg price"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/369621/download | https://dfs.kilowatts.io/ | https://dfs.kilowatts.io/month/2026-11 | https://www.spp.org/documents/73643/spp%20mmu%20qsom%20winter%202025%20v2.pdf | https://isonewswire.com/2026/07/22/internal-market-monitor-issues-winter-quarterly-report/"
+            }
+          ],
+          "costUsd": 0.29937,
+          "tokens": 109041,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results seem to be JSON strings.Check the Winter Review 2025/26 and the portal archive.PDF base64; decode.I couldn't find an official NESO figure for winter 2025/26, so I can't give a verified MWh total or average £/MWh.\n\n- **What I found:** NESO publishes the event-level data in its Data Portal (\"DFS Utilisation Report (Archive 2025/2026)\"). That is the primary source. My search tool hit its limit before I could open that dataset and sum it.\n- **Third-party summary:** The unofficial dashboard dfs.kilowatts.io lists Winter 2025/26 Turn Down as 50 days with a 7.30 GW peak and about £238.9k. Its snippet cut off before any MWh figure or average price for the season. I have not checked it against the NESO data.\n- **What I searched:** NESO, Drax, National Grid and similar results for the winter 2025/26 DFS volume and price. I also opened the NESO \"Winter Review and Consultation 2025/26\" (June 2026) and found no DFS delivery or price figures in it.\n- **Nearest official figures:** NESO's July 2025 DFS report gives an average accepted bid price of £210/MWh for winter 2024/25. NESO also says DFS has delivered over 12,000 MWh since 2024 (cumulative, not a winter 2025/26 figure)."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[White · round 1 · third voice]\n\nBuilding on the two research results, here is what is now known and what is not.\n\nKnown from R1: DfT counts 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025. That covers all types, not battery-electric cars alone, and it is a UK figure, not GB. DESNZ counts 51,886 retrofit heat pump installations in 2025. That is an annual flow, not a stock. The MCS page gives \"over 60,000\" for the same year, so the two sources differ, and R1 does not say why. The note's \"how many EVs and heat pumps GB has now\" is only partly answered: no BEV-car stock, no cumulative heat pump stock.\n\nKnown from R2: the closest official price comparator is £210/MWh average accepted bid for winter 2024/25. It is a bid price for a different winter, not a delivered cost for 2025/26. The 2025/26 data exists on the NESO portal but was not summed, so the MWh delivered is unknown.\n\nStill unknown, with no figure in the note or in this run: the share of EVs and heat pumps on time-of-use tariffs, Capacity Market holdings of demand-side response, the count of negative-price hours, and any GW or GWh of shiftable load. Blue's question asks for GW and GWh by 2030, and nothing here yet gives it.",
+          "asks": [
+            "How many hours in the last twelve months had negative GB day-ahead or half-hourly wholesale prices, according to NESO, Ofgem or Elexon?",
+            "What was the total MWh delivered by the Demand Flexibility Service in winter 2025/26, taken as the sum of the NESO utilisation report?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.012271
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Sonnet",
+          "question": "How many hours in the last twelve months had negative GB day-ahead or half-hourly wholesale prices, according to NESO, Ofgem or Elexon?",
+          "line": "No NESO, Ofgem or Elexon source states a count; the closest secondary figures are about 188–190 hours of negative or zero day-ahead prices in calendar 2025 (Electricity Maps 190; Engie 188 at or below zero), and 108 at or below zero in 2026 so far per Engie, undated.",
+          "sources": [
+            "https://www.electricitymaps.com/grid-in-review-2025/great-britain",
+            "https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "GB negative wholesale electricity prices hours 2025 number of hours negative day-ahead Elexon NESO Ofgem"
+            },
+            {
+              "step": "results",
+              "what": "https://arxiv.org/pdf/2611.03661 | https://www.argusmedia.com/en/news-and-insights/latest-market-news/2692698-uk-n2ex-hits-record-negative-hour-streak | https://watt-logic.com/2025/05/30/high-wind-and-forecasting-errors-cause-havoc-on-the-gb-grid/ | https://joseluischavezcalva.substack.com/p/increasing-frequency-of-negative | https://arxiv.org/pdf/2509.10092"
+            },
+            {
+              "step": "search",
+              "what": "Elexon negative prices 2025 number of hours half hours negative imbalance price GB"
+            },
+            {
+              "step": "results",
+              "what": "https://apify.com/thatmike1/elexon-imbalance-prices | https://github.com/blakenimmo/uk-power-price-model | https://www.elexon.co.uk/bsc/article/market-index-definition-statement-review-2025/ | https://www.ukgridlive.co.uk/balancing-costs | https://www.ukenergydata.co.uk/prices#cap"
+            },
+            {
+              "step": "search",
+              "what": "NESO negative day-ahead price hours 2025 Britain record negative hours"
+            },
+            {
+              "step": "results",
+              "what": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2692698-uk-n2ex-hits-record-negative-hour-streak | https://www.electricitymaps.com/grid-in-review-2025/great-britain | https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/ | https://joseluischavezcalva.substack.com/p/increasing-frequency-of-negative | https://www.briefs.co/news/negative-day-ahead-power-prices-nearly-vanished-in-germany-a/"
+            },
+            {
+              "step": "search",
+              "what": "Elexon negative prices 2025 number of hours half hours negative imbalance price GB"
+            },
+            {
+              "step": "results",
+              "what": "https://apify.com/thatmike1/elexon-imbalance-prices | https://github.com/blakenimmo/uk-power-price-model | https://www.elexon.co.uk/bsc/article/market-index-definition-statement-review-2025/ | https://www.ukgridlive.co.uk/balancing-costs | https://www.ukenergydata.co.uk/prices#cap"
+            },
+            {
+              "step": "search",
+              "what": "Elexon negative prices 2025 number of hours half hours negative imbalance price GB"
+            },
+            {
+              "step": "results",
+              "what": "https://apify.com/thatmike1/elexon-imbalance-prices | https://github.com/blakenimmo/uk-power-price-model | https://www.elexon.co.uk/bsc/article/market-index-definition-statement-review-2025/ | https://www.ukgridlive.co.uk/balancing-costs | https://www.ukenergydata.co.uk/prices#cap"
+            },
+            {
+              "step": "search",
+              "what": "NESO negative day-ahead price hours 2025 Britain record negative hours"
+            },
+            {
+              "step": "results",
+              "what": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2692698-uk-n2ex-hits-record-negative-hour-streak | https://www.electricitymaps.com/grid-in-review-2025/great-britain | https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/ | https://joseluischavezcalva.substack.com/p/increasing-frequency-of-negative | https://www.briefs.co/news/negative-day-ahead-power-prices-nearly-vanished-in-germany-a/"
+            },
+            {
+              "step": "search",
+              "what": "Britain negative power prices hours 2025 record year"
+            },
+            {
+              "step": "results",
+              "what": "https://www.electricitymaps.com/grid-in-review-2025/great-britain | https://www.argusmedia.com/en/news-and-insights/latest-market-news/2692698-uk-n2ex-hits-record-negative-hour-streak | https://finance.yahoo.com/energy/articles/net-zero-bungle-left-britain-053000293.html | https://greenenergytimes.org/2025/01/energy-prices-drop-below-zero-in-the-uk/ | https://www.no2nuclearpower.org.uk/news/electricity-costs-4-10-25/"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem negative prices hours 2025 GB wholesale"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2026-01/State-of-the-Market-Energy-Retail-Highlights-January-2026.pdf | https://smartsolarhomes.co.uk/articles/negative-electricity-prices-uk-solar-battery | https://www.ofgem.gov.uk/sites/default/files/2025-11/Energy-price-cap-methodology-backwardation-deadband-decision.pdf | https://energyprices.net/post/why-uk-electricity-just-went-negative-inside-junes-near-zero-wholesale-prices | https://www.ukenergydata.co.uk/prices#cap"
+            },
+            {
+              "step": "fetch",
+              "what": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/2026-03-01"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ukenergydata.co.uk/prices"
+            },
+            {
+              "step": "fetch",
+              "what": "https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_accessible"
+            }
+          ],
+          "costUsd": 0.257808,
+          "tokens": 79580,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results are dicts in a string? Let me inspect.I couldn't find a NESO, Ofgem or Elexon publication that states this count. I didn't compute it from Elexon's data either, because my attempt to fetch the Elexon API failed (`url_not_in_prior_context`).\n\n**What I searched:** several searches for GB negative wholesale or day-ahead price hours, using the terms NESO, Ofgem, Elexon, 2025 and record. I also opened the ukenergydata.co.uk prices page, which mentions N2EX day-ahead and Elexon Market Index data. It gave no negative-hour count. I couldn't open the Engie tracker page, so its figures come only from the search snippet.\n\n**Secondary figures for 2025 (calendar year, not a rolling twelve months):**\n- Electricity Maps says 2025 had 190 hours with negative prices across 33 days, with the most negative price at -£30.5/MWh. This is a day-ahead price.\n- Engie's tracker counts hours at or below zero, not strictly negative. Its snippet gives Great Britain at 108 (188). The 108 is the 2026 year-to-date figure and the 188 is the 2025 full year. The snippet doesn't say when the 2026 figure was taken.\n\nThe two 2025 figures differ slightly (190 against 188). They use different definitions and price sources.\n\nA rolling twelve-month figure would need the Elexon BMRS Market Index Data or N2EX day-ahead series. Count the settlement periods with a price below zero, then divide by two to get hours."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the third voice's account, three of the note's load-bearing facts need the most care.\n\n**1. NESO thermal constraints, 2025/26.** The note says £2.0bn across 15.4 TWh. The three-quarters share is for the wind-linked cost only, and the note does not give that total. Neither figure was re-read in this run, so both stay unchecked.\n\n**2. Ofgem cap, January to March 2027.** The 32.69p/kWh rate is cited to Ofgem, read 6 December 2026. The 26.32p comparator has no stated period. Both are single flat averages, so neither shows the peak-to-off-peak gap.\n\n**3. Negative-price hours.** Electricity Maps gives 190 hours and Engie 188, both for 2025 and both at or below zero. The note asks about the last twelve months, not calendar 2025, and the Engie 2026 figure of 108 is undated. The two sources also may define the hours differently, which R3 does not resolve.\n\n**Not known, with no figure in the note or this run:** GB EV and heat pump stocks; time-of-use take-up; DFS volumes delivered; Capacity Market demand-side holdings; any GW or GWh of shiftable load by 2030.\n\n**Conflicts left open:** DfT's 2,012,000 covers the UK and all zero-emission types, not GB battery-electric cars. DESNZ's 51,886 heat pump installations differs from MCS's \"over 60,000\" for 2025, with no reason given.",
+          "asks": [
+            "What total did NESO report for thermal constraint costs in 2025/26, and what part of it was wind-linked?",
+            "What period does the 26.32p/kWh electricity unit rate in the note refer to in Ofgem's published cap history?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00105075
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.017972,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 GB spent £2.0bn on thermal constraints across 15.4 TWh of actions, with three-quarters of the wind-linked cost being replacement energy, most often gas.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Ofgem's cap for January to March 2027 sets the electricity unit rate at 32.69p per kWh, up from 26.32p (the period of the 26.32p is not stated).",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "The number of EVs and heat pumps in GB now, and the share of their demand on time-of-use tariffs, is only partly known: DfT gives 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025 (all types, not GB BEV cars), and DESNZ gives 51,886 retrofit heat pump installations in 2025 (an annual flow; MCS says over 60,000). No BEV-car stock, no cumulative heat pump stock, no time-of-use share.",
+              "status": "unchecked",
+              "by": "R1 (partial)"
+            },
+            {
+              "id": "F4",
+              "text": "The amount of load NESO's Demand Flexibility Service moved in 2025/26, and at what price, is not known; the closest official figure is a £210/MWh average accepted bid for winter 2024/25.",
+              "status": "unchecked",
+              "by": "R2 (partial)"
+            },
+            {
+              "id": "F5",
+              "text": "The amount of demand-side response holding Capacity Market agreements is not known.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The count of negative-price hours in the last year is not stated by NESO, Ofgem or Elexon; secondary sources give about 188-190 hours at or below zero in day-ahead prices in calendar 2025 (Electricity Maps 190, Engie 188), with an undated Engie figure of 108 for 2026.",
+              "status": "unchecked",
+              "by": "R3 (secondary only)"
+            },
+            {
+              "id": "F7",
+              "text": "Whether a household shift in the south relieves a northern constraint is unresolved, since the national price is the same everywhere.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Which industrial loads can shift by hours, and how much, is not quantified.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 GB spent £2.0bn on thermal constraints across 15.4 TWh of actions, with three-quarters of the wind-linked cost being replacement energy, most often gas.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Ofgem's cap for January to March 2027 sets the electricity unit rate at 32.69p per kWh, up from 26.32p (the period of the 26.32p is not stated).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "The number of EVs and heat pumps in GB now, and the share of their demand on time-of-use tariffs, is only partly known: DfT gives 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025 (all types, not GB BEV cars), and DESNZ gives 51,886 retrofit heat pump installations in 2025 (an annual flow; MCS says over 60,000). No BEV-car stock, no cumulative heat pump stock, no time-of-use share.",
+            "status": "unchecked",
+            "by": "R1 (partial)"
+          },
+          {
+            "id": "F4",
+            "text": "The amount of load NESO's Demand Flexibility Service moved in 2025/26, and at what price, is not known; the closest official figure is a £210/MWh average accepted bid for winter 2024/25.",
+            "status": "unchecked",
+            "by": "R2 (partial)"
+          },
+          {
+            "id": "F5",
+            "text": "The amount of demand-side response holding Capacity Market agreements is not known.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The count of negative-price hours in the last year is not stated by NESO, Ofgem or Elexon; secondary sources give about 188-190 hours at or below zero in day-ahead prices in calendar 2025 (Electricity Maps 190, Engie 188), with an undated Engie figure of 108 for 2026.",
+            "status": "unchecked",
+            "by": "R3 (secondary only)"
+          },
+          {
+            "id": "F7",
+            "text": "Whether a household shift in the south relieves a northern constraint is unresolved, since the national price is the same everywhere.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Which industrial loads can shift by hours, and how much, is not quantified.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "summary": "Now known: DfT's UK count of 2,012,000 zero-emission vehicles (end-2025), DESNZ's 51,886 heat pump installations in 2025 (MCS says over 60,000, unreconciled), a £210/MWh DFS bid comparator for winter 2024/25, and secondary figures of about 188-190 negative or zero-price hours in 2025. Not known: the NESO outturn and Ofgem figures are not re-read first-hand, and there is no BEV-car or cumulative heat pump stock, time-of-use share, DFS 2025/26 volume, Capacity Market demand-side holding, regional constraint effect, or GW/GWh of shiftable load by 2030.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 GB spent £2.0bn on thermal constraints across 15.4 TWh of actions, with three-quarters of the wind-linked cost being replacement energy, most often gas.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Ofgem's cap for January to March 2027 sets the electricity unit rate at 32.69p per kWh, up from 26.32p (the period of the 26.32p is not stated).",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "The number of EVs and heat pumps in GB now, and the share of their demand on time-of-use tariffs, is only partly known: DfT gives 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025 (all types, not GB BEV cars), and DESNZ gives 51,886 retrofit heat pump installations in 2025 (an annual flow; MCS says over 60,000). No BEV-car stock, no cumulative heat pump stock, no time-of-use share.",
+            "status": "unchecked",
+            "by": "R1 (partial)"
+          },
+          {
+            "id": "F4",
+            "text": "The amount of load NESO's Demand Flexibility Service moved in 2025/26, and at what price, is not known; the closest official figure is a £210/MWh average accepted bid for winter 2024/25.",
+            "status": "unchecked",
+            "by": "R2 (partial)"
+          },
+          {
+            "id": "F5",
+            "text": "The amount of demand-side response holding Capacity Market agreements is not known.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The count of negative-price hours in the last year is not stated by NESO, Ofgem or Elexon; secondary sources give about 188-190 hours at or below zero in day-ahead prices in calendar 2025 (Electricity Maps 190, Engie 188), with an undated Engie figure of 108 for 2026.",
+            "status": "unchecked",
+            "by": "R3 (secondary only)"
+          },
+          {
+            "id": "F7",
+            "text": "Whether a household shift in the south relieves a northern constraint is unresolved, since the national price is the same everywhere.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Which industrial loads can shift by hours, and how much, is not quantified.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "leads": [],
+        "summary": "Now known: DfT's UK count of 2,012,000 zero-emission vehicles (end-2025), DESNZ's 51,886 heat pump installations in 2025 (MCS says over 60,000, unreconciled), a £210/MWh DFS bid comparator for winter 2024/25, and secondary figures of about 188-190 negative or zero-price hours in 2025. Not known: the NESO outturn and Ofgem figures are not re-read first-hand, and there is no BEV-car or cumulative heat pump stock, time-of-use share, DFS 2025/26 volume, Capacity Market demand-side holding, regional constraint effect, or GW/GWh of shiftable load by 2030.",
+        "loss": 8,
+        "baseline": 8
+      },
+      "stopReason": "early stop: round 1 added nothing new"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.5,
+      "spentUsd": 0.5000311199999999,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 12,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 12,
+          "newItems": 9
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 12,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.010696,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Constraint-linked waste: £2.0bn spent on thermal constraints across 15.4 TWh of actions means demand that can move into those hours could use power that is otherwise curtailed, but no one has worked how much of it flexible loads could absorb."
+            },
+            {
+              "id": "L2",
+              "text": "Household price signal: the cap's rise to 32.69p/kWh from 26.32p raises the reward for shifting, but the size of the saving per household from shifting EV or heat pump load has not been worked."
+            },
+            {
+              "id": "L3",
+              "text": "EV charging: cars are parked most of the day and need charge by morning, so their load is highly shiftable, but the number of EVs and the shiftable kWh are unquantified."
+            },
+            {
+              "id": "L4",
+              "text": "Heat pumps with storage: tanks and well-insulated homes can be pre-heated, but heat pump numbers and the hours of shift available are unquantified."
+            },
+            {
+              "id": "L5",
+              "text": "Industrial processes: batch, pumping, refrigeration and electrolysis loads may move by hours, but which and how much is unquantified."
+            },
+            {
+              "id": "L6",
+              "text": "Other loads: water pumping, cold stores and commercial heating and cooling are named but not sized."
+            },
+            {
+              "id": "L7",
+              "text": "Demand Flexibility Service: the volume actually moved and the price paid would show what shifting is worth to the system, and are not yet read."
+            },
+            {
+              "id": "L8",
+              "text": "Capacity Market: the demand-side response capacity under agreement is a possible existing revenue stream, not yet read."
+            },
+            {
+              "id": "L9",
+              "text": "Negative wholesale prices: their frequency and timing in the last year would show where shifting into those hours pays, and are not yet read."
+            },
+            {
+              "id": "L10",
+              "text": "Time-of-use tariffs and half-hourly settlement: existing take-up shows how much value is already captured, and is not yet measured."
+            },
+            {
+              "id": "L11",
+              "text": "Automatic control: chargers and heat pumps that shift themselves within household limits could capture value without household effort, but this is not yet worked."
+            },
+            {
+              "id": "L12",
+              "text": "Location-aware signals: paying for shifted demand only where it relieves a constraint could target the £2.0bn cost, but whether southern shifting helps northern constraints is unresolved."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The clearest value is to the system as a whole. Every £ of the £2.0bn constraint bill that shifted demand displaces is wind already paid for and actually used, instead of gas burned elsewhere. The same move saves money and carbon at once.\n\nHouseholds have a ready-made asset. R1's 2,012,000 zero-emission vehicles, even if fewer are GB cars, are mostly parked with a deadline rather than a fixed hour. Moving their charge costs the owner almost nothing in comfort, so even a modest payment can be pure gain.\n\nR3's 188–190 zero-or-negative hours in 2025 are moments when using more is itself valuable. A turn-up signal could pay households to charge or heat, rather than merely sparing them a peak.\n\nHeat pumps add a forward-looking benefit. R1's flow of about 52,000 to 60,000 installations a year means each new unit can be fitted flex-ready from the start, at little extra cost.\n\nThe note misses two kinds of value. Shifted load could defer local network reinforcement as electric heating and EVs grow. Automatic control, candidate 3, delivers flexibility without asking households to change their habits.",
+          "asks": [
+            "What share of GB's 2025/26 thermal constraint cost arose on the Scotland–England boundaries, per NESO?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0255288
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Opus",
+          "question": "What share of GB's 2025/26 thermal constraint cost arose on the Scotland–England boundaries, per NESO?",
+          "line": "Not found — I located no NESO figure for the Scotland–England share of 2025/26 thermal constraint cost; the nearest items are NESO's ~60% thermal share of balancing costs and an LCP Delta 31% B6 figure of unclear basis (March 2026).",
+          "sources": [
+            "https://www.neso.energy/data-portal/thermal-constraint-costs",
+            "https://www.neso.energy/document/390086/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO thermal constraint costs 2025/26 Scotland England boundaries share of constraint cost B6"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/383801/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://cryptoslate.com/can-bitcoin-use-britains-wasted-wind/ | https://www.neso.energy/document/388201/download | https://www.neso.energy/document/386501/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO 2025/26 thermal constraint cost Scotland England boundaries per cent of total thermal constraint costs"
+            },
+            {
+              "step": "results",
+              "what": "https://cryptoslate.com/can-bitcoin-use-britains-wasted-wind/ | https://www.neso.energy/document/383801/download | https://www.neso.energy/document/388201/download | https://www.neso.energy/document/385101/download | https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO 2025/26 thermal constraint cost Scotland England boundaries per cent of total thermal constraint costs"
+            },
+            {
+              "step": "results",
+              "what": "https://cryptoslate.com/can-bitcoin-use-britains-wasted-wind/ | https://www.neso.energy/document/383801/download | https://www.neso.energy/document/388201/download | https://www.neso.energy/document/385101/download | https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO monthly balancing cost report April 2026 thermal constraints Scottish boundaries proportion"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/document/385101/download | https://www.neso.energy/document/386501/download | https://www.neso.energy/document/390091/download | https://www.scottishdailyexpress.co.uk/news/scottish-news/scottish-wind-farms-break-record-37887421"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Outturn Balancing Costs 2025/26"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/industry-information/balancing-costs | https://www.neso.energy/news/balancing-act | https://www.neso.energy/document/385731/download | https://www.neso.energy/document/384586/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO 2026 Thermal Constraints Update Scotland England boundaries share of thermal constraint cost 2025/26"
+            },
+            {
+              "step": "results",
+              "what": "https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.neso.energy/document/388201/download | https://www.neso.energy/document/386501/download | https://www.neso.energy/document/385101/download | https://www.kucoin.com/news/flash/uk-grid-operator-forecasts-4-billion-in-transmission-bottleneck-costs-by-2027"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Thermal Constraints Update 2026 \"2025/26\" thermal constraint cost Scotland-England boundaries B6 B7a share of total"
+            },
+            {
+              "step": "results",
+              "what": "https://cryptoslate.com/can-bitcoin-use-britains-wasted-wind/ | https://www.neso.energy/document/383801/download | https://www.neso.energy/document/390086/download | https://www.kucoin.com/news/flash/uk-grid-operator-forecasts-4-billion-in-transmission-bottleneck-costs-by-2027 | https://www.delfos.energy/blog-posts/uk-wind-curtailment-grid-constraints-2026"
+            }
+          ],
+          "costUsd": 0.433438,
+          "tokens": 168907,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Result seems to be a string; parse it.Open the two NESO docs.Messy; use search content for those docs instead.Look in the outturn report for the share.I could not find the figure. I found no NESO statement of the share of 2025/26 thermal constraint cost that arose on the Scotland–England boundaries.\n\n**What I searched:** several web searches for NESO's 2025/26 thermal constraint cost split by boundary and share. I also searched NESO's monthly balancing cost reports, the \"Outturn Balancing Costs: 2025/26\" report and the \"2026 Thermal Constraints Update\". I did not read the full text of the Outturn report or the Thermal Constraints Update. Fetching them failed, and then the tool-use limit was exceeded. The search excerpts of those two documents did not contain a Scotland–England share. The likeliest place for the figure is the Thermal Constraints Update, or NESO's \"Thermal Constraint Costs 25-26\" CSV on its data portal, which has costs by boundary. I did not open the CSV.\n\n**What I did find:**\n- NESO says balancing costs were £3.1bn in 2025/26. About 75% of thermal constraint costs paid for replacement energy, which is mostly gas. The 75% figure comes from secondary reports quoting NESO.\n- NESO says 28% of wind above the B6 boundary was curtailed in 2025/26, against 13% across GB. Again this comes from secondary reports.\n- NESO's monthly reports say thermal constraints are about 60% of balancing costs. They link them to highly congested Scottish boundaries (B4, B5 and B6).\n- An LCP Delta paper (March 2026) puts B6, the England–Scotland border, at 31% of one measure. I can't tell which measure it is, and it isn't a NESO figure for 2025/26."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the last turn, there is further value in who captures the gain and in how it compounds.\n\nThe household gain can be larger than a payment for waiting. The cap's 32.69p per kWh, up from 26.32p, means each kWh moved off a dear hour is worth more to the owner than it was a year ago. A tariff that follows wholesale price turns that same rise into a reason to join, without any new subsidy.\n\nAutomatic control adds value for people who would never watch a price. A household that sets limits once, such as \"car full by 7am\", gives the system a dependable block of load. A dependable block is worth more to NESO than a keen but erratic one, so it may justify a higher payment.\n\nSuppliers gain too. If they can steer many chargers and heat pumps, they buy less at peak and carry less price risk, and that margin can fund a better tariff.\n\nIndustry has a different kind of value: it can offer larger single blocks from fewer sites. That may be cheaper for NESO to arrange than thousands of homes, even if the total is smaller.\n\nFitting every new heat pump flex-ready also builds a learning stock. Each year of installations adds to the controllable base that the 2030 question depends on.",
+          "asks": [
+            "What share of GB's 2025/26 Demand Flexibility Service delivered volume came from domestic customers rather than industrial and commercial ones, per NESO?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0096844
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The value Sonnet points to is a dependable block, and that block is worth more when it can be proved. Half-hourly settlement already records what each home or site drew in each half-hour. If that record is used to verify delivery, a paid event can pay only for load that really moved, and a household can see its own payment against its own record. That trust lowers the cost of every later scheme, because no one has to take a provider's word for it.\n\nBlocks also help the network operators. A reliable evening block from a fleet of chargers could defer a local reinforcement that would otherwise be needed as heat pumps and EVs spread. That value is local and easy to miss in a national price, yet it is exactly where the note's open question about north and south bites. Location-aware signals (candidate 4) would let the saving be paid where it arises.\n\nFinally, the learning stock Sonnet describes has a second use. Each controllable device that reports its behaviour reveals how far the 2030 load can really move, which answers the note's open gap about GW and GWh. Measured flexibility is worth more to the planners than any estimate of it, and the data costs little once the device is installed.",
+          "asks": [
+            "Does GB half-hourly settlement data currently give NESO or DNOs a route to verify individual site demand turn-up or turn-down for paid events?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0006519200000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 12,
+          "newItems": 9,
+          "model": "Sonnet",
+          "costUsd": 0.020032,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "Moving EV charging costs the owner almost nothing in comfort because cars are parked with a deadline rather than a fixed hour, so even a modest payment is close to pure gain.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "Zero-or-negative price hours (188-190 in 2025) are moments when extra use is itself valuable, so a turn-up signal could pay households to charge or heat.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y3",
+              "text": "Fitting each new heat pump flex-ready at installation (about 52,000-60,000 a year) adds controllable stock at little extra cost and builds the base the 2030 question depends on.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y4",
+              "text": "Automatic control with household-set limits (e.g. car full by 7am) delivers a dependable block of load, which is worth more to NESO than erratic keen response and may justify higher payment.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y5",
+              "text": "Shifted load can defer local network reinforcement as heat pumps and EVs spread, a local value a national price misses.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y6",
+              "text": "Suppliers able to steer many devices buy less at peak and carry less price risk, and that margin can fund better tariffs.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y7",
+              "text": "Industry can offer larger single blocks from fewer sites, possibly cheaper for NESO to arrange than thousands of homes.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y8",
+              "text": "Half-hourly settlement records can verify delivery so paid events pay only for load that really moved, building trust that lowers the cost of later schemes.",
+              "by": "Haiku"
+            },
+            {
+              "id": "Y9",
+              "text": "Devices that report their behaviour reveal how far 2030 load can really move, giving planners measured flexibility rather than estimates at little added cost.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Constraint-linked waste: how much of the 15.4 TWh of constraint actions flexible loads could absorb is not worked; NESO's Scotland-England share of cost was not found."
+            },
+            {
+              "id": "L2",
+              "text": "Household saving per year from shifting EV or heat pump load at 32.69p/kWh has not been calculated, though the rise from 26.32p is said to strengthen the case."
+            },
+            {
+              "id": "L3",
+              "text": "Numbers of EVs and shiftable kWh remain unquantified (the 2,012,000 zero-emission vehicle figure is not confirmed as GB cars)."
+            },
+            {
+              "id": "L4",
+              "text": "Heat pump hours of shift and storage available are unquantified."
+            },
+            {
+              "id": "L5",
+              "text": "Which industrial processes can move and how much is unquantified."
+            },
+            {
+              "id": "L6",
+              "text": "Water pumping, cold stores and commercial heating and cooling are not sized."
+            },
+            {
+              "id": "L7",
+              "text": "Demand Flexibility Service volume moved and price paid are not read."
+            },
+            {
+              "id": "L8",
+              "text": "Capacity Market demand-side response capacity under agreement is not read."
+            },
+            {
+              "id": "L9",
+              "text": "Whether paying for turn-up in negative-price hours would be worth more than the wholesale price already signals is not worked."
+            },
+            {
+              "id": "L10",
+              "text": "Existing take-up of time-of-use tariffs and half-hourly settlement is not measured."
+            },
+            {
+              "id": "L11",
+              "text": "Location-aware signals: whether southern shifting helps northern constraints is unresolved."
+            },
+            {
+              "id": "L12",
+              "text": "Size of local reinforcement cost that fleet flexibility could defer is not quantified."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Moving EV charging costs the owner almost nothing in comfort because cars are parked with a deadline rather than a fixed hour, so even a modest payment is close to pure gain.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Zero-or-negative price hours (188-190 in 2025) are moments when extra use is itself valuable, so a turn-up signal could pay households to charge or heat.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Fitting each new heat pump flex-ready at installation (about 52,000-60,000 a year) adds controllable stock at little extra cost and builds the base the 2030 question depends on.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "Automatic control with household-set limits (e.g. car full by 7am) delivers a dependable block of load, which is worth more to NESO than erratic keen response and may justify higher payment.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Shifted load can defer local network reinforcement as heat pumps and EVs spread, a local value a national price misses.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y6",
+            "text": "Suppliers able to steer many devices buy less at peak and carry less price risk, and that margin can fund better tariffs.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y7",
+            "text": "Industry can offer larger single blocks from fewer sites, possibly cheaper for NESO to arrange than thousands of homes.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y8",
+            "text": "Half-hourly settlement records can verify delivery so paid events pay only for load that really moved, building trust that lowers the cost of later schemes.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y9",
+            "text": "Devices that report their behaviour reveal how far 2030 load can really move, giving planners measured flexibility rather than estimates at little added cost.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Constraint-linked waste: how much of the 15.4 TWh of constraint actions flexible loads could absorb is not worked; NESO's Scotland-England share of cost was not found."
+          },
+          {
+            "id": "L2",
+            "text": "Household saving per year from shifting EV or heat pump load at 32.69p/kWh has not been calculated, though the rise from 26.32p is said to strengthen the case."
+          },
+          {
+            "id": "L3",
+            "text": "Numbers of EVs and shiftable kWh remain unquantified (the 2,012,000 zero-emission vehicle figure is not confirmed as GB cars)."
+          },
+          {
+            "id": "L4",
+            "text": "Heat pump hours of shift and storage available are unquantified."
+          },
+          {
+            "id": "L5",
+            "text": "Which industrial processes can move and how much is unquantified."
+          },
+          {
+            "id": "L6",
+            "text": "Water pumping, cold stores and commercial heating and cooling are not sized."
+          },
+          {
+            "id": "L7",
+            "text": "Demand Flexibility Service volume moved and price paid are not read."
+          },
+          {
+            "id": "L8",
+            "text": "Capacity Market demand-side response capacity under agreement is not read."
+          },
+          {
+            "id": "L9",
+            "text": "Whether paying for turn-up in negative-price hours would be worth more than the wholesale price already signals is not worked."
+          },
+          {
+            "id": "L10",
+            "text": "Existing take-up of time-of-use tariffs and half-hourly settlement is not measured."
+          },
+          {
+            "id": "L11",
+            "text": "Location-aware signals: whether southern shifting helps northern constraints is unresolved."
+          },
+          {
+            "id": "L12",
+            "text": "Size of local reinforcement cost that fleet flexibility could defer is not quantified."
+          }
+        ],
+        "summary": "The hat has found value in low-cost EV shifting, paying for turn-up in negative-price hours, flex-ready heat pumps, dependable automatic blocks, deferred network reinforcement, supplier and industrial benefits, and verification and measurement from half-hourly data. Most values are argued qualitatively; none is yet sized in GW, GWh or pounds."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Moving EV charging costs the owner almost nothing in comfort because cars are parked with a deadline rather than a fixed hour, so even a modest payment is close to pure gain.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Zero-or-negative price hours (188-190 in 2025) are moments when extra use is itself valuable, so a turn-up signal could pay households to charge or heat.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Fitting each new heat pump flex-ready at installation (about 52,000-60,000 a year) adds controllable stock at little extra cost and builds the base the 2030 question depends on.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "Automatic control with household-set limits (e.g. car full by 7am) delivers a dependable block of load, which is worth more to NESO than erratic keen response and may justify higher payment.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Shifted load can defer local network reinforcement as heat pumps and EVs spread, a local value a national price misses.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y6",
+            "text": "Suppliers able to steer many devices buy less at peak and carry less price risk, and that margin can fund better tariffs.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y7",
+            "text": "Industry can offer larger single blocks from fewer sites, possibly cheaper for NESO to arrange than thousands of homes.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y8",
+            "text": "Half-hourly settlement records can verify delivery so paid events pay only for load that really moved, building trust that lowers the cost of later schemes.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y9",
+            "text": "Devices that report their behaviour reveal how far 2030 load can really move, giving planners measured flexibility rather than estimates at little added cost.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Constraint-linked waste: how much of the 15.4 TWh of constraint actions flexible loads could absorb is not worked; NESO's Scotland-England share of cost was not found."
+          },
+          {
+            "id": "L2",
+            "text": "Household saving per year from shifting EV or heat pump load at 32.69p/kWh has not been calculated, though the rise from 26.32p is said to strengthen the case."
+          },
+          {
+            "id": "L3",
+            "text": "Numbers of EVs and shiftable kWh remain unquantified (the 2,012,000 zero-emission vehicle figure is not confirmed as GB cars)."
+          },
+          {
+            "id": "L4",
+            "text": "Heat pump hours of shift and storage available are unquantified."
+          },
+          {
+            "id": "L5",
+            "text": "Which industrial processes can move and how much is unquantified."
+          },
+          {
+            "id": "L6",
+            "text": "Water pumping, cold stores and commercial heating and cooling are not sized."
+          },
+          {
+            "id": "L7",
+            "text": "Demand Flexibility Service volume moved and price paid are not read."
+          },
+          {
+            "id": "L8",
+            "text": "Capacity Market demand-side response capacity under agreement is not read."
+          },
+          {
+            "id": "L9",
+            "text": "Whether paying for turn-up in negative-price hours would be worth more than the wholesale price already signals is not worked."
+          },
+          {
+            "id": "L10",
+            "text": "Existing take-up of time-of-use tariffs and half-hourly settlement is not measured."
+          },
+          {
+            "id": "L11",
+            "text": "Location-aware signals: whether southern shifting helps northern constraints is unresolved."
+          },
+          {
+            "id": "L12",
+            "text": "Size of local reinforcement cost that fleet flexibility could defer is not quantified."
+          }
+        ],
+        "summary": "The hat has found value in low-cost EV shifting, paying for turn-up in negative-price hours, flex-ready heat pumps, dependable automatic blocks, deferred network reinforcement, supplier and industrial benefits, and verification and measurement from half-hourly data. Most values are argued qualitatively; none is yet sized in GW, GWh or pounds.",
+        "loss": 12,
+        "baseline": 12
+      },
+      "stopReason": "share spent ($0.50 of $0.50)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.5,
+      "spentUsd": 0.63694772,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 8,
+          "newItems": 9
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008284,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "The note says every figure is a named gap, so no claim about load size or payoff can yet be checked; the risk is that the run fills the gaps with unsourced numbers."
+            },
+            {
+              "id": "L2",
+              "text": "The 32.69p unit rate is a flat cap rate, not a time-varying price, so it may say little about what shifting pays a household."
+            },
+            {
+              "id": "L3",
+              "text": "The constraint spend (£2.0bn, 15.4 TWh) is tied to northern transmission limits, while the national wholesale price is the same everywhere, so household shifting may not relieve those constraints."
+            },
+            {
+              "id": "L4",
+              "text": "Tariff take-up, paid events and automatic control may each pay the household by moving demand to hours that do not match system need, such as moving load into a constraint-heavy period."
+            },
+            {
+              "id": "L5",
+              "text": "Rebound effects after a shifted load returns (for example heat pump or EV catch-up peaks) are not addressed."
+            },
+            {
+              "id": "L6",
+              "text": "Industrial loads are described only as 'some can, many cannot' with no evidence on how much is movable or at what cost."
+            },
+            {
+              "id": "L7",
+              "text": "Automatic control raises risks of consumer comfort loss, cybersecurity and loss of household consent that the note does not consider."
+            },
+            {
+              "id": "L8",
+              "text": "The 2030 horizon may be too short for smart-meter, half-hourly settlement and charger rollout to reach the scale that candidate answers assume."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The sharpest risk is in the note's own last gap. A national wholesale-following tariff could make constraints worse, not better. Windy hours are cheap everywhere, so southern households turn up just when northern wind is already being curtailed. That adds flow across the very boundaries behind the £2.0bn. R4 found no NESO split by boundary, so nobody can yet say whether household shifting relieves those constraints or adds to them.\n\nSecond, herding. If millions of automatic chargers chase the same cheapest half-hour, they create a new local peak. The network-deferral value Yellow claimed could turn into a reinforcement cost.\n\nThird, the revenue base is thin and unofficial. The 188–190 negative or zero-price hours are secondary figures (R3), and Engie's 108 for 2026 is undated. A sceptical economist would add that batteries arbitraging those hours will erode them.\n\nFourth, the DFS price is stale. The £210/MWh is from winter 2024/25, and the 2025/26 volume was not summed (R2). So \"paid events pay\" is unproven.\n\nFifth, distribution. The gains go to people with driveways, EVs and heat pumps. Everyone else pays the 32.69p cap and any scheme costs recovered through bills.",
+          "asks": [
+            "What is DESNZ's latest official count of GB domestic smart meters operating in smart mode, as a share of all domestic meters?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0321728
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "What is DESNZ's latest official count of GB domestic smart meters operating in smart mode, as a share of all domestic meters?",
+          "line": "At the end of September 2026, DESNZ counted 72% of domestic electricity meters and 51% of domestic gas meters as smart meters in smart mode, with no single combined domestic share stated (large suppliers' domestic smart meters: 93% in smart mode, 73% of their meters smart).",
+          "sources": [
+            "https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin",
+            "https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "DESNZ Smart Meters in Great Britain quarterly update domestic meters smart mode share latest"
+            },
+            {
+              "step": "results",
+              "what": "https://casrai.org/news/desnz-smart-meters-great-britain-q3-2026-statistics | https://meteroperators.org.uk/smart-meter-statistics-q2-2026/ | https://assets.publishing.service.gov.uk/media/67d95f7c4ba412c67701ed58/Q4_2024_Smart_Meters_Statistics_Report.pdf | https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf | https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin"
+            },
+            {
+              "step": "search",
+              "what": "gov.uk Smart Meters in Great Britain, Quarterly Update statistics domestic meters smart mode percentage"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/67d95f7c4ba412c67701ed58/Q4_2024_Smart_Meters_Statistics_Report.pdf | https://assets.publishing.service.gov.uk/media/6745aec3da210676b4ffe117/Q3_2024_Smart_Meters_Statistics_Report.pdf | https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf | https://assets.publishing.service.gov.uk/media/65fc3d0a65ca2f001b7da7c5/Q4_2023_Smart_Meters_Statistics_Report.pdf | https://assets.publishing.service.gov.uk/media/66ce1eeeface0992fa41f663/2024_Q2_Smart_Meters_Statistics_Report.pdf"
+            }
+          ],
+          "costUsd": 0.14208199999999999,
+          "tokens": 55201,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results seem to be a string; parse.DESNZ's latest figures are for the end of September 2026. They show domestic smart meters in smart mode at 72% of domestic electricity meters and 51% of domestic gas meters. I found no single combined domestic share for smart mode.\n\n- **Electricity:** 76% of properties have a smart electricity meter, made up of 72% in smart mode and 3.6% in traditional mode.\n- **Gas:** 57% of homes have a smart gas meter, made up of 51% in smart mode and 6.1% in traditional mode.\n- **Large suppliers, both fuels combined:** They operated 40 million domestic smart meters, 93% of them in smart mode, plus 14 million non-smart meters. That makes 73% of their domestic meters smart, but the bulletin does not give the smart-mode share of the 54 million.\n- **Scale:** All smart and advanced meters, domestic and small non-domestic, reached 42.0 million, or 73% of all meters.\n\nFor comparison, the Q1 2026 report gave 66% of all meters as smart in smart mode or advanced. That figure covers all meters, not just domestic.\n\nI read the figures in the search extract of the GOV.UK bulletin. I did not open the underlying tables."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the herding and distribution risks, R5 sharpens a gap in the half-hourly verification Yellow relied on. Only 72% of domestic electricity meters are in smart mode. The remaining 28% cannot be settled half-hourly, so they cannot be paid for shifting, and verification of \"load that really moved\" fails for them. The smart share also falls short exactly where need may be greatest, in older or rented homes. The distribution risk therefore has a metering cause as well as an ownership one.\n\nNext, counterfactual. A regulator or Treasury would ask whether paid events pay for load that would have moved anyway. EV owners already on time-of-use tariffs would be paid for what they do for free. Without a baseline, NESO could buy the same turn-down twice, once through the tariff discount and once through the event. Nothing here shows the time-of-use share (White: not known), so the size of that leak cannot be put to a number.\n\nThen the heat pump fleet. DESNZ's 51,886 and MCS's 60,000-plus are unreconciled, so any 2030 \"flex-ready\" base rests on a disputed starting count. Flex-ready mandates also load cost onto installers and may slow installations.\n\nFinally, consumer harm. Automatic control that heats ahead can cost more if the price forecast is wrong, and a cold home is a vulnerability risk, not only a bill risk.",
+          "asks": [
+            "What share of GB electric vehicle and heat pump households were on a time-of-use or half-hourly tariff in the latest Ofgem or DESNZ data?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0123764
+        },
+        {
+          "kind": "research",
+          "label": "R6",
+          "askedBy": "Sonnet",
+          "question": "What share of GB electric vehicle and heat pump households were on a time-of-use or half-hourly tariff in the latest Ofgem or DESNZ data?",
+          "line": "In Ofgem's Flexibility and Net Zero Survey (fieldwork June 2025), 53% of EV users said they were on an identifiable Time of Use tariff (including Economy 7/10) against 16% of all GB households, and I found no published share for heat pump households (only 59% of heat pump users agree such a tariff would save money).",
+          "sources": [
+            "https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf",
+            "https://www.ofgem.gov.uk/sites/default/files/docs/2021/05/consumer_survey_2020_update_on_decarbonisation_v1.0_1.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "Ofgem time-of-use tariff share of electric vehicle households heat pump households smart tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nesta.org.uk/project/exploring-smart-tariffs-to-make-electricity-cheaper/ | https://www.ofgem.gov.uk/sites/default/files/2025-04/OFG2296_State%20of%20the%20Market%20Report.pdf | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Beyond-Tariffs-GB-household-flexibility-propositions-Dec-2025.pdf | https://www.energyombudsman.org/advice-for-consumers/ev-tariffs-and-home-charging-what-consumers-need-to-know | https://www.ofgem.gov.uk/sites/default/files/2026-01/State-of-the-Market-Energy-Retail-Highlights-January-2026.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem time-of-use tariff share of electric vehicle households heat pump households"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-07/Consumer%20Survey%202021%20-%20Decarbonisation%20and%20home%20energy%20use%20report.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-04/OFG2296_State%20of%20the%20Market%20Report.pdf | https://www.nesta.org.uk/report/understanding-gb-energy-consumption-patterns/tech-affluent-households-are-starting-to-make-use-of-time-of-use-tariffs/ | https://www.ofgem.gov.uk/sites/default/files/2026-01/State-of-the-Market-Energy-Retail-Highlights-January-2026.pdf | https://smarthomeenergy.co.uk/the-time-of-use-comparison-site-blind-spot/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-07/Consumer%20Survey%202021%20-%20Decarbonisation%20and%20home%20energy%20use%20report.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem consumer survey 2024 time of use tariff electric vehicle owners heat pump owners proportion"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-04/OFG2296_State%20of%20the%20Market%20Report.pdf | https://www.ofgem.gov.uk/sites/default/files/2024-09/CIM_Wave_5_Final_Report.pdf | https://www.evinfrastructurenews.com/public-charging/ofgem-survey-finds-ev-owners-more-open-to-embracing-changes-to-energy-usage | https://www.ofgem.gov.uk/press-release/one-four-consumers-plan-buy-electric-car-next-five-years-according-ofgem-research"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem consumer survey time of use tariff electric vehicle owners heat pump owners proportion"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-07/Consumer%20Survey%202021%20-%20Engagement%20report.pdf | https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf | https://www.ipsos.com/en-uk/ofgem-consumer-survey-2020-consumer-engagement-energy | https://ofgem.gov.uk/publications-and-updates/one-four-consumers-plan-buy-electric-car-next-five-years-according-ofgem-research | https://www.ofgem.gov.uk/sites/default/files/docs/2021/05/consumer_survey_2020_update_on_decarbonisation_v1.0_1.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem consumer survey time of use tariff electric vehicle owners heat pump owners proportion"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-07/Consumer%20Survey%202021%20-%20Engagement%20report.pdf | https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf | https://www.ipsos.com/en-uk/ofgem-consumer-survey-2020-consumer-engagement-energy | https://ofgem.gov.uk/publications-and-updates/one-four-consumers-plan-buy-electric-car-next-five-years-according-ofgem-research | https://www.ofgem.gov.uk/sites/default/files/docs/2021/05/consumer_survey_2020_update_on_decarbonisation_v1.0_1.pdf"
+            },
+            {
+              "step": "search",
+              "what": "DESNZ Public Attitudes Tracker smart tariff EV owners time of use tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/65fc5d71a6c0f70011ef91f5/DESNZ_Public_Attitudes_Tracker_Winter_2023_Energy_Bills_and_Tariffs__Revised_.pdf | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1186162/DESNZ_PAT_Summer_23_Energy_bills_and_tariffs.pdf | https://www.which.co.uk/policy-and-insight/article/consumer-engagement-with-smart-electricity-tariffs-aQHZX2P29Oen | https://assets.publishing.service.gov.uk/media/67d195630c569e0d48fb0a3b/desnz-pat-winter-2024-energy-bills-and-tariffs.pdf | https://media.product.which.co.uk/prod/files/file/gm-8c689b08-ccb5-404d-bcb4-528b81eaa29f-consumer-engagement-with-smart-electricity-tariffs-1.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem Consumer Survey 2021 decarbonisation EV owners on time of use tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/docs/2021/05/consumer_survey_2020_update_on_decarbonisation_v1.0_1.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-07/2021%20Consumer%20Survey%20-%20Technical%20Report.pdf | https://www.evinfrastructurenews.com/public-charging/ofgem-survey-finds-ev-owners-more-open-to-embracing-changes-to-energy-usage | https://www.ofgem.gov.uk/press-release/one-four-consumers-plan-buy-electric-car-next-five-years-according-ofgem-research | https://fleetworld.co.uk/one-in-four-drivers-plan-on-an-ev-in-next-five-years-finds-ofgem/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf"
+            }
+          ],
+          "costUsd": 0.419958,
+          "tokens": 161311,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "r got overwritten? Actually r is a string earlier... use fresh.Binary junk; search more for latest.Returns JSON string.The Flexibility and Net Zero Survey 2025 looks newest.Decode the PDF.Look for heat pump ToU figure.Ofgem's 2025 survey gives a figure for EV households, but I found none for heat pump households.\n\n- **EV households:** In Ofgem's Flexibility and Net Zero Survey (Ipsos, fieldwork 19–25 June 2025, n=4,385), 53% of EV users said they were on a Time of Use tariff and could identify the product type. The same measure is 16% across all GB households.\n- **Heat pump households:** I searched the full report text for a tariff share among heat pump users and found only an attitude figure. 59% of heat pump users agree a Time of Use tariff would save money. I found no figure for how many are actually on one.\n- **Caveats:**\n  - This is self-reported survey data.\n  - The 16% and 53% include Economy 7/10 along with Time of Use and dynamic tariffs.\n  - A further 16% of all households said they pay different prices by time of day but couldn't name a product.\n  - The report doesn't separate half-hourly tariffs.\n  - I found no DESNZ figure for this.\n  - The search also surfaced an older Ofgem 2021 survey, but I didn't use it. I couldn't read its EV figure in the fetched file. A search snippet showed a 44% figure for fully electric vehicle owners from the 2020 survey."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on Sonnet's counterfactual point: R6 makes the double-payment risk concrete. If 53% of EV users are already on an identifiable time-of-use tariff, then more than half of the EV pool is already responding to price. An event that pays those owners to turn down would be paying for behaviour they already show, and the note has no baseline to strip that out. The survey is self-reported, from June 2025, and its sample size is not in what we have, so the 53% is a signal, not a stock.\n\nSonnet's verification chain also has an unexamined link. The note treats a smart meter in smart mode as if it were settled half-hourly and therefore able to prove a load really moved. Nothing so far confirms that. If some smart-mode meters settle on other profiles, the \"pay only for load that moved\" claim fails silently, and it fails most for the households with the least recorded data.\n\nThe conventional view would push further. Ofgem and Citizens Advice would ask how automatic control treats a customer who is ill, elderly or in a poorly insulated home, where a heat pump held back to chase a cheap half-hour leaves the house cold. A scheme that pays mostly the people who already have the kit, the smart meter and the tariff would be read as a transfer from households without those things, and the 32.69p cap gives that complaint real weight.",
+          "asks": [
+            "Does Elexon or Ofgem data show what share of smart-mode domestic meters are settled half-hourly, separately for meters with an EV or heat pump?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00094252
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 8,
+          "newItems": 9,
+          "model": "Sonnet",
+          "costUsd": 0.021132,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "A national wholesale-following tariff may worsen northern constraints: windy hours are cheap everywhere, so southern households turn demand up while northern wind is already curtailed, adding flow across the boundaries behind the £2.0bn, and no NESO boundary split exists to test it.",
+              "by": "Opus"
+            },
+            {
+              "id": "B2",
+              "text": "Herding: many automatic chargers chasing the same cheapest half-hour could create a new local peak, turning claimed network-deferral value into a reinforcement cost.",
+              "by": "Opus"
+            },
+            {
+              "id": "B3",
+              "text": "The revenue base is thin and unofficial: the 188-190 negative or zero-price hours are secondary figures, Engie's 108 for 2026 is undated, and battery arbitrage will erode those hours.",
+              "by": "Opus"
+            },
+            {
+              "id": "B4",
+              "text": "The DFS price (£210/MWh) is stale, from winter 2024/25, and 2025/26 volume was not summed, so 'paid events pay' is unproven.",
+              "by": "Opus"
+            },
+            {
+              "id": "B5",
+              "text": "Distribution: gains go to households with driveways, EVs and heat pumps, while others pay the 32.69p cap and any scheme costs recovered through bills.",
+              "by": "Opus"
+            },
+            {
+              "id": "B6",
+              "text": "Only 72% of domestic electricity meters (51% of gas) are smart in smart mode, so the rest cannot be settled half-hourly or verified as having shifted load, which also compounds the distribution risk.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "B7",
+              "text": "Counterfactual double payment: paid events may reward load that would have moved anyway, since 53% of EV users already say they are on a time-of-use tariff (self-reported, June 2025, sample size unknown), and with no baseline NESO could buy the same turn-down twice.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "B8",
+              "text": "The heat pump fleet baseline is disputed (DESNZ 51,886 vs MCS 60,000+), so any 2030 flex-ready base rests on an unreconciled count, and flex-ready mandates may add installer cost and slow installs.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "B9",
+              "text": "Consumer harm from automatic control: pre-heating on a wrong price forecast can raise bills, and holding back a heat pump to chase cheap half-hours can leave ill, elderly or poorly insulated households cold.",
+              "by": "Sonnet"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "The note says every figure is a named gap, so the run may fill the gaps with unsourced numbers."
+            },
+            {
+              "id": "L2",
+              "text": "The 32.69p cap rate is flat, not time-varying, so it may say little about what shifting pays a household."
+            },
+            {
+              "id": "L3",
+              "text": "Rebound effects after shifted load returns (heat pump or EV catch-up peaks) are not addressed."
+            },
+            {
+              "id": "L4",
+              "text": "Industrial loads have no evidence on how much is movable or at what cost."
+            },
+            {
+              "id": "L5",
+              "text": "Cybersecurity and loss of household consent under automatic control are not considered."
+            },
+            {
+              "id": "L6",
+              "text": "The 2030 horizon may be too short for smart-meter, half-hourly settlement and charger rollout to reach the assumed scale."
+            },
+            {
+              "id": "L7",
+              "text": "Not confirmed that smart-mode meters are all settled half-hourly; some may settle on profiles, so the 'pay only for load that moved' claim could fail silently."
+            },
+            {
+              "id": "L8",
+              "text": "No published time-of-use share exists for heat pump households, so their baseline responsiveness is unknown."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "A national wholesale-following tariff may worsen northern constraints: windy hours are cheap everywhere, so southern households turn demand up while northern wind is already curtailed, adding flow across the boundaries behind the £2.0bn, and no NESO boundary split exists to test it.",
+            "by": "Opus"
+          },
+          {
+            "id": "B2",
+            "text": "Herding: many automatic chargers chasing the same cheapest half-hour could create a new local peak, turning claimed network-deferral value into a reinforcement cost.",
+            "by": "Opus"
+          },
+          {
+            "id": "B3",
+            "text": "The revenue base is thin and unofficial: the 188-190 negative or zero-price hours are secondary figures, Engie's 108 for 2026 is undated, and battery arbitrage will erode those hours.",
+            "by": "Opus"
+          },
+          {
+            "id": "B4",
+            "text": "The DFS price (£210/MWh) is stale, from winter 2024/25, and 2025/26 volume was not summed, so 'paid events pay' is unproven.",
+            "by": "Opus"
+          },
+          {
+            "id": "B5",
+            "text": "Distribution: gains go to households with driveways, EVs and heat pumps, while others pay the 32.69p cap and any scheme costs recovered through bills.",
+            "by": "Opus"
+          },
+          {
+            "id": "B6",
+            "text": "Only 72% of domestic electricity meters (51% of gas) are smart in smart mode, so the rest cannot be settled half-hourly or verified as having shifted load, which also compounds the distribution risk.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "Counterfactual double payment: paid events may reward load that would have moved anyway, since 53% of EV users already say they are on a time-of-use tariff (self-reported, June 2025, sample size unknown), and with no baseline NESO could buy the same turn-down twice.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B8",
+            "text": "The heat pump fleet baseline is disputed (DESNZ 51,886 vs MCS 60,000+), so any 2030 flex-ready base rests on an unreconciled count, and flex-ready mandates may add installer cost and slow installs.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B9",
+            "text": "Consumer harm from automatic control: pre-heating on a wrong price forecast can raise bills, and holding back a heat pump to chase cheap half-hours can leave ill, elderly or poorly insulated households cold.",
+            "by": "Sonnet"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "The note says every figure is a named gap, so the run may fill the gaps with unsourced numbers."
+          },
+          {
+            "id": "L2",
+            "text": "The 32.69p cap rate is flat, not time-varying, so it may say little about what shifting pays a household."
+          },
+          {
+            "id": "L3",
+            "text": "Rebound effects after shifted load returns (heat pump or EV catch-up peaks) are not addressed."
+          },
+          {
+            "id": "L4",
+            "text": "Industrial loads have no evidence on how much is movable or at what cost."
+          },
+          {
+            "id": "L5",
+            "text": "Cybersecurity and loss of household consent under automatic control are not considered."
+          },
+          {
+            "id": "L6",
+            "text": "The 2030 horizon may be too short for smart-meter, half-hourly settlement and charger rollout to reach the assumed scale."
+          },
+          {
+            "id": "L7",
+            "text": "Not confirmed that smart-mode meters are all settled half-hourly; some may settle on profiles, so the 'pay only for load that moved' claim could fail silently."
+          },
+          {
+            "id": "L8",
+            "text": "No published time-of-use share exists for heat pump households, so their baseline responsiveness is unknown."
+          }
+        ],
+        "summary": "Black has found nine worked risks: constraint-worsening by national price signals, herding peaks, a thin and eroding revenue base, stale DFS pricing, distributional unfairness, metering gaps limiting verification, double payment for existing behaviour, a disputed heat pump baseline, and consumer comfort harm. Eight leads remain unworked, including rebound, industrial flexibility, cybersecurity and consent, the 2030 rollout horizon, and whether smart-mode meters settle half-hourly."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "A national wholesale-following tariff may worsen northern constraints: windy hours are cheap everywhere, so southern households turn demand up while northern wind is already curtailed, adding flow across the boundaries behind the £2.0bn, and no NESO boundary split exists to test it.",
+            "by": "Opus"
+          },
+          {
+            "id": "B2",
+            "text": "Herding: many automatic chargers chasing the same cheapest half-hour could create a new local peak, turning claimed network-deferral value into a reinforcement cost.",
+            "by": "Opus"
+          },
+          {
+            "id": "B3",
+            "text": "The revenue base is thin and unofficial: the 188-190 negative or zero-price hours are secondary figures, Engie's 108 for 2026 is undated, and battery arbitrage will erode those hours.",
+            "by": "Opus"
+          },
+          {
+            "id": "B4",
+            "text": "The DFS price (£210/MWh) is stale, from winter 2024/25, and 2025/26 volume was not summed, so 'paid events pay' is unproven.",
+            "by": "Opus"
+          },
+          {
+            "id": "B5",
+            "text": "Distribution: gains go to households with driveways, EVs and heat pumps, while others pay the 32.69p cap and any scheme costs recovered through bills.",
+            "by": "Opus"
+          },
+          {
+            "id": "B6",
+            "text": "Only 72% of domestic electricity meters (51% of gas) are smart in smart mode, so the rest cannot be settled half-hourly or verified as having shifted load, which also compounds the distribution risk.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "Counterfactual double payment: paid events may reward load that would have moved anyway, since 53% of EV users already say they are on a time-of-use tariff (self-reported, June 2025, sample size unknown), and with no baseline NESO could buy the same turn-down twice.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B8",
+            "text": "The heat pump fleet baseline is disputed (DESNZ 51,886 vs MCS 60,000+), so any 2030 flex-ready base rests on an unreconciled count, and flex-ready mandates may add installer cost and slow installs.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "B9",
+            "text": "Consumer harm from automatic control: pre-heating on a wrong price forecast can raise bills, and holding back a heat pump to chase cheap half-hours can leave ill, elderly or poorly insulated households cold.",
+            "by": "Sonnet"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "The note says every figure is a named gap, so the run may fill the gaps with unsourced numbers."
+          },
+          {
+            "id": "L2",
+            "text": "The 32.69p cap rate is flat, not time-varying, so it may say little about what shifting pays a household."
+          },
+          {
+            "id": "L3",
+            "text": "Rebound effects after shifted load returns (heat pump or EV catch-up peaks) are not addressed."
+          },
+          {
+            "id": "L4",
+            "text": "Industrial loads have no evidence on how much is movable or at what cost."
+          },
+          {
+            "id": "L5",
+            "text": "Cybersecurity and loss of household consent under automatic control are not considered."
+          },
+          {
+            "id": "L6",
+            "text": "The 2030 horizon may be too short for smart-meter, half-hourly settlement and charger rollout to reach the assumed scale."
+          },
+          {
+            "id": "L7",
+            "text": "Not confirmed that smart-mode meters are all settled half-hourly; some may settle on profiles, so the 'pay only for load that moved' claim could fail silently."
+          },
+          {
+            "id": "L8",
+            "text": "No published time-of-use share exists for heat pump households, so their baseline responsiveness is unknown."
+          }
+        ],
+        "summary": "Black has found nine worked risks: constraint-worsening by national price signals, herding peaks, a thin and eroding revenue base, stale DFS pricing, distributional unfairness, metering gaps limiting verification, double payment for existing behaviour, a disputed heat pump baseline, and consumer comfort harm. Eight leads remain unworked, including rebound, industrial flexibility, cybersecurity and consent, the 2030 rollout horizon, and whether smart-mode meters settle half-hourly.",
+        "loss": 8,
+        "baseline": 8
+      },
+      "stopReason": "share spent ($0.64 of $0.50)"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.4,
+      "spentUsd": 0.22812506000000002,
+      "state": "done",
+      "rounds": 3,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 4,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 3
+        },
+        {
+          "round": 2,
+          "loss": 5,
+          "newItems": 3
+        },
+        {
+          "round": 3,
+          "loss": 7,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 4,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.005558,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+            },
+            {
+              "id": "L2",
+              "text": "Paid events in which NESO buys turn-up or turn-down when needed, named as candidate answer 2 but not yet worked through."
+            },
+            {
+              "id": "L3",
+              "text": "Automatic control of chargers and heat pumps within household-set limits, named as candidate answer 3 but not yet worked through."
+            },
+            {
+              "id": "L4",
+              "text": "Location-aware signals that pay for shifted demand only where it relieves a constraint, named as candidate answer 4 but not yet worked through."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "One design, worked through: a **northern turn-up offer**, paid only for extra use behind the constraint.\n\nWhen NESO expects to curtail wind, it offers turn-up only to households and sites on the generation side of the constrained boundary, not nationwide. This answers Black's first risk, because southern demand is never asked to rise into a jammed boundary. Payment would be for use above each meter's own recent same-hour average, read from half-hourly settlement. That answers double payment: the 53% of EV users already on time-of-use tariffs (R6) earn nothing for charging they already do at night.\n\nHerding is answered by giving each enrolled device a randomised start within the offer window, so the extra load arrives spread out. Comfort is answered because turn-up only asks a household to heat or charge more, never less, so no one is left cold.\n\nMeters that are not in smart mode (R5) could still join through device-level readings from chargers or heat pumps. That softens the fairness gap. The scheme stays small until R4's missing boundary split shows where the north really begins.",
+          "asks": [
+            "Did NESO's Demand Flexibility Service run any turn-up or region-specific events in 2025/26?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.027704799999999998
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 1 · second voice]\nI would build on the northern turn-up offer by adding a **stored-energy pairing**, so the same enrolment also covers the hours after the constraint ends.\n\nThe offer covers heat pumps with tanks and EVs, and the household sets a \"bank\" limit: a car full by 7am, a tank at its usual temperature. When NESO calls turn-up, the device banks extra energy up to that limit, and the offer ends when the limit is reached. Heat banked in a tank or house fabric is then used later, which makes the evening draw smaller. The household's own limits stop overheating and wasted energy. The same record shows whether the banked energy was really used or just lost.\n\nTwo refinements:\n- Pay for banking as a two-part reward: a small fee for being enrolled and ready, and a larger fee for energy actually banked. Readiness pays the household even when the wind drops and there are no calls. That also answers Black's thin revenue base, since the scheme no longer relies on the 188-190 negative hours alone.\n- Start with a pilot in one region where NESO already knows its constraints, testing only whether banked load shows up in half-hourly data, before any national claim.\n\nThis leaves the boundary question open on purpose: the pilot's first job is to produce the missing split R4 could not find.",
+          "asks": [
+            "Does NESO publish constraint limits or curtailment volumes by named boundary (such as B6) in half-hourly or daily data, so that a \"behind the boundary\" zone can be defined?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0134904
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "I would take the stored-energy pairing further by changing what the household sells. It sells a deadline, not a load response: \"car full by 7am, tank at 21°C by 6pm\". The aggregator holds that as a reserved window, and NESO calls it only inside the constrained northern zone. The household's floor is its own, so no call can drop a device below it. A call can only lift the device towards its ceiling, which removes the comfort risk that Black raised.\n\nThis changes the revenue base. Payment is for being available, which is what Sonnet's readiness fee points at, so the scheme no longer depends on the 188-190 negative hours. The reservation can also be priced against the £210/MWh DFS comparator in a pilot before anything is promised, which turns Black's stale-price risk into a measured number.\n\nThe design fails if the zone is drawn too loosely. If a \"northern\" zone cannot be matched to a real boundary, the reservation pays southern households for relief that never arrives. So the first test is the zone map, not the payment.",
+          "asks": [
+            "Can NESO's constraint boundaries (for example B6) be matched to the postcodes or grid supply points where half-hourly meters sit?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00120832
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.013078,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "A northern turn-up offer: NESO offers turn-up only to households and sites on the generation side of the constrained boundary, paid for use above each meter's own recent same-hour average from half-hourly settlement, with randomised device start times to avoid herding and device-level readings for meters not in smart mode.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "A stored-energy pairing added to the turn-up offer: heat pumps with tanks and EVs bank extra energy up to a household-set limit when called, paid a two-part reward (readiness fee plus energy-banked fee), piloted first in one region to test whether banked load shows in half-hourly data.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Selling a deadline rather than a load response: the household reserves a window (car full by 7am, tank at 21°C by 6pm) held by an aggregator and called by NESO only inside the constrained northern zone, paid for availability and priced in a pilot against the £210/MWh DFS comparator, with calls only lifting a device towards its ceiling.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+            },
+            {
+              "id": "L2",
+              "text": "Paid events in which NESO buys turn-down (as opposed to turn-up) when needed, named in the note as candidate answer 2 but not yet worked through beyond the turn-up case."
+            },
+            {
+              "id": "L3",
+              "text": "Automatic control of chargers and heat pumps within household-set limits, named in the note as candidate answer 3; the household-set bank limits and floors in G2 and G3 touch it but it is not worked as its own design."
+            },
+            {
+              "id": "L4",
+              "text": "Mapping a northern zone to a real constraint boundary, since R4's boundary split is missing and Haiku says the zone map must be tested before the payment."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "I would make Haiku's zone-map test safe from day one by starting the zone **as narrow as possible** and letting the pilot widen it.\n\nThe first zone would be demand on the same local network as a wind farm NESO is actually turning down. Relief there is close to certain. Each turn-up call is logged as a **swap** against that specific curtailment action, not against a price.\n\nThis changes how the reserved deadline is priced. NESO pays from a share of what that action would otherwise have cost: paying the farm to stop, plus the replacement energy, which the note says is most often gas. NESO can never pay more than the curtailment it avoids. That gives the £210/MWh DFS comparator a ceiling to be tested against, rather than a guess.\n\nThe zone widens only when half-hourly data shows that swaps further out still matched a curtailment.\n\nThe ledger also opens the scheme beyond EV drivers. Part of each saving could fund the readiness fee for households with only a hot-water tank. This eases Black's fairness risk without new bill costs.",
+          "asks": [
+            "Does NESO publish its thermal constraint actions by named generating unit and time, so that a turn-up call could be matched to a specific curtailment?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0406528
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 2 · Sonnet]\nI would build on Opus's swap ledger by adding a **shared-pot rule for the tank-only households**, so the fairness gain does not depend on goodwill.\n\nEach swap against a curtailment action produces a saving. The rule splits it in advance: one part to the households that banked the energy, one part to a readiness pool, and the rest returned to NESO. The pool pays a flat fee to every enrolled home inside the zone, including those with only a hot-water tank and a plain smart-mode meter. Nobody needs an EV or a driveway to receive it.\n\nThe split is published before the pilot starts, so no one argues about it afterwards.\n\nA further step is to let a **community or housing association hold the enrolment** for a block of homes. Tenants and flats without car parking then take part through one site-level agreement, with comfort floors set per home. That also helps the metering gap, because one site meter or device record can settle a whole block, where individual meters are not in smart mode.\n\nThe pilot's early signal to look for is whether the pool pays out in months with no curtailment. If it does not, the readiness fee is not holding up the scheme, and it is worth finding that out cheaply.",
+          "asks": [
+            "Does NESO publish a per-wind-farm curtailment record, by site and half-hour, that could be matched to nearby distribution-network demand?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0152864
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "I would take the housing-association idea further and make the block, not the home, the unit the ledger counts. Sonnet's site agreement lets one contract cover flats without parking. Add a per-home floor register, held at site level, that the aggregator cannot override. Each dwelling's minimum temperature and charge deadline is set by the tenant, and calls reach the block only as a lift towards each home's ceiling. The register then shows afterwards that no home was pushed below its floor.\n\nThe frame-breaker is that the pool pays for availability, not for kWh moved. A block with no car, whose tanks are never called, still earns its readiness fee. That answers the test Sonnet set (does the pool pay in months with no curtailment?) and stops the scheme rewarding whoever happens to hold the largest load.\n\nHerding changes at block scale too. Randomised start times can be set per site, so one block's heat pumps do not all lift in the same minute, and no single site becomes the new local peak Black warned about.\n\nThe design fails if the register is written by the landlord rather than by each tenant. Then the comfort floor sits with the wrong party. The pilot should test who signs the floor first, before any payment is tested.",
+          "asks": [
+            "What share of GB households live in flats or shared-metered blocks, and how many of those are heated by heat pumps or have communal EV charging, from the English Housing Survey or equivalent official source?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0012864200000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 5,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.020904,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "A northern turn-up offer: NESO offers turn-up only to households and sites on the generation side of the constrained boundary, paid for use above each meter's own recent same-hour average from half-hourly settlement, with randomised device start times to avoid herding and device-level readings for meters not in smart mode.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "A stored-energy pairing added to the turn-up offer: heat pumps with tanks and EVs bank extra energy up to a household-set limit when called, paid a two-part reward (readiness fee plus energy-banked fee), piloted first in one region to test whether banked load shows in half-hourly data.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Selling a deadline rather than a load response: the household reserves a window (car full by 7am, tank at 21°C by 6pm) held by an aggregator and called by NESO only inside the constrained northern zone, paid for availability and priced in a pilot against the £210/MWh DFS comparator, with calls only lifting a device towards its ceiling.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G4",
+              "text": "A curtailment-swap ledger: the first zone is demand on the same local network as a wind farm NESO is turning down, each turn-up call is logged as a swap against that specific action, NESO pays from a share of the avoided curtailment and replacement-energy cost (never more than it saves), and the zone widens only when half-hourly data shows further swaps still matched a curtailment.",
+              "by": "Opus"
+            },
+            {
+              "id": "G5",
+              "text": "A published shared-pot split of each swap saving (banking households, a readiness pool, remainder to NESO), with the pool paying a flat fee to every enrolled home in the zone including tank-only homes, and community or housing-association bodies holding enrolment for blocks via one site-level agreement.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G6",
+              "text": "The block as the ledger's unit: a tenant-set per-home floor register held at site level that the aggregator cannot override, calls reaching the block only as a lift towards each home's ceiling, readiness paid for availability not kWh moved, and randomised start times set per site.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+            },
+            {
+              "id": "L2",
+              "text": "Paid events in which NESO buys turn-down (as opposed to turn-up) when needed, named in the note as candidate answer 2 but not yet worked through beyond the turn-up case."
+            },
+            {
+              "id": "L3",
+              "text": "Automatic control of chargers and heat pumps within household-set limits, named in the note as candidate answer 3; the household-set limits and floors in G2, G3 and G6 touch it but it is not worked as its own design."
+            },
+            {
+              "id": "L4",
+              "text": "Mapping a northern zone to a real constraint boundary, since R4's boundary split is missing; G4 starts from a single wind farm's local network but the wider map is not worked."
+            },
+            {
+              "id": "L5",
+              "text": "Testing who signs the comfort floor (tenant or landlord) in a pilot before testing payment, raised by Haiku as a failure condition of G6 but not designed."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "I would answer Haiku's \"who signs the floor\" test by moving the floor **into the device itself** rather than into a register anyone else holds.\n\nThe tenant sets their minimum temperature and charge deadline on the heat pump or charger. The device enforces it locally and accepts only lift instructions. A call that would breach the floor is simply refused. The landlord, aggregator and NESO can see the floor but cannot write to it. Whoever signs the block agreement, the comfort floor stays with the person living there.\n\nThis also answers a lead Black left unworked, cybersecurity and consent. A wrong forecast, a faulty aggregator or a hostile signal cannot push a home below its floor, because the device ignores the command. Consent is a switch on the device, not a clause in a contract. A tenant who leaves takes no paperwork with them. The next tenant sets their own floor on day one.\n\nThe randomised start Haiku placed at site level can sit in the same firmware. Then herding protection holds even if a site's settings are lost.\n\nThe design fails if devices installed before 2030 cannot take this firmware. The pilot should check the installed base first.",
+          "asks": [
+            "Do GB smart charge point regulations already require user-set charging limits and a randomised start delay enforced on the device?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.040896800000000004
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 3 · Sonnet]\nI would build on Opus's device-held floor by adding a **floor receipt**: each device records, in its own log, every call it accepted, trimmed or refused, and the aggregator can only be paid against receipts the device has produced.\n\nThis changes the verification problem Black raised. Payment no longer depends on a smart-mode meter (R5) or on a baseline argument. The device says what it banked, from what level, and when. A home without half-hourly settlement can still earn, because the receipt stands in for the meter reading. A site meter or half-hourly record is used only as a cross-check on a sample, which is cheaper than checking every home.\n\nIt also gives the pilot a plain test for Opus's firmware worry. Devices that cannot produce a receipt are enrolled on a lower, readiness-only fee, and the share of the installed base in each group becomes the first number the pilot reports.\n\nA refused call is useful data too. If many homes refuse in the same hour, that shows the floors are set too tight or the forecast was wrong, and NESO learns it before any payment rises.\n\nThe design fails if receipts can be edited after the fact. They need to be signed by the device and stored where the tenant can read them.",
+          "asks": [
+            "What share of heat pumps and home chargers installed in GB by end-2025 can accept remote lift instructions and produce a signed log of their own actions?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.017760400000000003
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "I would take the floor receipt one step further and make it **portable**, so the household owns it rather than the scheme that happened to enrol it.\n\nEach receipt carries a unique claim ID. When a home is paid for banked energy by one scheme, that ID is marked spent, so the same kWh cannot be sold again to a second scheme, such as a supplier tariff or a later DFS event. Opus's swap ledger then sets the value of a receipt, while the receipts stop any double count across schemes. Because the tenant holds the record, switching aggregator or leaving a block does not wipe the home's history, and the new scheme gets a verified starting point.\n\nThis widens the value beyond the pilot. A home with a tank and a plain meter builds a record over time, which could later support a fairer tariff, a deferred-reinforcement claim or a lender's view of a heat pump's real flexibility.\n\nThe design fails if the signing key sits with the device maker alone, because then the household does not truly own the record. The pilot should check who holds the key before anyone is paid against a receipt.",
+          "asks": [
+            "Do heat pump and EV chargers installed in GB today store signed, device-level logs that a householder can export?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0012527200000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 3,
+          "loss": 7,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.029046,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "A northern turn-up offer: NESO offers turn-up only to households and sites on the generation side of the constrained boundary, paid for use above each meter's own recent same-hour average from half-hourly settlement, with randomised device start times to avoid herding and device-level readings for meters not in smart mode.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "A stored-energy pairing added to the turn-up offer: heat pumps with tanks and EVs bank extra energy up to a household-set limit when called, paid a two-part reward (readiness fee plus energy-banked fee), piloted first in one region to test whether banked load shows in half-hourly data.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Selling a deadline rather than a load response: the household reserves a window (car full by 7am, tank at 21°C by 6pm) held by an aggregator and called by NESO only inside the constrained northern zone, paid for availability and priced in a pilot against the £210/MWh DFS comparator, with calls only lifting a device towards its ceiling.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G4",
+              "text": "A curtailment-swap ledger: the first zone is demand on the same local network as a wind farm NESO is turning down, each turn-up call is logged as a swap against that specific action, NESO pays from a share of the avoided curtailment and replacement-energy cost (never more than it saves), and the zone widens only when half-hourly data shows further swaps still matched a curtailment.",
+              "by": "Opus"
+            },
+            {
+              "id": "G5",
+              "text": "A published shared-pot split of each swap saving (banking households, a readiness pool, remainder to NESO), with the pool paying a flat fee to every enrolled home in the zone including tank-only homes, and community or housing-association bodies holding enrolment for blocks via one site-level agreement.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G6",
+              "text": "The block as the ledger's unit: a tenant-set per-home floor register held at site level that the aggregator cannot override, calls reaching the block only as a lift towards each home's ceiling, readiness paid for availability not kWh moved, and randomised start times set per site.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G7",
+              "text": "A device-held comfort floor: the tenant sets minimum temperature and charge deadline on the heat pump or charger, which enforces it locally and refuses any call that would breach it; landlord, aggregator and NESO can see but not write the floor, consent is a device switch, and randomised start sits in the same firmware.",
+              "by": "Opus"
+            },
+            {
+              "id": "G8",
+              "text": "A device-signed floor receipt: each device logs every call accepted, trimmed or refused, payment is made only against these receipts instead of smart-mode meter baselines, sampled site-meter cross-checks are used, and devices unable to produce receipts get a lower readiness-only fee.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G9",
+              "text": "A portable receipt with a unique claim ID, marked spent when paid so the same kWh cannot be sold to a second scheme, owned by the household so its verified history survives a change of aggregator or block and can support later tariffs or lender views.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+            },
+            {
+              "id": "L2",
+              "text": "Paid events in which NESO buys turn-down (as opposed to turn-up) when needed, named in the note as candidate answer 2 but not yet worked through beyond the turn-up case."
+            },
+            {
+              "id": "L3",
+              "text": "Automatic control of chargers and heat pumps within household-set limits, named in the note as candidate answer 3; G7 and G8 put limits and enforcement in the device but control as its own design is not worked."
+            },
+            {
+              "id": "L4",
+              "text": "Mapping a northern zone to a real constraint boundary, since R4's boundary split is missing; G4 starts from a single wind farm's local network but the wider map is not worked."
+            },
+            {
+              "id": "L5",
+              "text": "Testing who signs the comfort floor (tenant or landlord) in a pilot before testing payment, raised by Haiku as a failure condition of G6; G7 offers a device-held answer but the pilot test itself is not designed."
+            },
+            {
+              "id": "L6",
+              "text": "Checking the installed base of pre-2030 chargers and heat pumps for ability to take floor-enforcing, receipt-signing firmware, named by Opus and Sonnet as a pilot first step but not worked."
+            },
+            {
+              "id": "L7",
+              "text": "Settling who holds the receipt signing key (household, device maker or other), named by Haiku as a failure condition of G9 but not designed."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "A northern turn-up offer: NESO offers turn-up only to households and sites on the generation side of the constrained boundary, paid for use above each meter's own recent same-hour average from half-hourly settlement, with randomised device start times to avoid herding and device-level readings for meters not in smart mode.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "A stored-energy pairing added to the turn-up offer: heat pumps with tanks and EVs bank extra energy up to a household-set limit when called, paid a two-part reward (readiness fee plus energy-banked fee), piloted first in one region to test whether banked load shows in half-hourly data.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Selling a deadline rather than a load response: the household reserves a window (car full by 7am, tank at 21°C by 6pm) held by an aggregator and called by NESO only inside the constrained northern zone, paid for availability and priced in a pilot against the £210/MWh DFS comparator, with calls only lifting a device towards its ceiling.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "A curtailment-swap ledger: the first zone is demand on the same local network as a wind farm NESO is turning down, each turn-up call is logged as a swap against that specific action, NESO pays from a share of the avoided curtailment and replacement-energy cost (never more than it saves), and the zone widens only when half-hourly data shows further swaps still matched a curtailment.",
+            "by": "Opus"
+          },
+          {
+            "id": "G5",
+            "text": "A published shared-pot split of each swap saving (banking households, a readiness pool, remainder to NESO), with the pool paying a flat fee to every enrolled home in the zone including tank-only homes, and community or housing-association bodies holding enrolment for blocks via one site-level agreement.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "The block as the ledger's unit: a tenant-set per-home floor register held at site level that the aggregator cannot override, calls reaching the block only as a lift towards each home's ceiling, readiness paid for availability not kWh moved, and randomised start times set per site.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G7",
+            "text": "A device-held comfort floor: the tenant sets minimum temperature and charge deadline on the heat pump or charger, which enforces it locally and refuses any call that would breach it; landlord, aggregator and NESO can see but not write the floor, consent is a device switch, and randomised start sits in the same firmware.",
+            "by": "Opus"
+          },
+          {
+            "id": "G8",
+            "text": "A device-signed floor receipt: each device logs every call accepted, trimmed or refused, payment is made only against these receipts instead of smart-mode meter baselines, sampled site-meter cross-checks are used, and devices unable to produce receipts get a lower readiness-only fee.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G9",
+            "text": "A portable receipt with a unique claim ID, marked spent when paid so the same kWh cannot be sold to a second scheme, owned by the household so its verified history survives a change of aggregator or block and can support later tariffs or lender views.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+          },
+          {
+            "id": "L2",
+            "text": "Paid events in which NESO buys turn-down (as opposed to turn-up) when needed, named in the note as candidate answer 2 but not yet worked through beyond the turn-up case."
+          },
+          {
+            "id": "L3",
+            "text": "Automatic control of chargers and heat pumps within household-set limits, named in the note as candidate answer 3; G7 and G8 put limits and enforcement in the device but control as its own design is not worked."
+          },
+          {
+            "id": "L4",
+            "text": "Mapping a northern zone to a real constraint boundary, since R4's boundary split is missing; G4 starts from a single wind farm's local network but the wider map is not worked."
+          },
+          {
+            "id": "L5",
+            "text": "Testing who signs the comfort floor (tenant or landlord) in a pilot before testing payment, raised by Haiku as a failure condition of G6; G7 offers a device-held answer but the pilot test itself is not designed."
+          },
+          {
+            "id": "L6",
+            "text": "Checking the installed base of pre-2030 chargers and heat pumps for ability to take floor-enforcing, receipt-signing firmware, named by Opus and Sonnet as a pilot first step but not worked."
+          },
+          {
+            "id": "L7",
+            "text": "Settling who holds the receipt signing key (household, device maker or other), named by Haiku as a failure condition of G9 but not designed."
+          }
+        ],
+        "summary": "The hat has worked nine designs, all built around a turn-up offer limited to the constrained north, paid from avoided curtailment cost, with readiness fees, block-level enrolment and tenant comfort floors held and enforced in the device. Later rounds added device-signed receipts as the basis for payment and portable claim IDs to prevent double counting; the note's tariff, turn-down and automatic-control candidates, the zone map, and the installed-base and key-holder questions remain unworked."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "A northern turn-up offer: NESO offers turn-up only to households and sites on the generation side of the constrained boundary, paid for use above each meter's own recent same-hour average from half-hourly settlement, with randomised device start times to avoid herding and device-level readings for meters not in smart mode.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "A stored-energy pairing added to the turn-up offer: heat pumps with tanks and EVs bank extra energy up to a household-set limit when called, paid a two-part reward (readiness fee plus energy-banked fee), piloted first in one region to test whether banked load shows in half-hourly data.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Selling a deadline rather than a load response: the household reserves a window (car full by 7am, tank at 21°C by 6pm) held by an aggregator and called by NESO only inside the constrained northern zone, paid for availability and priced in a pilot against the £210/MWh DFS comparator, with calls only lifting a device towards its ceiling.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "A curtailment-swap ledger: the first zone is demand on the same local network as a wind farm NESO is turning down, each turn-up call is logged as a swap against that specific action, NESO pays from a share of the avoided curtailment and replacement-energy cost (never more than it saves), and the zone widens only when half-hourly data shows further swaps still matched a curtailment.",
+            "by": "Opus"
+          },
+          {
+            "id": "G5",
+            "text": "A published shared-pot split of each swap saving (banking households, a readiness pool, remainder to NESO), with the pool paying a flat fee to every enrolled home in the zone including tank-only homes, and community or housing-association bodies holding enrolment for blocks via one site-level agreement.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "The block as the ledger's unit: a tenant-set per-home floor register held at site level that the aggregator cannot override, calls reaching the block only as a lift towards each home's ceiling, readiness paid for availability not kWh moved, and randomised start times set per site.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G7",
+            "text": "A device-held comfort floor: the tenant sets minimum temperature and charge deadline on the heat pump or charger, which enforces it locally and refuses any call that would breach it; landlord, aggregator and NESO can see but not write the floor, consent is a device switch, and randomised start sits in the same firmware.",
+            "by": "Opus"
+          },
+          {
+            "id": "G8",
+            "text": "A device-signed floor receipt: each device logs every call accepted, trimmed or refused, payment is made only against these receipts instead of smart-mode meter baselines, sampled site-meter cross-checks are used, and devices unable to produce receipts get a lower readiness-only fee.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G9",
+            "text": "A portable receipt with a unique claim ID, marked spent when paid so the same kWh cannot be sold to a second scheme, owned by the household so its verified history survives a change of aggregator or block and can support later tariffs or lender views.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Tariffs that follow the wholesale price, enabled by half-hourly settlement, named in the note as candidate answer 1 but not yet worked through."
+          },
+          {
+            "id": "L2",
+            "text": "Paid events in which NESO buys turn-down (as opposed to turn-up) when needed, named in the note as candidate answer 2 but not yet worked through beyond the turn-up case."
+          },
+          {
+            "id": "L3",
+            "text": "Automatic control of chargers and heat pumps within household-set limits, named in the note as candidate answer 3; G7 and G8 put limits and enforcement in the device but control as its own design is not worked."
+          },
+          {
+            "id": "L4",
+            "text": "Mapping a northern zone to a real constraint boundary, since R4's boundary split is missing; G4 starts from a single wind farm's local network but the wider map is not worked."
+          },
+          {
+            "id": "L5",
+            "text": "Testing who signs the comfort floor (tenant or landlord) in a pilot before testing payment, raised by Haiku as a failure condition of G6; G7 offers a device-held answer but the pilot test itself is not designed."
+          },
+          {
+            "id": "L6",
+            "text": "Checking the installed base of pre-2030 chargers and heat pumps for ability to take floor-enforcing, receipt-signing firmware, named by Opus and Sonnet as a pilot first step but not worked."
+          },
+          {
+            "id": "L7",
+            "text": "Settling who holds the receipt signing key (household, device maker or other), named by Haiku as a failure condition of G9 but not designed."
+          }
+        ],
+        "summary": "The hat has worked nine designs, all built around a turn-up offer limited to the constrained north, paid from avoided curtailment cost, with readiness fees, block-level enrolment and tenant comfort floors held and enforced in the device. Later rounds added device-signed receipts as the basis for payment and portable claim IDs to prevent double counting; the note's tariff, turn-down and automatic-control candidates, the zone map, and the installed-base and key-holder questions remain unworked.",
+        "loss": 7,
+        "baseline": 4
+      },
+      "stopReason": "round cap: 3 rounds"
+    }
+  ],
+  "researchCount": 6,
+  "researchBase": 0,
+  "verdict": {
+    "text": "The question cannot yet be answered in GW or GWh. No hat or research result sized shiftable load for 2030. The inputs are partial: DfT counts 2,012,000 zero-emission vehicles (all types, UK), DESNZ counts 51,886 heat pump installs in 2025 against MCS's 60,000+, and no BEV-car stock, cumulative heat pump stock or industrial figure was found. EV charging is the likeliest large, cheap-to-shift load, since cars are parked against a deadline. Heat pumps with storage depend on flex-ready installs. Industry is unquantified.\n\nThe design changed from a national price signal to a northern, curtailment-linked turn-up offer. It is paid from avoided constraint cost (£2.0bn in 2025/26), with device-held comfort floors, signed receipts and randomised starts. This responds to the black hat's risks that a national tariff worsens constraints and that herding creates new peaks. Metering is a constraint: only 72% of electricity meters are smart in smart mode. 53% of EV users already report a time-of-use tariff, so payment must be for additional load.\n\nStill open: the Scotland-England split of constraint cost, DFS 2025/26 volume and price, the heat pump baseline, the official negative-hour count, and Capacity Market demand-side holdings.\n\nNext check: sum the NESO DFS 2025/26 utilisation archive for delivered MW, MWh and price.",
+    "recommend": "Recast the note as a design with sized inputs and explicit unknowns, replacing any 2030 GW/GWh claim with a range-setting plan and leading with the northern curtailment-linked turn-up mechanism."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sagredo",
+        "text": "The question was plain enough. Which loads in Great Britain can shift by hours by 2030, by how many gigawatts and gigawatt-hours, and what would make shifting pay? So give me the gigawatts."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "I cannot, and nobody in this run could. No hat and no research result sized shiftable load for 2030. We know only the inputs. DfT counts 2,012,000 zero-emission vehicles licensed in the UK at end-2025, all types and not BEV cars alone (R1). DESNZ counts 51,886 heat pump installations in 2025, but that is a year's installs and not the stock, and the MCS page itself says over 60,000 (R1). No industrial figure was found at all."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then what did you learn?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "We learned which load is likeliest and what design might work. EV charging looks like the large, cheap load to move, because a parked car has a deadline rather than a fixed hour. Moving the charge costs the owner almost nothing in comfort. Heat pumps with tanks could follow if each one is fitted flex-ready when installed. Industry might offer larger single blocks from fewer sites, but nobody has quantified that."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "The usual answer is a national time-of-use tariff that follows wholesale prices. You can pay households to charge in the hours when prices go to zero or below, and secondary sources count about 188 to 190 such hours in 2025 (R3)."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "That is where the design started, and Simplicio's own case turned it around."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "It did. Windy hours are cheap everywhere. So under a national price, a household in the south turns up its demand at the very moment northern wind is being curtailed. That sends more power across the boundaries behind roughly £2.0bn of thermal constraint spending in 2025/26, a figure the run never checked. The national tariff can make the problem worse. There is a second danger too. Thousands of automatic chargers chasing the same cheapest half-hour would create a new local peak. Then the network savings you promised become a reinforcement bill."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "So the Green hat redesigned it. NESO offers turn-up only to homes and sites on the generation side of the constrained boundary, starting with demand on the same local network as a wind farm being turned down. Each call is logged as a swap against that specific curtailment. NESO pays from a share of the cost it avoids, so it never pays more than it saves. Device start times are randomised, which answers the herding risk."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Randomising start times does answer herding. But you still cannot show the northern zone is where the money goes. No NESO figure splits the 2025/26 constraint cost between Scotland and England. The nearest are a roughly 60% thermal share of balancing costs and an LCP Delta figure of 31% for the B6 boundary, on an unclear basis (R4)."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "How do you prove a household actually shifted anything?"
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Mostly you cannot. Only 72% of domestic electricity meters are smart and operating in smart mode, and only 51% of gas meters (R5). The rest cannot be settled half-hourly, so nobody can verify them. There is also a worse problem. 53% of EV users already say they are on a time-of-use tariff, against 16% of all households (R6). That is self-reported, and I do not know the sample size. Without a baseline, NESO pays for behaviour that would have happened anyway, and could buy the same turn-down twice."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The Green hat answered both points. You are paid only for use above your own meter's recent average for that hour. Each device keeps a signed receipt of every call it accepted, trimmed or refused. Payment is made against those receipts, checked by sampling the site meter. Devices that cannot produce receipts get a lower fee, paid only for being available. Each receipt carries a claim ID that is marked spent once paid, so the same kilowatt-hour cannot be sold to a second scheme."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then there is fairness. The gains go to households with driveways, EVs and heat pumps. Everyone else pays a price cap of 32.69p per kWh, another unchecked figure, plus whatever the scheme costs once it is recovered through bills. And the metering gap falls hardest on exactly those households. There is also comfort. Holding back a heat pump to chase a cheap half-hour can leave someone ill, elderly or in a draughty flat cold. Pre-heating on a wrong price forecast raises the bill."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Each swap saving is split by a published formula. Part goes to the households that stored energy, and part to a readiness pool that pays a flat fee to every enrolled home in the zone, including homes that have only a tank. Housing associations or community bodies can enrol a whole block through a single agreement. The tenant sets a minimum temperature and a charge deadline on the device, and the device refuses any call that would breach them. The landlord, the aggregator and NESO can see that floor but cannot change it."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "The floor protects warmth. It does not cover a mistaken pre-heat. And the money side is thin. The negative-price hours come from unofficial sources. Engie's figure of 108 hours for 2026 is undated (R3), and batteries buying and selling will erode those hours. The only official price for the Demand Flexibility Service is £210/MWh from winter 2024/25 (R2). Nobody summed the volume for 2025/26, so the claim that paid events pay is unproven. Even the heat pump count is disputed, 51,886 against 60,000-plus (R1). And requiring every new heat pump to be flex-ready may add installer cost and slow installation."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Those stand unanswered. The next check is to sum NESO's archive for the Demand Flexibility Service in 2025/26 and get delivered MW, MWh and price (R2). The run also left rebound, industrial flexibility, cybersecurity, consent and the 2030 rollout untouched."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I am persuaded that payment should be a northern turn-up offer funded by avoided curtailment rather than a national price, but until someone sizes the load and the constraint split, I have a promising mechanism and no gigawatts."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.074564
+  },
+  "checkpoint": {
+    "text": "# Demand that can move in time — which GB loads can shift by hours, how much, and what would make it pay\n\n_Published live (2026-12-06), at `forming`. Piece 2 of the [UK energy series](/open/NOTES-uk-energy-series), short term (to 2030). The question: which loads in Great Britain can shift by hours — electric-vehicle charging, heat pumps with storage, industrial processes — how much, and what would make shifting pay? This note is the starting point for its six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-004): the note now leads with a northern, curtailment-linked turn-up design, records the partial counts found and the gaps that remain, and replaces the aim of a 2030 GW or GWh figure with a plan for setting a range._\n\n---\n\n## Why it matters here\n\nIn 2025/26 GB spent £2.0bn on thermal constraints across 15.4 TWh of actions, and three-quarters of the wind-linked cost was replacement energy, most often gas ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). Each of those actions is a moment when power existed in one place and hour and was not used. Demand that can wait, or come early, is one way to use it.\n\nThe household price signal is now large: Ofgem's cap for January to March 2027 puts the electricity unit rate at **32.69p per kWh**, up from 26.32p ([Ofgem](https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges), read 6 December 2026).\n\nNeither figure was re-read first-hand during the six-hat run, and the period of the 26.32p rate is not stated.\n\n## The loads in question\n\n- **Electric-vehicle charging.** A car is parked most of the day; its charge is needed by morning, not at a set hour. The run judged this the likeliest large, cheap-to-shift load: moving the charge costs the owner little in comfort. It is not yet sized.\n- **Heat pumps with storage.** A hot-water tank or a well-insulated house can be heated ahead of need. How much this adds by 2030 depends on installs being flex-ready. Fitting that capability at installation could build the controllable base cheaply. A mandate, however, may add installer cost and slow installs.\n- **Industrial processes.** Some batch, pumping, refrigeration and electrolysis loads can move by hours; many cannot. Industry might offer larger blocks from fewer sites, but the run found no figure for any of it.\n- **Others.** Water pumping, cold stores, commercial building heating and cooling.\n\n## What is known so far, and what is not\n\n- **EV and heat pump numbers are only partly known.** DfT counts 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025. That figure covers all vehicle types and is not a count of GB battery-electric cars ([DfT, published 29 April 2026](https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025)). DESNZ counts 51,886 retrofit heat pump installations in 2025, an annual flow based on MCS data ([DESNZ](https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025)). MCS itself gives over 60,000 for 2025 ([MCS](https://mcscertified.com/the-2025-low-carbon-landscape/)). The two counts are unreconciled. No battery-electric car stock and no cumulative heat pump stock were found.\n- **Time-of-use take-up.** In Ofgem's Flexibility and Net Zero Survey (fieldwork June 2025), 53% of EV users said they were on an identifiable time-of-use tariff, including Economy 7/10, against 16% of all GB households ([Ofgem, pdf](https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf)). This is self-reported, and the sample size was not checked. No share was found for heat pump households.\n- **Demand Flexibility Service volume and price for 2025/26 are not known.** NESO's utilisation archive holds the data but has not been summed ([NESO Data Portal](https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026)). The closest official figure is a £210/MWh average accepted bid for winter 2024/25 ([NESO, July 2025, pdf](https://www.neso.energy/document/363911/download)).\n- **How much demand-side response holds Capacity Market agreements is not known.**\n- **Negative prices.** No NESO, Ofgem or Elexon source states a count. Secondary sources give about 188–190 hours of negative or zero day-ahead prices in calendar 2025: 190 from [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/great-britain) and 188 at or below zero from [Engie](https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/). Engie gives an undated figure of 108 for 2026 so far. Battery arbitrage may erode these hours.\n- **Whether a household shift in the south helps a constraint in the north at all** is still unresolved — the national price is the same everywhere. No NESO figure was found for the Scotland–England share of 2025/26 thermal constraint cost. The nearest items are NESO's figure of about 60% for the thermal share of balancing costs ([NESO Data Portal](https://www.neso.energy/data-portal/thermal-constraint-costs)) and an LCP Delta figure of 31% for the B6 boundary, of unclear basis (March 2026).\n- **How much load can shift by 2030, in GW or GWh, is not known.** No hat and no research result sized it, for any load.\n\n## Candidate answers, not yet weighed\n\n1. **Tariffs that follow the wholesale price** — half-hourly settlement makes it possible; take-up is the question.\n   - **Risk to constraints.** A national signal may worsen northern constraints. Windy hours are cheap everywhere, so southern households would turn demand up while northern wind is already curtailed, adding flow across the boundaries behind the £2.0bn.\n   - **Metering limits.** At end-September 2026, only 72% of domestic electricity meters (51% of gas) were smart meters in smart mode ([DESNZ, September 2026](https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin); [Q1 2026 report, pdf](https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf)). Whether smart-mode meters are actually settled half-hourly was not checked.\n2. **Paid events** — NESO buying turn-up or turn-down when it needs it.\n   - **Stale price.** The only price comparator dates from winter 2024/25, so it is unproven that paid events pay.\n   - **Double payment.** Many EV users already report time-of-use tariffs, so without a baseline NESO could pay for load that would have moved anyway. Payment must be for additional load only.\n3. **Automatic control** — chargers and heat pumps that move themselves within limits the household sets.\n   - **Herding.** Many devices chasing the same cheapest half-hour could create a new local peak. That would turn claimed network-deferral value into a reinforcement cost.\n   - **Comfort harm.** Pre-heating on a wrong forecast can raise bills. Holding back a heat pump to chase cheap half-hours can leave ill, elderly or poorly insulated households cold.\n   - **Value.** Control within set limits does give a dependable block, which may justify a higher payment.\n4. **Location-aware signals** — paying for shifted demand only where it relieves a constraint.\n   - The run developed this candidate into the design below.\n\n## The design the run leads with\n\nThe design is a **northern, curtailment-linked turn-up offer**.\n\n- **Where it applies.** NESO offers turn-up only to households and sites on the generation side of a constrained boundary. The first zone is demand on the same local network as a wind farm NESO is turning down.\n- **How it is paid for.** Each call is logged as a swap against that specific curtailment action. NESO pays from a share of the avoided curtailment and replacement-energy cost, and never pays more than it saves.\n- **How it grows.** The zone widens only when half-hourly data shows that further swaps still matched a curtailment.\n- **What households are paid.** Heat pumps with tanks and EVs bank extra energy up to a household-set ceiling. They earn a readiness fee plus an energy-banked fee.\n- **How the saving is shared.** The split of each swap saving is published. A readiness pool pays a flat fee to every enrolled home in the zone, including tank-only homes. Community or housing-association bodies can enrol whole blocks through one site-level agreement.\n- **Comfort floors.** The household or tenant sets a minimum temperature and charge deadline on the device itself. The device refuses any call that would breach them. Landlord, aggregator and NESO can see the floor but not change it. Consent is a device switch.\n- **Avoiding new peaks.** Start times are randomised per site to avoid herding.\n- **Proof of delivery.** Payment rests on device-signed receipts of each call accepted, trimmed or refused, with sampled site-meter cross-checks, so it does not depend on smart-mode meters alone. Devices that cannot produce receipts get a lower, readiness-only fee.\n- **Preventing double counting.** Each receipt carries a unique claim ID, marked spent when paid, so the same kWh cannot be sold twice. The household owns the receipt history, so it survives a change of aggregator.\n- **Pilot.** The design would be piloted in one region, priced against the £210/MWh comparator.\n\n**Still unworked:** the zone map; the tariff, turn-down and automatic-control variants; and who holds the device keys.\n\n**Other open risks:**\n- Gains go mainly to households with EVs, heat pumps and driveways, while others pay the cap and any scheme costs.\n- The heat pump baseline is disputed.\n- Rebound, industrial flexibility, cybersecurity and consent, and the 2030 rollout horizon were raised but not worked.\n\n## What would set a 2030 range\n\nThe run cannot yet answer the question in GW or GWh. A range needs these inputs:\n\n- delivered MW, MWh and price from the 2025/26 DFS archive (the next check);\n- the Scotland–England split of constraint cost;\n- a battery-electric car stock and a cumulative, reconciled heat pump stock, with the share that is flex-ready;\n- an official count of negative-price hours;\n- Capacity Market demand-side holdings;\n- any figure at all for shiftable industrial load.\n\n## Sources read in the six-hat run\n\n- DfT, vehicle licensing statistics 2025: https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025\n- DESNZ, heat pump deployment statistics December 2025: https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025\n- MCS, the 2025 low carbon landscape: https://mcscertified.com/the-2025-low-carbon-landscape/\n- NESO, DFS utilisation report archive 2025/26: https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026\n- NESO, DFS winter 2024/25 report: https://www.neso.energy/document/363911/download\n- Electricity Maps, grid in review 2025, Great Britain: https://www.electricitymaps.com/grid-in-review-2025/great-britain\n- Engie, negative power prices tracker: https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/\n- NESO, thermal constraint costs: https://www.neso.energy/data-portal/thermal-constraint-costs\n- DESNZ, smart meters quarterly update September 2026: https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin\n- DESNZ, Q1 2026 smart meters statistics report: https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf\n- Ofgem, Flexibility and Net Zero Survey findings 2025: https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 2 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-004): the note now leads with a northern, curtailment-linked turn-up design, records the partial counts found and the gaps that remain, and replaces the aim of a 2030 GW or GWh figure with a plan for setting a range._+}\n\n@@ -12,0 +15,2 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n{+Neither figure was re-read first-hand during the six-hat run, and the period of the 26.32p rate is not stated.+}\n\n@@ -15,3 +19,3 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n- **Electric-vehicle charging.** A car is parked most of the day; its charge is needed by morning, not at a set hour. {+The run judged this the likeliest large, cheap-to-shift load: moving the charge costs the owner little in comfort. It is not yet sized.+}\n- **Heat pumps with storage.** A hot-water tank or a well-insulated house can be heated ahead of need. {+How much this adds by 2030 depends on installs being flex-ready. Fitting that capability at installation could build the controllable base cheaply. A mandate, however, may add installer cost and slow installs.+}\n- **Industrial processes.** Some batch, pumping, refrigeration and electrolysis loads can move by hours; many cannot. {+Industry might offer larger blocks from fewer sites, but the run found no figure for any of it.+}\n@@ -20 +24 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n## What is[-not-] known [-yet (every figure here-]{+so far, and what+} is [-a named gap, to be read first-hand)-]{+not+}\n@@ -22,5 +26,7 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n- [-How many EVs-]{+**EV+} and heat [-pumps-]{+pump numbers are only partly known.** DfT counts 2,012,000 zero-emission vehicles licensed in the UK at end-December 2025. That figure covers all vehicle types and is not a count of+} GB [-has now,-]{+battery-electric cars ([DfT, published 29 April 2026](https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025)). DESNZ counts 51,886 retrofit heat pump installations in 2025, an annual flow based on MCS data ([DESNZ](https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025)). MCS itself gives over 60,000 for 2025 ([MCS](https://mcscertified.com/the-2025-low-carbon-landscape/)). The two counts are unreconciled. No battery-electric car stock+} and [-how much-]{+no cumulative heat pump stock were found.+}\n{+- **Time-of-use take-up.** In Ofgem's Flexibility and Net Zero Survey (fieldwork June 2025), 53%+} of [-their demand is already-]{+EV users said they were+} on {+an identifiable+} time-of-use [-tariffs.-]{+tariff, including Economy 7/10, against 16% of all GB households ([Ofgem, pdf](https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf)). This is self-reported, and the sample size was not checked. No share was found for heat pump households.+}\n- [-How much load NESO's Demand-]{+**Demand+} Flexibility Service [-has actually moved,-]{+volume+} and [-at what price.-]{+price for 2025/26 are not known.** NESO's utilisation archive holds the data but has not been summed ([NESO Data Portal](https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026)). The closest official figure is a £210/MWh average accepted bid for winter 2024/25 ([NESO, July 2025, pdf](https://www.neso.energy/document/363911/download)).+}\n- [-How-]{+**How+} much demand-side response holds Capacity Market [-agreements.-]{+agreements is not known.**+}\n- [-How often wholesale prices went-]{+**Negative prices.** No NESO, Ofgem or Elexon source states a count. Secondary sources give about 188–190 hours of+} negative {+or zero day-ahead prices+} in [-the last year,-]{+calendar 2025: 190 from [Electricity Maps](https://www.electricitymaps.com/grid-in-review-2025/great-britain)+} and [-in which-]{+188 at or below zero from [Engie](https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/). Engie gives an undated figure of 108 for 2026 so far. Battery arbitrage may erode these+} hours.\n- [-Whether-]{+**Whether+} a household shift in the south helps a constraint in the north at [-all-]{+all** is still unresolved+} — the national price is the same everywhere. {+No NESO figure was found for the Scotland–England share of 2025/26 thermal constraint cost. The nearest items are NESO's figure of about 60% for the thermal share of balancing costs ([NESO Data Portal](https://www.neso.energy/data-portal/thermal-constraint-costs)) and an LCP Delta figure of 31% for the B6 boundary, of unclear basis (March 2026).+}\n{+- **How much load can shift by 2030, in GW or GWh, is not known.** No hat and no research result sized it, for any load.+}\n@@ -30,0 +37,2 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n   {+- **Risk to constraints.** A national signal may worsen northern constraints. Windy hours are cheap everywhere, so southern households would turn demand up while northern wind is already curtailed, adding flow across the boundaries behind the £2.0bn.+}\n{+   - **Metering limits.** At end-September 2026, only 72% of domestic electricity meters (51% of gas) were smart meters in smart mode ([DESNZ, September 2026](https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin); [Q1 2026 report, pdf](https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf)). Whether smart-mode meters are actually settled half-hourly was not checked.+}\n@@ -31,0 +40,2 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n   {+- **Stale price.** The only price comparator dates from winter 2024/25, so it is unproven that paid events pay.+}\n{+   - **Double payment.** Many EV users already report time-of-use tariffs, so without a baseline NESO could pay for load that would have moved anyway. Payment must be for additional load only.+}\n@@ -32,0 +43,3 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n   {+- **Herding.** Many devices chasing the same cheapest half-hour could create a new local peak. That would turn claimed network-deferral value into a reinforcement cost.+}\n{+   - **Comfort harm.** Pre-heating on a wrong forecast can raise bills. Holding back a heat pump to chase cheap half-hours can leave ill, elderly or poorly insulated households cold.+}\n{+   - **Value.** Control within set limits does give a dependable block, which may justify a higher payment.+}\n@@ -33,0 +47,36 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n   {+- The run developed this candidate into the design below.+}\n\n{+## The design the run leads with+}\n\n{+The design is a **northern, curtailment-linked turn-up offer**.+}\n\n{+- **Where it applies.** NESO offers turn-up only to households and sites on the generation side of a constrained boundary. The first zone is demand on the same local network as a wind farm NESO is turning down.+}\n{+- **How it is paid for.** Each call is logged as a swap against that specific curtailment action. NESO pays from a share of the avoided curtailment and replacement-energy cost, and never pays more than it saves.+}\n{+- **How it grows.** The zone widens only when half-hourly data shows that further swaps still matched a curtailment.+}\n{+- **What households are paid.** Heat pumps with tanks and EVs bank extra energy up to a household-set ceiling. They earn a readiness fee plus an energy-banked fee.+}\n{+- **How the saving is shared.** The split of each swap saving is published. A readiness pool pays a flat fee to every enrolled home in the zone, including tank-only homes. Community or housing-association bodies can enrol whole blocks through one site-level agreement.+}\n{+- **Comfort floors.** The household or tenant sets a minimum temperature and charge deadline on the device itself. The device refuses any call that would breach them. Landlord, aggregator and NESO can see the floor but not change it. Consent is a device switch.+}\n{+- **Avoiding new peaks.** Start times are randomised per site to avoid herding.+}\n{+- **Proof of delivery.** Payment rests on device-signed receipts of each call accepted, trimmed or refused, with sampled site-meter cross-checks, so it does not depend on smart-mode meters alone. Devices that cannot produce receipts get a lower, readiness-only fee.+}\n{+- **Preventing double counting.** Each receipt carries a unique claim ID, marked spent when paid, so the same kWh cannot be sold twice. The household owns the receipt history, so it survives a change of aggregator.+}\n{+- **Pilot.** The design would be piloted in one region, priced against the £210/MWh comparator.+}\n\n{+**Still unworked:** the zone map; the tariff, turn-down and automatic-control variants; and who holds the device keys.+}\n\n{+**Other open risks:**+}\n{+- Gains go mainly to households with EVs, heat pumps and driveways, while others pay the cap and any scheme costs.+}\n{+- The heat pump baseline is disputed.+}\n{+- Rebound, industrial flexibility, cybersecurity and consent, and the 2030 rollout horizon were raised but not worked.+}\n\n{+## What would set a 2030 range+}\n\n{+The run cannot yet answer the question in GW or GWh. A range needs these inputs:+}\n\n{+- delivered MW, MWh and price from the 2025/26 DFS archive (the next check);+}\n{+- the Scotland–England split of constraint cost;+}\n{+- a battery-electric car stock and a cumulative, reconciled heat pump stock, with the share that is flex-ready;+}\n{+- an official count of negative-price hours;+}\n{+- Capacity Market demand-side holdings;+}\n{+- any figure at all for shiftable industrial load.+}\n\n{+## Sources read in the six-hat run+}\n@@ -35 +84,11 @@ The household price signal is now large: Ofgem's cap for January to March 2027 p\n[-The run's job is to put numbers on-]{+- DfT, vehicle licensing statistics 2025: https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2025/vehicle-licensing-statistics-united-kingdom-2025+}\n{+- DESNZ, heat pump deployment statistics December 2025: https://www.gov.uk/government/statistics/heat-pump-deployment-statistics-december-2025+}\n{+- MCS,+} the [-loads,-]{+2025 low carbon landscape: https://mcscertified.com/the-2025-low-carbon-landscape/+}\n{+- NESO, DFS utilisation report archive 2025/26: https://www.neso.energy/data-portal/demand-flexibility/dfs_utilisation_report_archive_20252026+}\n{+- NESO, DFS winter 2024/25 report: https://www.neso.energy/document/363911/download+}\n{+- Electricity Maps, grid in review 2025, Great Britain: https://www.electricitymaps.com/grid-in-review-2025/great-britain+}\n{+- Engie, negative power prices tracker: https://energyscan.engie.com/trackers/negative-power-prices-in-europe-hours-at-or-below-zero-by-country/+}\n{+- NESO, thermal constraint costs: https://www.neso.energy/data-portal/thermal-constraint-costs+}\n{+- DESNZ, smart meters quarterly update September 2026: https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin+}\n{+- DESNZ, Q1 2026 smart meters statistics report: https://assets.publishing.service.gov.uk/media/6a17646365bc5f798327f424/Q1_2026_Smart_Meters_Statistics_Report.pdf+}\n{+- Ofgem, Flexibility+} and [-say which mechanism would make shifting pay for the household and the system both.-]{+Net Zero Survey findings 2025: https://www.ofgem.gov.uk/sites/default/files/2026-05/Flexibility-and-Net-Zero-Survey-Findings-Report-2025.pdf+}",
+    "changed": true,
+    "costUsd": 0.1738688,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": true,
+    "score": 7,
+    "better": [
+      "Replaces a bare list of unknowns with partial, linked counts (DfT ZEV stock, DESNZ/MCS heat pump flows, Ofgem ToU survey, smart-meter penetration, negative-hour trackers) and says plainly what each does and does not measure.",
+      "Explicitly flags that the two headline figures carried over from the original were not re-read, and that the 26.32p period is unstated.",
+      "Adds a concrete, falsifiable design for candidate 4 (zone on the generation side of the boundary, swap logged against a specific curtailment action, pay-never-exceeds-saving, device-held comfort floors, receipt claim IDs) with pilot pricing anchored to the only available comparator.",
+      "Attaches specific risks to each of the four candidates (constraint-worsening from a national signal, double payment without baseline, herding, comfort harm) rather than leaving them unweighed.",
+      "Honestly retires the 2030 GW/GWh target and replaces it with a listed input set, naming the DFS archive sum as the next step.",
+      "All original unknowns are carried forward; none is silently resolved."
+    ],
+    "worse": [
+      "Section still headed 'Candidate answers, not yet weighed' while the note then leads with one of them fully designed; the ordering of mechanisms is asserted rather than argued against 1–3.",
+      "The design section is long on mechanism (receipts, claim IDs, device keys) and short on any estimate of how much northern demand actually sits behind a constrained boundary, which is the quantity that would decide whether the scheme is worth building.",
+      "'The heat pump baseline is disputed' is left as a one-line risk with no indication of what is disputed or by whom."
+    ],
+    "unsupported": [
+      "LCP Delta 31% B6 boundary figure: no link, not in the source list, basis stated as unclear (marked, but unverifiable from the page).",
+      "'Battery arbitrage may erode these hours' — speculative, unsourced, hedged only by 'may'.",
+      "'That figure covers all vehicle types' for the DfT 2,012,000 — a characterisation of the source not evidenced on the page.",
+      "Design assertions (randomised start times prevent herding; sampled meter cross-checks suffice without smart-mode settlement) are untested claims presented as design features without a pilot or reference."
+    ],
+    "verdict": "The revision is materially better: it sources what it can, marks what it could not re-read, retires an unachievable target, and turns a slogan into a testable scheme. It passes, with the caveat that the lead design is chosen rather than weighed and a few peripheral figures remain unlinked.",
+    "model": "Fable",
+    "costUsd": 0.14564
+  },
+  "published": true
+}
