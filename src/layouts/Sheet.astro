@@ -12,6 +12,11 @@
 // refs. Gold (--c-sun) marks only the one live thing a visitor can do on a
 // page — nothing else is gold.
 import Theme from '../components/Theme.astro';
+import { REGISTER, ALSO } from '../lib/sheet-register';
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHere = (href: string) => here === href || (href !== '/' && here.startsWith(href + '/'));
+const QUICK = ['/overview', '/essay', '/explore', '/open', '/seed', '/board'];
+const quick = REGISTER.flatMap((g) => g.rows).filter((r) => QUICK.includes(r.href)).sort((a, b) => QUICK.indexOf(a.href) - QUICK.indexOf(b.href));
 interface Props {
   pageTitle: string;        // goes in <title>
   description?: string;
@@ -41,6 +46,25 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
     <div class="strip top-nav">
       <a class="strip-home" href="/">Configuration Economics</a>
       <span class="strip-right">{section}</span>
+      <nav class="strip-quick" aria-label="Main sheets">
+        {quick.map((r) => <a href={r.href} aria-current={isHere(r.href) ? 'page' : undefined}>{r.title === 'Propositions' ? 'Explore' : r.title === 'The Open Board' ? 'Board' : r.title === 'The Seed' ? 'Seed' : r.title}</a>)}
+      </nav>
+      <details class="strip-index">
+        <summary aria-label="Index of sheets">Index</summary>
+        <nav class="index-panel" aria-label="Index of sheets">
+          <a class="index-cover" href="/" aria-current={here === '/' ? 'page' : undefined}><span class="ix-ref">00</span>Cover sheet</a>
+          {REGISTER.map((g) => (
+            <div class="index-part">
+              <div class="ix-part">{g.part}</div>
+              {g.rows.map((r) => <a href={r.href} class:list={[{ gold: g.gold }]} aria-current={isHere(r.href) ? 'page' : undefined}><span class="ix-ref">{r.ref}</span>{r.title}</a>)}
+            </div>
+          ))}
+          <div class="index-part">
+            <div class="ix-part">Also in the set</div>
+            {ALSO.map((r) => <a href={r.href} aria-current={isHere(r.href) ? 'page' : undefined}><span class="ix-ref">{r.ref}</span>{r.title}</a>)}
+          </div>
+        </nav>
+      </details>
     </div>
 
     <main class:list={['sheet', kind]}>
@@ -56,6 +80,16 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
       </div>
     </main>
     <slot name="after-sheet" />
+    <script is:inline>
+      // The index closes on a tap outside it or on Escape.
+      document.addEventListener('click', function (e) {
+        var d = document.querySelector('.strip-index[open]');
+        if (d && !d.contains(e.target)) d.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { var d = document.querySelector('.strip-index[open]'); if (d) { d.removeAttribute('open'); d.querySelector('summary').focus(); } }
+      });
+    </script>
 
     <style is:global>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,14 +103,47 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
       .strip-home { font-family: var(--font-display); font-size: 1rem; color: var(--text-primary); text-decoration: none; }
       .strip-right { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
       .strip .ce-theme-switch { align-self: center; }
+      .strip { position: relative; }
+      .strip-right { order: 0; }
+      .strip-quick { display: none; gap: 1rem; font-family: var(--font-mono); font-size: 0.72rem; }
+      .strip-quick a { color: var(--text-secondary); text-decoration: none; }
+      .strip-quick a:hover, .strip-quick a[aria-current] { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+      @media (min-width: 1000px) { .strip-quick { display: flex; margin-left: auto; } .strip-quick + .strip-index { margin-left: 0; } }
+      .strip-index { align-self: center; margin-left: auto; }
+      @media (min-width: 1000px) { .strip-right { display: none; } }
+      .strip-index > summary { list-style: none; cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-primary);
+        border: 1px solid rgba(var(--ink-rgb), 0.45); border-radius: 999px; padding: 0.3rem 0.75rem; white-space: nowrap; user-select: none; }
+      .strip-index > summary::-webkit-details-marker { display: none; }
+      .strip-index > summary::after { content: ' \25BE'; }
+      .strip-index[open] > summary::after { content: ' \25B4'; }
+      .index-panel { position: absolute; z-index: 50; right: 0.25rem; left: 0.25rem; top: calc(100% + 0.2rem); max-height: 75vh; overflow-y: auto;
+        background: var(--raised); border: 1.5px solid rgba(var(--ink-rgb), 0.8); outline: 1px solid rgba(var(--ink-rgb), 0.25); outline-offset: 3px;
+        box-shadow: 0 10px 34px rgba(var(--shade-rgb), calc(0.2 * var(--shade-k) * 2.8)); padding: 0.9rem 1.1rem 1rem;
+        display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+      @media (min-width: 700px) { .index-panel { left: auto; width: 34rem; grid-template-columns: 1fr 1fr; } .index-cover { grid-column: 1 / -1; } }
+      .ix-part { font-family: var(--font-hand); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid rgba(var(--ink-rgb), 0.25); padding-bottom: 0.2rem; margin-bottom: 0.25rem; }
+      .index-panel a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.32rem 0; color: var(--text-primary); text-decoration: none; font-size: 0.98rem; }
+      .index-panel a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .index-panel a[aria-current] { font-weight: 600; }
+      .index-panel a.gold .ix-ref { color: var(--c-sun); }
+      .ix-ref { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); min-width: 2.6rem; }
       /* On a phone the strip is a drawing title: the mark on one line with the
          switch reduced to its glyph, the sheet name on its own line beneath. */
       @media (max-width: 640px) {
         .strip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 0.6rem; padding: 0.7rem 0.25rem 0.6rem; }
         .strip-home { grid-column: 1; grid-row: 1; white-space: nowrap; line-height: 1.25; }
         .strip-right { grid-column: 1; grid-row: 2; margin-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
-        .strip .ce-theme-switch { grid-column: 2; grid-row: 1 / span 2; width: 2.2rem; height: 2.2rem; padding: 0; font-size: 0.95rem; display: grid; place-items: center; }
+        .strip { grid-template-columns: 1fr auto auto; }
+        .strip-index { grid-column: 2; grid-row: 1 / span 2; margin-left: 0; }
+        .strip .ce-theme-switch { grid-column: 3; grid-row: 1 / span 2; width: 2.2rem; height: 2.2rem; padding: 0; font-size: 0.95rem; display: grid; place-items: center; }
         .strip .ce-theme-switch .ce-theme-word { display: none; }
+      }
+      @media (max-width: 380px) {
+        .strip { gap: 0 0.4rem; }
+        .strip-home { font-size: 0.9rem; }
+        .strip-index > summary { padding: 0.28rem 0.55rem; font-size: 0.7rem; }
+        .strip-index > summary::after { content: ''; }
+        .strip .ce-theme-switch { width: 2rem; height: 2rem; }
       }
 
       .sheet { position: relative; max-width: var(--sheet-max); margin: 0 auto; background: var(--raised);
