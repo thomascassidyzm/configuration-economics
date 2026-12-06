@@ -99,7 +99,7 @@ From NESO's own report on the last full financial year — _Outturn Balancing Co
 - Unconstrained wind output was **17% higher** than the year before, while planned reinforcement outages cut transfer capacity: average capability across the B4/B5 boundaries ran at **47 to 67%** of maximum and B6 at **55 to 71%**, depending on the month.
 - NESO reports that thermal constraints are **over 99% of all renewable redispatch actions, and wind is 95% of those**; renewable redispatch in calendar 2025 was **9.62%** of renewable generation.
 
-So the headline "we pay wind farms to switch off" is true but is the smaller line. **Three-quarters of the bill is paying something else — usually gas — to switch on.** That is a sharper statement of the same absurdity, and it changes where a fix would bite: anything that puts the replaced energy nearer the surplus, or moves the demand to it, attacks the three-quarters rather than the quarter.
+So the headline "we pay wind farms to switch off" is true but is the smaller line of the wind-linked cost. **Of that wind-linked cost, three-quarters is paying something else — usually gas — to switch on.** NESO does not say how much of the £2.0bn is wind-linked, so the 75% is a share of that part, not of the whole bill (corrected 2026-12-06; an earlier wording applied it to the whole £2.0bn, and the world-computer run on this question caught it). It still changes where a fix would bite: anything that puts the replaced energy nearer the surplus, or moves the demand to it, attacks the larger share.
 
 From the companion report, _2026 Thermal Constraints Update_, published 11 November 2026, `https://www.neso.energy/document/390091/download`:
 
