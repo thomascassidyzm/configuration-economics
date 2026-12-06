@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-06 — Phone header as a drawing title; dark mode checked on every route (job #263, Tom's brief)
+
+- **Phone header (640px and under):** the top strip is two lines, like a drawing title: the full mark on one line, the sheet name beneath it in mono, and the light/dark switch reduced to its glyph in a round button at the right. Nothing wraps at 390px or 320px. Desktop is unchanged (the switch keeps its word there).
+- **Dark mode:** every route in `src/pages` and every `/open` note was measured at 390px in dark (computed text colour against its composited ground, light fills, gold use, sideways overflow), folds open as well as shut. Faults were all faded small text, fixed by removing the fade: explore (filter counts, the premise hint, the attack buttons, which were 2.3:1), polychess (the mini board marks), the hats sessions (the stance word), the 404 stamp, and a figure caption in `/open` whose inline fade dropped its link below AA. No light boxes, lost rules or misused gold were found.
+- **Removed:** `concept-light.astro` and `concept-dark.astro`, old redirects to `/format` that nothing linked to. A bookmark to either now gets the 404 sheet.
+- **Better × simpler × cheaper:** a header that reads at a glance on a phone; fewer opacity overrides and two fewer pages; no new dependency.
+- **Left as is:** the separator dot in polychess's turn line stays faint (it is punctuation, not text). No claims, prose or statuses changed.
+
 ## 2026-12-06 — Direction A site-wide: the site is one bound set of drawings (job #200, Tom: "Yes to A with your amends")
 
 - **Ruling (Tom):** of the three directions mocked by job #102, A ("the drawing set") with three amends: gold marks only the one live thing a visitor can do on a page (the Seed and the Open Board on the cover); no paragraphs set in italics; the cover sentence approved as written.

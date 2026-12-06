@@ -69,6 +69,15 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
       .strip-home { font-family: var(--font-display); font-size: 1rem; color: var(--text-primary); text-decoration: none; }
       .strip-right { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
       .strip .ce-theme-switch { align-self: center; }
+      /* On a phone the strip is a drawing title: the mark on one line with the
+         switch reduced to its glyph, the sheet name on its own line beneath. */
+      @media (max-width: 640px) {
+        .strip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 0.6rem; padding: 0.7rem 0.25rem 0.6rem; }
+        .strip-home { grid-column: 1; grid-row: 1; white-space: nowrap; line-height: 1.25; }
+        .strip-right { grid-column: 1; grid-row: 2; margin-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+        .strip .ce-theme-switch { grid-column: 2; grid-row: 1 / span 2; width: 2.2rem; height: 2.2rem; padding: 0; font-size: 0.95rem; display: grid; place-items: center; }
+        .strip .ce-theme-switch .ce-theme-word { display: none; }
+      }
 
       .sheet { position: relative; max-width: var(--sheet-max); margin: 0 auto; background: var(--raised);
         border: 1.5px solid rgba(var(--ink-rgb), 0.8); outline: 1px solid rgba(var(--ink-rgb), 0.25); outline-offset: 4px;

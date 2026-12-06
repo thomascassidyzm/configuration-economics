@@ -31,7 +31,12 @@ import '../styles/theme.css';
     }
     function label(b, t) {
       var next = t === 'dark' ? 'light' : 'dark';
-      b.textContent = '◐ ' + next;
+      // Glyph and word are separate so a narrow top strip can show the glyph alone.
+      b.textContent = '◐';
+      var w = document.createElement('span');
+      w.className = 'ce-theme-word';
+      w.textContent = ' ' + next;
+      b.appendChild(w);
       b.setAttribute('aria-label', 'Switch to ' + next + ' mode');
       b.setAttribute('title', 'Switch to ' + next + ' mode');
     }

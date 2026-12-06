@@ -331,7 +331,7 @@ const counts = {
       }
 
       .filter-chip .count {
-        opacity: 0.6;
+        opacity: 0.85;
         font-weight: normal;
       }
 
@@ -431,7 +431,6 @@ const counts = {
         text-transform: none;
         letter-spacing: 0;
         color: var(--text-muted);
-        opacity: 0.7;
         font-style: normal;
       }
 
@@ -453,9 +452,9 @@ const counts = {
         letter-spacing: 0.06em;
         padding: 0.2rem 0.5rem;
         border-radius: 4px;
-        border: 1px solid rgba(var(--c-amber-rgb), 0.25);
+        border: 1px solid rgba(var(--c-amber-rgb), 0.4);
         background: transparent;
-        color: rgba(var(--c-amber-rgb), 0.55);
+        color: var(--c-amber);
         cursor: pointer;
         opacity: 0;
         transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -474,7 +473,7 @@ const counts = {
 
       /* Touch devices have no hover — keep the control visible there */
       @media (hover: none) {
-        .attack-btn { opacity: 0.7; }
+        .attack-btn { opacity: 1; }
       }
 
       .inline-link {
