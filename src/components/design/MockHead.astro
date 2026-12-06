@@ -1,0 +1,20 @@
+---
+// Head shared by the /design mock pages only. Loads the one palette and the
+// faces (plus Architects Daughter, the sheet-lettering face, which directions
+// A and C use for stamps and hand lettering). A mock answers ?theme=dark so a
+// screenshot can be taken in either mode without touching localStorage.
+import '../../styles/theme.css';
+---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@300;400;500&family=Architects+Daughter&display=swap" rel="stylesheet">
+<script is:inline>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'dark' || q === 'light') { document.documentElement.setAttribute('data-theme', q); return; }
+    try {
+      var v = localStorage.getItem('ce-theme');
+      if (v === 'dark' || v === 'light') document.documentElement.setAttribute('data-theme', v);
+    } catch (e) {}
+  })();
+</script>

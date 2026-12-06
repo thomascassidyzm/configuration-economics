@@ -1,0 +1,35 @@
+---
+// Direction A mock — an /open note as a working sheet: tracing paper, dashed
+// frame, an angled WORKING stamp, the title block saying it is not yet in the
+// set. Content is the live buffet-and-inheritance note, unchanged.
+import { marked } from 'marked';
+import SheetA from '../../../components/design/SheetA.astro';
+import raw from '../../../content/open/NOTES-the-buffet-and-the-inheritance.md?raw';
+
+const title = raw.match(/^#\s+(.+)$/m)![1];
+const html = marked.parse(raw.replace(/^#\s+.+$/m, '').trim(), { async: false }) as string;
+---
+<SheetA pageTitle={title} section="working sheet" refLabel="working · not yet in the set" statusLabel="entered forming · 2026-11-30" kind="tracing" stampText="WORKING SHEET" stampVar="--c-teal">
+  <h1 class="note-title">{title}</h1>
+  <article class="note-body" set:html={html} />
+
+  <style is:global>
+    .note-title { font-size: 1.7rem; max-width: 30ch; margin-bottom: 1.6rem; }
+    .note-body { color: var(--text-secondary); font-size: 0.98rem; }
+    .note-body p, .note-body ul, .note-body ol, .note-body blockquote { max-width: var(--measure); }
+    .note-body > p:first-of-type em, .note-body > p:nth-of-type(2) em { font-style: italic; color: var(--text-muted); font-size: 0.92rem; }
+    .note-body h2 { font-family: var(--font-display); font-weight: 500; color: var(--text-primary); font-size: 1.45rem; line-height: 1.25; margin: 2.8rem 0 0.9rem; padding-top: 1.2rem; border-top: 1.5px dashed rgba(var(--ink-rgb), 0.3); }
+    .note-body h3 { font-weight: 600; color: var(--text-primary); font-size: 1.1rem; margin: 2rem 0 0.6rem; }
+    .note-body p { margin-bottom: 1.05rem; }
+    .note-body strong { color: var(--text-primary); }
+    .note-body a { color: var(--accent); text-decoration: none; }
+    .note-body blockquote { margin: 1.2rem 0; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2.5px solid var(--c-teal); color: var(--text-primary); }
+    .note-body blockquote p { margin-bottom: 0.6rem; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; }
+    .note-body ul, .note-body ol { margin: 0 0 1.2rem 1.4rem; }
+    .note-body li { margin-bottom: 0.5rem; }
+    .note-body hr { margin: 2.4rem 0; border: none; border-top: 1.5px dashed rgba(var(--ink-rgb), 0.25); }
+    .note-body figure { margin: 2rem auto !important; }
+    .note-body figcaption { font-family: 'Architects Daughter', var(--font-body) !important; }
+    .note-body code { font-family: var(--font-mono); font-size: 0.82em; background: rgba(var(--ink-rgb), 0.07); padding: 0.1em 0.35em; border-radius: 3px; }
+  </style>
+</SheetA>

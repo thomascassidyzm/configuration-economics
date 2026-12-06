@@ -1,0 +1,79 @@
+---
+// Direction B mock — the front page as a book's title page and contents.
+// The coil is the frontispiece plate; the site map reads as a table of
+// contents in four parts. Content is the live front page's, unchanged.
+import PressB from '../../../components/design/PressB.astro';
+
+const CONTENTS = [
+  { part: 'To use', note: 'the two pages you can do something with today', rows: [
+    { href: '/seed', title: 'The Seed', line: 'One brief you paste into your own AI.' },
+    { href: '/board', title: 'The Open Board', line: 'Unfinished possibilities, left on purpose.' },
+  ]},
+  { part: 'The argument', rows: [
+    { href: '/overview', title: 'Overview', line: 'The whole structure, in the order the essay develops it.' },
+    { href: '/essay', title: 'Essay', line: 'Value under Physical Constraint.' },
+    { href: '/explore', title: 'Propositions', line: 'Each node self-contained and meaningful in isolation.' },
+    { href: '/canon', title: 'Canonical nodes', line: 'One canonical statement per load-bearing idea.' },
+  ]},
+  { part: 'The test of it', rows: [
+    { href: '/objections', title: 'Objections', line: 'The strongest attacks, and where this work answers them.' },
+    { href: '/attack', title: 'Attack a premise', line: 'A claim is not a monolith. Pick it apart at the joint.' },
+    { href: '/lineage', title: 'Lineage', line: 'Predecessors, debts, and where this work adds something.' },
+    { href: '/applications/moves', title: 'Moves', line: 'The framework, in operation.' },
+    { href: '/research-frontier', title: 'Research frontier', line: 'Where the current thinking ends.' },
+  ]},
+  { part: 'The work moving', rows: [
+    { href: '/open', title: 'Open', line: 'The work in the open.' },
+    { href: '/motion', title: 'Motion', line: 'The canon does not arrive finished. Watch it move.' },
+    { href: '/world-computer', title: 'The world computer', line: 'A room that runs.' },
+    { href: '/method', title: 'Method', line: 'How proposals and artefacts are conceived and tested.' },
+    { href: '/practice', title: 'Practice', line: 'How this work tries to embody the structure it describes.' },
+  ]},
+];
+---
+<PressB pageTitle="Title page" running="a living blueprint" folio="written in public — every claim carries how settled it is">
+  <div class="titlepage">
+    <h1>Configuration Economics</h1>
+    <p class="epigraph">In order to persist, at some point we need to move from living off energy savings to energy income.</p>
+    <p class="subline">Configuration Economics explores how we might do this.</p>
+  </div>
+
+  <figure class="plate">
+    <a href="/design/b/note"><img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="Sheet 1, the coil: how things get better without using more stuff." /></a>
+    <figcaption>Plate 1 — the coil. How things get better, without using more stuff.</figcaption>
+  </figure>
+
+  <section class="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    {CONTENTS.map(group => (
+      <div class="toc-part">
+        <h3>{group.part}{group.note && <span class="part-note"> · {group.note}</span>}</h3>
+        <ul>
+          {group.rows.map(r => (
+            <li><a href={r.href}>{r.title}</a><span class="toc-line">{r.line}</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="toc-also">And at the back: <a href="/format">the format</a>, <a href="/polychess">polychess</a>, <a href="/changelog">the changelog</a>.</p>
+  </section>
+
+  <style>
+    .titlepage { padding: 2.2rem 0 0.6rem; }
+    .titlepage h1 { font-size: 2.6rem; }
+    .epigraph { font-style: italic; font-size: 1.32rem; line-height: 1.42; color: var(--accent); margin-top: 1.6rem; max-width: 24ch; }
+    .subline { color: var(--text-secondary); margin-top: 0.4rem; }
+
+    .contents { margin-top: 1.4rem; }
+    .contents h2 { border-top: 1px solid rgba(var(--ink-rgb), 0.35); padding-top: 1.3rem; }
+    .toc-part { margin-top: 1.5rem; }
+    .toc-part h3 { font-weight: 500; font-style: italic; font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
+    .part-note { font-size: 0.88rem; color: var(--text-muted); }
+    .toc-part ul { list-style: none; }
+    .toc-part li { padding: 0.42rem 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+    .toc-part li:last-child { border-bottom: none; }
+    .toc-part li a { font-weight: 500; font-size: 1.06rem; }
+    .toc-line { display: block; font-size: 0.9rem; color: var(--text-secondary); }
+    .toc-also { margin-top: 1.8rem; font-size: 0.9rem; font-style: italic; color: var(--text-muted); }
+  </style>
+</PressB>

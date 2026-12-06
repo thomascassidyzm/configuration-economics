@@ -1,0 +1,88 @@
+---
+// Direction C mock — the front page drawn ON the blueprint: hand-lettered
+// title, the statement as the sheet's one sentence, the coil drawn straight
+// onto the ground (same blue, no edge), the site map as a drawn legend.
+// Gold marks the two things a visitor can do today. Content unchanged.
+import BlueC from '../../../components/design/BlueC.astro';
+
+const LEGEND = [
+  { name: 'Read the argument', rows: [
+    { href: '/overview', title: 'Overview', line: 'the whole structure' },
+    { href: '/essay', title: 'Essay', line: 'value under physical constraint' },
+    { href: '/explore', title: 'Propositions', line: 'each node stands alone' },
+    { href: '/canon', title: 'Canonical nodes', line: 'one home per load-bearing idea' },
+  ]},
+  { name: 'Test it', rows: [
+    { href: '/objections', title: 'Objections', line: 'the strongest attacks' },
+    { href: '/attack', title: 'Attack a premise', line: 'pick it apart at the joint' },
+    { href: '/lineage', title: 'Lineage', line: 'debts, named' },
+    { href: '/applications/moves', title: 'Moves', line: 'the framework in operation' },
+    { href: '/research-frontier', title: 'Research frontier', line: 'where the thinking ends' },
+  ]},
+  { name: 'Watch it move', rows: [
+    { href: '/open', title: 'Open', line: 'the work in the open' },
+    { href: '/motion', title: 'Motion', line: 'watch the canon move' },
+    { href: '/world-computer', title: 'The world computer', line: 'a room that runs' },
+    { href: '/method', title: 'Method', line: 'how things are tested here' },
+    { href: '/practice', title: 'Practice', line: 'walking its own talk' },
+  ]},
+];
+---
+<BlueC pageTitle="The sheet" section="sheet 00 · the whole work" foot="a living blueprint for a world that works for everybody">
+  <h1>Configuration Economics</h1>
+  <p class="statement">In order to persist, at some point we need to move from living off energy savings to energy income.</p>
+  <p class="soft under">Configuration Economics explores how we might do this — drawn one sheet at a time, every claim carrying how settled it is.</p>
+
+  <div class="do-now">
+    <span class="gold-tag">you can use it today</span>
+    <div class="do-cards">
+      <a class="drawn do-card" href="/seed"><span class="do-title">The Seed</span><span class="do-line soft">one brief you paste into your own AI</span></a>
+      <a class="drawn do-card" href="/board"><span class="do-title">The Open Board</span><span class="do-line soft">unfinished possibilities, left on purpose</span></a>
+    </div>
+  </div>
+
+  <figure class="inline-sheet bleed">
+    <a href="/design/c/note"><img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="Sheet 1, the coil: how things get better without using more stuff." /></a>
+    <figcaption>sheet 1 · the coil — the first drawing in the set</figcaption>
+  </figure>
+
+  <section aria-label="Legend">
+    <h2>The rest of the set</h2>
+    <div class="legend">
+      {LEGEND.map(g => (
+        <div class="leg-group">
+          <h3>{g.name}</h3>
+          <ul>
+            {g.rows.map(r => (
+              <li><a href={r.href}>{r.title}</a> <span class="soft">— {r.line}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="soft also">also drawn: <a href="/format">the format</a>, <a href="/polychess">polychess</a>, <a href="/changelog">the changelog</a></p>
+  </section>
+
+  <style>
+    .statement { font-size: 1.38rem; font-weight: 300; line-height: 1.45; margin-top: 1.4rem; max-width: 26ch; }
+    .under { margin-top: 0.8rem; font-size: 0.98rem; }
+
+    .do-now { margin-top: 2.4rem; }
+    .do-cards { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.8rem; }
+    @media (min-width: 640px) { .do-cards { grid-template-columns: 1fr 1fr; max-width: 640px; } }
+    .do-card { display: block; text-decoration: none !important; border-color: var(--bp-gold); }
+    .do-card:hover { background: rgba(255, 217, 122, 0.08); }
+    .do-title { display: block; font-family: 'Architects Daughter', var(--font-body); font-size: 1.25rem; color: var(--bp-gold); }
+    .do-line { display: block; font-size: 0.9rem; margin-top: 0.15rem; }
+
+    .bleed { max-width: 620px; margin-left: -0.6rem; }
+    @media (min-width: 700px) { .bleed { margin-left: 0; } }
+
+    .legend { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
+    @media (min-width: 740px) { .legend { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+    .leg-group h3 { font-size: 1.05rem; margin-bottom: 0.4rem; border-bottom: 1.5px solid rgba(242,246,255,0.5); padding-bottom: 0.3rem; max-width: 26ch; }
+    .leg-group ul { list-style: none; }
+    .leg-group li { padding: 0.32rem 0; font-size: 0.95rem; }
+    .also { margin-top: 2rem; font-size: 0.88rem; }
+  </style>
+</BlueC>

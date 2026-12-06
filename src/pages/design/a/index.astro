@@ -1,0 +1,81 @@
+---
+// Direction A mock — the front page as the set's cover sheet: the work's name,
+// the statement, the first drawing, then the register of sheets (the site map
+// drawn as a drawing register). Content is the live front page's, unchanged.
+import SheetA from '../../../components/design/SheetA.astro';
+
+const REGISTER = [
+  { part: 'Use it', gold: true, rows: [
+    { ref: 'U-01', href: '/seed', title: 'The Seed', line: 'One brief you paste into your own AI.' },
+    { ref: 'U-02', href: '/board', title: 'The Open Board', line: 'Unfinished possibilities, left on purpose.' },
+  ]},
+  { part: 'Read the argument', rows: [
+    { ref: 'R-01', href: '/overview', title: 'Overview', line: 'The whole structure. Core claims, in the order the essay develops them.' },
+    { ref: 'R-02', href: '/essay', title: 'Essay', line: 'Value under Physical Constraint.' },
+    { ref: 'R-03', href: '/explore', title: 'Propositions', line: 'Each node is self-contained and meaningful in isolation.' },
+    { ref: 'R-04', href: '/canon', title: 'Canonical nodes', line: 'One canonical statement per load-bearing idea.' },
+  ]},
+  { part: 'Test it', rows: [
+    { ref: 'T-01', href: '/objections', title: 'Objections', line: 'The strongest attacks, and where this work answers them.' },
+    { ref: 'T-02', href: '/attack', title: 'Attack a premise', line: 'A claim is not a monolith. Pick it apart at the joint.' },
+    { ref: 'T-03', href: '/lineage', title: 'Lineage', line: 'Predecessors, debts, and where this work adds something.' },
+    { ref: 'T-04', href: '/applications/moves', title: 'Moves', line: 'The framework, in operation.' },
+    { ref: 'T-05', href: '/research-frontier', title: 'Research frontier', line: 'Where the current thinking ends.' },
+  ]},
+  { part: 'Watch it move', rows: [
+    { ref: 'W-01', href: '/open', title: 'Open', line: 'The work in the open.' },
+    { ref: 'W-02', href: '/motion', title: 'Motion', line: 'The canon does not arrive finished. Watch it move.' },
+    { ref: 'W-03', href: '/world-computer', title: 'The world computer', line: 'A room that runs.' },
+    { ref: 'W-04', href: '/method', title: 'Method', line: 'How proposals and artefacts are conceived and tested here.' },
+    { ref: 'W-05', href: '/practice', title: 'Practice', line: 'How this work tries to embody the structure it describes.' },
+  ]},
+];
+---
+<SheetA pageTitle="Cover sheet" section="cover sheet" refLabel="sheet 00 · cover" statusLabel="the set, v0.17" kind="inked">
+  <h1>Configuration Economics</h1>
+  <p class="lede">In order to persist, at some point we need to move from living off energy savings to energy income.</p>
+  <p class="after-lede">Configuration Economics explores how we might do this. It is drawn as a set of sheets: one idea per sheet, plain words on the drawing, and every claim carrying how settled it is.</p>
+
+  <figure class="mounted cover-fig">
+    <a href="/design/a/note"><img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="Sheet 1, the coil: how things get better without using more stuff." /></a>
+    <figcaption>sheet 1 · the coil — start here, then take any sheet from the register below</figcaption>
+  </figure>
+
+  <section class="register" aria-label="Register of sheets">
+    <h2>Register of sheets</h2>
+    {REGISTER.map(group => (
+      <div class:list={['reg-group', { gold: group.gold }]}>
+        <h3>{group.part}</h3>
+        <ul>
+          {group.rows.map(r => (
+            <li>
+              <span class="reg-ref">{r.ref}</span>
+              <a class="reg-title" href={r.href}>{r.title}</a>
+              <span class="reg-line">{r.line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="reg-also">Also in the set: <a href="/format">the format</a>, <a href="/polychess">polychess</a>, <a href="/changelog">the changelog</a>.</p>
+  </section>
+
+  <style>
+    .after-lede { margin-top: 1rem; color: var(--text-secondary); }
+    .cover-fig { margin-left: 0; }
+
+    .register { margin-top: 2.6rem; }
+    .register h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; border-top: 2px solid rgba(var(--ink-rgb), 0.65); padding-top: 0.9rem; }
+    .reg-group { margin-top: 1.4rem; }
+    .reg-group h3 { font-family: 'Architects Daughter', var(--font-body); font-weight: 400; font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.3rem; }
+    .reg-group ul { list-style: none; }
+    .reg-group li { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+    .reg-group li:last-child { border-bottom: none; }
+    .reg-ref { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); grid-row: 1 / span 2; }
+    .reg-title { font-weight: 600; font-size: 1.05rem; color: var(--accent); }
+    .reg-line { grid-column: 2; font-size: 0.9rem; color: var(--text-secondary); }
+    .reg-group.gold li { border-left: 3px solid var(--c-sun); padding-left: 0.7rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+    .reg-group.gold h3::after { content: ' — the two sheets you can do something with today'; color: var(--text-muted); }
+    .reg-also { margin-top: 1.6rem; font-size: 0.88rem; color: var(--text-muted); }
+  </style>
+</SheetA>

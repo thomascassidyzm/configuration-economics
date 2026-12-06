@@ -1,0 +1,95 @@
+---
+// Direction C — "Inside the drawing". The site IS the sheet: white line on
+// blueprint blue, the faint grid, hand lettering for headings, gold for the
+// one live thing on each page. The existing sheet SVGs share the same blue, so
+// they sit in the page without an edge. In light mode the sheet lies on the
+// paper desk; in dark mode the desk light is off and the sheet fills the room.
+interface Props {
+  pageTitle: string;
+  section: string;
+  foot: string;           // the line in the sheet's bottom margin
+}
+import MockHead from './MockHead.astro';
+const { pageTitle, section, foot } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle} — design C — Configuration Economics</title>
+    <meta name="robots" content="noindex" />
+    <MockHead />
+  </head>
+  <body>
+    <div class="desk">
+      <main class="bp">
+        <div class="bp-frame">
+          <nav class="bp-nav">
+            <a class="bp-home" href="/design/c">Configuration Economics</a>
+            <span class="bp-here">{section}</span>
+          </nav>
+          <slot />
+          <div class="bp-foot">{foot}</div>
+        </div>
+      </main>
+    </div>
+
+    <style is:global>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --bp: #1c4b8a;          /* the sheet — the house blueprint blue */
+        --bp-ink: #f2f6ff;      /* white line */
+        --bp-soft: #a9c6f2;     /* the softer annotation blue */
+        --bp-gold: #ffd97a;     /* one live thing per page */
+      }
+      :root[data-theme="dark"] { --bp: #173e73; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bp: #173e73; } }
+
+      body { font-family: var(--font-body); background: var(--void); min-height: 100vh; color: var(--bp-ink); line-height: 1.65; }
+      .desk { padding: 0; }
+      @media (min-width: 700px) { .desk { padding: 2.2rem 1.5rem 3rem; } }
+
+      .bp { position: relative; max-width: 920px; margin: 0 auto; background: var(--bp);
+        background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 39px),
+                          repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 39px);
+        min-height: 100vh; }
+      @media (min-width: 700px) { .bp { min-height: 0; border-radius: 4px; box-shadow: 0 2px 4px rgba(var(--shade-rgb), calc(0.2 * var(--shade-k))), 0 14px 44px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k))); } }
+
+      .bp-frame { border: 2.5px solid var(--bp-ink); border-radius: 2px; margin: 14px; padding: 1.5rem 1.2rem 1.2rem; }
+      @media (min-width: 700px) { .bp-frame { margin: 20px; padding: 2.6rem 3rem 1.6rem; } }
+
+      .bp-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+      .bp-home { font-family: 'Architects Daughter', var(--font-body); font-size: 1.02rem; color: var(--bp-ink); text-decoration: none; letter-spacing: 0.02em; }
+      .bp-here { font-family: 'Architects Daughter', var(--font-body); font-size: 0.85rem; color: var(--bp-soft); }
+
+      .bp-foot { margin-top: 3rem; border-top: 1.5px solid rgba(242, 246, 255, 0.55); padding-top: 0.7rem;
+        font-family: 'Architects Daughter', var(--font-body); font-size: 0.8rem; color: var(--bp-soft);
+        display: flex; justify-content: space-between; gap: 1rem; }
+      .bp-foot::after { content: 'not to scale'; }
+
+      .bp h1, .bp h2, .bp h3 { font-family: 'Architects Daughter', var(--font-body); font-weight: 400; color: var(--bp-ink); }
+      .bp h1 { font-size: 2.05rem; line-height: 1.2; max-width: 20ch; }
+      .bp h2 { font-size: 1.35rem; margin: 2.6rem 0 0.8rem; }
+      .bp p { max-width: 62ch; }
+      .bp a { color: var(--bp-ink); text-decoration: underline; text-decoration-color: rgba(169, 198, 242, 0.65); text-underline-offset: 3px; }
+      .bp a:hover { text-decoration-color: var(--bp-gold); }
+      .soft { color: var(--bp-soft); }
+
+      /* The one live thing: a hand-drawn gold tag, like the sun on sheet 1. */
+      .gold-tag { display: inline-block; font-family: 'Architects Daughter', var(--font-body); font-size: 0.88rem;
+        color: var(--bp-gold); border: 2px solid var(--bp-gold); border-radius: 10px 4px 12px 5px / 5px 11px 4px 10px;
+        padding: 0.18rem 0.65rem; }
+
+      /* A drawn box: slightly uneven corners so it reads as ruled by hand. */
+      .drawn { border: 2px solid var(--bp-ink); border-radius: 12px 5px 14px 6px / 6px 13px 5px 12px; padding: 1.2rem 1.3rem; }
+
+      figure.inline-sheet { margin: 2.2rem auto; max-width: 560px; }
+      figure.inline-sheet img { display: block; width: 100%; height: auto; }
+      figure.inline-sheet figcaption { font-family: 'Architects Daughter', var(--font-body); font-size: 0.82rem; color: var(--bp-soft); margin-top: 0.4rem; }
+
+      /* Sheet SVGs carry their own frame and ground in the same blue; let them bleed into the page. */
+      .bp img[src*="/sheets/"] { border-radius: 0; box-shadow: none !important; outline: none !important; }
+    </style>
+  </body>
+</html>

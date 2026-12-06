@@ -1,0 +1,36 @@
+---
+// Direction B mock — an /open note in the book's "working papers" section:
+// same quiet page, a teal rung bar saying it is forming, the running head
+// naming the section. Content is the live buffet note, unchanged.
+import { marked } from 'marked';
+import PressB from '../../../components/design/PressB.astro';
+import raw from '../../../content/open/NOTES-the-buffet-and-the-inheritance.md?raw';
+
+const title = raw.match(/^#\s+(.+)$/m)![1];
+const html = marked.parse(raw.replace(/^#\s+.+$/m, '').trim(), { async: false }) as string;
+---
+<PressB pageTitle={title} running="working papers" folio="a working paper — printed as it happened, uncertainty on its face">
+  <h1 class="wp-title">{title}</h1>
+  <p class="standing" style="--rung: var(--c-teal)">Forming — a working paper, published live on 30 November 2026. Nothing on the spine changes because of it; a climb there is a separate event.</p>
+  <article class="wp-body" set:html={html} />
+
+  <style is:global>
+    .wp-title { font-size: 1.8rem; max-width: 26ch; }
+    .wp-body blockquote { margin: 1.3rem 0 1.3rem 1.1rem; color: var(--text-primary); font-style: italic; }
+    .wp-body blockquote p { margin-bottom: 0.55rem; }
+    .wp-body h2 { font-weight: 500; font-size: 1.4rem; margin: 2.8rem 0 0.9rem; }
+    .wp-body h3 { font-weight: 500; font-style: italic; font-size: 1.12rem; margin: 2rem 0 0.6rem; }
+    .wp-body p { margin-bottom: 1.1rem; }
+    .wp-body ul, .wp-body ol { margin: 0 0 1.2rem 1.5rem; }
+    .wp-body li { margin-bottom: 0.5rem; }
+    .wp-body hr { margin: 2.6rem auto; border: none; text-align: center; }
+    .wp-body hr::after { content: '· · ·'; color: var(--text-muted); letter-spacing: 0.6em; font-size: 0.9rem; }
+    .wp-body a { color: var(--accent); text-decoration: none; }
+    .wp-body strong { font-weight: 600; }
+    .wp-body figure { margin: 2.4rem auto !important; max-width: 420px !important; }
+    .wp-body figcaption { font-style: italic; text-align: center; }
+    .wp-body code { font-family: var(--font-mono); font-size: 0.78em; background: rgba(var(--ink-rgb), 0.06); padding: 0.1em 0.3em; border-radius: 3px; }
+    .wp-body table { margin: 1.4rem 0; width: 100%; border-collapse: collapse; font-size: 0.88rem; font-family: var(--font-body); }
+    .wp-body th, .wp-body td { padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); vertical-align: top; }
+  </style>
+</PressB>

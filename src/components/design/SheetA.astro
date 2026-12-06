@@ -1,0 +1,110 @@
+---
+// Direction A — "The drawing set". Every page is a sheet in one bound set of
+// drawings: a drawn frame, content inside it, a title block at the foot.
+// kind "inked" is a settled sheet; "tracing" is a working sheet — lighter
+// ground, dashed inner frame, for /open. The stamp is the page's status,
+// angled, in the rung's colour, like a stamp on a drawing.
+interface Props {
+  pageTitle: string;
+  section: string;        // right-hand word in the top strip
+  refLabel: string;       // bottom row of the title block, e.g. "sheet P-03 · energy income"
+  statusLabel: string;    // title-block status cell, e.g. "derived"
+  kind?: 'inked' | 'tracing';
+  stampText?: string;
+  stampVar?: string;      // a CSS colour var name, e.g. "--c-green"
+}
+import MockHead from './MockHead.astro';
+const { pageTitle, section, refLabel, statusLabel, kind = 'inked', stampText, stampVar = '--accent' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle} — design A — Configuration Economics</title>
+    <meta name="robots" content="noindex" />
+    <MockHead />
+  </head>
+  <body>
+    <div class="strip">
+      <a class="strip-home" href="/design/a">Configuration Economics</a>
+      <span class="strip-right">{section}</span>
+    </div>
+
+    <main class:list={['sheet', kind]}>
+      {stampText && <div class="stamp" style={`--stamp: var(${stampVar})`}>{stampText}</div>}
+      <div class="sheet-body">
+        <slot />
+      </div>
+      <div class="tblock" aria-label="Title block">
+        <div class="tb-name">CONFIGURATION ECONOMICS</div>
+        <div class="tb-strap">a living blueprint for a world<br />that works for everybody</div>
+        <div class="tb-ref">{refLabel}</div>
+        <div class="tb-status">{statusLabel}</div>
+      </div>
+    </main>
+    <p class="desk-note">A page in the set reads top to bottom; the title block tells you which sheet you hold and how settled it is.</p>
+
+    <style is:global>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: var(--font-body); background: var(--void); color: var(--text-primary); min-height: 100vh; line-height: 1.65; padding: 0 0.75rem 3rem; }
+
+      .strip { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 0.25rem 0.7rem; }
+      .strip-home { font-family: var(--font-display); font-size: 1rem; color: var(--text-primary); text-decoration: none; }
+      .strip-right { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+
+      .sheet { position: relative; max-width: 900px; margin: 0 auto; background: var(--raised);
+        border: 1.5px solid rgba(var(--ink-rgb), 0.8); outline: 1px solid rgba(var(--ink-rgb), 0.25); outline-offset: 4px;
+        box-shadow: 0 1px 2px rgba(var(--shade-rgb), calc(0.12 * var(--shade-k) * 2.8)), 0 10px 34px rgba(var(--shade-rgb), calc(0.16 * var(--shade-k) * 2.8));
+        background-image: repeating-linear-gradient(0deg, rgba(var(--accent-rgb), 0.035) 0 1px, transparent 1px 32px),
+                          repeating-linear-gradient(90deg, rgba(var(--accent-rgb), 0.035) 0 1px, transparent 1px 32px); }
+      .sheet.tracing { background: var(--depth-1); border-style: dashed; border-width: 1.5px; }
+      .sheet-body { padding: 2rem 1.4rem 2.5rem; }
+      @media (min-width: 700px) { .sheet-body { padding: 3rem 3.25rem 3.5rem; } }
+
+      .stamp { position: absolute; top: 1.1rem; right: 0.9rem; transform: rotate(-7deg); transform-origin: top right;
+        font-family: 'Architects Daughter', var(--font-body); font-size: 0.82rem; letter-spacing: 0.08em;
+        color: var(--stamp); border: 2.5px solid var(--stamp); border-radius: 4px; padding: 0.2rem 0.6rem; opacity: 0.85; }
+      @media (min-width: 700px) { .stamp { top: 1.6rem; right: 1.6rem; font-size: 0.95rem; } }
+
+      .tblock { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; border-top: 1.5px solid rgba(var(--ink-rgb), 0.8);
+        padding: 0.7rem 1.4rem 0.8rem; font-family: 'Architects Daughter', var(--font-body); }
+      @media (min-width: 700px) { .tblock { padding: 0.8rem 3.25rem 0.9rem; } }
+      .tb-name { font-size: 0.85rem; letter-spacing: 0.1em; }
+      .tb-strap { grid-row: 2; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+      .tb-ref { grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); align-self: center; text-align: right; }
+      .tb-status { grid-column: 2; grid-row: 2; font-size: 0.78rem; color: var(--text-secondary); text-align: right; align-self: end; }
+
+      .desk-note { max-width: 900px; margin: 1.1rem auto 0; font-size: 0.8rem; color: var(--text-muted); padding: 0 0.25rem; }
+
+      /* Sheet-interior conventions shared by the A pages */
+      .sheet h1 { font-family: var(--font-display); font-weight: 500; font-size: 2.1rem; line-height: 1.15; max-width: 22ch; }
+      .sheet .lede { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--text-primary); max-width: 30ch; }
+      .sheet p { max-width: var(--measure); }
+      .sheet a { color: var(--accent); text-decoration: none; }
+      .sheet a:hover { text-decoration: underline; }
+
+      /* The revision table — a claim's status, drawing-office style. */
+      .rev { margin: 1.6rem 0 0; border: 1.5px solid rgba(var(--ink-rgb), 0.7); max-width: 560px; }
+      .rev table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+      .rev caption { text-align: left; font-family: 'Architects Daughter', var(--font-body); font-size: 0.78rem; color: var(--text-secondary); padding: 0.3rem 0.6rem; border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.7); }
+      .rev td, .rev th { padding: 0.35rem 0.6rem; text-align: left; border-bottom: 1px solid rgba(var(--ink-rgb), 0.18); vertical-align: top; }
+      .rev tr:last-child td { border-bottom: none; }
+      .rev th { font-family: var(--font-mono); font-weight: 400; font-size: 0.68rem; color: var(--text-muted); width: 5.5rem; }
+      .rev .rung { font-family: 'Architects Daughter', var(--font-body); color: var(--rung, var(--accent)); }
+
+      /* A drawn box for the precise claim: border plus corner ticks, like a detail call-out. */
+      .callout { position: relative; border: 1.5px solid rgba(var(--ink-rgb), 0.65); padding: 1.3rem 1.4rem 1.1rem; margin: 2.2rem 0; max-width: 640px; }
+      .callout::before, .callout::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--accent); border-style: solid; }
+      .callout::before { top: -7px; left: -7px; border-width: 0 0 2px 2px; transform: rotate(90deg); }
+      .callout::after { bottom: -7px; right: -7px; border-width: 0 0 2px 2px; transform: rotate(-90deg); }
+      .callout .co-label { font-family: 'Architects Daughter', var(--font-body); font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
+      .callout ol { margin: 0.6rem 0 0.6rem 1.3rem; }
+      .callout li { margin-bottom: 0.45rem; font-size: 0.95rem; }
+
+      figure.mounted { margin: 2.4rem auto; max-width: 480px; }
+      figure.mounted img { display: block; width: 100%; height: auto; }
+      figure.mounted figcaption { font-family: 'Architects Daughter', var(--font-body); font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.55rem; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+// Direction A mock — a proposition as an inked sheet. Its epistemic status is
+// a drawing-office revision table; the precise claim is a drawn call-out; its
+// drawing (sheet 3, the jar) is mounted on the sheet. Content is the live
+// energy-income-inheritance node, unchanged.
+import SheetA from '../../../components/design/SheetA.astro';
+import { PROPOSITIONS } from '../../../content/propositions';
+import { STATUS_HISTORY } from '../../../content/status-history';
+
+const prop = PROPOSITIONS.find(p => p.id === 'energy-income-inheritance')!;
+const history = STATUS_HISTORY[prop.id] ?? [{ version: '—', status: prop.epistemicStatus }];
+const paras = prop.surface.split('\n\n');
+---
+<SheetA pageTitle={prop.title} section="proposition" refLabel={`sheet P-03 · ${prop.id}`} statusLabel={`status: ${prop.epistemicStatus}`} kind="inked" stampText={prop.epistemicStatus.toUpperCase()} stampVar="--c-green">
+  <h1>{prop.title}</h1>
+
+  <div class="rev" style="--rung: var(--c-green)">
+    <table>
+      <caption>Revisions — how settled this claim is, and how it got here</caption>
+      <tbody>
+        {history.map(step => (
+          <tr>
+            <th>{step.version}</th>
+            <td><span class="rung">{step.status}</span></td>
+            <td>{step.note ?? (step.status === 'derived' ? 'entered the set already derived from the accounting' : '')}</td>
+          </tr>
+        ))}
+        <tr>
+          <th>reads as</th>
+          <td colspan="2">derived: it follows from established claims; challenge those, and this moves.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="surface">
+    {paras.map(t => <p>{t}</p>)}
+  </section>
+
+  <div class="callout">
+    <div class="co-label">the claim, precisely</div>
+    <p class="co-claim">{prop.logic.claim}</p>
+    <ol>
+      {prop.logic.premises.map(t => <li>{t}</li>)}
+    </ol>
+    <p class="co-conc"><em>So:</em> {prop.logic.conclusion}</p>
+    {prop.logic.predictive && <p class="co-pred"><em>If right:</em> {prop.logic.predictive}</p>}
+  </div>
+
+  <figure class="mounted">
+    <a href="/sheets/sheet-3-the-jar.svg"><img src="/sheets/sheet-3-the-jar.svg" width="780" height="1240" alt="Sheet 3, the jar: the sun is pay; coal, oil and gas are savings — they spend once." /></a>
+    <figcaption>sheet 3 · the jar — this claim as one drawing</figcaption>
+  </figure>
+
+  {prop.layers?.openQuestions && (
+    <section class="openq">
+      <h2>Still open on this sheet</h2>
+      <p>{prop.layers.openQuestions}</p>
+    </section>
+  )}
+
+  <p class="links-row">Connected sheets: {prop.linksTo.map((id, i) => (<>{i > 0 && ', '}<a href={`/explore#${id}`}>{id}</a></>))}.</p>
+
+  <style>
+    .surface { margin-top: 2rem; }
+    .surface p { margin-bottom: 1.05rem; color: var(--text-secondary); }
+    .surface p:first-child { color: var(--text-primary); }
+    .co-claim { font-weight: 600; }
+    .co-conc, .co-pred { font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.4rem; }
+    .openq h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; margin-bottom: 0.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.3); padding-top: 1.1rem; }
+    .openq p { color: var(--text-secondary); font-size: 0.97rem; }
+    .links-row { margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted); }
+  </style>
+</SheetA>

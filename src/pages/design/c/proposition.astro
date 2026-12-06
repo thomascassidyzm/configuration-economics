@@ -1,0 +1,62 @@
+---
+// Direction C mock — a proposition drawn on the sheet. Status is the one gold
+// thing on the page; the precise claim sits in a drawn box; the jar drawing
+// bleeds straight into the ground. Content is the live node, unchanged.
+import BlueC from '../../../components/design/BlueC.astro';
+import { PROPOSITIONS } from '../../../content/propositions';
+import { STATUS_HISTORY } from '../../../content/status-history';
+
+const prop = PROPOSITIONS.find(p => p.id === 'energy-income-inheritance')!;
+const history = STATUS_HISTORY[prop.id] ?? [];
+const paras = prop.surface.split('\n\n');
+---
+<BlueC pageTitle={prop.title} section="sheet P-03 · a proposition" foot="energy-income-inheritance · one node of the spine">
+  <h1>{prop.title}</h1>
+  <p class="status-line">
+    <span class="gold-tag">derived · since v0.1.1</span>
+    <span class="soft status-why">it follows from established claims — challenge those, and this moves</span>
+  </p>
+
+  <section class="surface">
+    {paras.map(t => <p>{t}</p>)}
+  </section>
+
+  <div class="drawn precise">
+    <h2 class="precise-h">said with the gloves off</h2>
+    <p class="claim">{prop.logic.claim}</p>
+    <ol>
+      {prop.logic.premises.map(t => <li>{t}</li>)}
+    </ol>
+    <p class="soft"><em>so:</em> {prop.logic.conclusion}</p>
+    {prop.logic.predictive && <p class="soft"><em>if right:</em> {prop.logic.predictive}</p>}
+  </div>
+
+  <figure class="inline-sheet">
+    <a href="/sheets/sheet-3-the-jar.svg"><img src="/sheets/sheet-3-the-jar.svg" width="780" height="1240" alt="Sheet 3, the jar: the sun is pay; coal, oil and gas are savings — they spend once." /></a>
+    <figcaption>sheet 3 · the jar — the same claim as one drawing</figcaption>
+  </figure>
+
+  {prop.layers?.openQuestions && (
+    <section>
+      <h2>still open on this sheet</h2>
+      <p class="soft openq">{prop.layers.openQuestions}</p>
+    </section>
+  )}
+
+  <p class="soft links">joins to: <a href="/explore#throughput-cost">throughput-cost</a> and <a href="/explore#value-option-space">value-option-space</a></p>
+
+  <style>
+    .status-line { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+    .status-why { font-size: 0.88rem; max-width: 34ch; }
+    .surface { margin-top: 2rem; }
+    .surface p { margin-bottom: 1rem; }
+    .precise { margin: 2.4rem 0; max-width: 640px; }
+    .precise-h { margin: 0 0 0.7rem; font-size: 1.15rem; }
+    .claim { font-weight: 600; }
+    .precise ol { margin: 0.7rem 0 0.7rem 1.4rem; }
+    .precise li { margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .precise p + p { margin-top: 0.4rem; }
+    .openq { font-size: 0.95rem; }
+    .links { margin-top: 2.2rem; font-size: 0.9rem; }
+  </style>
+</BlueC>

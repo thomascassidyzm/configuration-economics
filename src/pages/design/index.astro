@@ -1,0 +1,44 @@
+---
+// The three design directions, for choosing by eye. Not linked from the site;
+// lives only on this branch. See docs/design/THREE-DIRECTIONS.md for the note.
+import MockHead from '../../components/design/MockHead.astro';
+
+const DIRS = [
+  { key: 'a', name: 'A — The drawing set', line: 'Every page is a sheet in one bound set: drawn frame, title block, the status of a claim as its revision table. /open is tracing paper with a working stamp.' },
+  { key: 'b', name: 'B — The quiet press', line: 'A finely printed book written in public; the sheets are its plates. One typeface carries everything; status is one italic sentence beside a rung mark.' },
+  { key: 'c', name: 'C — Inside the drawing', line: 'The site IS the sheet: white line on blueprint blue, hand lettering, gold for the one live thing on each page. The drawings bleed straight into the ground.' },
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Three design directions — Configuration Economics</title>
+    <meta name="robots" content="noindex" />
+    <MockHead />
+  </head>
+  <body>
+    <main>
+      <h1>Three design directions</h1>
+      <p class="intro">Same three pages each time: the front page, the energy-income proposition, the buffet note. Add <code>?theme=dark</code> to any page for dark.</p>
+      {DIRS.map(d => (
+        <section>
+          <h2>{d.name}</h2>
+          <p>{d.line}</p>
+          <p class="links"><a href={`/design/${d.key}`}>front page</a> · <a href={`/design/${d.key}/proposition`}>proposition</a> · <a href={`/design/${d.key}/note`}>open note</a></p>
+        </section>
+      ))}
+    </main>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: var(--font-body); background: var(--void); color: var(--text-primary); line-height: 1.6; }
+      main { max-width: 640px; margin: 0 auto; padding: 3rem 1.25rem; }
+      h1 { font-family: var(--font-display); font-weight: 500; }
+      .intro { color: var(--text-secondary); margin: 0.6rem 0 2rem; }
+      section { margin-bottom: 2rem; border-top: 1px solid rgba(var(--ink-rgb), 0.15); padding-top: 1.2rem; }
+      h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; }
+      section p { color: var(--text-secondary); margin-top: 0.4rem; }
+      .links a { color: var(--accent); text-decoration: none; }
+    </style>
+  </body>
+</html>

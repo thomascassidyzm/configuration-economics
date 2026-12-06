@@ -1,0 +1,70 @@
+---
+// Direction B — "The quiet press". The site as a finely printed book being
+// written in public; the blueprint sheets are its plates. One family
+// (Newsreader, at its optical sizes) carries everything; chrome reduces to a
+// running head and a folio line; blue appears only in the plates and the links.
+interface Props {
+  pageTitle: string;
+  running: string;        // right-hand running head: the section of the book
+  folio: string;          // foot line, e.g. "Configuration Economics, v0.17 — written in public"
+}
+import MockHead from './MockHead.astro';
+const { pageTitle, running, folio } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle} — design B — Configuration Economics</title>
+    <meta name="robots" content="noindex" />
+    <MockHead />
+  </head>
+  <body>
+    <header class="running">
+      <a href="/design/b">Configuration Economics</a>
+      <span>{running}</span>
+    </header>
+
+    <main class="leaf">
+      <slot />
+    </main>
+
+    <footer class="folio">{folio}</footer>
+
+    <style is:global>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: var(--font-display); background: var(--void); color: var(--text-primary); min-height: 100vh;
+        line-height: 1.72; font-size: 1.02rem; padding: 0 1.35rem; }
+
+      .running { max-width: 34.5rem; margin: 0 auto; display: flex; justify-content: space-between; align-items: baseline;
+        padding: 1.1rem 0 0.8rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.22); font-size: 0.85rem; font-style: italic; color: var(--text-muted); }
+      .running a { color: var(--text-muted); text-decoration: none; font-style: italic; }
+
+      .leaf { max-width: 34.5rem; margin: 0 auto; padding: 2.6rem 0 4rem; }
+
+      .folio { max-width: 34.5rem; margin: 0 auto; border-top: 1px solid rgba(var(--ink-rgb), 0.22);
+        padding: 0.8rem 0 2.2rem; font-size: 0.8rem; font-style: italic; color: var(--text-muted); text-align: center; }
+
+      .leaf h1 { font-weight: 500; font-size: 2.2rem; line-height: 1.12; letter-spacing: -0.005em; max-width: 20ch; }
+      .leaf h2 { font-weight: 500; font-size: 1.45rem; line-height: 1.2; margin: 2.8rem 0 0.9rem; }
+      .leaf p { margin-bottom: 1.1rem; }
+      .leaf a { color: var(--accent); text-decoration: none; }
+      .leaf a:hover { text-decoration: underline; }
+      .leaf em { font-style: italic; }
+
+      /* A plate: a sheet tipped into the book, captioned like a plate. */
+      figure.plate { margin: 2.6rem auto; max-width: 420px; }
+      figure.plate img { display: block; width: 100%; height: auto; }
+      figure.plate figcaption { font-size: 0.86rem; font-style: italic; color: var(--text-secondary); text-align: center; margin-top: 0.7rem; line-height: 1.5; }
+
+      /* The status of a claim: a thin rung-coloured bar in the margin beside
+         one italic sentence. The climb, when there is one, is a footnote. */
+      .standing { position: relative; margin: 1.3rem 0 2.2rem; padding-left: 1rem; font-style: italic; color: var(--text-secondary); font-size: 0.95rem; }
+      .standing::before { content: ''; position: absolute; left: 0; top: 0.25em; bottom: 0.25em; width: 3px; background: var(--rung, var(--accent)); border-radius: 2px; }
+
+      .footnotes { margin-top: 3.2rem; padding-top: 1rem; border-top: 1px solid rgba(var(--ink-rgb), 0.22); font-size: 0.88rem; color: var(--text-secondary); }
+      .footnotes p { margin-bottom: 0.5rem; }
+    </style>
+  </body>
+</html>

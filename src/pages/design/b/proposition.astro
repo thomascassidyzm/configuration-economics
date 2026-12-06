@@ -1,0 +1,55 @@
+---
+// Direction B mock — a proposition as a chapter. Status is one italic
+// sentence beside a rung-coloured margin bar; the precise claim is set as
+// numbered text (the premises really are a sequence); the drawing is a plate;
+// the climb is a footnote. Content is the live node, unchanged.
+import PressB from '../../../components/design/PressB.astro';
+import { PROPOSITIONS } from '../../../content/propositions';
+import { STATUS_HISTORY } from '../../../content/status-history';
+
+const prop = PROPOSITIONS.find(p => p.id === 'energy-income-inheritance')!;
+const history = STATUS_HISTORY[prop.id] ?? [];
+const paras = prop.surface.split('\n\n');
+---
+<PressB pageTitle={prop.title} running="propositions" folio="energy-income-inheritance — one node of the spine">
+  <h1>{prop.title}</h1>
+  <p class="standing" style="--rung: var(--c-green)">Derived — it follows from established claims; entered the spine at v0.1.1 and has stood unchanged since. Challenge what it stands on, and it moves.</p>
+
+  <section class="body-text">
+    {paras.map(t => <p>{t}</p>)}
+  </section>
+
+  <h2>Said precisely</h2>
+  <p class="claim">{prop.logic.claim}</p>
+  <ol class="premises">
+    {prop.logic.premises.map(t => <li>{t}</li>)}
+  </ol>
+  <p><em>So:</em> {prop.logic.conclusion}</p>
+  {prop.logic.predictive && <p><em>And if this is right:</em> {prop.logic.predictive}</p>}
+
+  <figure class="plate">
+    <a href="/sheets/sheet-3-the-jar.svg"><img src="/sheets/sheet-3-the-jar.svg" width="780" height="1240" alt="Sheet 3, the jar: the sun is pay; coal, oil and gas are savings — they spend once." /></a>
+    <figcaption>Plate 3 — the jar. The sun is pay; coal, oil and gas are savings: they spend once.</figcaption>
+  </figure>
+
+  {prop.layers?.openQuestions && (
+    <>
+      <h2>What stays open</h2>
+      <p class="openq">{prop.layers.openQuestions}</p>
+    </>
+  )}
+
+  <div class="footnotes">
+    <p>The climb so far: {history.length ? history.map((s, i) => (<>{i > 0 && '; then '}<em>{s.status}</em> at {s.version}</>)) : <em>{prop.epistemicStatus}</em>}. A change of standing is an event in the work's history, recorded when it happens.</p>
+    <p>This chapter leans on <a href="/explore#throughput-cost">throughput-cost</a> and <a href="/explore#value-option-space">value-option-space</a>.</p>
+  </div>
+
+  <style>
+    h1 { margin-bottom: 0.9rem; }
+    .body-text p:first-child::first-letter { font-size: 3.1em; float: left; line-height: 0.82; padding: 0.08em 0.12em 0 0; font-weight: 500; }
+    .claim { font-weight: 500; }
+    .premises { margin: 0 0 1.1rem 1.5rem; }
+    .premises li { margin-bottom: 0.55rem; padding-left: 0.2rem; }
+    .openq { font-size: 0.97rem; color: var(--text-secondary); }
+  </style>
+</PressB>
