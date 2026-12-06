@@ -32,6 +32,7 @@ const REGISTER = [
 ];
 ---
 <SheetA pageTitle="Cover sheet" section="cover sheet" refLabel="sheet 00 · cover" statusLabel="the set, v0.17" kind="inked">
+  <div class="cover-top">
   <h1>Configuration Economics</h1>
   <p class="lede">In order to persist, at some point we need to move from living off energy savings to energy income.</p>
   <p class="after-lede">Configuration Economics explores how we might do this. It is drawn as a set of sheets: one idea per sheet, plain words on the drawing, and every claim carrying how settled it is.</p>
@@ -40,6 +41,7 @@ const REGISTER = [
     <a href="/design/a/note"><img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="Sheet 1, the coil: how things get better without using more stuff." /></a>
     <figcaption>sheet 1 · the coil — start here, then take any sheet from the register below</figcaption>
   </figure>
+  </div>
 
   <section class="register" aria-label="Register of sheets">
     <h2>Register of sheets</h2>
@@ -63,6 +65,11 @@ const REGISTER = [
   <style>
     .after-lede { margin-top: 1rem; color: var(--text-secondary); }
     .cover-fig { margin-left: 0; }
+    /* Desktop: the cover reads as a drawing mounted beside the set's name. */
+    @media (min-width: 900px) {
+      .cover-top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 3rem; align-items: start; align-content: start; grid-template-rows: auto auto 1fr; }
+      .cover-fig { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+    }
 
     .register { margin-top: 2.6rem; }
     .register h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; border-top: 2px solid rgba(var(--ink-rgb), 0.65); padding-top: 0.9rem; }

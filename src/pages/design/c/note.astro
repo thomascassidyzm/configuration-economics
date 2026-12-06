@@ -16,7 +16,7 @@ const html = marked.parse(raw.replace(/^#\s+.+$/m, '').trim(), { async: false })
   <article class="n-body" set:html={html} />
 
   <style is:global>
-    .n-title { font-size: 1.55rem; max-width: 30ch; }
+    .n-title { font-size: 1.3rem; line-height: 1.45; max-width: 36ch; }
     .status-line { margin: 1rem 0 2rem; }
     .n-body { font-size: 0.98rem; }
     .n-body p, .n-body ul, .n-body ol, .n-body blockquote { max-width: 62ch; }
