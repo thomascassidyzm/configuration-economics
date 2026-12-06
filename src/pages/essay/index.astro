@@ -5,7 +5,7 @@
 import GuidePanel from '../../components/GuidePanel.astro';
 import { ESSAY_META, SECTIONS as SECTION_META } from '../../content/essay-1/config';
 import { SECTIONS as SECTION_CONTENT } from '../../content/essay-1/sections';
-import PhoneNav from '../../components/PhoneNav.astro';
+import Sheet from '../../layouts/Sheet.astro';
 
 // Simple markdown parser for content
 function parseMarkdown(text: string): string {
@@ -31,75 +31,69 @@ function parseMarkdown(text: string): string {
 }
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{ESSAY_META.title} — Configuration Economics</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-meta">
+<Sheet
+  pageTitle={ESSAY_META.title}
+  section="read the argument"
+  refLabel="sheet R-02 · essay 1"
+  statusLabel={`${ESSAY_META.status.toLowerCase()}, ${ESSAY_META.version}`}
+  guide
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+
+    <header class="essay-header">
+      <h1>{ESSAY_META.title}</h1>
+
+      <p class="issue">
         <a href="/changelog" class="version-link" title="View changelog">{ESSAY_META.version}</a>
-        <span class="build">build {ESSAY_META.build}</span>
-        <span class="status">{ESSAY_META.status}</span>
+        <span class="issue-build">build {ESSAY_META.build}</span>
+        <span class="issue-status">{ESSAY_META.status}</span>
+        <span class="issue-date">{ESSAY_META.date}</span>
+      </p>
+
+      <div class="mode-selector" role="group" aria-label="Reading mode">
+        <button class="mode-btn active" data-mode="essay" aria-pressed="true">Essay</button>
+        <button class="mode-btn" data-mode="overview" aria-pressed="false">Overview</button>
+        <button class="mode-btn" data-mode="academic" aria-pressed="false">Academic</button>
+      </div>
+    </header>
+
+    <div class="essay-bench">
+    <div class="essay-grid">
+    <nav class="section-nav" aria-label="Sections">
+      <button class="nav-label" type="button" aria-expanded="false" aria-controls="section-list">
+        <span class="nav-word">Sections</span>
+        <span class="nav-current" aria-live="off"></span>
+        <span class="nav-tick" aria-hidden="true"></span>
+      </button>
+      <div class="nav-list" id="section-list">
+        {SECTION_META.map((section) => (
+          <a href={`#section-${section.id}`} class="section-link" data-id={section.id} data-status={section.epistemicStatus}>
+            <span class="section-num">{section.number}</span>
+            <span class="section-title">{section.shortTitle}</span>
+            <span class={`status-dot ${section.epistemicStatus}`} title={section.epistemicStatus}></span>
+          </a>
+        ))}
+
+        <div class="status-legend">
+          <div class="legend-item established"><span class="status-dot established"></span> Established</div>
+          <div class="legend-item derived"><span class="status-dot derived"></span> Derived</div>
+          <div class="legend-item contested"><span class="status-dot contested"></span> Contested</div>
+          <div class="legend-item open"><span class="status-dot open"></span> Open</div>
+        </div>
       </div>
     </nav>
 
-    <header class="essay-header">
-      <div class="essay-number">Essay 1</div>
-      <h1>{ESSAY_META.title}</h1>
-
-      <div class="essay-meta">
-        <span class="meta-version">{ESSAY_META.version}</span>
-        <span class="meta-build">build {ESSAY_META.build}</span>
-        <span class="meta-separator">·</span>
-        <span class="meta-status">{ESSAY_META.status}</span>
-        <span class="meta-separator">·</span>
-        <span class="meta-date">{ESSAY_META.date}</span>
-      </div>
-
-      <div class="mode-selector">
-        <button class="mode-btn active" data-mode="essay">Essay</button>
-        <button class="mode-btn" data-mode="overview">Overview</button>
-        <button class="mode-btn" data-mode="academic">Academic</button>
-      </div>
-
-    </header>
-
-    <aside class="section-nav">
-      <div class="nav-label">Sections</div>
-      {SECTION_META.map((section, i) => (
-        <a href={`#section-${section.id}`} class="section-link" data-status={section.epistemicStatus}>
-          <span class="section-num">{section.number}</span>
-          <span class="section-title">{section.shortTitle}</span>
-          <span class={`status-dot ${section.epistemicStatus}`} title={section.epistemicStatus}></span>
-        </a>
-      ))}
-
-      <div class="status-legend">
-        <div class="legend-item"><span class="status-dot established"></span> Established</div>
-        <div class="legend-item"><span class="status-dot derived"></span> Derived</div>
-        <div class="legend-item"><span class="status-dot contested"></span> Contested</div>
-        <div class="legend-item"><span class="status-dot open"></span> Open</div>
-      </div>
-    </aside>
-
-    <main class="essay-content">
+    <div class="essay-content">
       <!-- Overview Mode: Key Points -->
       <div class="mode-content overview-mode" style="display: none;">
         {SECTION_META.map((meta, i) => {
           const content = SECTION_CONTENT.find(s => s.id === meta.id);
           return (
-            <section class="section-overview" id={`overview-${meta.id}`}>
+            <section class="section-overview" id={`overview-${meta.id}`} data-section-id={meta.id}>
               <div class="section-header">
                 <span class="section-number">{meta.number}</span>
                 <h2>{meta.title}</h2>
-                <span class={`epistemic-badge ${meta.epistemicStatus}`}>{meta.epistemicStatus}</span>
+                <span class={`rung ${meta.epistemicStatus}`}>{meta.epistemicStatus}</span>
               </div>
               {content?.keyPoints && (
                 <ul class="key-points">
@@ -122,7 +116,7 @@ function parseMarkdown(text: string): string {
               <div class="section-header">
                 <span class="section-number">{meta.number}</span>
                 <h2>{meta.title}</h2>
-                <span class={`epistemic-badge ${meta.epistemicStatus}`}>{meta.epistemicStatus}</span>
+                <span class={`rung ${meta.epistemicStatus}`}>{meta.epistemicStatus}</span>
                 {content?.revisedAt && (
                   <span class="revised-badge" title={`Revised ${content.revisedAt} — this section has been rewritten since first publication.`}>revised {content.revisedAt}</span>
                 )}
@@ -149,494 +143,209 @@ function parseMarkdown(text: string): string {
         {SECTION_META.map((meta, i) => {
           const content = SECTION_CONTENT.find(s => s.id === meta.id);
           return (
-            <section class="section-academic" id={`academic-${meta.id}`}>
+            <section class="section-academic" id={`academic-${meta.id}`} data-section-id={meta.id}>
               <h2><span class="section-ref">{meta.number}</span> {meta.title}</h2>
               <div class="section-body" set:html={parseMarkdown(content?.content || '')} />
             </section>
           );
         })}
       </div>
-    </main>
+    </div>
+    </div>
+    </div>
 
     <GuidePanel currentSection="Essay 1" epistemicStatus="Overview" />
 
     <style>
-      
+      /* ── The sheet's head: title, the issue line, the mode instrument ── */
+      .essay-header { margin-bottom: 2.25rem; }
+      .essay-header h1 { font-size: 2.4rem; margin-bottom: 0.9rem; }
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+      /* The issue line: data about this issue of the sheet, so it is set in mono. */
+      .issue {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem;
+        font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
+        margin-bottom: 1.6rem;
       }
+      .issue .version-link { color: var(--accent); border-bottom: 1px dotted rgba(var(--accent-rgb), 0.4); }
+      .issue .version-link:hover { text-decoration: none; border-bottom-style: solid; }
+      .issue-status { font-family: var(--font-hand); font-size: 0.85rem; color: var(--contested); }
 
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
-
-      /* Top Navigation */
-      .top-nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 2rem;
-        z-index: 100;
-      }
-
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-        font-weight: 400;
-      }
-
-      .nav-meta {
-        display: flex;
-        gap: 1rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-      }
-
-      .version {
-        color: var(--accent);
-      }
-
-      .version-link {
-        color: var(--accent);
-        text-decoration: none;
-        border-bottom: 1px dotted rgba(var(--accent-rgb), 0.3);
-        padding-bottom: 1px;
-      }
-
-      .version-link:hover {
-        border-bottom-style: solid;
-      }
-
-      .build {
-        color: var(--text-muted);
-        opacity: 0.7;
-      }
-
-      .status {
-        color: var(--text-muted);
-      }
-
-      /* Essay Header */
-      .essay-header {
-        padding: 8rem 2rem 3rem;
-        max-width: 680px;
-        margin-left: 280px;
-        margin-right: 460px;
-      }
-
-      .essay-number {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        margin-bottom: 0.5rem;
-      }
-
-      .essay-header h1 {
-        font-family: var(--font-display);
-        font-size: 2.5rem;
-        font-weight: 400;
-        margin-bottom: 1rem;
-        line-height: 1.2;
-      }
-
-      /* Essay Metadata */
-      .essay-meta {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .meta-version {
-        color: var(--accent);
-        font-weight: 500;
-      }
-
-      .meta-build {
-        color: var(--text-muted);
-        opacity: 0.7;
-        margin-left: 0.25rem;
-      }
-
-      .meta-separator {
-        color: var(--text-muted);
-      }
-
-      .meta-status {
-        color: var(--contested);
-        padding: 0.2rem 0.5rem;
-        background: rgba(var(--c-amber-rgb), 0.1);
-        border-radius: 3px;
-      }
-
-      .meta-date {
-        color: var(--text-muted);
-      }
-
-      /* Mode Selector */
+      /* The mode selector, drawn as one instrument: a ruled box of three cells,
+         the engaged cell carrying a heavy foot-rule like a set switch. */
       .mode-selector {
-        display: flex;
-        gap: 0.5rem;
+        display: inline-flex; max-width: 100%;
+        border: 1.5px solid rgba(var(--ink-rgb), 0.7);
+        background: var(--raised);
       }
-
       .mode-btn {
-        font-family: var(--font-body);
-        font-size: 0.875rem;
-        padding: 0.5rem 1rem;
-        background: transparent;
-        border: 1px solid rgba(var(--ink-rgb), 0.1);
-        color: var(--text-secondary);
-        border-radius: 4px;
+        font-family: var(--font-hand); font-size: 0.9rem; letter-spacing: 0.02em;
+        padding: 0.5rem 1.15rem 0.55rem;
+        background: transparent; color: var(--text-secondary);
+        border: 0; border-left: 1.5px solid rgba(var(--ink-rgb), 0.7); border-radius: 0;
         cursor: pointer;
-        transition: all 0.2s ease;
       }
-
-      .mode-btn:hover {
-        border-color: rgba(var(--ink-rgb), 0.2);
-        color: var(--text-primary);
-      }
-
+      .mode-btn:first-child { border-left: 0; }
+      .mode-btn:hover { color: var(--text-primary); background: rgba(var(--ink-rgb), 0.04); }
+      .mode-btn:focus-visible, .nav-label:focus-visible, .section-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .mode-btn.active {
-        background: rgba(var(--accent-rgb), 0.1);
-        border-color: var(--accent);
         color: var(--accent);
+        background: rgba(var(--accent-rgb), 0.08);
+        box-shadow: inset 0 -3px 0 var(--accent);
       }
 
-      /* Section Navigation */
+      /* ── The bench: schedule of sections beside the text when the sheet has
+         the width, a pinned jump bar above it when it has not. Sized on the
+         sheet itself, since the Guide's column changes how wide the sheet is. ── */
+      .essay-bench { container: bench / inline-size; }
+
       .section-nav {
-        position: fixed;
-        left: 0;
-        top: 56px;
-        bottom: 0;
-        width: 260px;
-        padding: 2rem 1rem;
-        overflow-y: auto;
-        border-right: 1px solid rgba(var(--ink-rgb), 0.06);
-        background: rgba(var(--ground-rgb), 0.5);
+        position: sticky; top: 0; z-index: 5;
+        background: var(--raised);
+        border: 1.5px solid rgba(var(--ink-rgb), 0.7);
+        margin-bottom: 2.5rem;
       }
-
       .nav-label {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--text-muted);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        margin-bottom: 1rem;
-        padding: 0 0.5rem;
+        display: flex; align-items: baseline; gap: 0.7rem; width: 100%;
+        font-family: var(--font-hand); font-size: 0.82rem; color: var(--text-secondary);
+        background: transparent; border: 0; border-radius: 0;
+        padding: 0.55rem 0.8rem; text-align: left; cursor: pointer;
       }
+      .nav-current {
+        font-family: var(--font-body); font-size: 0.875rem; color: var(--text-primary);
+        flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .nav-tick {
+        width: 0.5rem; height: 0.5rem; flex-shrink: 0; align-self: center;
+        border-right: 1.5px solid var(--text-secondary); border-bottom: 1.5px solid var(--text-secondary);
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .section-nav.is-open .nav-tick { transform: translateY(2px) rotate(-135deg); }
+      .nav-list { display: none; border-top: 1.5px solid rgba(var(--ink-rgb), 0.7); max-height: 62vh; overflow-y: auto; }
+      .section-nav.is-open .nav-list { display: block; }
 
       .section-link {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.5rem;
-        text-decoration: none;
+        display: flex; align-items: baseline; gap: 0.6rem;
+        padding: 0.5rem 0.8rem;
         color: var(--text-secondary);
-        border-radius: 4px;
-        transition: all 0.2s ease;
-        margin-bottom: 0.25rem;
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+        border-left: 3px solid transparent;
       }
+      :global(.sheet) .section-link:hover { text-decoration: none; color: var(--text-primary); background: rgba(var(--ink-rgb), 0.04); }
+      .section-link.active { color: var(--text-primary); border-left-color: var(--accent); background: rgba(var(--accent-rgb), 0.07); }
+      .section-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); width: 1.3rem; flex-shrink: 0; }
+      .section-title { font-size: 0.875rem; line-height: 1.35; flex: 1; }
 
-      .section-link:hover {
-        background: rgba(var(--ink-rgb), 0.05);
-        color: var(--text-primary);
-      }
-
-      .section-link.active {
-        background: rgba(var(--accent-rgb), 0.1);
-        color: var(--text-primary);
-      }
-
-      .section-num {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        width: 24px;
-      }
-
-      .section-title {
-        font-size: 0.8125rem;
-        flex: 1;
-      }
-
-      .status-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-
+      .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; align-self: center; }
       .status-dot.established { background: var(--established); }
       .status-dot.derived { background: var(--derived); }
       .status-dot.contested { background: var(--contested); }
       .status-dot.open { background: var(--open); }
 
-      .status-legend {
-        margin-top: 2rem;
-        padding-top: 1rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
+      /* The key to the dots: rung names, hand-lettered in their colours. */
+      .status-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; padding: 0.6rem 0.8rem 0.65rem; }
+      .legend-item { display: flex; align-items: center; gap: 0.4rem; font-family: var(--font-hand); font-size: 0.78rem; }
+      .legend-item.established { color: var(--established); }
+      .legend-item.derived { color: var(--derived); }
+      .legend-item.contested { color: var(--contested); }
+      .legend-item.open { color: var(--open); }
+
+      @container bench (min-width: 700px) {
+        .essay-grid { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); column-gap: 2.75rem; align-items: start; }
+        .section-nav { top: 1rem; margin-bottom: 0; max-height: calc(100vh - 2rem); overflow-y: auto; background: transparent; border-width: 1.5px 0 0; }
+        .nav-label { cursor: default; pointer-events: none; padding: 0.45rem 0 0.5rem; }
+        .nav-current, .nav-tick { display: none; }
+        .nav-list, .section-nav.is-open .nav-list { display: block; max-height: none; overflow: visible; border-top-width: 1px; border-top-color: rgba(var(--ink-rgb), 0.14); }
+        .section-link { padding: 0.42rem 0.3rem 0.42rem 0.5rem; }
+        .status-legend { flex-direction: column; padding: 0.8rem 0 0 0.5rem; }
       }
 
-      .legend-item {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.7rem;
-        color: var(--text-muted);
-        margin-bottom: 0.5rem;
-      }
+      /* ── The text ── */
+      .mode-content { animation: modeIn 0.25s ease; }
+      @keyframes modeIn { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .mode-content { animation: none; } }
 
-      /* Essay Content */
-      .essay-content {
-        max-width: 680px;
-        margin-left: 280px;
-        margin-right: 460px;
-        padding: 0 2rem 6rem;
-      }
-
-      .mode-content {
-        animation: fadeIn 0.3s ease;
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      /* Section Styles */
-      .section-full,
-      .section-overview,
-      .section-academic {
-        margin-bottom: 4rem;
-        scroll-margin-top: 80px;
-      }
+      .section-full, .section-overview, .section-academic { margin-bottom: 3.75rem; scroll-margin-top: 3.75rem; }
+      .section-full:last-child, .section-overview:last-child, .section-academic:last-child { margin-bottom: 0; }
 
       .section-header {
-        display: flex;
-        align-items: baseline;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-        flex-wrap: wrap;
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.9rem;
+        border-top: 1.5px solid rgba(var(--ink-rgb), 0.45);
+        padding-top: 1.1rem; margin-bottom: 1.3rem;
       }
+      .section-number { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+      .section-header h2 { font-size: 1.7rem; line-height: 1.2; flex: 1 1 70%; min-width: 0; }
 
-      .section-number {
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        color: var(--text-muted);
-      }
-
-      .section-header h2 {
-        font-family: var(--font-display);
-        font-size: 1.75rem;
-        font-weight: 500;
-        line-height: 1.2;
-        flex: 1 1 70%;
-        min-width: 0;
-      }
-
-      .epistemic-badge {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        padding: 0.25rem 0.5rem;
-        border-radius: 3px;
-        background: rgba(var(--ink-rgb), 0.05);
-      }
-
-      .epistemic-badge.established { color: var(--established); border: 1px solid var(--established); }
-      .epistemic-badge.derived { color: var(--derived); border: 1px solid var(--derived); }
-      .epistemic-badge.contested { color: var(--contested); border: 1px solid var(--contested); }
-      .epistemic-badge.open { color: var(--open); border: 1px solid var(--open); }
+      /* A rung, hand-lettered in its colour — the set's inline status mark. */
+      .rung { font-family: var(--font-hand); font-size: 0.85rem; white-space: nowrap; }
+      .rung.established { color: var(--established); }
+      .rung.derived { color: var(--derived); }
+      .rung.contested { color: var(--contested); }
+      .rung.open { color: var(--open); }
 
       .revised-badge {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.04em;
-        padding: 0.25rem 0.5rem;
-        border-radius: 3px;
-        border: 1px dashed rgba(var(--ink-rgb), 0.15);
-        color: var(--text-muted, rgba(var(--ink-rgb), 0.4));
-        white-space: nowrap;
-        cursor: help;
+        font-family: var(--font-mono); font-size: 0.7rem;
+        padding: 0.2rem 0.45rem;
+        border: 1px dashed rgba(var(--ink-rgb), 0.3);
+        color: var(--text-muted); white-space: nowrap; cursor: help;
       }
 
-      .section-body {
-        font-size: 1rem;
-        line-height: 1.7;
-        color: var(--text-secondary);
-      }
+      .section-body { font-size: 1.0625rem; line-height: 1.75; color: var(--text-primary); }
+      .section-body :global(p) { margin-bottom: 1.25rem; }
+      .section-body :global(p:last-child) { margin-bottom: 0; }
+      .section-body :global(strong) { font-weight: 600; }
+      .section-body :global(em) { font-style: italic; }
+      .section-body :global(ul) { margin: 1rem 0 1.25rem; padding-left: 1.4rem; max-width: var(--measure); }
+      .section-body :global(li) { margin-bottom: 0.5rem; }
+      /* A paragraph that is one whole emphasis stands upright, marked by a rule. */
+      .section-body :global(p:has(> em:only-child)) { border-left: 2px solid rgba(var(--ink-rgb), 0.25); padding-left: 0.9rem; color: var(--text-secondary); }
+      .section-body :global(p:has(> em:only-child) > em) { font-style: normal; }
 
-      .section-body p {
-        margin-bottom: 1.25rem;
-      }
-
-      .section-body strong {
-        color: var(--text-primary);
-        font-weight: 500;
-      }
-
-      .section-body em {
-        font-style: italic;
-        color: var(--text-primary);
-      }
-
-      .section-body ul {
-        margin: 1rem 0;
-        padding-left: 1.5rem;
-      }
-
-      .section-body li {
-        margin-bottom: 0.5rem;
-      }
-
-      /* Overview Mode */
-      .key-points {
-        list-style: none;
-        padding: 0;
-      }
-
+      /* Overview mode: each point entered against a drawn dash. */
+      .key-points { list-style: none; padding: 0; max-width: var(--measure); }
       .key-points li {
-        padding: 0.75rem 0;
-        padding-left: 1.5rem;
-        position: relative;
-        color: var(--text-secondary);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.04);
+        position: relative; padding: 0.7rem 0 0.7rem 1.6rem;
+        color: var(--text-primary);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
       }
+      .key-points li:last-child { border-bottom: 0; }
+      .key-points li::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: 0.8rem; border-top: 1.5px solid var(--accent); }
 
-      .key-points li:before {
-        content: '→';
-        position: absolute;
-        left: 0;
-        color: var(--accent);
-      }
+      /* Academic mode */
+      .academic-header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.45); }
+      .academic-header h1 { font-size: 1.9rem; max-width: none; margin-bottom: 0.5rem; }
+      .academic-subtitle { font-family: var(--font-display); font-size: 1.15rem; color: var(--text-secondary); font-style: normal; margin: 0 auto 0.6rem; }
+      .academic-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin: 0 auto; }
 
-      /* Academic Mode */
-      .academic-header {
-        text-align: center;
-        margin-bottom: 4rem;
-        padding-bottom: 2rem;
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
-      }
+      .abstract { border: 1.5px solid rgba(var(--ink-rgb), 0.65); border-left: 3px solid var(--accent); padding: 1.2rem 1.4rem 1.3rem; margin-bottom: 3rem; max-width: 640px; }
+      .abstract h3 { font-family: var(--font-hand); font-weight: 400; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
+      .abstract p { font-size: 1rem; color: var(--text-primary); line-height: 1.7; }
 
-      .academic-header h1 {
-        font-family: var(--font-display);
-        font-size: 2rem;
-        font-weight: 500;
-        margin-bottom: 0.5rem;
-      }
+      .section-academic h2 { font-size: 1.45rem; margin-bottom: 1rem; border-top: 1.5px solid rgba(var(--ink-rgb), 0.45); padding-top: 1.1rem; }
+      .section-ref { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400; color: var(--text-muted); margin-right: 0.5rem; }
 
-      .academic-subtitle {
-        font-size: 1.125rem;
-        color: var(--text-secondary);
-        font-style: normal;
-        margin-bottom: 0.5rem;
-      }
-
-      .academic-meta {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-      }
-
-      .abstract {
-        background: rgba(var(--ink-rgb), 0.02);
-        border-left: 3px solid var(--accent);
-        padding: 1.5rem;
-        margin-bottom: 3rem;
-      }
-
-      .abstract h3 {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--text-muted);
-        margin-bottom: 0.75rem;
-      }
-
-      .abstract p {
-        font-size: 1rem;
-        color: var(--text-secondary);
-        line-height: 1.7;
-      }
-
-      .section-academic h2 {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 500;
-        margin-bottom: 1rem;
-      }
-
-      .section-ref {
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        color: var(--text-muted);
-      }
-
-      /* Responsive - Guide panel collapses first */
-      @media (max-width: 1100px) {
-        .essay-header,
-        .essay-content {
-          margin-right: 0;
-          max-width: 800px;
-        }
-      }
-
-      /* Then section nav collapses */
-      @media (max-width: 900px) {
-        .section-nav {
-          display: none;
-        }
-
-        .essay-header,
-        .essay-content {
-          margin-left: 0;
-          margin-right: 0;
-        }
-
-        .essay-header {
-          padding: 6rem 1.5rem 2rem;
-        }
-
-        .essay-content {
-          padding: 0 1.5rem 4rem;
-        }
+      @media (max-width: 600px) {
+        .essay-header h1 { font-size: 1.9rem; }
+        .section-header h2 { font-size: 1.45rem; }
+        .mode-btn { padding: 0.5rem 0.85rem 0.55rem; }
       }
     </style>
 
     <script>
       // Mode switching
-      const modeButtons = document.querySelectorAll('.mode-btn');
-      const modeContents = document.querySelectorAll('.mode-content');
+      const modeButtons = document.querySelectorAll<HTMLButtonElement>('.mode-btn');
+      const modeContents = document.querySelectorAll<HTMLElement>('.mode-content');
+      let currentMode = 'essay';
 
       modeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-          const mode = btn.dataset.mode;
+          const mode = btn.dataset.mode || 'essay';
+          currentMode = mode;
 
-          modeButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          modeButtons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
 
           modeContents.forEach(content => {
             content.style.display = content.classList.contains(`${mode}-mode`) ? 'block' : 'none';
@@ -644,9 +353,38 @@ function parseMarkdown(text: string): string {
         });
       });
 
+      // The schedule of sections: a pinned jump bar on a narrow sheet (opened
+      // and closed by its label), a standing column on a wide one.
+      const sectionNav = document.querySelector<HTMLElement>('.section-nav');
+      const navLabel = document.querySelector<HTMLButtonElement>('.nav-label');
+      const navCurrent = document.querySelector<HTMLElement>('.nav-current');
+      const navLinks = document.querySelectorAll<HTMLAnchorElement>('.section-link');
+
+      function setNavOpen(open: boolean) {
+        sectionNav?.classList.toggle('is-open', open);
+        navLabel?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      navLabel?.addEventListener('click', () => {
+        setNavOpen(!sectionNav?.classList.contains('is-open'));
+      });
+
+      // A jump lands on the section in whichever mode is showing.
+      const MODE_PREFIX: Record<string, string> = { essay: 'section', overview: 'overview', academic: 'academic' };
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          setNavOpen(false);
+          if (currentMode === 'essay') return;
+          const target = document.getElementById(`${MODE_PREFIX[currentMode]}-${link.dataset.id}`);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView();
+          }
+        });
+      });
+
       // Section navigation highlighting
-      const sections = document.querySelectorAll('.section-full');
-      const navLinks = document.querySelectorAll('.section-link');
+      const sections = document.querySelectorAll<HTMLElement>('[data-section-id]');
 
       const observerOptions = {
         root: null,
@@ -657,15 +395,20 @@ function parseMarkdown(text: string): string {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            const sectionId = entry.target.dataset.sectionId;
+            const el = entry.target as HTMLElement;
+            const sectionId = el.dataset.sectionId;
+            let status = 'established';
             navLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#section-${sectionId}`);
+              const isCurrent = link.dataset.id === sectionId;
+              link.classList.toggle('active', isCurrent);
+              if (isCurrent) {
+                status = link.dataset.status || status;
+                if (navCurrent) navCurrent.textContent = link.querySelector('.section-title')?.textContent || '';
+              }
             });
 
             // Update Guide context
-            const sectionTitle = entry.target.querySelector('h2')?.textContent || 'Essay 1';
-            const epistemicBadge = entry.target.querySelector('.epistemic-badge');
-            const status = epistemicBadge?.textContent || 'established';
+            const sectionTitle = el.querySelector('h2')?.textContent || 'Essay 1';
 
             (window as any).currentSectionId = sectionId;  // For proposition lookup
             (window as any).currentSection = sectionTitle;  // For display
@@ -676,5 +419,4 @@ function parseMarkdown(text: string): string {
 
       sections.forEach(section => observer.observe(section));
     </script>
-  </body>
-</html>
+</Sheet>
