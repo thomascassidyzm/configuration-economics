@@ -1,0 +1,2021 @@
+{
+  "engine": "hats",
+  "id": "run-005",
+  "title": "UK energy 3: Demand that can move in place — six hats",
+  "question": "Demand that can move in place: what stops new flexible demand (data centres, electrolysers) being built where the surplus wind is?",
+  "note": "src/content/open/NOTES-uk-energy-3-demand-in-place.md",
+  "noteSlug": "NOTES-uk-energy-3-demand-in-place",
+  "noteSha": "0ea399b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic did not pass the checkpoint",
+  "startedAt": "2026-12-06T10:43:34.244Z",
+  "updatedAt": "2026-12-06T10:53:02.373Z",
+  "endedAt": "2026-12-06T10:53:02.373Z",
+  "spentUsd": 2.3614,
+  "spentTokens": 769297,
+  "blueSpentUsd": 0.0212,
+  "opening": {
+    "question": "Which single barrier (price signal, network charging, connection queue, co-requirements, or firmness) most strongly stops new flexible demand siting behind north-of-England grid constraints before 2030, and what change would remove it?",
+    "text": "The room will first check the unread facts: data-centre demand, queue size and demand share, electrolyser sites and what decided them, and whether transmission charges favour northern load. It then tests which blocker binds hardest, looks for the value in siting behind constraints, and weighs the four candidate fixes against the risks. Most of the budget goes to checking facts, because every other hat depends on them."
+  },
+  "split": {
+    "white": {
+      "usd": 1.05,
+      "reason": "Three key facts are unknown and the charging and queue claims are unread, so research loops pay off most here."
+    },
+    "yellow": {
+      "usd": 0.35,
+      "reason": "The value case is already sketched (use paid-to-stop power, avoid replacement energy), so it needs only sizing and checking."
+    },
+    "black": {
+      "usd": 0.55,
+      "reason": "Firmness, the queue and co-requirements could each defeat the idea, and the fixes carry risks such as zonal pricing disruption."
+    },
+    "green": {
+      "usd": 0.6,
+      "reason": "Four candidate fixes exist but are unweighed; some budget goes to finding other options and combinations."
+    }
+  },
+  "pool": 0.6189,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "white",
+      "usd": 0.18,
+      "reason": "share spent ($0.87 of $1.05)",
+      "at": "2026-12-06T10:46:01.543Z"
+    },
+    {
+      "kind": "return",
+      "hat": "yellow",
+      "usd": 0.01,
+      "reason": "share spent ($0.34 of $0.35)",
+      "at": "2026-12-06T10:47:19.437Z"
+    },
+    {
+      "kind": "return",
+      "hat": "black",
+      "usd": 0.06,
+      "reason": "share spent ($0.49 of $0.55)",
+      "at": "2026-12-06T10:49:08.802Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.37,
+      "reason": "round cap: 3 rounds",
+      "at": "2026-12-06T10:51:00.227Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 1.05,
+      "spentUsd": 0.872151975,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 4
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008154,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 the Scotland–England boundary B6 averaged 55–71% of its transfer capability month by month, and B4/5 inside Scotland averaged 47–67%.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Thermal constraint actions cost £2.0bn across 15.4 TWh in the period reported by NESO outturn.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "Replacement energy accounts for about three-quarters of the cost of constraint actions, so a northern load would avoid it.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "GB has a single national wholesale price, so buyers in the north and south pay the same energy price.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "Transmission network charges vary by location, but whether they favour northern demand enough to matter has not been read.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "UK data-centre demand now and its projected growth are not established from an official source.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "The size of the grid connection queue in GW, and the share that is demand, is not established.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "The locations of existing UK electrolyser projects and what decided their sites are not established.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The note's case rests on one sourced set of figures: NESO's 2025/26 outturn gives B6 at 55–71% of transfer capability and B4/5 at 47–67% (monthly averages), and thermal constraint actions at £2.0bn across 15.4 TWh. These are monthly averages, so they say nothing about how many hours each boundary sat at its limit, which is when a new load behind it would absorb surplus. The claim that replacement energy is \"three-quarters of the cost\" has no citation in the note, and the outturn figures as quoted do not show that split.\n\nBlue's question says \"north-of-England grid constraints\". The note's boundaries are Scotland–England (B6) and inside Scotland (B4/5), so the location in the note is Scotland.\n\nThe note gives no figures for any of the five blockers. It states that transmission charges vary by location but quotes no tariffs. Data-centre demand, connection-queue size and how much of it is demand, and electrolyser sites are all listed as unknown. This run has no research results yet.",
+          "asks": [
+            "In NESO's 2025/26 constraint outturn, how much of the £2.0bn went on payments to turn generation down and how much on replacement energy?",
+            "What are the current zonal TNUoS demand tariffs for northern Scotland compared with southern England?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.024991
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "In NESO's 2025/26 constraint outturn, how much of the £2.0bn went on payments to turn generation down and how much on replacement energy?",
+          "line": "NESO's 2025/26 outturn report puts thermal constraint costs at £2.0bn, and says about 75% of the wind turn-down share went on replacement energy (mostly gas), with 16% subsidy payment and 9% operational cost; that implies roughly £1.5bn replacement and £0.5bn turn-down, but NESO doesn't publish those pound figures.",
+          "sources": [
+            "https://www.neso.energy/document/390086/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO balancing costs 2025/26 constraint costs £2.0bn constraint outturn turn down payments replacement energy"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/document/390091/download | https://www.kucoin.com/news/flash/uk-grid-operator-forecasts-4-billion-in-transmission-bottleneck-costs-by-2027 | https://www.neso.energy/document/383471/download | https://www.neso.energy/news/energy-explained-costs-balancing-britains-electricity-system-keep-you-powered"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            }
+          ],
+          "costUsd": 0.22079400000000002,
+          "tokens": 96969,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need the £ figures; fetch the document.f is a str probably.NESO's report doesn't give a pound split of the £2.0bn. It gives percentages for wind turn-down actions only, so pound figures below are my own arithmetic.\n\n- **Total:** The report says £2.0bn was spent on thermal constraints in 2025/26. The Outturn Balancing Costs report puts this at +£250m (15%) year on year, with 15.4TWh of actions.\n- **Replacement energy:** About 75% of thermal constraint costs linked to wind turn-down went on replacement energy. This was mostly gas generators. Applied to £2.0bn, that is roughly £1.5bn. NESO doesn't state that figure.\n- **Payments to turn generation down:** The other ~25% is split into 16% subsidy payment and 9% operational cost. That is roughly £0.5bn if applied to £2.0bn. NESO says the subsidy part is partly a transfer from other charging mechanisms (CfD/RO) and not wholly new cost.\n- **Method caveat:** NESO's reported costs allocate the whole cost of these actions to the initial turn-down action. The appendix estimates replacement energy by assuming all curtailed volumes are replaced at the volume-weighted average replacement price. It covers wind turn-down only, so applying it to the full £2.0bn is an approximation."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "What are the current zonal TNUoS demand tariffs for northern Scotland compared with southern England?",
+          "line": "In NESO's final 2026/27 TNUoS tariffs (published January 2026), the half-hourly gross demand tariff is £0/kW in Northern Scotland (zone 1), because zones 1–7 sit at the zero floor. In the south it is £7.35/kW in Southern (zone 13) and £14.13/kW in South Western (zone 14), with London at £6.45/kW; the per-site residual charge is the same everywhere.",
+          "sources": [
+            "https://www.neso.energy/document/376336/download",
+            "https://www.neso.energy/document/367801/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO TNUoS tariffs 2025/26 demand tariff zone 1 Northern Scotland Zone 14 Southern England £/kW final tariffs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/353086/download | https://www.neso.energy/document/318596/download | https://www.neso.energy/document/322196/download | https://www.neso.energy/document/317561/download | https://www.neso.energy/document/367801/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO final TNUoS tariffs 2026/27 demand tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/376336/download | https://www.neso.energy/document/375476/download | https://gridbeyond.com/tnuos-tariffs-what-nesos-latest-forecast-means-for-your-business/ | https://www.neso.energy/document/367801/download | https://www.smartestenergy.com/en_GB/insights/news-and-blogs/TNUoS-tariffs-what-NESO-latest-forecast-means-for-your-business/"
+            },
+            {
+              "step": "search",
+              "what": "NESO final TNUoS tariffs 2026/27 demand tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/376336/download | https://www.neso.energy/document/375476/download | https://gridbeyond.com/tnuos-tariffs-what-nesos-latest-forecast-means-for-your-business/ | https://www.neso.energy/document/367801/download | https://www.smartestenergy.com/en_GB/insights/news-and-blogs/TNUoS-tariffs-what-NESO-latest-forecast-means-for-your-business/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/376336/download"
+            },
+            {
+              "step": "search",
+              "what": "2026/27 TNUoS half-hourly demand tariff Zone 14 South Western Zone 13 Southern £/kW zero floor zones 1 to 7"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/317561/download | https://www.neso.energy/document/191116/download | https://www.neso.energy/document/376336/download | https://www.neso.energy/document/367801/download | https://www.neso.energy/document/318596/download"
+            },
+            {
+              "step": "search",
+              "what": "TNUoS demand tariffs 2026/27 southern England highest £/kW Northern Scotland zero"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/367801/download | https://www.neso.energy/document/318596/download | https://www.neso.energy/document/191116/download | https://www.neso.energy/document/376336/download | https://www.savills.us/blog/article/383161-0/commercial-property/a-new-era-for-the-transmission-network-use-of-system-(tnuos).aspx"
+            },
+            {
+              "step": "search",
+              "what": "Final TNUoS Tariffs for 2026/27 Half-Hourly Demand Tariffs Table 11 zone South Western"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/376336/download | https://www.neso.energy/document/367801/download | https://www.neso.energy/document/353086/download | https://www.neso.energy/document/191116/download | https://www.businessenergydeals.co.uk/blog/tnuos-charges/"
+            }
+          ],
+          "costUsd": 0.446882,
+          "tokens": 182177,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Result seems to be a string; parse.Final 2026/27 HH gross demand tariffs. Zone 1 (Northern Scotland) is £0/kW, at the zero floor."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "White hat, building on the earlier turn and on R1 and R2.\n\nNow known, from research:\n- R1 gives the replacement-energy share. About 75% of the wind turn-down share went on replacement energy, 16% on subsidy payment and 9% on operational cost. The note's \"three-quarters\" is therefore supported. It is a share of the wind turn-down cost, not of the whole £2.0bn. NESO does not publish the pound split, so the £1.5bn and £0.5bn figures are an inference.\n- R2 gives network charging as a fact. The 2026/27 half-hourly gross demand tariff is £0/kW in Northern Scotland (zones 1–7 at the zero floor), against £7.35/kW in Southern, £14.13/kW in South Western and £6.45/kW in London. The per-site residual is the same everywhere. So the location signal exists, and it is a charge that is zero in the north. R2 does not say how large this is against a load's total bill, because no load size, load factor or energy price has been sourced.\n\nStill not known, with no research yet:\n- Whether the zero-floor tariff applies to the sort of large load in question, or only to some demand classes.\n- Connection queue size in GW, how much is demand, and any demand/generation difference.\n- UK data-centre demand and projected growth.\n- Locations and siting reasons of UK electrolysers.\n- Hours per year each boundary sat at its limit, as opposed to monthly averages.\n- Any fibre, water or planning evidence.\n\nCorrection to the framing: the note's boundaries are Scotland-based, not north of England.",
+          "asks": [
+            "What is the size of the GB transmission connection queue in GW, and how much of it is demand rather than generation, per the latest NESO publication?",
+            "How many hours in 2025/26 were B6 and B4/5 at or near their transfer limit?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0118275
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Sonnet",
+          "question": "What is the size of the GB transmission connection queue in GW, and how much of it is demand rather than generation, per the latest NESO publication?",
+          "line": "NESO's 8 December 2025 reformed connections queue is about 382 GW (381.5 GW), of which 99 GW is transmission-connected demand (about 26%) and 283 GW is generation and storage.",
+          "sources": [
+            "https://www.neso.energy/document/375536/download",
+            "https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO connections reform Gate 2 queue GW demand projects transmission connection queue latest"
+            },
+            {
+              "step": "results",
+              "what": "https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/ | https://www.neso.energy/industry-information/connections-reform/about-connections-reform | https://www.neso.energy/document/361056/download | https://www.knightfrank.co.uk/research/article/2025/12/connection-reform-update-a-new-pipeline-announced | https://www.neso.energy/neso-implements-electricity-grid-connection-reforms-unlock-investment-great-britain"
+            },
+            {
+              "step": "search",
+              "what": "neso.energy reformed connections queue published 8 December 2025 381 GW demand 99 GW"
+            },
+            {
+              "step": "results",
+              "what": "https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/ | https://www.osborneclarke.com/insights/energy-transition-ofgem-completes-gb-grid-connections-overhaul-2035 | https://www.knightfrank.co.uk/research/article/2025/12/connection-reform-update-a-new-pipeline-announced | https://www.neso.energy/document/375536/download | https://www.enlit.world/library/uk-overhauls-grid-connections-queue"
+            }
+          ],
+          "costUsd": 0.141878,
+          "tokens": 55395,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results seem to be a string-wrapped structure; print raw.The latest NESO publication I found is its 8 December 2025 connections reform \"delivery pipeline\" results. I didn't search for anything newer, and I didn't open the NESO documents in full. The figures below come from NESO's webinar slides and press release, as quoted in the search results, and from law-firm and trade write-ups that repeat them. Those write-ups give the combined total as 381.5 GW.\n\n- **Reformed queue:** NESO's webinar slides say the new pipeline contains 283 GW of generation and storage and 99 GW of demand. That is about 382 GW in total.\n- **Demand share:** the 99 GW is transmission-connected demand, so about 26% of the reformed queue.\n- **Before reform:** the queue stood at over 700 GW. NESO's own \"About Connections Reform\" page still says over 738 GW. DESNZ and Ofgem put it at 722 GW at end September 2024. That figure includes demand and covers both transmission and distribution, so it isn't comparable with the 382 GW.\n- **Constraint on new demand:** There is currently no permitted capacity for transmission-connected demand projects, so every demand project that applied and met the Gate 2 readiness criteria is in the queue. NESO reported significantly more Phase 2 demand projects than it anticipated. Ofgem is reviewing options to ensure there is a viable demand queue."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "White hat, round 2. Facts only.\n\n**Now checked against research:**\n- **Replacement energy share (R1):** The note's \"three-quarters of the cost\" matches NESO's 75% share, but that share is of the wind turn-down cost, not the whole £2.0bn. NESO does not publish the pound split, so £1.5bn and £0.5bn are inferences.\n- **Network charging (R2):** The 2026/27 half-hourly gross demand tariff is £0/kW in Northern Scotland, against £7.35/kW in Southern and £14.13/kW in South Western. The residual charge is the same everywhere. R2 is a NESO tariff document, but whether it applies to a new large connection is not yet confirmed.\n- **Connection queue (R3):** About 381.5 GW in total, of which 99 GW is transmission-connected demand. The primary NESO file is cited, but this run has checked the figure only through the secondary Walker Morris summary, not the NESO document itself.\n\n**Still unknown:**\n- Hours per year each boundary sat at its limit. The B6 and B4/5 figures are monthly averages.\n- Load size, load factor and energy price, needed to judge how large the zero tariff is against a site's bill.\n- UK data-centre demand and growth, from an official source.\n- Electrolyser locations and siting reasons.\n- Fibre, water and planning evidence.",
+          "asks": [
+            "What hours per year did B6 and B4/5 spend at or near their transfer limits in 2025/26, per NESO?",
+            "Does the zero-floor demand tariff in zones 1–7 apply to all demand classes, including a new large transmission-connected load?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.000989475
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 4,
+          "model": "Sonnet",
+          "costUsd": 0.016636,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 the Scotland–England boundary B6 averaged 55–71% of its transfer capability month by month, and B4/5 inside Scotland averaged 47–67%.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Thermal constraint actions cost £2.0bn across 15.4 TWh in the period reported by NESO outturn.",
+              "status": "checked",
+              "by": "R1 (NESO outturn, https://www.neso.energy/document/390086/download)"
+            },
+            {
+              "id": "F3",
+              "text": "Replacement energy is about 75% of the wind turn-down cost (not of the whole £2.0bn), so a northern load would avoid that part; the pound split of roughly £1.5bn and £0.5bn is an inference, not published.",
+              "status": "checked",
+              "by": "R1"
+            },
+            {
+              "id": "F4",
+              "text": "GB has a single national wholesale price, so buyers in the north and south pay the same energy price.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "In 2026/27 the half-hourly gross demand TNUoS tariff is £0/kW in Northern Scotland (zones 1–7 at the zero floor) against £7.35/kW Southern, £14.13/kW South Western and £6.45/kW London, with the same per-site residual everywhere; whether it applies to a new large load, and how big it is against a site's bill, is not established.",
+              "status": "checked",
+              "by": "R2 (NESO final 2026/27 TNUoS tariffs)"
+            },
+            {
+              "id": "F6",
+              "text": "UK data-centre demand now and its projected growth are not established from an official source.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "NESO's 8 December 2025 reformed connections queue is about 381.5 GW, of which 99 GW (about 26%) is transmission-connected demand; this run saw it only via the Walker Morris summary, not the NESO file itself.",
+              "status": "checked",
+              "by": "R3 (NESO file cited; read via Walker Morris secondary summary)"
+            },
+            {
+              "id": "F8",
+              "text": "The locations of existing UK electrolyser projects and what decided their sites are not established.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 the Scotland–England boundary B6 averaged 55–71% of its transfer capability month by month, and B4/5 inside Scotland averaged 47–67%.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Thermal constraint actions cost £2.0bn across 15.4 TWh in the period reported by NESO outturn.",
+            "status": "checked",
+            "by": "R1 (NESO outturn, https://www.neso.energy/document/390086/download)"
+          },
+          {
+            "id": "F3",
+            "text": "Replacement energy is about 75% of the wind turn-down cost (not of the whole £2.0bn), so a northern load would avoid that part; the pound split of roughly £1.5bn and £0.5bn is an inference, not published.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F4",
+            "text": "GB has a single national wholesale price, so buyers in the north and south pay the same energy price.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "In 2026/27 the half-hourly gross demand TNUoS tariff is £0/kW in Northern Scotland (zones 1–7 at the zero floor) against £7.35/kW Southern, £14.13/kW South Western and £6.45/kW London, with the same per-site residual everywhere; whether it applies to a new large load, and how big it is against a site's bill, is not established.",
+            "status": "checked",
+            "by": "R2 (NESO final 2026/27 TNUoS tariffs)"
+          },
+          {
+            "id": "F6",
+            "text": "UK data-centre demand now and its projected growth are not established from an official source.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "NESO's 8 December 2025 reformed connections queue is about 381.5 GW, of which 99 GW (about 26%) is transmission-connected demand; this run saw it only via the Walker Morris summary, not the NESO file itself.",
+            "status": "checked",
+            "by": "R3 (NESO file cited; read via Walker Morris secondary summary)"
+          },
+          {
+            "id": "F8",
+            "text": "The locations of existing UK electrolyser projects and what decided their sites are not established.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "summary": "Now known: the £2.0bn thermal constraint cost, that about 75% of the wind turn-down cost was replacement energy, that the 2026/27 demand TNUoS tariff is £0/kW in Northern Scotland against £6–14/kW in the south, and that the connection queue is about 381.5 GW of which 99 GW is demand. Not known: hours each boundary sat at its limit (B6 and B4/5 figures are monthly averages, still unchecked), whether the zero tariff applies to such loads and how large it is against a bill, data-centre demand, electrolyser siting, and fibre, water and planning evidence.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 the Scotland–England boundary B6 averaged 55–71% of its transfer capability month by month, and B4/5 inside Scotland averaged 47–67%.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "Thermal constraint actions cost £2.0bn across 15.4 TWh in the period reported by NESO outturn.",
+            "status": "checked",
+            "by": "R1 (NESO outturn, https://www.neso.energy/document/390086/download)"
+          },
+          {
+            "id": "F3",
+            "text": "Replacement energy is about 75% of the wind turn-down cost (not of the whole £2.0bn), so a northern load would avoid that part; the pound split of roughly £1.5bn and £0.5bn is an inference, not published.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F4",
+            "text": "GB has a single national wholesale price, so buyers in the north and south pay the same energy price.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "In 2026/27 the half-hourly gross demand TNUoS tariff is £0/kW in Northern Scotland (zones 1–7 at the zero floor) against £7.35/kW Southern, £14.13/kW South Western and £6.45/kW London, with the same per-site residual everywhere; whether it applies to a new large load, and how big it is against a site's bill, is not established.",
+            "status": "checked",
+            "by": "R2 (NESO final 2026/27 TNUoS tariffs)"
+          },
+          {
+            "id": "F6",
+            "text": "UK data-centre demand now and its projected growth are not established from an official source.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "NESO's 8 December 2025 reformed connections queue is about 381.5 GW, of which 99 GW (about 26%) is transmission-connected demand; this run saw it only via the Walker Morris summary, not the NESO file itself.",
+            "status": "checked",
+            "by": "R3 (NESO file cited; read via Walker Morris secondary summary)"
+          },
+          {
+            "id": "F8",
+            "text": "The locations of existing UK electrolyser projects and what decided their sites are not established.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "leads": [],
+        "summary": "Now known: the £2.0bn thermal constraint cost, that about 75% of the wind turn-down cost was replacement energy, that the 2026/27 demand TNUoS tariff is £0/kW in Northern Scotland against £6–14/kW in the south, and that the connection queue is about 381.5 GW of which 99 GW is demand. Not known: hours each boundary sat at its limit (B6 and B4/5 figures are monthly averages, still unchecked), whether the zero tariff applies to such loads and how large it is against a bill, data-centre demand, electrolyser siting, and fibre, water and planning evidence.",
+        "loss": 4,
+        "baseline": 8
+      },
+      "stopReason": "share spent ($0.87 of $1.05)"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.35,
+      "spentUsd": 0.33914993,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 8
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.007068,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A large load behind B6 or B4/5 would use wind that is currently paid to turn down, and would avoid the replacement-energy cost that is three-quarters of the £2.0bn thermal constraint bill."
+            },
+            {
+              "id": "L2",
+              "text": "Transmission charges vary by location, so they may already favour northern demand enough to offset the single national wholesale price."
+            },
+            {
+              "id": "L3",
+              "text": "Connection priority for flexible demand that sites behind a constraint could cut queue waits for loads that relieve the grid."
+            },
+            {
+              "id": "L4",
+              "text": "Contracts selling constrained power directly to a nearby load that turns off when the wind drops could give surplus wind a buyer without changing the national price."
+            },
+            {
+              "id": "L5",
+              "text": "Pairing a load with on-site storage or firm supply could let a data centre run through calm hours and meet its need for power every hour."
+            },
+            {
+              "id": "L6",
+              "text": "Electrolysers have more flexibility than data centres, so they may be the better first fit for surplus wind, depending on hydrogen offtake, water and storage."
+            },
+            {
+              "id": "L7",
+              "text": "A zonal price would make surplus areas cheap for buyers and might shift siting without further intervention."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The clearest value is to everyone who pays balancing costs. R1 says about three-quarters of the wind turn-down cost goes on replacement energy, mostly gas. A load that uses the surplus behind B6 or B4/5 removes the need to buy that energy elsewhere, so the saving reaches bill-payers, not only the site owner. It also cuts the 16% subsidy share paid to stop wind, which is a gain in public value.\n\nWind farms gain too. Power that is used earns money as energy instead of being paid away as compensation. That makes new northern wind more financeable without a larger support cost.\n\nThe note frames network charges as a possible blocker, but R2 shows they are already an asset. Demand pays £0/kW in Northern Scotland against £7.35–14.13/kW in the south. A locational pull for demand therefore already exists, and the candidate answers can build on it rather than invent one.\n\nThe note has also missed a wider value. Every unit used north of B6 is a unit the network does not have to carry south. That could ease pressure on reinforcement, which serves the whole system.",
+          "asks": [
+            "How many hours in 2025/26 was boundary B6 at or near its transfer limit, per NESO data?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0211972
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Opus",
+          "question": "How many hours in 2025/26 was boundary B6 at or near its transfer limit, per NESO data?",
+          "line": "Not found: I found no NESO-published count of hours B6 was at or near its limit in 2025/26. The nearest figure is NESO's storage consultation, which covers 1 Jul 2025–30 Jun 2026 and reports the B6 constraint inactive on 33% of days; the 29%-of-the-year constrained figure for the Scottish boundaries is a modelled projection (NESO, 14 Mar 2025).",
+          "sources": [
+            "https://www.neso.energy/document/389366/download",
+            "https://www.neso.energy/document/358366/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO boundary B6 constraint hours at limit 2025/26 Scotland England transfer"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/389366/download | https://www.neso.energy/document/358366/download | https://modoenergy.com/research/en/gb-great-britain-battery-energy-storage-curtailment-wind-constraint-scotland-costs | https://ukerc.ac.uk/news/transmission-network-unavailability-the-quiet-driving-force-behind-rising-curtailment-costs-in-great-britain/ | https://timharper.net/uk-wind-curtailment-costs-2026/"
+            },
+            {
+              "step": "search",
+              "what": "B6 boundary hours at or near transfer limit 2025/26 NESO"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/380236/download | https://ukerc.ac.uk/news/transmission-network-unavailability-the-quiet-driving-force-behind-rising-curtailment-costs-in-great-britain/ | https://www.neso.energy/document/374791/download | https://www.neso.energy/data-portal/year-ahead-constraint-limits/year_ahead_constraint_limits | https://en.wikipedia.org/wiki/B60_(New_York_City_bus)"
+            },
+            {
+              "step": "search",
+              "what": "B6 boundary hours at or near transfer limit 2025/26 NESO"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/380236/download | https://ukerc.ac.uk/news/transmission-network-unavailability-the-quiet-driving-force-behind-rising-curtailment-costs-in-great-britain/ | https://www.neso.energy/document/374791/download | https://www.neso.energy/data-portal/year-ahead-constraint-limits/year_ahead_constraint_limits | https://en.wikipedia.org/wiki/B60_(New_York_City_bus)"
+            },
+            {
+              "step": "search",
+              "what": "NESO B6 boundary constrained hours percentage of time Anglo-Scottish limit"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/358366/download | https://www.neso.energy/document/248516/download | https://www.neso.energy/document/366426/download | https://www.neso.energy/document/322331/download | https://www.neso.energy/document/384371/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO B6 \"hours\" at limit 2025-26"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/247611/download | https://gridbeyond.com/neso-expects-strongest-winter-electricity-margins-in-six-years/ | https://www.neso.energy/neso-sets-out-expectations-strongest-winter-electricity-margins-six-years | https://watt-logic.com/2026/10/20/neso-admits-errors-in-grid-security-report/ | https://www.neso.energy/document/358366/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/389366/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/389366/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/389366/download"
+            }
+          ],
+          "costUsd": 0.285388,
+          "tokens": 108138,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Result seems a string; parse it.Check the storage consultation doc and others for hours.I could not find the figure. I searched NESO and the web for the number of hours B6 was at or near its transfer limit in 2025/26, and no source gave one.\n\n- **What turned up:** NESO's storage-behind-constraints consultation (document 389366) analyses B6 constraints using data from 1 July 2025 to 30 June 2026. It reports that a storage cycle would have been helpful on 35% of days, neutral on 33% (constraint inactive) and harmful on 32%. That is a share of days, not hours at the limit.\n- **Other results:** NESO's March 2025 Demand for Constraints assessment gives modelled counterfactual figures for the share of hours in a year with constraints, for 2025–2035. That is a forecast, not 2025/26 outturn. It also says the Scottish boundaries average 29% of the year constrained, which is not a B6-only figure.\n- **Limits of my check:** I could not read the body of the consultation PDF, because the fetch tool's usage limit ran out. It may contain an hours or percentage-of-time figure for B6. I did not reach NESO's data portal constraint datasets, such as the year-ahead constraint limits or the constraint breakdown, so I did not compute hours from the raw data."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the point that the locational pull already exists: the £0/kW zone is itself a value to name. A load in Northern Scotland avoids the £6–14/kW that a southern site pays, so the saving scales with the site's contracted demand. For a large data centre or electrolyser, that is a real and permanent cost advantage, and it is certain rather than hoped for. How big it is against a full bill is still unchecked, so I claim the direction only.\n\nThe 99 GW of demand in the reformed queue is also a value signal. It shows developers already want large grid connections. If some of that is steered behind constraints, the appetite is already there to be pointed north. Nobody needs to create it.\n\nValue for the load owner may be larger than the note says. R4 finds B6 inactive on 33% of days, so the constraint does bind often but not always. A load that can flex suits exactly this pattern: it runs hard when the wind is trapped and eases back when it is not. Flexibility is therefore the product being sold, and the system would pay for it.\n\nValue for the north is also missed: jobs, local investment and a use for stranded wind, if loads actually locate there.",
+          "asks": [
+            "Does the £0/kW Northern Scotland demand TNUoS tariff apply to a new transmission-connected data centre or electrolyser, and what share of a typical site's annual power bill is it?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0091506
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The value grows if the load is built to flex, not just to sit behind the boundary. A site that agrees to turn down when B6 or B4/5 is congested gives the system a second product: it can take on the constrained wind and also stand ready to back off on request. Operators already pay for demand that can reduce at short notice, so a northern site with a firm contract to flex could earn from that work as well as from the cheaper zone. Its value is then in its timing, not only its location.\n\nThe paired storage in candidate answer 4 creates value of its own. Storage on site can charge in the windy hours that would otherwise be curtailed and discharge during calm spells. The site stops being a passive user of surplus and becomes a shaper of it. Each megawatt-hour stored north of the boundary is one the network does not have to move, which relieves the same reinforcement pressure noted earlier.\n\nThere is also value for the wider north that the note has not counted. A load that takes the stranded power locally can hold skilled jobs, host the fibre and water connections that such sites need, and anchor wind projects that might otherwise struggle to find a buyer. The local gain depends on the site actually locating there, which is the open question.",
+          "asks": [
+            "Do NESO's balancing or demand-flexibility services pay a per-MWh or per-hour rate to large demand that reduces during transmission constraint periods, and what were those rates in 2025/26?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0006761300000000002
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 8,
+          "model": "Sonnet",
+          "costUsd": 0.01567,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "A load that uses surplus wind behind B6 or B4/5 removes the need to buy replacement energy (about three-quarters of turn-down cost, mostly gas), so the saving reaches all bill-payers and cuts the subsidy share paid to stop wind.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "Wind farms gain because used power earns as energy rather than as compensation, making new northern wind more financeable without a larger support cost.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y3",
+              "text": "Demand network charges already favour the north (£0/kW in Northern Scotland against £7.35–14.13/kW in the south), so a locational pull exists for the candidate answers to build on.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y4",
+              "text": "A load in the £0/kW zone gets a permanent, certain cost advantage that scales with contracted demand (direction claimed only, size against a full bill unchecked).",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y5",
+              "text": "The 99 GW of demand in the reformed connection queue shows developer appetite for large connections already exists and could be steered behind constraints.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y6",
+              "text": "B6 was inactive on 33% of days in 2025/26, so it binds often but not always, which suits a flexible load that runs hard when wind is trapped and eases back otherwise.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y7",
+              "text": "A northern load contracted to flex down when B6 or B4/5 is congested can also earn from demand-reduction services, making its timing as valuable as its location.",
+              "by": "Haiku"
+            },
+            {
+              "id": "Y8",
+              "text": "Onsite storage can charge in otherwise curtailed windy hours and discharge in calm spells, so the site shapes surplus instead of just using it.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Every unit used north of B6 is one the network need not carry south, which may ease or defer reinforcement that serves the whole system; no one has quantified it."
+            },
+            {
+              "id": "L2",
+              "text": "Local jobs, investment and fibre/water infrastructure in the north if loads actually locate there; not yet evidenced."
+            },
+            {
+              "id": "L3",
+              "text": "How large the £0/kW charge advantage is against a full data-centre or electrolyser power bill is unchecked."
+            },
+            {
+              "id": "L4",
+              "text": "Whether existing demand-reduction or flexibility markets would pay a northern site enough to matter has not been checked."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "A load that uses surplus wind behind B6 or B4/5 removes the need to buy replacement energy (about three-quarters of turn-down cost, mostly gas), so the saving reaches all bill-payers and cuts the subsidy share paid to stop wind.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Wind farms gain because used power earns as energy rather than as compensation, making new northern wind more financeable without a larger support cost.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Demand network charges already favour the north (£0/kW in Northern Scotland against £7.35–14.13/kW in the south), so a locational pull exists for the candidate answers to build on.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "A load in the £0/kW zone gets a permanent, certain cost advantage that scales with contracted demand (direction claimed only, size against a full bill unchecked).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "The 99 GW of demand in the reformed connection queue shows developer appetite for large connections already exists and could be steered behind constraints.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y6",
+            "text": "B6 was inactive on 33% of days in 2025/26, so it binds often but not always, which suits a flexible load that runs hard when wind is trapped and eases back otherwise.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y7",
+            "text": "A northern load contracted to flex down when B6 or B4/5 is congested can also earn from demand-reduction services, making its timing as valuable as its location.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y8",
+            "text": "Onsite storage can charge in otherwise curtailed windy hours and discharge in calm spells, so the site shapes surplus instead of just using it.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Every unit used north of B6 is one the network need not carry south, which may ease or defer reinforcement that serves the whole system; no one has quantified it."
+          },
+          {
+            "id": "L2",
+            "text": "Local jobs, investment and fibre/water infrastructure in the north if loads actually locate there; not yet evidenced."
+          },
+          {
+            "id": "L3",
+            "text": "How large the £0/kW charge advantage is against a full data-centre or electrolyser power bill is unchecked."
+          },
+          {
+            "id": "L4",
+            "text": "Whether existing demand-reduction or flexibility markets would pay a northern site enough to matter has not been checked."
+          }
+        ],
+        "summary": "The hat found value for bill-payers (avoided replacement energy and lower payments to stop wind), for wind developers (financeability), and for a northern load (existing £0/kW demand charge, appetite in the queue, flexibility matched to B6 binding on a minority of days). Reinforcement relief, local economic gain and the size of the charge advantage remain named but unworked; R4 found no NESO count of hours at the B6 limit."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "A load that uses surplus wind behind B6 or B4/5 removes the need to buy replacement energy (about three-quarters of turn-down cost, mostly gas), so the saving reaches all bill-payers and cuts the subsidy share paid to stop wind.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Wind farms gain because used power earns as energy rather than as compensation, making new northern wind more financeable without a larger support cost.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Demand network charges already favour the north (£0/kW in Northern Scotland against £7.35–14.13/kW in the south), so a locational pull exists for the candidate answers to build on.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "A load in the £0/kW zone gets a permanent, certain cost advantage that scales with contracted demand (direction claimed only, size against a full bill unchecked).",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "The 99 GW of demand in the reformed connection queue shows developer appetite for large connections already exists and could be steered behind constraints.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y6",
+            "text": "B6 was inactive on 33% of days in 2025/26, so it binds often but not always, which suits a flexible load that runs hard when wind is trapped and eases back otherwise.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y7",
+            "text": "A northern load contracted to flex down when B6 or B4/5 is congested can also earn from demand-reduction services, making its timing as valuable as its location.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y8",
+            "text": "Onsite storage can charge in otherwise curtailed windy hours and discharge in calm spells, so the site shapes surplus instead of just using it.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Every unit used north of B6 is one the network need not carry south, which may ease or defer reinforcement that serves the whole system; no one has quantified it."
+          },
+          {
+            "id": "L2",
+            "text": "Local jobs, investment and fibre/water infrastructure in the north if loads actually locate there; not yet evidenced."
+          },
+          {
+            "id": "L3",
+            "text": "How large the £0/kW charge advantage is against a full data-centre or electrolyser power bill is unchecked."
+          },
+          {
+            "id": "L4",
+            "text": "Whether existing demand-reduction or flexibility markets would pay a northern site enough to matter has not been checked."
+          }
+        ],
+        "summary": "The hat found value for bill-payers (avoided replacement energy and lower payments to stop wind), for wind developers (financeability), and for a northern load (existing £0/kW demand charge, appetite in the queue, flexibility matched to B6 binding on a minority of days). Reinforcement relief, local economic gain and the size of the charge advantage remain named but unworked; R4 found no NESO count of hours at the B6 limit.",
+        "loss": 4,
+        "baseline": 7
+      },
+      "stopReason": "share spent ($0.34 of $0.35)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.55,
+      "spentUsd": 0.48619012999999994,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 10,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 6,
+          "newItems": 11
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 10,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.009046,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "One national wholesale price may remove any price reason to site flexible demand in the north, so the note's lead blocker could be a policy design issue rather than a physical one."
+            },
+            {
+              "id": "L2",
+              "text": "Transmission network charges vary by location, but whether they favour northern demand enough to matter has not been read."
+            },
+            {
+              "id": "L3",
+              "text": "The connection queue could delay new large loads for years, and demand may be treated differently from generation; neither the queue size in GW nor the demand share is known."
+            },
+            {
+              "id": "L4",
+              "text": "Data centres need fibre, low latency, skilled staff, land and planning, which may be scarce behind northern boundaries."
+            },
+            {
+              "id": "L5",
+              "text": "Electrolysers need water, hydrogen offtake and storage, and existing project sites and the reasons for them are not yet known."
+            },
+            {
+              "id": "L6",
+              "text": "Firmness: a data centre wants power every hour while surplus wind is available only some hours, so the cost and source of backup could erase the saving."
+            },
+            {
+              "id": "L7",
+              "text": "UK data-centre demand now and its projected growth have no official source yet, so the size of the prize is unverified."
+            },
+            {
+              "id": "L8",
+              "text": "The claim that a northern load would avoid replacement energy, said to be three-quarters of the cost, depends on the load being on the right side of the constraint and on the right hours; this is not checked."
+            },
+            {
+              "id": "L9",
+              "text": "Each candidate answer (zonal pricing, connection priority, direct constrained-power contracts, on-site storage or firm supply) carries its own risks of delay, cost shifting, or gaming that nobody has examined."
+            },
+            {
+              "id": "L10",
+              "text": "Boundary utilisation figures (B6 55-71%, B4/5 47-67%) are monthly averages and may hide the hours when surplus actually occurs, so the size of usable surplus is uncertain."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The pull we have is weaker than it looks. Northern Scotland's £0/kW is a floor, not a payment (R2). Zones 1–7 are all held at zero, so the charge does not tell a developer which part of the north relieves the constraint. A site between B4/5 and B6 relieves only B6. The southern gap of £6–14/kW is real, but nothing yet shows it is large against a site's whole bill. A sceptical economist would call it a rounding error beside land, fibre and staff.\n\nWind farms that now earn turn-down payments would lose that income, so expect them to resist sales to a nearby load at a discount.\n\nConnection priority for \"flexible\" demand invites gaming. Of 99 GW of queued demand (R3), some may relabel itself flexible to jump the queue and then run firm.\n\nOn the 33% of days B6 is inactive (R4), a firm data centre buys at the national price. It then looks like any other load in a cold, remote place.\n\nIf boundary capacity rises before 2030, the siting case strands.",
+          "asks": [
+            "Has the UK government formally ruled out zonal or locational wholesale pricing, and when?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0298852
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "Has the UK government formally ruled out zonal or locational wholesale pricing, and when?",
+          "line": "Yes – on 10 July 2025 the government's REMA summer update decided not to introduce zonal pricing and to keep a single GB-wide wholesale price under \"reformed national pricing\"; this is a policy decision, not a statutory ban.",
+          "sources": [
+            "https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/",
+            "https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now",
+            "https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "government rules out zonal pricing Reformed National Pricing Miliband announcement July 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/ | https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities | https://www.solarpowerportal.co.uk/energy-policy/rema-uk-government-rejects-zonal-pricing | https://www.nextenergycapital.com/news/uk-government-removes-uncertainty-for-renewable-energy-investors/ | https://www.renews.biz/other-news/uk-axes-zonal-pricing-in-network-reform-plan/"
+            },
+            {
+              "step": "search",
+              "what": "gov.uk Reformed national pricing: Summer update 2025 decision not to proceed with zonal pricing"
+            },
+            {
+              "step": "results",
+              "what": "https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/ | https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now | https://ukerc.rl.ac.uk/publications/policy_briefing_paper/Reformed_National_Pricing_Briefing-Paper.pdf | https://energy.drax.com/intelligence/rema-summer-update-faqs/ | https://www.freeths.co.uk/insights-events/legal-articles/2025/what-s-next-after-no-zonal-key-takeaways-from-the-latest-rema-update/"
+            }
+          ],
+          "costUsd": 0.11442200000000001,
+          "tokens": 42747,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Let me try the gov.uk primary source.Yes. On 10 July 2025, in its REMA \"summer update\", the government decided not to introduce zonal pricing. It said it would keep a single national GB-wide wholesale market. This is reported by law-firm and advisory summaries (Bevan Brittan, BDO, CMS). I didn't open the gov.uk publication itself.\n\n- **Reasons:** The government's analysis said zonal pricing would need \"substantial change across the industry\" and take seven years.\n- **Replacement policy:** The government chose \"reformed national pricing\", which includes a review of network charging structures. It said it would publish a Reformed National Pricing Delivery Plan later in 2025.\n- **Legislation:** CMS reports that Part 6 of the Energy Independence Bill, introduced to Parliament on 4 November 2026, begins to give the July 2025 decision legal effect. The \"2026\" date appears in that source. It may be a typo, so check it before relying on it.\n- **Limits on \"ruled out\":** The sources describe a policy decision. They don't describe a statutory ban on locational pricing. Reformed national pricing keeps one national wholesale price. Locational signals can still come through network charging and planning reform."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the stranding and gaming risks, the next one is that candidate answer 1 is already dead. R5 shows zonal pricing was ruled out on 10 July 2025. It is only a policy decision, not a statute, but anything that depends on a locational wholesale price has no route before 2030. The Treasury and the regulator would say so first.\n\nSecond, the £0/kW floor may not reach the loads we care about. White could not establish whether it applies to a new large load. If it applies only to half-hourly metered demand, a firm data centre gets the same charge as any other, and its gain is a modest saving against a very large power bill.\n\nThird, the 99 GW of queued demand (R3) cuts both ways. If 99 GW is chasing connections, the queue may be the binding blocker, and a load behind B6 may wait years for its date. A load that arrives after 2030 saves nothing within the period.\n\nFourth, the lost-income risk grows. Direct sale of constrained power (answer 3) needs a wind farm to give up compensation, and a supplier or licensee to carry the contract. Nobody has shown the licence route exists. A rating officer would also ask who bears the risk if the load turns off for a calm month and the wind farm is stuck with the bill.\n\nFifth, the B6 evidence is monthly averages and a 33% inactive day count (R4). We cannot say how many hours a load would actually find surplus. If it is thin, the load must buy firm power elsewhere, and its economics go back to the national price.",
+          "asks": [
+            "Does the £0/kW demand TNUoS tariff in Northern Scotland apply to transmission-connected large loads such as data centres, and under which charging rules?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0121066
+        },
+        {
+          "kind": "research",
+          "label": "R6",
+          "askedBy": "Sonnet",
+          "question": "Does the £0/kW demand TNUoS tariff in Northern Scotland apply to transmission-connected large loads such as data centres, and under which charging rules?",
+          "line": "NESO's April 2024 Five-Year View has the Zone 1 (Northern Scotland) locational HH demand tariff floored at £0/kW for 2025/26 and 2026/27, but transmission-connected loads still pay the non-locational banded demand residual (T-Demand1, roughly £1.4k per site per day in 2026/27 per a secondary source), and I could not confirm the floor in the 2026/27 final document.",
+          "sources": [
+            "https://www.neso.energy/document/317561/download",
+            "https://www.neso.energy/document/318596/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO TNUoS demand tariffs 2025/26 Northern Scotland half-hourly demand tariff £/kW final tariffs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/367801/download | https://www.neso.energy/document/322196/download | https://www.neso.energy/document/317561/download | https://www.neso.energy/document/318596/download | https://www.neso.energy/document/248611/download"
+            },
+            {
+              "step": "search",
+              "what": "TNUoS demand tariff Northern Scotland £0/kW half-hourly demand locational zero 2026/27 final tariffs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/376336/download | https://www.neso.energy/document/191116/download | https://www.neso.energy/document/317561/download | https://www.neso.energy/document/318596/download | https://energy.drax.com/intelligence/final-tnuos-charges-almost-identical-to-draft-tariffs/"
+            },
+            {
+              "step": "search",
+              "what": "TNUoS demand locational tariff zero Northern Scotland data centres demand residual HH demand tariff"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/301741/download | https://www.neso.energy/document/275736/download | https://www.neso.energy/document/322196/download | https://www.neso.energy/document/186176/download | https://www.neso.energy/document/294586/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/376336/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO final TNUoS tariffs 2026/27 HH demand locational tariffs floored at zero demand zones Northern Scotland residual"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/376336/download | https://www.neso.energy/document/318596/download | https://www.neso.energy/document/191116/download | https://gridbeyond.com/tnuos-tariffs-what-nesos-latest-forecast-means-for-your-business/ | https://www.neso.energy/document/317561/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO TNUoS demand residual banded charge T-Demand1 transmission connected demand site £/site CUSC 14 Final tariffs 2026/27 HH demand tariff zone 1"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/367801/download | https://www.neso.energy/document/191116/download | https://www.neso.energy/document/376336/download | https://www.neso.energy/document/248611/download | https://www.neso.energy/document/318596/download"
+            }
+          ],
+          "costUsd": 0.297726,
+          "tokens": 110639,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Yes, as far as I could confirm, but the £0/kW covers only the locational part of the charge. Transmission-connected large loads still pay the separate demand residual.\n\n- **Where it applies:** NESO's Five-Year View (April 2024) says locational tariffs are floored at £0/kW, so demand zones 1 to 7 are set to £0/kW for 2025/26 and 2026/27. It also shows Zone 1 Northern Scotland at nil in those years. I did not confirm the floor wording in the 2026/27 final tariff document. Its text would not extract, and the five-year views only forecast the floor.\n- **Which rules:** The £0 is a floor applied to the locational element of the half-hourly (HH) demand tariff, which is why it is zero in the north. It is not a general exemption from TNUoS.\n- **What a data centre still pays:** Since the Targeted Charging Review, the demand residual is a separate banded charge. The residual is not locational, so a site in Northern Scotland pays the same as one anywhere else in Great Britain.\n- **The band:** Transmission-connected demand sits in band T-Demand1. NESO's 2024 forecast lists T-Demand1 as £528–£601m across 2025/26–2029/30. One secondary source (GridVolt) puts the 2026/27 T-Demand1 rate at about £1,402 per site per day, roughly £512k a year. Treat that figure as unverified, because it comes from a trade blog rather than the NESO final document.\n- **Not guaranteed:** The floor is a feature of the current methodology, not a fixed entitlement. Earlier tariffs without it were negative in Northern Scotland. The 2024/25 final tariff had a locational demand figure of about -£32.9/kW for Zone 1.\n\nI did not look up the CUSC section numbers or the Ofgem decision on the Targeted Charging Review."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The £0/kW floor may not help the loads we care about. R6 says transmission-connected loads may still pay the non-locational residual, roughly £1.4k per site per day, which would swamp any zone-level gain. A regulator would say the headline advantage is a tariff quirk for small half-hourly users, not a siting signal for a 100 MW data centre. If that holds, the northern pull is near zero for the very loads the note is about.\n\nSecond, the saving may flow to the wrong parties. A flexible load paid to turn off in calm spells would be bought by NESO through demand-turn-up or balancing services. If that payment is close to the replacement energy it avoids, bill-payers gain little, and the load's owner keeps the spread.\n\nThird, the 99 GW queue may be inflated. Speculative applications, duplicate sites and firm-by-default requests are all plausible. A Treasury or rating officer would ask what share of that 99 GW would still be built, and by when. Until that is known, the queue cannot show developer appetite for northern sites, as the yellow hat assumed.\n\nFourth, who loses if the load runs on backup? A site with onsite gas or diesel to cover calm hours adds emissions and local air-permit questions. Local communities and the wind farms lose the argument if the load is in fact firm.",
+          "asks": [
+            "What share of the 99 GW of queued transmission demand has a signed connection agreement or planning consent, and what share is duplicate or speculative?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0010483299999999999
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 6,
+          "newItems": 11,
+          "model": "Sonnet",
+          "costUsd": 0.021956,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "The northern £0/kW tariff is a floor rather than a payment, and Zones 1-7 are all held at zero, so it gives no signal about which site relieves which boundary; a site between B4/5 and B6 relieves only B6.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B2",
+              "text": "Locational wholesale pricing has no route before 2030: government decided against zonal pricing on 10 July 2025 and kept a single GB price (a policy decision, not a statute), so candidate answer 1 is effectively closed.",
+              "by": "Black (Sonnet), R5"
+            },
+            {
+              "id": "B3",
+              "text": "The £0/kW floor may not help large transmission-connected loads: R6 indicates they still pay a non-locational demand residual (about £1.4k per site per day in 2026/27, from a secondary source; the floor itself is unconfirmed in the 2026/27 final document), so the northern pull for a 100 MW data centre may be near zero.",
+              "by": "Black (Sonnet, Haiku), R6"
+            },
+            {
+              "id": "B4",
+              "text": "Connection priority for flexible demand invites gaming: part of the 99 GW demand queue could label itself flexible to jump ahead and then run firm.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B5",
+              "text": "The 99 GW demand queue may itself be the binding blocker, since a northern load could wait years and arrive after 2030, but the queue may also be inflated by speculative or duplicate applications, so it is unreliable as a measure of appetite.",
+              "by": "Black (Sonnet, Haiku)"
+            },
+            {
+              "id": "B6",
+              "text": "Direct sale of constrained power needs wind farms to give up turn-down income, so they may resist; no licence route for a supplier to carry such a contract is shown, and the risk of a calm-month shutdown is unallocated.",
+              "by": "Black (Opus, Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "On days when B6 is inactive (33%) and in calm spells, a firm data centre buys at the national price, so the siting advantage disappears; hours of usable surplus are unknown because the evidence is monthly averages.",
+              "by": "Black (Opus, Sonnet)"
+            },
+            {
+              "id": "B8",
+              "text": "If boundary capacity rises before 2030, the surplus behind it shrinks and the siting case strands.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B9",
+              "text": "Any location gap in network charges (£6-14/kW in the south) may be small against a site's whole bill and dwarfed by land, fibre and staff costs.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B10",
+              "text": "A flexible load paid by NESO to turn up or down may capture the spread, leaving bill-payers little gain if the payment is near the replacement energy avoided.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B11",
+              "text": "A site that uses onsite gas or diesel backup for calm hours adds emissions and air-permit problems, and undermines the claim that the load is flexible.",
+              "by": "Black (Haiku)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Electrolyser needs (water, hydrogen offtake, storage) and the reasons existing UK project sites were chosen have not been worked."
+            },
+            {
+              "id": "L2",
+              "text": "Fibre, latency, skilled staff, land and planning behind northern boundaries have not been checked as site constraints."
+            },
+            {
+              "id": "L3",
+              "text": "UK data-centre demand now and its growth have no official source, so the size of the prize is unverified."
+            },
+            {
+              "id": "L4",
+              "text": "Whether the avoided replacement energy (said to be three-quarters of cost) is actually captured depends on the load's position relative to the constraint and the hours; not checked."
+            },
+            {
+              "id": "L5",
+              "text": "Risks of on-site storage or firm supply (answer 4), such as cost, grid-connection of the storage and extra capacity needed, have not been examined."
+            },
+            {
+              "id": "L6",
+              "text": "How the demand share of the connection queue differs from generation treatment, and the timing of connection dates behind B6, remain unknown."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The northern £0/kW tariff is a floor rather than a payment, and Zones 1-7 are all held at zero, so it gives no signal about which site relieves which boundary; a site between B4/5 and B6 relieves only B6.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B2",
+            "text": "Locational wholesale pricing has no route before 2030: government decided against zonal pricing on 10 July 2025 and kept a single GB price (a policy decision, not a statute), so candidate answer 1 is effectively closed.",
+            "by": "Black (Sonnet), R5"
+          },
+          {
+            "id": "B3",
+            "text": "The £0/kW floor may not help large transmission-connected loads: R6 indicates they still pay a non-locational demand residual (about £1.4k per site per day in 2026/27, from a secondary source; the floor itself is unconfirmed in the 2026/27 final document), so the northern pull for a 100 MW data centre may be near zero.",
+            "by": "Black (Sonnet, Haiku), R6"
+          },
+          {
+            "id": "B4",
+            "text": "Connection priority for flexible demand invites gaming: part of the 99 GW demand queue could label itself flexible to jump ahead and then run firm.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B5",
+            "text": "The 99 GW demand queue may itself be the binding blocker, since a northern load could wait years and arrive after 2030, but the queue may also be inflated by speculative or duplicate applications, so it is unreliable as a measure of appetite.",
+            "by": "Black (Sonnet, Haiku)"
+          },
+          {
+            "id": "B6",
+            "text": "Direct sale of constrained power needs wind farms to give up turn-down income, so they may resist; no licence route for a supplier to carry such a contract is shown, and the risk of a calm-month shutdown is unallocated.",
+            "by": "Black (Opus, Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "On days when B6 is inactive (33%) and in calm spells, a firm data centre buys at the national price, so the siting advantage disappears; hours of usable surplus are unknown because the evidence is monthly averages.",
+            "by": "Black (Opus, Sonnet)"
+          },
+          {
+            "id": "B8",
+            "text": "If boundary capacity rises before 2030, the surplus behind it shrinks and the siting case strands.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B9",
+            "text": "Any location gap in network charges (£6-14/kW in the south) may be small against a site's whole bill and dwarfed by land, fibre and staff costs.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B10",
+            "text": "A flexible load paid by NESO to turn up or down may capture the spread, leaving bill-payers little gain if the payment is near the replacement energy avoided.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B11",
+            "text": "A site that uses onsite gas or diesel backup for calm hours adds emissions and air-permit problems, and undermines the claim that the load is flexible.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Electrolyser needs (water, hydrogen offtake, storage) and the reasons existing UK project sites were chosen have not been worked."
+          },
+          {
+            "id": "L2",
+            "text": "Fibre, latency, skilled staff, land and planning behind northern boundaries have not been checked as site constraints."
+          },
+          {
+            "id": "L3",
+            "text": "UK data-centre demand now and its growth have no official source, so the size of the prize is unverified."
+          },
+          {
+            "id": "L4",
+            "text": "Whether the avoided replacement energy (said to be three-quarters of cost) is actually captured depends on the load's position relative to the constraint and the hours; not checked."
+          },
+          {
+            "id": "L5",
+            "text": "Risks of on-site storage or firm supply (answer 4), such as cost, grid-connection of the storage and extra capacity needed, have not been examined."
+          },
+          {
+            "id": "L6",
+            "text": "How the demand share of the connection queue differs from generation treatment, and the timing of connection dates behind B6, remain unknown."
+          }
+        ],
+        "summary": "Black finds the locational pull weak: zonal pricing is ruled out, the £0/kW northern floor is a floor and may not reach large transmission-connected loads, and the benefit may be small beside other site costs. It also finds that the remaining answers carry risks of gaming, queue delay, wind-farm resistance, unassigned contract risk and stranding if boundaries are reinforced."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The northern £0/kW tariff is a floor rather than a payment, and Zones 1-7 are all held at zero, so it gives no signal about which site relieves which boundary; a site between B4/5 and B6 relieves only B6.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B2",
+            "text": "Locational wholesale pricing has no route before 2030: government decided against zonal pricing on 10 July 2025 and kept a single GB price (a policy decision, not a statute), so candidate answer 1 is effectively closed.",
+            "by": "Black (Sonnet), R5"
+          },
+          {
+            "id": "B3",
+            "text": "The £0/kW floor may not help large transmission-connected loads: R6 indicates they still pay a non-locational demand residual (about £1.4k per site per day in 2026/27, from a secondary source; the floor itself is unconfirmed in the 2026/27 final document), so the northern pull for a 100 MW data centre may be near zero.",
+            "by": "Black (Sonnet, Haiku), R6"
+          },
+          {
+            "id": "B4",
+            "text": "Connection priority for flexible demand invites gaming: part of the 99 GW demand queue could label itself flexible to jump ahead and then run firm.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B5",
+            "text": "The 99 GW demand queue may itself be the binding blocker, since a northern load could wait years and arrive after 2030, but the queue may also be inflated by speculative or duplicate applications, so it is unreliable as a measure of appetite.",
+            "by": "Black (Sonnet, Haiku)"
+          },
+          {
+            "id": "B6",
+            "text": "Direct sale of constrained power needs wind farms to give up turn-down income, so they may resist; no licence route for a supplier to carry such a contract is shown, and the risk of a calm-month shutdown is unallocated.",
+            "by": "Black (Opus, Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "On days when B6 is inactive (33%) and in calm spells, a firm data centre buys at the national price, so the siting advantage disappears; hours of usable surplus are unknown because the evidence is monthly averages.",
+            "by": "Black (Opus, Sonnet)"
+          },
+          {
+            "id": "B8",
+            "text": "If boundary capacity rises before 2030, the surplus behind it shrinks and the siting case strands.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B9",
+            "text": "Any location gap in network charges (£6-14/kW in the south) may be small against a site's whole bill and dwarfed by land, fibre and staff costs.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B10",
+            "text": "A flexible load paid by NESO to turn up or down may capture the spread, leaving bill-payers little gain if the payment is near the replacement energy avoided.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B11",
+            "text": "A site that uses onsite gas or diesel backup for calm hours adds emissions and air-permit problems, and undermines the claim that the load is flexible.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Electrolyser needs (water, hydrogen offtake, storage) and the reasons existing UK project sites were chosen have not been worked."
+          },
+          {
+            "id": "L2",
+            "text": "Fibre, latency, skilled staff, land and planning behind northern boundaries have not been checked as site constraints."
+          },
+          {
+            "id": "L3",
+            "text": "UK data-centre demand now and its growth have no official source, so the size of the prize is unverified."
+          },
+          {
+            "id": "L4",
+            "text": "Whether the avoided replacement energy (said to be three-quarters of cost) is actually captured depends on the load's position relative to the constraint and the hours; not checked."
+          },
+          {
+            "id": "L5",
+            "text": "Risks of on-site storage or firm supply (answer 4), such as cost, grid-connection of the storage and extra capacity needed, have not been examined."
+          },
+          {
+            "id": "L6",
+            "text": "How the demand share of the connection queue differs from generation treatment, and the timing of connection dates behind B6, remain unknown."
+          }
+        ],
+        "summary": "Black finds the locational pull weak: zonal pricing is ruled out, the £0/kW northern floor is a floor and may not reach large transmission-connected loads, and the benefit may be small beside other site costs. It also finds that the remaining answers carry risks of gaming, queue delay, wind-farm resistance, unassigned contract risk and stranding if boundaries are reinforced.",
+        "loss": 6,
+        "baseline": 10
+      },
+      "stopReason": "share spent ($0.49 of $0.55)"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.6,
+      "spentUsd": 0.23362618999999998,
+      "state": "done",
+      "rounds": 3,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 4,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 5,
+          "newItems": 3
+        },
+        {
+          "round": 2,
+          "loss": 5,
+          "newItems": 4
+        },
+        {
+          "round": 3,
+          "loss": 6,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 4,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.00534,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note, not yet weighed)."
+            },
+            {
+              "id": "L2",
+              "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2, not yet weighed)."
+            },
+            {
+              "id": "L3",
+              "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3, not yet weighed)."
+            },
+            {
+              "id": "L4",
+              "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4, not yet weighed)."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Rather than chase a price signal, which Black shows is mostly closed, the alternative is to make flexibility itself the ticket into the queue. Offer a large load behind B6 or B4/5 a non-firm demand connection. The site may draw only when the boundary is congested, or when local headroom allows, and it is cut back automatically by NESO control signals the rest of the time.\n\nThis turns three blockers into one design. Gaming is answered because priority depends on metered, enforced turn-down: a site that runs firm simply gets switched off, so a false \"flexible\" label buys nothing. Queue delay may shrink if a non-firm load needs less reinforcement before it connects, though that is unchecked. Firmness stops being the site's problem and becomes its contract.\n\nThe cost is that a firm data centre will not take this. So narrow the target to loads that can live with it: electrolysers, and compute that can wait, such as model training or batch work. That suggests a frame-breaker. Split the data centre in two: keep the latency-bound, always-on part in the south and send the interruptible part north.",
+          "asks": [
+            "Does NESO's reformed connections process offer non-firm or curtailable connection terms to transmission-connected demand, and do such terms speed up connection?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0322852
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 1 · second agent]\n\nBuilding on the non-firm connection, the missing piece is who pays for the calm hours. Take the split data centre and work it through as a single \"tethered compute\" design.\n\nThe northern site holds a non-firm connection and a standing agreement with a wind farm behind the same boundary. Wind output that NESO would otherwise pay to turn down is offered to the site first, at a price set below the replacement-energy cost. NESO sees one more controllable demand behind B6 and can call on it instead of buying gas in the south. The load's operator is paid for the energy it takes, not for stopping.\n\nCalm hours are handled by the operator's own portfolio, not the site. The batch work is queued and shifted. If a job cannot wait, it is sent to the firm southern half. So no onsite gas or diesel is needed, which answers Black's emissions and permit worry, and the northern site never has to pretend to be firm.\n\nThis also deals with the stranding risk. If B6 is reinforced, the northern site is still a normal non-firm connection with a cheap tariff, so it loses its surplus but keeps its value as a flexible load.\n\nWhat must be true for this to work: the compute must be genuinely movable between sites, and the connection terms must let a demand take non-firm access, which is untested here.",
+          "asks": [
+            "Does NESO's reformed connections process currently offer a non-firm or flexible-access option to transmission-connected demand, and on what terms?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0128206
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the tethered compute design, I'd test a different frame: the wind farm moves, not the load. A wind farm behind B6 or B4/5 could host a compute module at its own substation, taking the power it would otherwise be paid to stop. The farm already has a grid connection, so the new load would sit on its export path and would not need to join the 99 GW demand queue. The module could be sized to the farm's curtailment pattern, so it runs on the hours the boundary is congested and idles the rest. Calm spells would be covered by the same portfolio arrangement as the tethered design, with batch work sent south.\n\nThis widens the value found earlier. The farm's turn-down income becomes a sale to a neighbour, which gives the wind developer a reason to build more northern capacity. The bill-payer still gains the avoided replacement energy, provided the price paid to the farm sits below the cost of the gas it displaces.\n\nThe unknown is legal. If the load and farm can share a private connection without a supply licence, the design is open. If not, the tethered version is the fallback.",
+          "asks": [
+            "Can a generator and a co-located demand site share a private network connection in GB without a supply licence, and does this route avoid the transmission demand queue?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00095883
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 5,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.013424,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Non-firm demand connection as the ticket into the queue: a large load behind B6 or B4/5 draws only when the boundary is congested or local headroom allows, is cut back by NESO control signals otherwise, and enforced metered turn-down answers gaming, queue delay and firmness, with the target narrowed to electrolysers and deferrable compute.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Tethered compute: a split data centre whose northern non-firm site takes otherwise-curtailed wind from a farm behind the same boundary at a price below replacement-energy cost, is paid for energy taken and callable by NESO instead of southern gas, and sends jobs that cannot wait to the firm southern half, so no onsite gas or diesel is needed.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Move the wind farm, not the load: host a compute module at the farm's own substation on its existing export connection, sized to its curtailment pattern, so it avoids the demand queue and turns the farm's turn-down income into a sale to a neighbour.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note; Green set it aside, citing Black, but did not work it)."
+            },
+            {
+              "id": "L2",
+              "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2; the non-firm connection in G1 is a related but different design, and plain priority was not worked)."
+            },
+            {
+              "id": "L3",
+              "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3; partly folded into G2 and G3, not worked as a standalone contract)."
+            },
+            {
+              "id": "L4",
+              "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4; Green chose portfolio shifting instead of onsite supply, so storage was not worked)."
+            },
+            {
+              "id": "L5",
+              "text": "A private wire between farm and load without a supply licence, which G3 depends on and whose legality is unchecked."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on the farm-side module, the stranding risk has a physical answer as well as a contractual one: make the load movable. Put the compute, or a small electrolyser, in containerised units at the wind farm's substation, sized to that farm's turn-down pattern, and owned on a lease that lets them be lifted and moved.\n\nIf B6 is reinforced before 2030 and the surplus behind it shrinks, the units go to whichever farm sits behind the next boundary that binds, perhaps B4/5 or one further north. The investment follows the constraint rather than betting on it staying put.\n\nBecause the units sit behind the farm's meter, they cut the farm's export directly. The farm can then run itself to keep export within what NESO allows on congested hours, so less turn-down has to be called at all and the bill-payer avoids that replacement energy without a new dispatch process.\n\nFor calm hours, compute units hand work south as in the tethered design. Electrolyser units simply stop, which hydrogen storage on site can cover if there is a buyer nearby, still unestablished.",
+          "asks": [
+            "Can a load behind a transmission-connected GB wind farm's meter take that farm's output without a supply licence or a separate demand connection application?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.040545199999999997
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the movable units, the open question is who tells them where to go. Left to each farm, moves would be ad hoc and slow. So the alternative is a shared pool of movable demand units, held by one operator and placed by a published list of where congestion binds.\n\nWork it through. NESO already reports constraint costs by boundary. Each quarter the pool operator ranks farms behind the boundaries that cost most, offers each farm a unit on a leased, behind-the-meter basis, and takes units back from sites where the boundary has eased. The farm gets a buyer for power it would be paid to stop. The bill-payer gets avoided replacement energy. The pool spreads the stranding risk across many sites, so no single reinforcement decision sinks one investor.\n\nThis also answers Black's point that the £0/kW tariff gives no signal about which site relieves which boundary. The pool uses the boundary's cost record as its signal instead of a tariff, so a site between B4/5 and B6 is placed according to the one that actually binds.\n\nTwo things must hold. Units behind a farm's meter need to avoid the demand queue and the supply licence question Haiku raised. And the pool needs enough interruptible work to keep units busy, which is unestablished.",
+          "asks": [
+            "Can a load connected behind an existing wind farm's meter in GB use that farm's output privately without its own grid connection application or a supply licence?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0149286
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the pool, the missing piece is the unit of trade. A pool that only buys curtailed energy would price turn-down against gas, and that gives a farm little reason to commit. Instead, the pool could sell each farm a standing option: a fixed annual payment for the right to take an agreed share of its curtailable output, called on hours when B6 or B4/5 binds. Farms get income that does not depend on how often a boundary binds, which matters for financing new northern wind. The pool then earns twice from one unit: the energy taken when the farm would otherwise be turned down, and a demand-reduction payment when the unit steps back for NESO during congestion. That is the stacking Yellow noted.\n\nGaming is answered by metering rather than labels. The option pays only for metered take on called hours, so a unit that fails to respond loses its payment.\n\nA frame-breaker follows from this. NESO's own quarterly constraint outturn could publish the pool's placement list, so the signal about where to site is public and checkable, not a private contract that only the pool can see.",
+          "asks": [
+            "Can a behind-the-meter demand unit at a generator's substation both take curtailable output and provide NESO demand-reduction services in the same settlement period under current balancing rules?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00118693
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 5,
+          "newItems": 4,
+          "model": "Sonnet",
+          "costUsd": 0.021376,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Non-firm demand connection as the ticket into the queue: a large load behind B6 or B4/5 draws only when the boundary is congested or local headroom allows, is cut back by NESO control signals otherwise, and enforced metered turn-down answers gaming, queue delay and firmness, with the target narrowed to electrolysers and deferrable compute.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Tethered compute: a split data centre whose northern non-firm site takes otherwise-curtailed wind from a farm behind the same boundary at a price below replacement-energy cost, is paid for energy taken and callable by NESO instead of southern gas, and sends jobs that cannot wait to the firm southern half, so no onsite gas or diesel is needed.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Move the wind farm, not the load: host a compute module at the farm's own substation on its existing export connection, sized to its curtailment pattern, so it avoids the demand queue and turns the farm's turn-down income into a sale to a neighbour.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G4",
+              "text": "Movable containerised units (compute or small electrolysers) leased and placed behind a farm's meter, sized to its turn-down pattern and relocatable to the next binding boundary if B6 is reinforced, so investment follows the constraint; the farm also curbs its own export, reducing turn-down calls.",
+              "by": "Opus"
+            },
+            {
+              "id": "G5",
+              "text": "A shared pool of movable demand units held by one operator and placed quarterly by ranking farms behind the boundaries with the highest constraint costs, using NESO's boundary cost record as the siting signal instead of a tariff and spreading stranding risk across sites.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G6",
+              "text": "A standing option sold by the pool to each farm: a fixed annual payment for the right to take an agreed share of curtailable output on hours when B6 or B4/5 binds, giving farms income independent of how often the boundary binds, with the pool earning from energy taken plus a demand-reduction payment, and metered take enforcing response.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G7",
+              "text": "NESO publishes the pool's placement list in its quarterly constraint outturn, so the siting signal is public and checkable rather than a private contract.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note; Green set it aside, citing Black, but did not work it)."
+            },
+            {
+              "id": "L2",
+              "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2; the non-firm connection in G1 is a related but different design, and plain priority was not worked)."
+            },
+            {
+              "id": "L3",
+              "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3; partly folded into G2, G3 and G6, not worked as a standalone contract)."
+            },
+            {
+              "id": "L4",
+              "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4; Green chose portfolio shifting instead, and hydrogen storage for electrolyser units was mentioned but not worked)."
+            },
+            {
+              "id": "L5",
+              "text": "A private wire between farm and load without a supply licence, which G3, G4 and G5 depend on and whose legality is unchecked."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on the standing option, a refinement to how the pool earns. Behind B6 or B4/5 on a congested hour, the useful act is turning up, not stepping back, so the pool's second income is a payment for taking more power behind the boundary. That opens a way to answer Black's worry that the pool keeps the whole spread.\n\nCall it a shared-saving strike. On each called hour, NESO pays the pool to turn up at a published fraction of the replacement energy it would otherwise have bought in the south. The bill-payer keeps the remainder. The fraction is set openly and can be reviewed each year, so the split between pool and bill-payer is a visible choice rather than a private one.\n\nThe farm's side stays as Haiku framed it. Its export falls behind the meter, so it is turned down less and gives up turn-down income, and the option fee replaces that income.\n\nPaired with the public placement list, every call becomes checkable: where it happened, what it displaced and who kept the saving.",
+          "asks": [
+            "Can a load behind a transmission-connected wind farm's meter be supplied by that farm without a supply licence under GB licence exemptions?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0440252
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the shared-saving strike, the next gap is the one Black named and nobody has closed: a unit placed behind a farm has no way to prove it moved the boundary rather than simply sat there. The fix is a counterfactual that NESO already half-holds, a baseline.\n\nWork it through. Before a unit is installed, each farm has a measured pattern of turn-down on congested hours. The placement list records that pattern as the farm's baseline. After installation, the saving counted on a called hour is the farm's fall in turn-down against that baseline, not the unit's raw consumption. A unit that merely takes power the farm would have exported on an uncongested hour earns nothing from the strike.\n\nThis does three jobs. It stops the pool being paid for drawing power at hours when the boundary was not binding, which answers the 33% of days when B6 is inactive. It makes the farm's lost turn-down income visible, so the option fee can be set against it rather than guessed. And it gives a clean test for moving a unit: when a farm's baseline turn-down falls below the unit's cost to hold, the unit is lifted.\n\nWhat must be true: NESO or an auditor must be able to fix the baseline fairly, and farms must not inflate it before installation. A rolling multi-year baseline would blunt that.",
+          "asks": [
+            "Does NESO publish turn-down volumes by individual wind farm or by boundary at half-hourly resolution for 2025/26?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0173246
+        },
+        {
+          "kind": "turn",
+          "round": 3,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Sonnet's baseline has a perverse edge that the design should face directly. If the farm's fee is set against its past turn-down, the pool pays most to the farms that were curtailed most. That rewards the constraint the design is meant to remove. So the baseline should be a starting point that fades, not a permanent entitlement.\n\nWork it through. The option fee starts at a level that covers the farm's lost turn-down income, then steps down each year as the unit's metered take on called hours rises. A farm that moves more of its surplus behind the meter over time earns less from the pool and more from the energy itself. The farm's interest then points toward needing less turn-down, which is the outcome the bill-payer wants.\n\nThis also gives a stopping rule. When the fee has fallen to nothing, the unit has done its job and can be lifted to the next boundary that binds, which fits the movable-units idea from round 2.\n\nThe open risk is that a fading fee may make farms reluctant to sign. That is a question of how steep the step-down is, and nothing in the research so far sets it.",
+          "asks": [
+            "Does NESO publish half-hourly turn-down by individual wind farm (BMU), over at least three years, so that a fading baseline can be set from public data?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0011830300000000003
+        },
+        {
+          "kind": "ledger",
+          "round": 3,
+          "loss": 6,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.028228,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Non-firm demand connection as the ticket into the queue: a large load behind B6 or B4/5 draws only when the boundary is congested or local headroom allows, is cut back by NESO control signals otherwise, and enforced metered turn-down answers gaming, queue delay and firmness, with the target narrowed to electrolysers and deferrable compute.",
+              "by": "Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Tethered compute: a split data centre whose northern non-firm site takes otherwise-curtailed wind from a farm behind the same boundary at a price below replacement-energy cost, is paid for energy taken and callable by NESO instead of southern gas, and sends jobs that cannot wait to the firm southern half, so no onsite gas or diesel is needed.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Move the wind farm, not the load: host a compute module at the farm's own substation on its existing export connection, sized to its curtailment pattern, so it avoids the demand queue and turns the farm's turn-down income into a sale to a neighbour.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G4",
+              "text": "Movable containerised units (compute or small electrolysers) leased and placed behind a farm's meter, sized to its turn-down pattern and relocatable to the next binding boundary if B6 is reinforced, so investment follows the constraint; the farm also curbs its own export, reducing turn-down calls.",
+              "by": "Opus"
+            },
+            {
+              "id": "G5",
+              "text": "A shared pool of movable demand units held by one operator and placed quarterly by ranking farms behind the boundaries with the highest constraint costs, using NESO's boundary cost record as the siting signal instead of a tariff and spreading stranding risk across sites.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G6",
+              "text": "A standing option sold by the pool to each farm: a fixed annual payment for the right to take an agreed share of curtailable output on hours when B6 or B4/5 binds, giving farms income independent of how often the boundary binds, with the pool earning from energy taken plus a demand-reduction payment, and metered take enforcing response.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G7",
+              "text": "NESO publishes the pool's placement list in its quarterly constraint outturn, so the siting signal is public and checkable rather than a private contract.",
+              "by": "Haiku"
+            },
+            {
+              "id": "G8",
+              "text": "Shared-saving strike: on called congested hours NESO pays the pool to turn up at a published, annually reviewed fraction of the southern replacement energy it would otherwise have bought, and the bill-payer keeps the remainder, making the split visible rather than private.",
+              "by": "Opus"
+            },
+            {
+              "id": "G9",
+              "text": "Baseline-measured saving: each farm's congested-hour turn-down pattern before installation is recorded on the placement list, the strike pays on the fall in turn-down against that baseline rather than raw consumption, which excludes uncongested hours, sets the option fee against visible lost income, and gives a test for lifting a unit; a rolling multi-year baseline limits inflation.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "G10",
+              "text": "Fading option fee: the fee starts at the farm's lost turn-down income and steps down each year as metered take on called hours rises, so the farm's interest points toward needing less turn-down, and a fee reaching zero signals the unit can be moved to the next binding boundary.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note; Green set it aside, citing Black, but did not work it)."
+            },
+            {
+              "id": "L2",
+              "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2; the non-firm connection in G1 is a related but different design, and plain priority was not worked)."
+            },
+            {
+              "id": "L3",
+              "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3; partly folded into G2, G3 and G6, not worked as a standalone contract)."
+            },
+            {
+              "id": "L4",
+              "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4; Green chose portfolio shifting instead, and hydrogen storage for electrolyser units was mentioned but not worked)."
+            },
+            {
+              "id": "L5",
+              "text": "A private wire between farm and load without a supply licence, which G3, G4 and G5 depend on and whose legality is unchecked."
+            },
+            {
+              "id": "L6",
+              "text": "Setting the step-down steepness of the fading fee so farms still sign; nothing in the research sets it."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Non-firm demand connection as the ticket into the queue: a large load behind B6 or B4/5 draws only when the boundary is congested or local headroom allows, is cut back by NESO control signals otherwise, and enforced metered turn-down answers gaming, queue delay and firmness, with the target narrowed to electrolysers and deferrable compute.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Tethered compute: a split data centre whose northern non-firm site takes otherwise-curtailed wind from a farm behind the same boundary at a price below replacement-energy cost, is paid for energy taken and callable by NESO instead of southern gas, and sends jobs that cannot wait to the firm southern half, so no onsite gas or diesel is needed.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Move the wind farm, not the load: host a compute module at the farm's own substation on its existing export connection, sized to its curtailment pattern, so it avoids the demand queue and turns the farm's turn-down income into a sale to a neighbour.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "Movable containerised units (compute or small electrolysers) leased and placed behind a farm's meter, sized to its turn-down pattern and relocatable to the next binding boundary if B6 is reinforced, so investment follows the constraint; the farm also curbs its own export, reducing turn-down calls.",
+            "by": "Opus"
+          },
+          {
+            "id": "G5",
+            "text": "A shared pool of movable demand units held by one operator and placed quarterly by ranking farms behind the boundaries with the highest constraint costs, using NESO's boundary cost record as the siting signal instead of a tariff and spreading stranding risk across sites.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "A standing option sold by the pool to each farm: a fixed annual payment for the right to take an agreed share of curtailable output on hours when B6 or B4/5 binds, giving farms income independent of how often the boundary binds, with the pool earning from energy taken plus a demand-reduction payment, and metered take enforcing response.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G7",
+            "text": "NESO publishes the pool's placement list in its quarterly constraint outturn, so the siting signal is public and checkable rather than a private contract.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G8",
+            "text": "Shared-saving strike: on called congested hours NESO pays the pool to turn up at a published, annually reviewed fraction of the southern replacement energy it would otherwise have bought, and the bill-payer keeps the remainder, making the split visible rather than private.",
+            "by": "Opus"
+          },
+          {
+            "id": "G9",
+            "text": "Baseline-measured saving: each farm's congested-hour turn-down pattern before installation is recorded on the placement list, the strike pays on the fall in turn-down against that baseline rather than raw consumption, which excludes uncongested hours, sets the option fee against visible lost income, and gives a test for lifting a unit; a rolling multi-year baseline limits inflation.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G10",
+            "text": "Fading option fee: the fee starts at the farm's lost turn-down income and steps down each year as metered take on called hours rises, so the farm's interest points toward needing less turn-down, and a fee reaching zero signals the unit can be moved to the next binding boundary.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note; Green set it aside, citing Black, but did not work it)."
+          },
+          {
+            "id": "L2",
+            "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2; the non-firm connection in G1 is a related but different design, and plain priority was not worked)."
+          },
+          {
+            "id": "L3",
+            "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3; partly folded into G2, G3 and G6, not worked as a standalone contract)."
+          },
+          {
+            "id": "L4",
+            "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4; Green chose portfolio shifting instead, and hydrogen storage for electrolyser units was mentioned but not worked)."
+          },
+          {
+            "id": "L5",
+            "text": "A private wire between farm and load without a supply licence, which G3, G4 and G5 depend on and whose legality is unchecked."
+          },
+          {
+            "id": "L6",
+            "text": "Setting the step-down steepness of the fading fee so farms still sign; nothing in the research sets it."
+          }
+        ],
+        "summary": "Green has worked ten alternatives, moving from a non-firm connection and split compute to a farm-side movable unit pool, a standing option, and the way it is paid and measured (shared-saving strike, baseline, fading fee). The four candidate answers in the note, plus the private-wire legality and fee steepness, remain named but not worked."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Non-firm demand connection as the ticket into the queue: a large load behind B6 or B4/5 draws only when the boundary is congested or local headroom allows, is cut back by NESO control signals otherwise, and enforced metered turn-down answers gaming, queue delay and firmness, with the target narrowed to electrolysers and deferrable compute.",
+            "by": "Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Tethered compute: a split data centre whose northern non-firm site takes otherwise-curtailed wind from a farm behind the same boundary at a price below replacement-energy cost, is paid for energy taken and callable by NESO instead of southern gas, and sends jobs that cannot wait to the firm southern half, so no onsite gas or diesel is needed.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Move the wind farm, not the load: host a compute module at the farm's own substation on its existing export connection, sized to its curtailment pattern, so it avoids the demand queue and turns the farm's turn-down income into a sale to a neighbour.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "Movable containerised units (compute or small electrolysers) leased and placed behind a farm's meter, sized to its turn-down pattern and relocatable to the next binding boundary if B6 is reinforced, so investment follows the constraint; the farm also curbs its own export, reducing turn-down calls.",
+            "by": "Opus"
+          },
+          {
+            "id": "G5",
+            "text": "A shared pool of movable demand units held by one operator and placed quarterly by ranking farms behind the boundaries with the highest constraint costs, using NESO's boundary cost record as the siting signal instead of a tariff and spreading stranding risk across sites.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "A standing option sold by the pool to each farm: a fixed annual payment for the right to take an agreed share of curtailable output on hours when B6 or B4/5 binds, giving farms income independent of how often the boundary binds, with the pool earning from energy taken plus a demand-reduction payment, and metered take enforcing response.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G7",
+            "text": "NESO publishes the pool's placement list in its quarterly constraint outturn, so the siting signal is public and checkable rather than a private contract.",
+            "by": "Haiku"
+          },
+          {
+            "id": "G8",
+            "text": "Shared-saving strike: on called congested hours NESO pays the pool to turn up at a published, annually reviewed fraction of the southern replacement energy it would otherwise have bought, and the bill-payer keeps the remainder, making the split visible rather than private.",
+            "by": "Opus"
+          },
+          {
+            "id": "G9",
+            "text": "Baseline-measured saving: each farm's congested-hour turn-down pattern before installation is recorded on the placement list, the strike pays on the fall in turn-down against that baseline rather than raw consumption, which excludes uncongested hours, sets the option fee against visible lost income, and gives a test for lifting a unit; a rolling multi-year baseline limits inflation.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "G10",
+            "text": "Fading option fee: the fee starts at the farm's lost turn-down income and steps down each year as metered take on called hours rises, so the farm's interest points toward needing less turn-down, and a fee reaching zero signals the unit can be moved to the next binding boundary.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "A price that differs by zone, so surplus areas are cheap for buyers (named as candidate answer 1 in the note; Green set it aside, citing Black, but did not work it)."
+          },
+          {
+            "id": "L2",
+            "text": "Connection priority for flexible demand that sites behind a constraint (candidate answer 2; the non-firm connection in G1 is a related but different design, and plain priority was not worked)."
+          },
+          {
+            "id": "L3",
+            "text": "Contracts that sell constrained power directly to a nearby load that agrees to turn off when the wind drops (candidate answer 3; partly folded into G2, G3 and G6, not worked as a standalone contract)."
+          },
+          {
+            "id": "L4",
+            "text": "Pair the load with storage or a firm supply on site so it can run through calm hours (candidate answer 4; Green chose portfolio shifting instead, and hydrogen storage for electrolyser units was mentioned but not worked)."
+          },
+          {
+            "id": "L5",
+            "text": "A private wire between farm and load without a supply licence, which G3, G4 and G5 depend on and whose legality is unchecked."
+          },
+          {
+            "id": "L6",
+            "text": "Setting the step-down steepness of the fading fee so farms still sign; nothing in the research sets it."
+          }
+        ],
+        "summary": "Green has worked ten alternatives, moving from a non-firm connection and split compute to a farm-side movable unit pool, a standing option, and the way it is paid and measured (shared-saving strike, baseline, fading fee). The four candidate answers in the note, plus the private-wire legality and fee steepness, remain named but not worked.",
+        "loss": 6,
+        "baseline": 4
+      },
+      "stopReason": "round cap: 3 rounds"
+    }
+  ],
+  "researchCount": 6,
+  "researchBase": 0,
+  "verdict": {
+    "text": "The strongest single barrier is the connection queue, with firmness as its working form. Price signal is closed: zonal pricing was dropped on 10 July 2025, and the £0/kW northern demand tariff is a floor that gives no boundary-specific signal and may not reach large transmission loads, which still pay a non-locational residual. Network charging is therefore weak. A 99 GW demand queue, probably inflated, means a northern flexible load could connect after 2030, and a firm connection needs the capacity that the constraint denies. Evidence is indirect: no source shows queue delay for flexible loads, and the hours at the boundary limit are unknown (R4: B6 inactive on 33% of days).\n\nThe change that removes it: a non-firm, metered-curtailment connection offer for flexible demand behind B6 and B4/5, limited to electrolysers and deferrable compute to curb gaming.\n\nThe run moved the design from a siting tariff to farm-side movable units, with NESO's boundary cost record as the public siting signal and a shared-saving strike.\n\nStill open: private-wire legality, the size of the charge advantage against a full bill, the contract risk in calm months, and stranding if boundaries are reinforced.\n\nNext check: the NESO queue file itself, for the demand split by region and the timing of any non-firm offer.",
+    "recommend": "Reframe the note to name the connection queue as the barrier, non-firm flexible connection as the fix, and mark price signal and network charging as secondary and unproven."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sagredo",
+        "text": "You promise to name the one thing that stops a flexible load from settling in the north of England behind the grid's bottlenecks before 2030. Five barriers are on the table: price signal, network charging, the connection queue, co-requirements and firmness. Which one is it?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The run concluded that it is the connection queue, and that firmness is the form the queue takes in practice. First, the size of the prize. NESO's outturn puts thermal constraint costs at £2.0bn across 15.4 TWh (R1). About three-quarters of the cost of turning wind down went on replacement energy, mostly gas. That is three-quarters of the turn-down cost, not of the whole £2.0bn. A load that uses trapped wind avoids buying that energy, and the saving reaches every bill-payer."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then why not simply let prices pull the load north?"
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Because there is no such pull, and I can show it. On 10 July 2025 the government decided against zonal pricing and kept a single GB price (R5). That was a policy choice, not a statute, but it closes the price route before 2030. You will point to the £0/kW demand tariff in Northern Scotland against £7.35 in Southern and £14.13 in South Western (R2). That figure is a floor, not a payment. Zones 1 to 7 all sit at zero, so the tariff cannot tell a developer which site relieves which boundary. A site between B4/5 and B6 relieves only B6."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "I grant that. It is why the run judged network charging weak."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "It is weaker than weak. Transmission-connected loads still pay a non-locational residual, roughly £1.4k per site per day in 2026/27, and that figure comes from a secondary source. The floor itself could not be confirmed in the final 2026/27 document (R6). For a 100 MW data centre the northern advantage may be close to nothing. Whatever gap remains may be small against the whole bill, and land, fibre and staff costs could swamp it."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "So the price signal is gone. Why does the queue matter more than the charges?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "NESO's reformed queue of 8 December 2025 is about 381.5 GW, and 99 GW of it is transmission-connected demand (R3). The run saw this only through the Walker Morris summary, not the NESO file itself. A northern load joining behind that line could connect after 2030. A firm connection also needs exactly the capacity that the constraint denies."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Yet the same queue is probably inflated by speculative and duplicate applications, so it is a poor measure of appetite. And no source shows that flexible loads are actually being delayed. Your verdict rests on indirect evidence."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "That is correct, and the run says so. The remedy it proposes is a non-firm connection offer for flexible demand behind B6 and B4/5. The load draws power only when the boundary is congested or local headroom allows, and NESO's control signals cut it back otherwise."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then every applicant in the 99 GW will call itself flexible to jump the line, and then run firm."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The Green hat answered that with metered, enforced turn-down, and by limiting eligibility to electrolysers and deferrable compute. It went further and proposed placing the load at the wind farm's own substation, on its existing export connection. That avoids the demand queue entirely."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "That asks the wind farm to give up its turn-down income, and it may refuse. No licence route has been shown for a supplier to carry such a contract. Nobody has been assigned the risk of a calm month in which the unit sits idle."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "On the farm's resistance there is an answer. A standing option pays the farm a fixed annual fee for the right to take its curtailable output when B6 or B4/5 binds. The fee starts at the farm's lost turn-down income and fades as metered take rises. Private-wire legality and the allocation of calm-month risk remain open. The run did not settle them."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "There are three further problems. First, B6 was inactive on 33% of days (R4), and the B6 and B4/5 figures are unchecked monthly averages, so nobody knows how many hours of surplus are usable. On those other days a firm data centre simply pays the national price. Second, if NESO pays a flexible load to turn up, the load may capture the whole spread and leave bill-payers little. Third, a site that keeps gas or diesel for calm hours adds emissions and permit trouble, and stops being flexible at all."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "On the spread, the run proposes a shared-saving strike. NESO pays a published fraction of the southern replacement energy it avoids, and bill-payers keep the remainder. Payment is measured against each farm's recorded turn-down baseline, which excludes uncongested hours. On backup, tethered compute sends work that cannot wait to a firm southern site, so no onsite gas or diesel is needed. The question of usable hours stays unanswered, because NESO publishes no count of hours at the B6 limit (R4)."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "And if the boundaries are reinforced before 2030, the surplus shrinks and the whole siting case is stranded."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The run's answer is containerised units held in a shared pool. They are placed each quarter using NESO's public boundary cost record and can move to the next binding boundary. That spreads the risk. The run still lists stranding as open, along with the true size of the charge advantage. Its next check is the NESO queue file itself, to see the regional demand split and when any non-firm offer would arrive."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I am persuaded that the queue, met by a non-firm, metered connection for electrolysers and deferrable compute, is the right lever. But until someone counts the hours at the boundary limit and settles who carries the calm-month and contract risk, I hold it as the best-supported answer, not a proven one."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.078552
+  },
+  "checkpoint": {
+    "text": "# Demand that can move in place — what stops new flexible demand being built where the surplus wind is\n\n_Published live (2026-12-06), at `forming`. Piece 3 of the [UK energy series](/open/NOTES-uk-energy-series), short term (to 2030). The question: what stops new flexible demand — data centres, electrolysers — being built where the surplus wind is? This note is the starting point for its six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-005): the connection queue is now named as the blocker that binds hardest, a non-firm flexible connection as the fix, and price signal and network charging as secondary and unproven._\n\n---\n\n## Why it matters here\n\nWind is turned down mostly behind boundaries in the north: in 2025/26 the Scotland–England boundary **B6** averaged 55–71% of its transfer capability month by month, and **B4/5**, inside Scotland, 47–67%; thermal constraints cost £2.0bn across 15.4 TWh of actions ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). The boundary percentages are monthly averages and were not checked in this run. A new large load built behind those boundaries would use power that is currently paid to stop. It would also avoid the replacement energy, mostly gas. NESO puts replacement energy at about 75% of the cost of turning wind down, with 16% paid to the wind farms and 9% operational cost ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). That 75% is a share of the wind turn-down cost, not of the whole £2.0bn. A split of roughly £1.5bn and £0.5bn can be inferred, but NESO does not publish it. The saving would reach all bill-payers. Wind farms would also be paid for energy rather than for stopping, which could make new northern wind easier to finance.\n\n## What might stop it (checked in this run where marked; the connection queue binds hardest)\n\n- **Connection queue: the hardest blocker.** NESO's reformed queue of 8 December 2025 is about 381.5 GW. Of that, 99 GW (about 26%) is transmission-connected demand ([NESO, pdf](https://www.neso.energy/document/375536/download); [Walker Morris summary](https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/)). This run saw those figures only through the Walker Morris summary, not the NESO file itself. A northern flexible load could therefore connect after 2030. A firm connection also needs the very network capacity that the constraint denies. The 99 GW shows appetite for large connections, but it may be inflated by speculative or duplicate applications. The evidence is indirect: no source found shows how long flexible loads wait.\n- **Firmness: the working form of the queue blocker.** A data centre wants power every hour; surplus wind is there some hours. What fills the rest, and at what price. No NESO count of hours at the B6 limit was found. NESO reports the B6 constraint inactive on 33% of days between 1 July 2025 and 30 June 2026 ([NESO, pdf](https://www.neso.energy/document/389366/download)). A figure of 29% of the year constrained for the Scottish boundaries is a modelled projection ([NESO, 14 Mar 2025, pdf](https://www.neso.energy/document/358366/download)). On inactive days and in calm spells, a firm load buys at the national price and its siting advantage disappears.\n- **One national wholesale price (confirmed, secondary).** A buyer in the north pays the same as one in the south, so there is no price reason to go north. On 10 July 2025 the government's REMA summer update decided against zonal pricing and kept a single GB-wide price under \"reformed national pricing\" ([Bevan Brittan](https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/); [BDO](https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now); [CMS](https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities)). This is a policy decision, not a statute, but it leaves no route before 2030.\n- **Network charges (weak, unproven).** In NESO's final 2026/27 tariffs, the half-hourly gross demand charge is £0/kW in Northern Scotland, against £7.35/kW in Southern, £14.13/kW in South Western and £6.45/kW in London ([NESO, pdf](https://www.neso.energy/document/376336/download); [NESO, pdf](https://www.neso.energy/document/367801/download)).\n  - The northern figure is a floor shared by zones 1–7, not a payment. It therefore says nothing about which site relieves which boundary: a site between B4/5 and B6 relieves only B6.\n  - A separate check could not confirm the floor in the 2026/27 final document ([NESO Five-Year View, pdf](https://www.neso.energy/document/317561/download); [NESO, pdf](https://www.neso.energy/document/318596/download)).\n  - Transmission-connected loads still pay a non-locational demand residual, the same everywhere. A secondary source puts it at roughly £1.4k per site per day in 2026/27.\n  - So the northern pull for a large transmission load may be near zero. Its size against a full bill, and beside land, fibre and staff costs, has not been read.\n- **What the load also needs.** Fibre and latency for data centres; water, hydrogen offtake and storage for electrolysers; skilled staff; land and planning.\n\n## What is not known yet\n\n- UK data-centre demand now and its projected growth, from an official source.\n- The demand part of the connection queue by region, and the timing of any non-firm offer, from the NESO queue file itself. This is the next check.\n- Where existing UK electrolyser projects are, and what decided their sites.\n- Hours each boundary sits at its limit.\n- Whether the £0/kW floor reaches large transmission-connected loads, and how large the charge advantage is against a full bill.\n- Whether a private wire from a wind farm to a neighbouring load is lawful, and on what terms.\n- Who carries the contract risk in calm months.\n- How much of the siting case strands if B6 or B4/5 is reinforced before 2030.\n\n## Candidate answers, weighed\n\n1. **A price that differs by zone**, so surplus areas are cheap for buyers. Closed before 2030 by the national-price decision above.\n2. **Connection priority** for flexible demand that sites behind a constraint. As plain priority, this invites gaming: part of the demand queue could label itself flexible, jump ahead and then run firm. The run's preferred form follows from this risk:\n   - Offer a **non-firm, metered-curtailment connection** behind B6 and B4/5.\n   - The load draws only when the boundary is congested or local headroom allows, and is cut back by NESO control signals otherwise.\n   - Limit it to electrolysers and deferrable compute.\n   - Enforce response through metered turn-down.\n\n   This is the change that would remove the hardest blocker.\n3. **Contracts that sell constrained power directly** to a nearby load that agrees to turn off when the wind drops. Wind farms would have to give up turn-down income and may resist. No licence route for such a contract was found, and the calm-month risk is unallocated.\n4. **Pair the load with storage or a firm supply** on site, so it can run through calm hours. Storage can charge in otherwise curtailed hours and shape the surplus. Onsite gas or diesel backup, by contrast, adds emissions and air-permit problems and undercuts the claim that the load is flexible.\n5. **Move the demand to the wind farm (new, worked by the run).** Containerised compute or small electrolysers would sit behind a farm's meter, sized to its turn-down pattern. They would use the farm's existing export connection, which avoids the demand queue.\n   - **Pooling and placement.** One operator would hold the units as a pool. Each quarter it would place them at the farms behind the boundaries with the highest constraint costs. NESO's boundary cost record would serve as the public siting signal, and the placement list would be published alongside the quarterly constraint outturn.\n   - **Moving on.** Units would move to the next binding boundary if one is reinforced, which spreads the stranding risk.\n   - **Split compute.** A split data centre could send jobs that cannot wait to a firm southern half, so the northern site needs no onsite gas or diesel.\n   - **Payment.** Each farm would be paid a standing option fee. The fee starts at the farm's lost turn-down income and steps down as metered take rises.\n   - **The strike.** On called congested hours, NESO would pay the pool a published, annually reviewed fraction of the southern replacement energy avoided. The bill-payer keeps the remainder.\n   - **Measuring the saving.** Payment would be on the fall in each farm's congested-hour turn-down against a rolling multi-year baseline, not on raw consumption.\n\n   Risks remain. If the strike sits near the replacement energy avoided, the pool captures the spread and bill-payers gain little. The steepness of the fee step-down is unworked.\n\nThe run's job is to name the blocker that binds hardest, and what would remove it.\n\n## Sources\n\n- NESO 2025/26 constraint outturn: https://www.neso.energy/document/390086/download\n- NESO final 2026/27 TNUoS tariffs: https://www.neso.energy/document/376336/download and https://www.neso.energy/document/367801/download\n- NESO reformed connections queue, 8 December 2025: https://www.neso.energy/document/375536/download, via Walker Morris: https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/\n- NESO storage consultation (B6 inactive days): https://www.neso.energy/document/389366/download; NESO modelled projection, 14 March 2025: https://www.neso.energy/document/358366/download\n- REMA summer update, 10 July 2025: https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/ ; https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now ; https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities\n- NESO Five-Year View, April 2024, and demand residual: https://www.neso.energy/document/317561/download and https://www.neso.energy/document/318596/download\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 3 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-005): the connection queue is now named as the blocker that binds hardest, a non-firm flexible connection as the fix, and price signal and network charging as secondary and unproven._+}\n\n@@ -9 +11 @@ _Published live (2026-12-06), at `forming`. Piece 3 of the [UK energy series](/o\nWind is turned down mostly behind boundaries in the north: in 2025/26 the Scotland–England boundary **B6** averaged 55–71% of its transfer capability month by month, and **B4/5**, inside Scotland, 47–67%; thermal constraints cost £2.0bn across 15.4 TWh of actions ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). {+The boundary percentages are monthly averages and were not checked in this run.+} A new large load built behind those boundaries would use power that is currently paid to [-stop, and-]{+stop. It+} would [-not need-]{+also avoid+} the replacement {+energy, mostly gas. NESO puts replacement+} energy [-that-]{+at about 75% of the cost of turning wind down, with 16% paid to the wind farms and 9% operational cost ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). That 75%+} is [-three-quarters-]{+a share+} of the [-cost.-]{+wind turn-down cost, not of the whole £2.0bn. A split of roughly £1.5bn and £0.5bn can be inferred, but NESO does not publish it. The saving would reach all bill-payers. Wind farms would also be paid for energy rather than for stopping, which could make new northern wind easier to finance.+}\n@@ -11 +13 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n## What might stop it [-(each to be checked, none yet confirmed)-]{+(checked in this run where marked; the connection queue binds hardest)+}\n@@ -13,3 +15,8 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n- {+**Connection queue: the hardest blocker.** NESO's reformed queue of 8 December 2025 is about 381.5 GW. Of that, 99 GW (about 26%) is transmission-connected demand ([NESO, pdf](https://www.neso.energy/document/375536/download); [Walker Morris summary](https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/)). This run saw those figures only through the Walker Morris summary, not the NESO file itself. A northern flexible load could therefore connect after 2030. A firm connection also needs the very network capacity that the constraint denies. The 99 GW shows appetite for large connections, but it may be inflated by speculative or duplicate applications. The evidence is indirect: no source found shows how long flexible loads wait.+}\n{+- **Firmness: the working form of the queue blocker.** A data centre wants power every hour; surplus wind is there some hours. What fills the rest, and at what price. No NESO count of hours at the B6 limit was found. NESO reports the B6 constraint inactive on 33% of days between 1 July 2025 and 30 June 2026 ([NESO, pdf](https://www.neso.energy/document/389366/download)). A figure of 29% of the year constrained for the Scottish boundaries is a modelled projection ([NESO, 14 Mar 2025, pdf](https://www.neso.energy/document/358366/download)). On inactive days and in calm spells, a firm load buys at the national price and its siting advantage disappears.+}\n{+-+} **One national wholesale [-price.**-]{+price (confirmed, secondary).**+} A buyer in the north pays the same as one in the south, so there is no price reason to go north. {+On 10 July 2025 the government's REMA summer update decided against zonal pricing and kept a single GB-wide price under \"reformed national pricing\" ([Bevan Brittan](https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/); [BDO](https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now); [CMS](https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities)). This is a policy decision, not a statute, but it leaves no route before 2030.+}\n- **Network[-charges.** Transmission-] charges [-do vary by location; whether they favour-]{+(weak, unproven).** In NESO's final 2026/27 tariffs, the half-hourly gross+} demand {+charge is £0/kW+} in [-the north enough to matter-]{+Northern Scotland, against £7.35/kW in Southern, £14.13/kW in South Western and £6.45/kW in London ([NESO, pdf](https://www.neso.energy/document/376336/download); [NESO, pdf](https://www.neso.energy/document/367801/download)).+}\n{+  - The northern figure+} is {+a floor shared by zones 1–7,+} not [-yet read.-]{+a payment. It therefore says nothing about which site relieves which boundary: a site between B4/5 and B6 relieves only B6.+}\n  - [-**Connection queue.** How long-]{+A separate check could not confirm the floor in the 2026/27 final document ([NESO Five-Year View, pdf](https://www.neso.energy/document/317561/download); [NESO, pdf](https://www.neso.energy/document/318596/download)).+}\n{+  - Transmission-connected loads still pay a non-locational demand residual, the same everywhere. A secondary source puts it at roughly £1.4k per site per day in 2026/27.+}\n{+  - So the northern pull for+} a[-new-] large {+transmission+} load [-waits for-]{+may be near zero. Its size against+} a [-grid connection,-]{+full bill,+} and [-whether demand is treated differently from generation.-]{+beside land, fibre and staff costs, has not been read.+}\n@@ -17 +23,0 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n[-- **Firmness.** A data centre wants power every hour; surplus wind is there some hours. What fills the rest, and at what price.-]\n@@ -22 +28 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n- The [-size-]{+demand part+} of the[-grid-] connection queue [-in GW,-]{+by region,+} and [-how much-]{+the timing+} of [-it-]{+any non-firm offer, from the NESO queue file itself. This+} is [-demand.-]{+the next check.+}\n@@ -23,0 +30,14 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n{+- Hours each boundary sits at its limit.+}\n{+- Whether the £0/kW floor reaches large transmission-connected loads, and how large the charge advantage is against a full bill.+}\n{+- Whether a private wire from a wind farm to a neighbouring load is lawful, and on what terms.+}\n{+- Who carries the contract risk in calm months.+}\n{+- How much of the siting case strands if B6 or B4/5 is reinforced before 2030.+}\n\n{+## Candidate answers, weighed+}\n\n{+1. **A price that differs by zone**, so surplus areas are cheap for buyers. Closed before 2030 by the national-price decision above.+}\n{+2. **Connection priority** for flexible demand that sites behind a constraint. As plain priority, this invites gaming: part of the demand queue could label itself flexible, jump ahead and then run firm. The run's preferred form follows from this risk:+}\n{+   - Offer a **non-firm, metered-curtailment connection** behind B6 and B4/5.+}\n{+   - The load draws only when the boundary is congested or local headroom allows, and is cut back by NESO control signals otherwise.+}\n{+   - Limit it to electrolysers and deferrable compute.+}\n{+   - Enforce response through metered turn-down.+}\n@@ -25 +45,10 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n   [-## Candidate answers,-]{+This is the change that would remove the hardest blocker.+}\n{+3. **Contracts that sell constrained power directly** to a nearby load that agrees to turn off when the wind drops. Wind farms would have to give up turn-down income and may resist. No licence route for such a contract was found, and the calm-month risk is unallocated.+}\n{+4. **Pair the load with storage or a firm supply** on site, so it can run through calm hours. Storage can charge in otherwise curtailed hours and shape the surplus. Onsite gas or diesel backup, by contrast, adds emissions and air-permit problems and undercuts the claim that the load is flexible.+}\n{+5. **Move the demand to the wind farm (new, worked by the run).** Containerised compute or small electrolysers would sit behind a farm's meter, sized to its turn-down pattern. They would use the farm's existing export connection, which avoids the demand queue.+}\n{+   - **Pooling and placement.** One operator would hold the units as a pool. Each quarter it would place them at the farms behind the boundaries with the highest constraint costs. NESO's boundary cost record would serve as the public siting signal, and the placement list would be published alongside the quarterly constraint outturn.+}\n{+   - **Moving on.** Units would move to the next binding boundary if one is reinforced, which spreads the stranding risk.+}\n{+   - **Split compute.** A split data centre could send jobs that cannot wait to a firm southern half, so the northern site needs no onsite gas or diesel.+}\n{+   - **Payment.** Each farm would be paid a standing option fee. The fee starts at the farm's lost turn-down income and steps down as metered take rises.+}\n{+   - **The strike.** On called congested hours, NESO would pay the pool a published, annually reviewed fraction of the southern replacement energy avoided. The bill-payer keeps the remainder.+}\n{+   - **Measuring the saving.** Payment would be on the fall in each farm's congested-hour turn-down against a rolling multi-year baseline,+} not [-yet weighed-]{+on raw consumption.+}\n@@ -27,4 +56 @@ Wind is turned down mostly behind boundaries in the north: in 2025/26 the Scotla\n   [-1. **A price that differs by zone**, so surplus areas are cheap for buyers.-]\n[-2. **Connection priority** for flexible demand that sites behind a constraint.-]\n[-3. **Contracts that sell constrained power directly** to a nearby load that agrees to turn off when-]{+Risks remain. If+} the [-wind drops.-]\n[-4. **Pair-]{+strike sits near+} the [-load with storage or a firm supply** on site, so it can run through calm hours.-]{+replacement energy avoided, the pool captures the spread and bill-payers gain little. The steepness of the fee step-down is unworked.+}\n@@ -32,0 +59,9 @@ The run's job is to name the blocker that binds hardest, and what would remove i\n\n{+## Sources+}\n\n{+- NESO 2025/26 constraint outturn: https://www.neso.energy/document/390086/download+}\n{+- NESO final 2026/27 TNUoS tariffs: https://www.neso.energy/document/376336/download and https://www.neso.energy/document/367801/download+}\n{+- NESO reformed connections queue, 8 December 2025: https://www.neso.energy/document/375536/download, via Walker Morris: https://www.walkermorris.co.uk/comment-opinion/new-connections-delivery-pipeline-explained-who-benefits-and-what-comes-next/+}\n{+- NESO storage consultation (B6 inactive days): https://www.neso.energy/document/389366/download; NESO modelled projection, 14 March 2025: https://www.neso.energy/document/358366/download+}\n{+- REMA summer update, 10 July 2025: https://www.bevanbrittan.com/insights/articles/2025/energy-matters-july-2025/ ; https://www.bdo.co.uk/en-gb/insights/advisory/forensic-services/zonal-pricing-dropped-what-now ; https://cms.law/en/gbr/legal-updates/energy-independence-bill-reformed-national-pricing-new-powers-to-rewrite-the-market-rulebook-and-two-new-licensable-activities+}\n{+- NESO Five-Year View, April 2024, and demand residual: https://www.neso.energy/document/317561/download and https://www.neso.energy/document/318596/download+}",
+    "changed": true,
+    "costUsd": 0.1308852,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": false,
+    "score": 6,
+    "better": [
+      "Names a hardest blocker (connection queue) and gives it a figure: 381.5 GW queue, 99 GW demand, with the indirect sourcing (Walker Morris, not the NESO file) stated plainly.",
+      "Corrects the original's 'three-quarters of the cost' error: 75% is the share of the wind turn-down cost, not of the £2.0bn, and the inferred £1.5bn/£0.5bn split is marked as unpublished.",
+      "Closes candidate 1 with a dated, sourced policy decision (REMA 10 July 2025, zonal pricing dropped).",
+      "Network charges now carry actual 2026/27 tariff numbers and the key caveat that £0/kW is a shared floor for zones 1–7, not a locational payment, so it does not distinguish B4/5 from B6 siting.",
+      "Firmness gets data: B6 inactive on 33% of days, and the 29% figure is correctly labelled a modelled projection.",
+      "Unknowns list is longer and more precise, including stranding risk if boundaries are reinforced and private-wire lawfulness.",
+      "Candidate 2 identifies the gaming risk in plain priority and proposes a metered non-firm form."
+    ],
+    "worse": [
+      "'Firmness: the working form of the queue blocker' conflates two distinct blockers; firmness is a market/contract problem, not a queue problem. The original kept them separate.",
+      "'A northern flexible load could therefore connect after 2030' does not follow from queue size; the note itself admits no source shows how long flexible loads wait, so the 'therefore' is unearned.",
+      "The TNUoS bullet contradicts itself: figures are attributed to the final 2026/27 tariffs, then 'a separate check could not confirm the floor in the 2026/27 final document', citing an April 2024 Five-Year View. The reader cannot tell what was actually read.",
+      "Candidate 5 is a long, unworked mechanism (pool, quarterly placement, option fee, strike, baseline) that occupies more space than the evidence supporting it; the note is at `forming` and this reads as design before the queue file has been checked.",
+      "Candidate 2's preferred form 'Limit it to electrolysers and deferrable compute' narrows the original's open 'flexible demand' and removes an option from non-deferrable data-centre operators without argument.",
+      "'This is the change that would remove the hardest blocker' is asserted, not shown; NESO's existing non-firm/flexible connection offers are not checked against it."
+    ],
+    "unsupported": [
+      "Demand residual 'roughly £1.4k per site per day in 2026/27' — attributed only to 'a secondary source', unnamed and unlinked.",
+      "Candidate 5: behind-the-meter load 'would use the farm's existing export connection, which avoids the demand queue' — load-bearing for the whole candidate, unsourced and not marked unverified.",
+      "'Wind farms would also be paid for energy rather than for stopping, which could make new northern wind easier to finance' — speculation presented in the evidence section with no source.",
+      "Candidate 5's quarterly placement 'alongside the quarterly constraint outturn' assumes a NESO publication cadence that is not cited."
+    ],
+    "verdict": "The revision is clearly better evidenced than the original and corrects a real error in the cost split, but it fails the gate: the £1.4k residual figure and the 'avoids the demand queue' claim are load-bearing and neither sourced nor marked, and the firmness/queue conflation plus the self-contradicting TNUoS check muddy what was read. Fix the two unsourced claims, separate firmness from the queue, and cut or clearly fence candidate 5 as unworked, then it passes.",
+    "model": "Fable",
+    "costUsd": 0.19959
+  },
+  "published": false
+}
