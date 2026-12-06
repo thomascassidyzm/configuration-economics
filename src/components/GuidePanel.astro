@@ -81,7 +81,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   /* Desktop Panel */
   .guide-panel {
     position: fixed;
-    top: 56px;
+    top: 0;
     right: 0;
     bottom: 0;
     width: 440px;
@@ -512,6 +512,14 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     .guide-mobile-trigger {
       display: flex;
     }
+  }
+</style>
+
+<style is:global>
+  /* On a phone the floating trigger sits over the page's last lines; give the
+     page enough foot for the reader to scroll the text clear of it. */
+  @media (max-width: 1100px) {
+    body { padding-bottom: 7rem !important; }
   }
 </style>
 

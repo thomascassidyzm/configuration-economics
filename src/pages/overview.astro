@@ -1,14 +1,13 @@
 ---
-// Overview: The whole structure at a glance.
+// Overview: The whole structure at a glance — sheet R-01 in the set.
 // Maps essay sections to the propositions that ground them, showing each
 // proposition's core claim (or logic.claim as fallback until layers populate).
 
 import { PROPOSITIONS } from '../content/propositions';
 import { SECTIONS } from '../content/essay-1/config';
 import { SECTION_PROPOSITIONS } from '../lib/guide-prompt';
-import { VERSION, BUILD } from '../lib/version';
+import Sheet from '../layouts/Sheet.astro';
 import GuidePanel from '../components/GuidePanel.astro';
-import PhoneNav from '../components/PhoneNav.astro';
 import ScopeMap from '../components/ScopeMap.astro';
 
 function getProp(id: string) {
@@ -27,397 +26,117 @@ const mappedIds = new Set(Object.values(SECTION_PROPOSITIONS).flat());
 const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Overview — Configuration Economics</title>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/seed" class="nav-link">Seed</a>
-        <a href="/board" class="nav-link">Board</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <a href="/open" class="nav-link">Work</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="Overview"
+  description="The whole structure. Core claims, in the order the essay develops them."
+  section="read the argument"
+  refLabel="sheet R-01 · overview"
+  statusLabel="status: established"
+  guide
+>
+  <h1>Overview</h1>
+  <p class="lede">The whole structure. Core claims, in the order the essay develops them.</p>
+  <p class="page-note">Each section of the essay is grounded by one or more propositions. Click a proposition to see its full logic on the Explore page.</p>
 
-    <main>
-      <header class="page-header">
-        <p class="area-eyebrow"><a href="/">Configuration Economics</a> · Read the argument</p>
-        <h1>Overview</h1>
-        <p class="subtitle">The whole structure. Core claims, in the order the essay develops them.</p>
-        <p class="note">Each section of the essay is grounded by one or more propositions. Click a proposition to see its full logic on the Explore page.</p>
-      </header>
-
-      <div class="sections">
-        {SECTIONS.map(section => {
-          const propIds = SECTION_PROPOSITIONS[section.id] ?? [];
-          const sectionProps = propIds.flatMap(id => {
-            const p = getProp(id);
-            return p ? [p] : [];
-          });
-          return (
-            <section class="section-block">
-              <div class="section-header">
-                <span class="section-number">§{section.number}</span>
-                <h2 class="section-title">{section.title}</h2>
-                <span class={`status status-${section.epistemicStatus}`}>{section.epistemicStatus}</span>
-              </div>
-
-              {sectionProps.length > 0 ? (
-                <ul class="prop-list">
-                  {sectionProps.map(p => (
-                    <li class="prop-item">
-                      <div class="prop-head">
-                        <a href={`/explore#${p.id}`} class="prop-title">{p.title}</a>
-                        <span class={`status status-${p.epistemicStatus}`}>{p.epistemicStatus}</span>
-                      </div>
-                      <p class="prop-claim">{displayClaim(p.id)}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="no-props">General framing — no specific propositions mapped.</p>
-              )}
-            </section>
-          );
-        })}
-      </div>
-
-      {crossCutting.length > 0 && (
-        <section class="section-block cross-cutting">
+  <div class="sections">
+    {SECTIONS.map(section => {
+      const propIds = SECTION_PROPOSITIONS[section.id] ?? [];
+      const sectionProps = propIds.flatMap(id => {
+        const p = getProp(id);
+        return p ? [p] : [];
+      });
+      return (
+        <section class="section-block">
           <div class="section-header">
-            <span class="section-number">↔</span>
-            <h2 class="section-title">Cross-cutting</h2>
-            <span class="section-note">propositions the essay draws on across sections rather than anchoring to one</span>
+            <span class="section-number">§{section.number}</span>
+            <h2 class="section-title">{section.title}</h2>
+            <span class={`status status-${section.epistemicStatus}`}>{section.epistemicStatus}</span>
           </div>
 
-          <ul class="prop-list">
-            {crossCutting.map(p => (
-              <li class="prop-item">
-                <div class="prop-head">
-                  <a href={`/explore#${p.id}`} class="prop-title">{p.title}</a>
-                  <span class={`status status-${p.epistemicStatus}`}>{p.epistemicStatus}</span>
-                </div>
-                <p class="prop-claim">{displayClaim(p.id)}</p>
-              </li>
-            ))}
-          </ul>
+          {sectionProps.length > 0 ? (
+            <ul class="prop-list">
+              {sectionProps.map(p => (
+                <li class="prop-item">
+                  <div class="prop-head">
+                    <a href={`/explore#${p.id}`} class="prop-title">{p.title}</a>
+                    <span class={`status status-${p.epistemicStatus}`}>{p.epistemicStatus}</span>
+                  </div>
+                  <p class="prop-claim">{displayClaim(p.id)}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="no-props">General framing — no specific propositions mapped.</p>
+          )}
         </section>
-      )}
+      );
+    })}
+  </div>
 
-      <footer class="page-footer">
-        <ScopeMap compact current="/overview" />
-      </footer>
-    </main>
+  {crossCutting.length > 0 && (
+    <section class="section-block cross-cutting">
+      <div class="section-header">
+        <span class="section-number">↔</span>
+        <h2 class="section-title">Cross-cutting</h2>
+        <span class="section-note">propositions the essay draws on across sections rather than anchoring to one</span>
+      </div>
 
-    <GuidePanel currentSection="Overview" epistemicStatus="established" />
+      <ul class="prop-list">
+        {crossCutting.map(p => (
+          <li class="prop-item">
+            <div class="prop-head">
+              <a href={`/explore#${p.id}`} class="prop-title">{p.title}</a>
+              <span class={`status status-${p.epistemicStatus}`}>{p.epistemicStatus}</span>
+            </div>
+            <p class="prop-claim">{displayClaim(p.id)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
-    <style>
-      
+  <footer class="page-footer">
+    <h2 class="footer-head">Where next in the set</h2>
+    <ScopeMap compact current="/overview" />
+  </footer>
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+  <GuidePanel currentSection="Overview" epistemicStatus="established" />
 
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
+  <style>
+    .lede { margin-top: 0.75rem; }
+    .page-note { color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem; }
 
-      .top-nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 0 2rem;
-        z-index: 100;
-      }
+    .sections { display: flex; flex-direction: column; gap: 3rem; margin-top: 3rem; }
+    .section-block { padding-bottom: 2.75rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+    .section-block:last-child { border-bottom: none; }
+    .section-header { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .section-number { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); letter-spacing: 0.05em; }
+    .section-title { font-size: 1.6rem; font-weight: 500; color: var(--text-primary); flex: 1; min-width: 0; }
+    .section-note { font-size: 0.8125rem; color: var(--text-muted); }
 
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-      }
+    .cross-cutting { margin-top: 2rem; border-top: 1px solid rgba(var(--ink-rgb), 0.1); padding-top: 2.5rem; }
 
-      .nav-link {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        text-decoration: none;
-      }
+    .prop-list { list-style: none; padding: 0 0 0 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; margin-left: 1.25rem; border-left: 1px solid rgba(var(--ink-rgb), 0.12); }
+    .prop-item { display: flex; flex-direction: column; gap: 0.375rem; }
+    .prop-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .prop-title { font-size: 1rem; font-weight: 600; }
+    .prop-claim { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+    .no-props { color: var(--text-muted); font-size: 0.875rem; margin-left: 1.25rem; }
 
-      .nav-link:hover {
-        color: var(--accent);
-      }
+    /* A rung, hand-lettered in its colour — the set's way of marking status inline. */
+    .status { font-family: var(--font-hand); font-size: 0.8rem; white-space: nowrap; }
+    .status-established { color: var(--established); }
+    .status-derived { color: var(--derived); }
+    .status-contested { color: var(--contested); }
+    .status-open { color: var(--open); }
+    .status-forming { color: var(--forming); }
 
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-left: auto;
-      }
+    .page-footer { margin-top: 4rem; padding-top: 1.1rem; border-top: 2px solid rgba(var(--ink-rgb), 0.55); }
+    .footer-head { font-size: 1.3rem; font-weight: 500; margin-bottom: 0.4rem; }
 
-      .nav-version {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-      }
-
-      .nav-build {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        opacity: 0.7;
-      }
-
-      main {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 100px 2rem 6rem;
-      }
-
-      /* Reserve room for the GuidePanel on desktop. Panel collapses to a
-         mobile trigger below 1100px. */
-      @media (min-width: 1101px) {
-        main {
-          margin-right: 460px;
-        }
-      }
-
-      .page-header {
-        margin-bottom: 4rem;
-      }
-
-      .area-eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--text-muted);
-        margin-bottom: 0.75rem;
-      }
-
-      .area-eyebrow a {
-        color: var(--text-muted);
-        text-decoration: none;
-      }
-
-      .area-eyebrow a:hover {
-        color: var(--accent);
-      }
-
-      .page-header h1 {
-        font-family: var(--font-display);
-        font-size: 2.25rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-      }
-
-      .subtitle {
-        color: var(--text-secondary);
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .note {
-        color: var(--text-muted);
-        font-size: 0.875rem;
-      }
-
-      .sections {
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-      }
-
-      .section-block {
-        padding-bottom: 2.75rem;
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
-      }
-
-      .section-block:last-child {
-        border-bottom: none;
-      }
-
-      .section-header {
-        display: flex;
-        align-items: baseline;
-        gap: 0.75rem;
-        margin-bottom: 1.25rem;
-        flex-wrap: wrap;
-      }
-
-      .section-number {
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        color: var(--text-muted);
-        letter-spacing: 0.05em;
-      }
-
-      .section-title {
-        font-family: var(--font-display);
-        font-size: 1.6rem;
-        line-height: 1.25;
-        font-weight: 500;
-        color: var(--text-primary);
-        flex: 1;
-        min-width: 0;
-      }
-
-      .section-note {
-        font-family: var(--font-body);
-        font-size: 0.8125rem;
-        color: var(--text-muted);
-        font-style: normal;
-      }
-
-      .cross-cutting {
-        margin-top: 2rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
-        padding-top: 2.5rem;
-      }
-
-      .prop-list {
-        list-style: none;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-        margin-left: 1.25rem;
-        border-left: 1px solid rgba(var(--ink-rgb), 0.06);
-        padding-left: 1.5rem;
-      }
-
-      .prop-item {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375rem;
-      }
-
-      .prop-head {
-        display: flex;
-        align-items: baseline;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-      }
-
-      .prop-title {
-        font-family: var(--font-body);
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      .prop-title:hover {
-        text-decoration: underline;
-      }
-
-      .prop-claim {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        line-height: 1.6;
-      }
-
-      .no-props {
-        color: var(--text-muted);
-        font-size: 0.875rem;
-        font-style: normal;
-        margin-left: 1.25rem;
-      }
-
-      /* Status badges (matches explore.astro) */
-      .status {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0.2rem 0.45rem;
-        border-radius: 3px;
-        border: 1px solid;
-        white-space: nowrap;
-      }
-
-      .status-established {
-        color: var(--accent);
-        border-color: rgba(var(--accent-rgb), 0.3);
-        background: rgba(var(--accent-rgb), 0.05);
-      }
-
-      .status-derived {
-        color: var(--c-green);
-        border-color: rgba(var(--c-green-rgb), 0.3);
-        background: rgba(var(--c-green-rgb), 0.05);
-      }
-
-      .status-contested {
-        color: var(--c-amber);
-        border-color: rgba(var(--c-amber-rgb), 0.3);
-        background: rgba(var(--c-amber-rgb), 0.05);
-      }
-
-      .status-open {
-        color: var(--c-purple);
-        border-color: rgba(var(--c-purple-rgb), 0.3);
-        background: rgba(var(--c-purple-rgb), 0.05);
-      }
-
-      .page-footer {
-        margin-top: 4rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
-        color: var(--text-muted);
-        font-size: 0.875rem;
-      }
-
-      .page-footer a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      .page-footer a:hover {
-        text-decoration: underline;
-      }
-
-      @media (max-width: 600px) {
-        main {
-          padding: 80px 1.25rem 4rem;
-        }
-
-        .page-header h1 {
-          font-size: 1.75rem;
-        }
-
-        .section-title {
-          font-size: 1.4rem;
-          flex-basis: 70%;
-        }
-
-        .prop-list {
-          margin-left: 0.5rem;
-          padding-left: 1rem;
-        }
-      }
-    </style>
-  </body>
-</html>
+    @media (max-width: 600px) {
+      .section-title { font-size: 1.4rem; flex-basis: 70%; }
+      .prop-list { margin-left: 0.5rem; padding-left: 1rem; }
+    }
+  </style>
+</Sheet>

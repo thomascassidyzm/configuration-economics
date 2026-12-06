@@ -1,163 +1,63 @@
 ---
-// The whole scope of the work in one view: the two pages you can DO something
-// with (Seed, Board), then every other surface grouped into three areas.
-// Shared by the front door (full) and the Overview (compact, as "where next")
-// so the two pages name the same areas in the same order and stay in step.
-// Every one-liner is the page's own subtitle or lede, quoted — change a page's
-// line and change it here.
+// The register of sheets — the whole scope of the work drawn as a drawing
+// register. Shared by the cover sheet (full) and the Overview (compact, as
+// "where next") so the two pages name the same sheets in the same order and
+// stay in step. The rows come from src/lib/sheet-register.ts, the one list.
+// Gold marks only the sheets a visitor can DO something with today.
+import { REGISTER, ALSO } from '../lib/sheet-register';
+
 interface Props {
   compact?: boolean;
   current?: string;
 }
 const { compact = false, current } = Astro.props;
-
-const USE = [
-  { href: '/seed', title: 'The Seed', line: 'One brief you paste into your own AI.' },
-  { href: '/board', title: 'The Open Board', line: 'Unfinished possibilities, left on purpose.' },
-];
-
-const AREAS = [
-  {
-    name: 'Read the argument',
-    pages: [
-      { href: '/overview', title: 'Overview', line: 'The whole structure. Core claims, in the order the essay develops them.' },
-      { href: '/essay', title: 'Essay', line: 'Value under Physical Constraint: A Framework for Economic Accounting under Thermodynamic Limits.' },
-      { href: '/explore', title: 'Propositions', line: 'Each node is self-contained and meaningful in isolation.' },
-      { href: '/canon', title: 'Canonical nodes', line: 'One canonical statement per load-bearing idea.' },
-    ],
-  },
-  {
-    name: 'Test it',
-    pages: [
-      { href: '/objections', title: 'Objections', line: 'The strongest attacks, and where this work answers them.' },
-      { href: '/attack', title: 'Attack a Premise', line: 'A claim is not a monolith. Pick it apart at the joint.' },
-      { href: '/lineage', title: 'Lineage', line: 'Predecessors, debts, and where this work adds something.' },
-      { href: '/applications/moves', title: 'Moves', line: 'The framework, in operation.' },
-      { href: '/research-frontier', title: 'Research Frontier', line: "Where the work's current thinking ends. Open questions and live disagreements." },
-    ],
-  },
-  {
-    name: 'Watch it move',
-    pages: [
-      { href: '/open', title: 'Open', line: 'The work in the open.' },
-      { href: '/motion', title: 'Motion', line: 'The canon does not arrive finished. Watch it move.' },
-      { href: '/world-computer', title: 'The world computer', line: 'A room that runs.' },
-      { href: '/method', title: 'Method', line: 'How proposals and artefacts are conceived and tested here.' },
-      { href: '/practice', title: 'Practice', line: 'How this work tries to embody the structure it describes.' },
-    ],
-  },
-];
-
-const ALSO = [
-  { href: '/format', title: 'The format' },
-  { href: '/polychess', title: 'Polychess' },
-  { href: '/changelog', title: 'Changelog' },
-];
 ---
 
-<div class:list={['scope', { compact }]}>
-  <section class="scope-use" aria-label="Use it">
-    <h2 class="scope-area">Use it</h2>
-    <div class="use-cards">
-      {USE.map(p => (
-        <a class:list={['use-card', { here: p.href === current }]} href={p.href}>
-          <span class="use-title">{p.title}</span>
-          <span class="use-line">{p.line}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <div class="scope-areas">
-    {AREAS.map(a => (
-      <section class="scope-group" aria-label={a.name}>
-        <h2 class="scope-area">{a.name}</h2>
-        <ul>
-          {a.pages.map(p => (
-            <li>
-              <a class:list={['scope-link', { here: p.href === current }]} href={p.href}>
-                <span class="scope-title">{p.title}</span>
-                {!compact && <span class="scope-line">{p.line}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-
-  <p class="scope-also">
-    {ALSO.map((p, i) => (<>{i > 0 && <span class="dot">·</span>}<a href={p.href}>{p.title}</a></>))}
-  </p>
+<div class:list={['register', { compact }]} aria-label="Register of sheets">
+  {!compact && <h2 class="reg-head">Register of sheets</h2>}
+  {REGISTER.map(group => (
+    <section class:list={['reg-group', { gold: group.gold }]} aria-label={group.part}>
+      <h3>{group.part}</h3>
+      <ul>
+        {group.rows.map(r => (
+          <li class:list={[{ here: r.href === current }]}>
+            <span class="reg-ref">{r.ref}</span>
+            <a class="reg-title" href={r.href}>{r.title}</a>
+            {!compact && <span class="reg-line">{r.line}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="reg-also">Also in the set: {ALSO.map((p, i) => (<>{i > 0 && ', '}<a href={p.href}>{p.title}</a></>))}.</p>
 </div>
 
 <style>
-  /* Each area is a headed block: a rule and a real heading above, then its
-     pages as rows parted by hairlines, so the eye finds the area first and the
-     page second. (Before: a small grey label over an unbroken run of links.) */
-  .scope { text-align: left; }
-  .scope-area {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--text-primary);
-    margin: 0 0 0.5rem;
-    padding-top: 1.1rem;
-    border-top: 2px solid rgba(var(--ink-rgb), 0.55);
-  }
-  .use-cards { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.9rem; }
-  @media (min-width: 640px) { .use-cards { grid-template-columns: 1fr 1fr; } }
-  .use-card {
-    display: block;
-    text-decoration: none;
-    border: 1px solid var(--accent);
-    background: rgba(var(--accent-rgb), 0.07);
-    border-radius: 8px;
-    padding: 1.15rem 1.3rem;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .use-card:hover { background: rgba(var(--accent-rgb), 0.14); transform: translateY(-2px); }
-  .use-title {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    line-height: 1.2;
-    margin-bottom: 0.3rem;
-  }
-  .use-line { display: block; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+  .reg-head { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; border-top: 2px solid rgba(var(--ink-rgb), 0.65); padding-top: 0.9rem; }
+  .reg-group { margin-top: 1.4rem; }
+  .reg-group h3 { font-family: var(--font-hand); font-weight: 400; font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.3rem; }
+  .reg-group ul { list-style: none; margin: 0; padding: 0; }
+  .reg-group li { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+  .reg-group li:last-child { border-bottom: none; }
+  .reg-ref { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); grid-row: 1 / span 2; }
+  .reg-title { font-weight: 600; font-size: 1.05rem; color: var(--accent); text-decoration: none; }
+  .reg-title:hover { text-decoration: underline; }
+  .reg-line { grid-column: 2; font-size: 0.9rem; color: var(--text-secondary); }
+  li.here .reg-title { color: var(--text-primary); }
 
-  .scope-areas { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3.25rem; }
-  @media (min-width: 900px) { .scope-areas { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
-  .scope-group ul { list-style: none; margin: 0; padding: 0; }
-  .scope-group li { margin: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
-  .scope-group li:last-child { border-bottom: none; }
-  .scope-link { display: block; text-decoration: none; padding: 0.8rem 0; }
-  .scope-title {
-    display: block;
-    font-family: var(--font-body);
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--accent);
-    line-height: 1.3;
-    transition: color 0.15s ease;
-  }
-  .scope-line { display: block; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.15rem; }
-  .scope-link:hover .scope-title { text-decoration: underline; }
-  .here .scope-title, .use-card.here .use-title { color: var(--text-primary); }
+  /* Gold: the two sheets you can do something with today — the only gold here. */
+  .reg-group.gold li { border-left: 3px solid var(--c-sun); padding-left: 0.7rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+  .reg-group.gold h3::after { content: ' — the two sheets you can do something with today'; color: var(--text-muted); }
 
-  .scope-also { margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid rgba(var(--ink-rgb), 0.16); font-size: 0.95rem; color: var(--text-muted); }
-  .scope-also a { color: var(--text-secondary); text-decoration: none; }
-  .scope-also a:hover { color: var(--accent); }
-  .scope-also .dot { margin: 0 0.6rem; }
+  .reg-also { margin-top: 1.6rem; font-size: 0.88rem; color: var(--text-muted); }
+  .reg-also a { color: var(--text-secondary); }
+  .reg-also a:hover { color: var(--accent); }
 
-  /* Compact: Overview's foot. Same areas, titles only, tighter. */
-  .compact .scope-area { font-size: 1.3rem; }
-  .compact .use-card { padding: 0.85rem 1.1rem; }
-  .compact .use-title { font-size: 1.3rem; }
-  .compact .scope-areas { margin-top: 2.25rem; gap: 2rem; }
-  .compact .scope-link { padding: 0.5rem 0; }
-  .compact .scope-title { font-size: 1.05rem; }
+  /* Compact: the Overview's foot. Same register, parts side by side, titles only. */
+  .compact { display: grid; grid-template-columns: 1fr; gap: 0 2rem; }
+  @media (min-width: 900px) { .compact { grid-template-columns: repeat(2, 1fr); } }
+  .compact .reg-group { margin-top: 1.1rem; }
+  .compact .reg-group li { padding: 0.3rem 0; }
+  .compact .reg-title { font-size: 1rem; }
+  .compact .reg-also { grid-column: 1 / -1; }
 </style>

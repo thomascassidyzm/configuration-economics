@@ -22,8 +22,9 @@ interface Props {
   stampText?: string;
   stampVar?: string;        // a CSS colour var name, e.g. "--c-green"
   wide?: boolean;           // a working surface that needs the full bench (explore, attack)
+  guide?: boolean;          // page carries the GuidePanel: clear its desktop column
 }
-const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', stampText, stampVar = '--accent', wide = false } = Astro.props;
+const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', stampText, stampVar = '--accent', wide = false, guide = false } = Astro.props;
 ---
 <html lang="en">
   <head>
@@ -36,7 +37,7 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
     <Theme />
     <slot name="head" />
   </head>
-  <body class:list={[{ wide }]}>
+  <body class:list={[{ wide, 'has-guide': guide }]}>
     <div class="strip top-nav">
       <a class="strip-home" href="/">Configuration Economics</a>
       <span class="strip-right">{section}</span>
@@ -61,6 +62,8 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
       body { font-family: var(--font-body); background: var(--void); color: var(--text-primary); min-height: 100vh; line-height: 1.65; padding: 0 0.75rem 3rem; }
       body { --sheet-max: 900px; }
       body.wide { --sheet-max: 1120px; }
+      /* The Guide's desktop column (440px, fixed right): the sheet sits clear of it. */
+      @media (min-width: 1101px) { body.has-guide { padding-right: 464px; } }
 
       .strip { max-width: var(--sheet-max); margin: 0 auto; display: flex; align-items: baseline; gap: 0.8rem; padding: 0.9rem 0.25rem 0.7rem; }
       .strip-home { font-family: var(--font-display); font-size: 1rem; color: var(--text-primary); text-decoration: none; }
