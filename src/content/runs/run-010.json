@@ -1,0 +1,2014 @@
+{
+  "engine": "hats",
+  "id": "run-010",
+  "title": "UK energy 8: Siting by default — six hats",
+  "question": "Siting by default: should new energy-hungry activity go where energy is, as a rule, and what would that rule cost and spare?",
+  "note": "src/content/open/NOTES-uk-energy-8-siting-by-default.md",
+  "noteSlug": "NOTES-uk-energy-8-siting-by-default",
+  "noteSha": "0ea399b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic passed the checkpoint",
+  "startedAt": "2026-12-06T11:39:24.714Z",
+  "updatedAt": "2026-12-06T11:48:11.721Z",
+  "endedAt": "2026-12-06T11:48:11.721Z",
+  "spentUsd": 2.8918,
+  "spentTokens": 1025874,
+  "blueSpentUsd": 0.0232,
+  "opening": {
+    "question": "Should Great Britain adopt a default rule that new large energy-using activity sites where energy is produced, rather than leaving siting to prices, and what would that rule cost, what would it spare, and who would carry the loss if it were wrong?",
+    "text": "The room is about to test whether a default siting rule beats leaving location to prices. The note names its unknowns as gaps, so White goes first to check the constraint-cost figures and the precedents. Black then looks hardest at lock-in to a surplus map that may change. Yellow and Green get smaller shares: Yellow sizes what the rule spares, Green tests the three rule types and alternatives such as price signals and connection reform."
+  },
+  "split": {
+    "white": {
+      "usd": 0.8,
+      "reason": "Many named gaps and shaky figures: constraint absorption, relocation costs, Nordic and Icelandic precedent; each needs checking, about four loops."
+    },
+    "yellow": {
+      "usd": 0.5,
+      "reason": "Value is fairly clear (avoided constraint cost, cheaper power); needs sizing, not wide search."
+    },
+    "black": {
+      "usd": 0.75,
+      "reason": "Biggest loss is hidden risk: lock-in to today's map, stranded workers and fibre, and who bears the cost if wrong."
+    },
+    "green": {
+      "usd": 0.5,
+      "reason": "Three rule variants plus alternatives (locational pricing, connection reform, transmission build) deserve testing, but the space is bounded."
+    }
+  },
+  "pool": 0.271,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "white",
+      "usd": 0.08,
+      "reason": "share spent ($0.72 of $0.80)",
+      "at": "2026-12-06T11:41:43.953Z"
+    },
+    {
+      "kind": "return",
+      "hat": "yellow",
+      "usd": 0.16,
+      "reason": "share spent ($0.34 of $0.50)",
+      "at": "2026-12-06T11:42:58.478Z"
+    },
+    {
+      "kind": "grant",
+      "hat": "black",
+      "usd": 0.2,
+      "reason": "Black's unfound-risk loss is still falling (7 → 4), so one more round has clear marginal value. The $0.20 round fits within the $0.25 pool, leaving $0.05 in reserve. Green still has to come, so I'm funding only one round and nothing beyond it.",
+      "at": "2026-12-06T11:44:43.810Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.23,
+      "reason": "the run budget left for hats is spent; the close reserve is untouched",
+      "at": "2026-12-06T11:46:25.796Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 0.8,
+      "spentUsd": 0.715333825,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 6,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.007926,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 GB spent £2.0bn paying generators to change output because of network constraints.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "Three-quarters of the wind-linked constraint cost was replacement energy.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects the constraint bill to peak at £6.8bn–£7.7bn in 2030.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "Most current siting decisions follow land, labour, customers, fibre and planning, with energy location rarely decisive.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "How much constraint cost new large loads in surplus areas could absorb is unknown.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The cost of a siting rule (worker relocation, transport, fibre, water, lost customer proximity) is unquantified.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Whether a rule would lock in today's surplus map as transmission is built is unknown.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Nordic and Icelandic experience shows energy-intensive industry and data centres being drawn toward cheap power, and its outcomes are not yet established.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Three figures carry the note, all from NESO and none yet checked in this run.\n\nFirst, constraint spending was £2.0bn in 2025/26, cited to the NESO outturn pdf. The note does not say whether £2.0bn is all constraint cost or only the wind-linked part. Second, \"three-quarters of the wind-linked cost was replacement energy\" comes from the same source. Its base is the wind-linked figure, whose size the note does not give. Third, constraint cost is projected to peak at £6.8bn–£7.7bn in 2030, cited to the NESO update pdf. It is not stated whether this is on the same basis as the £2.0bn outturn, or in nominal or real prices. If the bases differ, the two numbers cannot be compared.\n\nOne claim has no source: that siting today follows land, labour, customers, fibre and planning, and rarely energy. The three rule types are definitions, not facts.\n\nThe note also does not say what locational signals large new demand in GB already faces. Without that, \"leaving siting to prices\" has no factual baseline. The four listed gaps remain open, and no research from this run has come back yet.",
+          "asks": [
+            "In NESO's 2025/26 outturn, is £2.0bn total constraint cost or wind-only, and is the 2030 £6.8bn–£7.7bn projection on the same basis and price year?",
+            "What locational price or connection signals currently apply to large new demand connecting in Great Britain?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.025457
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "In NESO's 2025/26 outturn, is £2.0bn total constraint cost or wind-only, and is the 2030 £6.8bn–£7.7bn projection on the same basis and price year?",
+          "line": "The £2.0bn for 2025/26 is thermal-constraint cost (not wind-only, and part of £3.1bn total balancing cost), and the £6.8bn–£7.7bn peak in 2030 is also a thermal-constraint projection, but I could not verify whether it uses the same price year as the outturn.",
+          "sources": [
+            "https://www.neso.energy/document/390086/download",
+            "https://www.neso.energy/document/390091/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO balancing costs 2025/26 constraint costs £2.0bn wind 2030 £6.8bn £7.7bn"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/document/390091/download | https://www.neso.energy/industry-information/balancing-costs | https://davidturver.substack.com/p/grid-costs-set-to-soar-even-higher | https://www.briefs.co/news/uk-grid-operator-says-surging-wind-generation-will-push-bala/"
+            },
+            {
+              "step": "search",
+              "what": "NESO constraint costs 2030 £6.8bn £7.7bn projection Clean Power 2030 balancing costs real terms"
+            },
+            {
+              "step": "results",
+              "what": "https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network-summary.pdf | https://theenergyst.com/improving-network-operation-and-capacity-are-both-essential-to-maximising-the-benefits-of-renewable-power-and-reducing-wasted-wind-across-britain/ | https://committees.parliament.uk/writtenevidence/169769/pdf/ | https://www.neso.energy/document/390091/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390086/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO 2026 Thermal Constraints Update projections prices real 2025 money thermal constraint costs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://www.neso.energy/document/390086/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.neso.energy/document/362561/download | https://www.neso.energy/document/379411/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO outturn balancing costs 2025/26 £3.1bn thermal constraints wind curtailment cost nominal"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390086/download | https://www.neso.energy/document/390091/download | https://www.energylivenews.com/2026/11/12/balancing-costs-rise-16-as-turning-wind-farms-down-proves-costly/ | https://www.neso.energy/industry-information/balancing-costs | https://energynewsbeat.co/electrical-generation/who-pays-for-britains-wasted-wind-a-1-billion-treasury-top-up-and-a-bill-that-comes-due-in-2027/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            }
+          ],
+          "costUsd": 0.339394,
+          "tokens": 135889,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Try fetching for price basis.Decode the PDF.The £2.0bn is a thermal-constraint figure, not a wind-only figure. I could not confirm that the 2030 projection uses the same price year.\n\n**2025/26 outturn.** NESO's Outturn Balancing Costs report gives thermal constraints at £2.0bn, a £250m increase. It also says balancing costs rose 16% to £3.1bn in 2025/26, so £2.0bn is one component of a £3.1bn total. The same report notes that most thermal constraint costs linked to wind turn-down were payments to generators, typically gas, for replacement energy (~75%). So the £2.0bn covers all thermal (network-limit) constraints. Wind turn-down is the main driver, but it is not a separate wind-only number. The £2.0bn also excludes inertia and other balancing costs.\n\n**2030 projection.** NESO's 2026 Thermal Constraints Update says the three net zero pathways show projected costs peaking at between £6.8bn and £7.7bn in 2030. This is a projection of thermal constraint costs, so the category matches the £2.0bn outturn.\n\n**What I couldn't confirm.** I tried to open both PDFs to find the price basis, such as real or nominal terms and the price year. The tool limit ran out before I could extract the text, and the search snippets don't state it. Treat the £2.0bn as outturn (nominal) money. Don't assume the 2030 range is in the same terms until someone checks the methodology section of the Thermal Constraints Update."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "What locational price or connection signals currently apply to large new demand connecting in Great Britain?",
+          "line": "As far as I could verify, large new demand in Great Britain currently faces only a weak locational price signal, because zonal demand TNUoS is floored at £0/kW (average 2026/27 half-hourly tariff £2.79/kW), and the main siting influence is the connection queue reform (readiness tests and priority for \"strategic\" demand), not a rule to site where energy is. Ofgem's decision on CMP444, which would weaken the locational signal further, was not confirmed.",
+          "sources": [
+            "https://www.neso.energy/document/376336/download",
+            "https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf",
+            "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "Ofgem demand connection reform large demand locational signals TNUoS demand 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://ensign.ac.uk/wp-content/uploads/2025/01/250120-FULL-REPORT-Locational-operational-signals-for-flexibility.pdf | https://www.lexology.com/library/detail.aspx?g=9624bd3c-5565-43e4-9fa5-ab2492721316 | https://www.ofgem.gov.uk/sites/default/files/2026-06/summary-of-call-for-input-responses-demand-connections-reform.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf | https://www.lexology.com/library/detail.aspx?g=37491e97-c0e4-42ee-9dc0-e2db2e1ef84a"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem demand connection reform large demand locational signals TNUoS demand 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://ensign.ac.uk/wp-content/uploads/2025/01/250120-FULL-REPORT-Locational-operational-signals-for-flexibility.pdf | https://www.lexology.com/library/detail.aspx?g=9624bd3c-5565-43e4-9fa5-ab2492721316 | https://www.ofgem.gov.uk/sites/default/files/2026-06/summary-of-call-for-input-responses-demand-connections-reform.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf | https://www.lexology.com/library/detail.aspx?g=37491e97-c0e4-42ee-9dc0-e2db2e1ef84a"
+            },
+            {
+              "step": "search",
+              "what": "NESO connections reform Gate 2 demand queue large demand data centres 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lexology.com/library/detail.aspx?g=3028e80a-fdec-4995-83ee-8a0229dcf546 | https://www.savills.co.uk/blog/article/388854/commercial-property/demand-connection-reform--how-to-secure-a-data-centre-grid-connection.aspx | https://www.neso.energy/document/363281/download | https://www.lexology.com/library/detail.aspx?g=27a11f92-d316-4b6f-a24b-06c89d06f77e | https://www.knightfrank.co.uk/research/article/2025/12/connection-reform-update-a-new-pipeline-announced"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem TNUoS demand residual locational tariffs 2026/27 final tariffs NESO"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/191116/download | https://www.neso.energy/document/376336/download | https://gridbeyond.com/tnuos-tariffs-what-nesos-latest-forecast-means-for-your-business/ | https://www.neso.energy/document/367801/download | https://www.neso.energy/document/318596/download"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem demand connection reform large demand locational signals TNUoS demand 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://ensign.ac.uk/wp-content/uploads/2025/01/250120-FULL-REPORT-Locational-operational-signals-for-flexibility.pdf | https://www.lexology.com/library/detail.aspx?g=9624bd3c-5565-43e4-9fa5-ab2492721316 | https://www.ofgem.gov.uk/sites/default/files/2026-06/summary-of-call-for-input-responses-demand-connections-reform.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf | https://www.lexology.com/library/detail.aspx?g=37491e97-c0e4-42ee-9dc0-e2db2e1ef84a"
+            },
+            {
+              "step": "search",
+              "what": "NESO connections reform Gate 2 demand queue large demand data centres 2025"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lexology.com/library/detail.aspx?g=3028e80a-fdec-4995-83ee-8a0229dcf546 | https://www.savills.co.uk/blog/article/388854/commercial-property/demand-connection-reform--how-to-secure-a-data-centre-grid-connection.aspx | https://www.neso.energy/document/363281/download | https://www.lexology.com/library/detail.aspx?g=27a11f92-d316-4b6f-a24b-06c89d06f77e | https://www.knightfrank.co.uk/research/article/2025/12/connection-reform-update-a-new-pipeline-announced"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem TNUoS demand residual locational tariffs 2026/27 final tariffs NESO"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/191116/download | https://www.neso.energy/document/376336/download | https://gridbeyond.com/tnuos-tariffs-what-nesos-latest-forecast-means-for-your-business/ | https://www.neso.energy/document/367801/download | https://www.neso.energy/document/318596/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO demand connections reform 2026 Ofgem decision demand queue readiness criteria"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2026-06/demand-connections-reform-update-June.pdf | https://www.lexology.com/library/detail.aspx?g=be0844ef-b5ad-43d4-a701-9a5b4d792541 | https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf | https://www.ofgem.gov.uk/sites/default/files/2026-06/summary-of-call-for-input-responses-demand-connections-reform.pdf | https://www.nera.com/content/dam/nera/publications/2025/2025.03.10_PUB_Connections-Reform_A4.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2026-06/demand-connections-reform-update-June.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/376336/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/377086/download"
+            }
+          ],
+          "costUsd": 0.313332,
+          "tokens": 103214,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "I couldn't open the primary documents in full. The tool budget ran out partway through, and the Ofgem and NESO PDFs came back as unreadable raw files. What follows rests on search extracts of those documents. I did not check the figures in the full text.\n\n**Price signals**\n- **Transmission demand charges (TNUoS):**\n  - These have a locational element and a non-locational \"residual\" element.\n  - NESO's 2024 five-year view says locational tariffs are floored at £0/kW, so demand zones 1 to 7 are set to £0/kW. In practice, demand in those zones gets no locational discount and no locational charge. Only the higher-cost zones pay a locational premium.\n  - NESO's final 2026/27 tariff report gives an average half-hourly gross tariff of £2.79/kW. It targets a demand residual about £48m lower than the draft forecast.\n- **Reform of those charges:**\n  - Ofgem's 31 January 2025 open letter says that approving CMP444 would \"almost entirely remove\" locational demand signals. The extract was cut off, so I did not confirm the full wording or what Ofgem later decided.\n  - A NESO workgroup document, in the \"Re-introduction of Demand TNUoS locational signals\" form, proposes removing the zero floor for final demand. I did not find a decision on it.\n  - A Lexology note on Ofgem's TNUoS reform letter describes Ofgem as considering a reformed methodology that reflects expected spare capacity, and deeper connection charges as a locational signal. I treat this as a proposal, not current policy.\n\n**Connection signals (the stronger ones at present)**\n- **Queue growth:** NESO identified about 125 GW of demand in the queue by mid-2025. Of that, 97 GW was transmission-connected, and roughly 50 GW was proposed data centres.\n- **Queue reform:**\n  - NESO's Gate 2 outcome (December 2025) formed a new queue with 99 GW of transmission demand.\n  - Ofgem's 2026 \"Curate\" consultation proposes extra readiness tests for demand of 40 MW or more. These cover a credible end-user, long-lead equipment, financial capability and planning consent. Projects that fail could lose their queue position.\n  - It also proposes reserving or reallocating released capacity to \"strategic\" demand, so priority would be set by readiness and strategic fit.\n- **What this means for siting:** None of this, as far as I found, ranks sites by where energy is. Locational influence comes through the time and cost of the connection offer, and through the zonal tariff in the higher-cost zones.\n\n**Not found:** I didn't confirm any final Ofgem decision introducing a locational demand price or an \"energy-rich location\" discount. The Lexology/CMS note only says such discounts for data centres in \"the right place\" are a *potential* signal."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "White hat, building on round 1 and the two research results.\n\nWhat R1 settles: the £2.0bn for 2025/26 is thermal-constraint cost, not wind-only, and sits inside a £3.1bn total balancing cost. The 2030 range of £6.8bn–£7.7bn is also a thermal-constraint projection. So the two figures are the same kind of cost. What stays open is the price year. Until that is known, the rise from £2.0bn to £6.8bn–£7.7bn cannot be read as a like-for-like real increase.\n\nR1 does not settle the note's phrase \"three-quarters of the wind-linked cost was replacement energy\". The note frames its £2.0bn as general, while R1 says it is thermal-constraint cost. The size of the wind-linked part is still not stated, so that base is unknown.\n\nWhat R2 settles on the baseline: large new demand faces a weak locational price signal. Zonal demand TNUoS is floored at £0/kW, and the average 2026/27 half-hourly tariff is £2.79/kW. The main current influence on siting is connection-queue reform, with readiness tests and priority for \"strategic\" demand. The note's \"connection rule\" option therefore partly exists already in a different form. Whether that reform favours sites near surplus power is not shown by R2.\n\nUnconfirmed: Ofgem's decision on CMP444, which would weaken the signal further.\n\nStill unsupported: the claim that siting follows land, labour, customers, fibre and planning. All four \"not known\" gaps remain open, and no run result addresses costs, lock-in or precedent.",
+          "asks": [
+            "What price year (real or nominal) does each of the NESO 2025/26 outturn £2.0bn and the 2030 £6.8bn–£7.7bn projection use?",
+            "Did Ofgem decide CMP444, and what did it decide?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0121865
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "White hat, round 1. Building on Opus and Sonnet.\n\nR1 gives the £2.0bn for 2025/26 as thermal-constraint cost, not wind-only. The note's own sentence places it under \"the wind-linked cost\", so the note's framing conflicts with R1. The \"three-quarters replacement energy\" share therefore has an unstated base, and nothing in the research gives the wind-linked figure. R1 also could not confirm that the £6.8bn–£7.7bn 2030 projection uses the same price year as the outturn.\n\nR2 partly verifies the baseline. Large new demand faces a weak locational price signal: zonal demand TNUoS is floored at £0/kW, and the average 2026/27 half-hourly tariff is £2.79/kW. The main siting influence is connection-queue reform. Ofgem's CMP444 decision is unconfirmed. Sources were cited, but this room has not checked their full text.\n\nTwo claims in the note have no support in any result from this run: that siting follows land, labour, customers, fibre and planning, and rarely energy; and the Nordic and Icelandic precedent. Both are unknown here.",
+          "asks": [
+            "What wind-linked share of the 2025/26 NESO constraint outturn is there, and what part of that was replacement energy?",
+            "Is there a published evaluation of Nordic or Icelandic siting of energy-intensive industry and data centres toward cheap power, and what did it find?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0012003250000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 6,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.015838,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 GB spent £2.0bn paying generators to change output because of network constraints; R1 identifies this as thermal-constraint cost, part of a £3.1bn total balancing cost, not wind-only as the note's framing implies.",
+              "status": "checked",
+              "by": "R1"
+            },
+            {
+              "id": "F2",
+              "text": "Three-quarters of the wind-linked constraint cost was replacement energy; the size of the wind-linked base is not stated and R1 did not confirm the share.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects the constraint bill to peak at £6.8bn–£7.7bn in 2030; R1 confirms it is a thermal-constraint projection, but the price year relative to the 2025/26 outturn is unverified.",
+              "status": "checked",
+              "by": "R1"
+            },
+            {
+              "id": "F4",
+              "text": "Most current siting decisions follow land, labour, customers, fibre and planning, with energy location rarely decisive.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "How much constraint cost new large loads in surplus areas could absorb is unknown.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The cost of a siting rule (worker relocation, transport, fibre, water, lost customer proximity) is unquantified.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Whether a rule would lock in today's surplus map as transmission is built is unknown.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "Nordic and Icelandic experience shows energy-intensive industry and data centres being drawn toward cheap power, and its outcomes are not yet established.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F9",
+              "text": "Large new demand in GB currently faces only a weak locational price signal (zonal demand TNUoS floored at £0/kW; average 2026/27 half-hourly tariff £2.79/kW), and connection-queue reform (readiness tests, priority for strategic demand) is the main current siting influence; Ofgem's CMP444 decision is unconfirmed.",
+              "status": "checked",
+              "by": "R2"
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 GB spent £2.0bn paying generators to change output because of network constraints; R1 identifies this as thermal-constraint cost, part of a £3.1bn total balancing cost, not wind-only as the note's framing implies.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F2",
+            "text": "Three-quarters of the wind-linked constraint cost was replacement energy; the size of the wind-linked base is not stated and R1 did not confirm the share.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects the constraint bill to peak at £6.8bn–£7.7bn in 2030; R1 confirms it is a thermal-constraint projection, but the price year relative to the 2025/26 outturn is unverified.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F4",
+            "text": "Most current siting decisions follow land, labour, customers, fibre and planning, with energy location rarely decisive.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "How much constraint cost new large loads in surplus areas could absorb is unknown.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The cost of a siting rule (worker relocation, transport, fibre, water, lost customer proximity) is unquantified.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "Whether a rule would lock in today's surplus map as transmission is built is unknown.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Nordic and Icelandic experience shows energy-intensive industry and data centres being drawn toward cheap power, and its outcomes are not yet established.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F9",
+            "text": "Large new demand in GB currently faces only a weak locational price signal (zonal demand TNUoS floored at £0/kW; average 2026/27 half-hourly tariff £2.79/kW), and connection-queue reform (readiness tests, priority for strategic demand) is the main current siting influence; Ofgem's CMP444 decision is unconfirmed.",
+            "status": "checked",
+            "by": "R2"
+          }
+        ],
+        "summary": "The £2.0bn 2025/26 outturn and the £6.8bn–£7.7bn 2030 projection are both thermal-constraint costs, though the note's wind-linked framing conflicts with this and the price year is unverified. The baseline is partly set: locational price signals for new demand are weak and queue reform is the main siting lever. Still unsupported are the wind-linked base for the three-quarters share, the claim about what drives siting today, absorption capacity, rule costs, lock-in and the Nordic and Icelandic precedent.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 GB spent £2.0bn paying generators to change output because of network constraints; R1 identifies this as thermal-constraint cost, part of a £3.1bn total balancing cost, not wind-only as the note's framing implies.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F2",
+            "text": "Three-quarters of the wind-linked constraint cost was replacement energy; the size of the wind-linked base is not stated and R1 did not confirm the share.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects the constraint bill to peak at £6.8bn–£7.7bn in 2030; R1 confirms it is a thermal-constraint projection, but the price year relative to the 2025/26 outturn is unverified.",
+            "status": "checked",
+            "by": "R1"
+          },
+          {
+            "id": "F4",
+            "text": "Most current siting decisions follow land, labour, customers, fibre and planning, with energy location rarely decisive.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F5",
+            "text": "How much constraint cost new large loads in surplus areas could absorb is unknown.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The cost of a siting rule (worker relocation, transport, fibre, water, lost customer proximity) is unquantified.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F7",
+            "text": "Whether a rule would lock in today's surplus map as transmission is built is unknown.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F8",
+            "text": "Nordic and Icelandic experience shows energy-intensive industry and data centres being drawn toward cheap power, and its outcomes are not yet established.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F9",
+            "text": "Large new demand in GB currently faces only a weak locational price signal (zonal demand TNUoS floored at £0/kW; average 2026/27 half-hourly tariff £2.79/kW), and connection-queue reform (readiness tests, priority for strategic demand) is the main current siting influence; Ofgem's CMP444 decision is unconfirmed.",
+            "status": "checked",
+            "by": "R2"
+          }
+        ],
+        "leads": [],
+        "summary": "The £2.0bn 2025/26 outturn and the £6.8bn–£7.7bn 2030 projection are both thermal-constraint costs, though the note's wind-linked framing conflicts with this and the price year is unverified. The baseline is partly set: locational price signals for new demand are weak and queue reform is the main siting lever. Still unsupported are the wind-linked base for the three-quarters share, the claim about what drives siting today, absorption capacity, rule costs, lock-in and the Nordic and Icelandic precedent.",
+        "loss": 6,
+        "baseline": 8
+      },
+      "stopReason": "share spent ($0.72 of $0.80)"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.5,
+      "spentUsd": 0.33913208999999994,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 8,
+          "newItems": 7
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.00755,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A siting rule could cut the constraint bill (£2.0bn in 2025/26, projected £6.8bn–£7.7bn at 2030 peak) by placing new demand where surplus power is otherwise curtailed, but how much it could absorb is a named gap."
+            },
+            {
+              "id": "L2",
+              "text": "A rule could spare the replacement-energy cost, which was three-quarters of the wind-linked constraint cost, by giving surplus power a local buyer."
+            },
+            {
+              "id": "L3",
+              "text": "A price rule leaves choice with firms, so it may spare the state from picking sites and constrain no one, though the note does not work this through."
+            },
+            {
+              "id": "L4",
+              "text": "A connection rule that lets near-surplus loads connect first could add value by speeding up connection for those loads, which the note implies but does not work."
+            },
+            {
+              "id": "L5",
+              "text": "Nordic and Icelandic precedent of energy-intensive industry and data centres drawn toward cheap power might show gains and side effects, but it is named as a gap and not yet examined."
+            },
+            {
+              "id": "L6",
+              "text": "A planning rule with a presumption and an opt-out for firms showing a reason not to might offer flexibility that reduces the cost of a wrong rule, not yet worked."
+            },
+            {
+              "id": "L7",
+              "text": "Siting near energy could spare some transmission build, but this is not stated or quantified in the note."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The strongest value sits in R1. Because the £2.0bn is thermal-constraint cost, a new load placed behind a bottleneck uses power that would otherwise be turned down and then bought again elsewhere. That spares bill-payers twice: once on the turn-down payment and once on the replacement energy. It also widens the case beyond wind, since any generation stranded behind a constraint counts.\n\nR2 shows a second source of value: today's price signal for new demand is weak, with demand TNUoS floored at £0/kW. A default rule could supply the locational nudge that prices currently do not. That makes it a remedy for a known gap rather than a duplicate of the market.\n\nThe connection-rule variant builds on a lever already moving, the queue reform's priority for strategic demand (R2), so it may be the cheapest form to adopt. Further value the note misses includes investment and work in generating regions, and fewer new lines if local demand absorbs local surplus.",
+          "asks": [
+            "Does NESO publish a breakdown of the projected 2030 thermal-constraint cost by network boundary, and which boundaries carry the largest share?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0227436
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Opus",
+          "question": "Does NESO publish a breakdown of the projected 2030 thermal-constraint cost by network boundary, and which boundaries carry the largest share?",
+          "line": "NESO's March 2025 Demand for Constraints report ranks B0-B1, B6, EC5 and B3-B4 as the most constrained boundaries and gives a £500m–£3bn/yr 2030 total, but in the extracts I could read it gave no per-boundary 2030 £ split, so I can't say which boundary has the largest share.",
+          "sources": [
+            "https://www.neso.energy/document/358366/download",
+            "https://www.neso.energy/document/362561/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO constraint cost forecast 2030 by boundary thermal constraints Pathfinder OR \"Clean Power 2030\" boundary B6 SSE-SP"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/358366/download | https://www.regen.co.uk/clean-power-2030/ | https://committees.parliament.uk/writtenevidence/169769/pdf/ | https://www.neso.energy/document/300956/download | https://www.neso.energy/document/362561/download"
+            },
+            {
+              "step": "fetch",
+              "what": ""
+            },
+            {
+              "step": "fetch failed",
+              "what": "invalid_tool_input"
+            },
+            {
+              "step": "search",
+              "what": "NESO Demand for Constraints assessment constraint costs by boundary B6 B0-B1 EC5 B3-B4 £m 2030"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/358366/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.neso.energy/document/362561/download | https://www.neso.energy/document/369386/download | https://www.neso.energy/document/322331/download"
+            },
+            {
+              "step": "fetch",
+              "what": ""
+            },
+            {
+              "step": "fetch failed",
+              "what": "invalid_tool_input"
+            },
+            {
+              "step": "fetch",
+              "what": ""
+            },
+            {
+              "step": "fetch failed",
+              "what": "invalid_tool_input"
+            }
+          ],
+          "costUsd": 0.280968,
+          "tokens": 119020,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results seem to be a JSON string.I did not find a NESO publication that splits the projected 2030 thermal-constraint cost by boundary. NESO does name the boundaries that matter most, but not with a per-boundary £ share for 2030.\n\n**What I checked.** I ran two web searches. I could read only search-result extracts, because my page fetches failed or hit the tool limit. I did not read the full documents, so a table inside one of them could still exist.\n\n**What NESO publishes**\n- **Total cost.** The NESO/Arup *Demand for Constraints* final report (14 March 2025) says thermal constraint costs are projected to reach £500m–£3bn annually by 2030.\n- **Ranking, no 2030 split.** The same report says constraints are highest in B0-B1, B6, EC5 and B3-B4. B0-B1 is North Scotland, B6 is the England–Scotland border, EC5 is East Anglia and B3-B4 is the Scottish central belt. It says this matches the volumes in the 2024 Electricity Ten-Year Statement (ETYS).\n- **One boundary with a figure.** For B6 only, I saw costs peaking at £701m in 2034 and totalling £5.3bn across the 10 years. That is not a 2030 figure.\n- **Annual Balancing Costs Report 2025.** It gives system-level totals, not a boundary split. Constraint costs could peak at £12.7bn in 2030 if no further reinforcement takes place. It also says wind curtailment is increasing balancing costs, particularly north of the B6 boundary and in the EC5 region.\n\n**Outside NESO.** An LCP Delta report (March 2026) has a \"Boundary Constraints in 2030\" section. It describes a 2030 cost jump driven by EC5 and East Anglia offshore wind. That is a consultancy's own modelling, not a NESO breakdown, and the extract did not show the boundary figures.\n\n**Answer to the question.** NESO names the Scottish boundaries (B0-B1, B6, B3-B4) and EC5 as carrying the constraint costs. I found no per-boundary 2030 £ shares, so I can't say which carries the largest share."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the double saving, R3 adds a way to aim the value. NESO ranks B0-B1, B6, EC5 and B3-B4 as the most constrained boundaries (R3), so a rule need not cover the whole country. Pointing it at loads behind those four boundaries concentrates the benefit where constraint cost arises and leaves siting elsewhere to prices. That narrower form is cheaper to explain and cheaper to be wrong about.\n\nR3 also gives a £500m–£3bn/yr 2030 range for what demand placed behind constraints could address. This is only a range, not a split by boundary, but it shows the prize is real even at the low end.\n\nValue the note has missed:\n\n- Certainty for developers. A published default tells a data centre or electrolyser operator early where connection is quickest, which saves wasted queue and planning effort. Queue reform already rewards readiness (R2), so a siting default could pair with it.\n- Flexible loads are the best fit. Electrolysers and some heat users can run when generation is high, so they can soak up power that would otherwise be curtailed.\n- Local benefit: jobs and investment in generating regions, plus a clearer reason for communities to host generation.",
+          "asks": [
+            "Which of the boundaries B0-B1, B6, EC5 and B3-B4 have surplus generation behind them, and how much new large demand is already queued there?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.009101799999999998
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The value sits in the flexible end of the load mix. An electrolyser that can run only when a boundary is in surplus turns power that would otherwise be curtailed into a storable product, so the saving is not just avoided turn-down. It is also a store of energy the grid can draw on later. The same logic applies to heat users that can shift their load, which could reduce the need for constraint payments on the most-constrained boundaries that R3 names.\n\nI would also extend the R3 point. The £500m–£3bn range is NESO's 2030 constraint total, the pool a siting rule would act on, rather than a measure of what new demand could absorb. That makes it a ceiling on the prize, not a forecast of how much a rule would capture.\n\nTwo further sources of value are worth naming. A rule that brings heavy users into generating regions could create a heat resource for local housing and businesses, if waste heat is captured. And a cluster of flexible loads behind a constraint gives the network operator a dispatchable response that a fixed contract cannot, which could be valuable in its own right.",
+          "asks": [
+            "Does GB have a live contract or pilot that pays flexible demand, such as electrolysers, to run during constrained-boundary surplus, and what volume has it procured?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00075469
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 8,
+          "newItems": 7,
+          "model": "Sonnet",
+          "costUsd": 0.018014,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "Because the £2.0bn is thermal-constraint cost, a new load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere, so it spares bill-payers both the turn-down payment and the replacement energy, and it applies to any generation stranded behind a constraint, not only wind.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "Demand TNUoS is floored at £0/kW, so today's price signal for new demand is weak, and a default rule could supply the locational nudge that prices lack, which makes it a remedy for a known gap rather than a duplicate of the market.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y3",
+              "text": "A connection-rule variant builds on the queue reform's priority for strategic demand, which is already moving, so it may be the cheapest form to adopt.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y4",
+              "text": "A rule can be aimed at loads behind the most constrained boundaries NESO ranks (B0-B1, B6, EC5, B3-B4), which concentrates benefit where constraint cost arises, leaves siting elsewhere to prices, and is cheaper to explain and to be wrong about.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y5",
+              "text": "A published siting default gives developers early certainty about where connection is quickest, saving wasted queue and planning effort, and can pair with queue reform that already rewards readiness.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y6",
+              "text": "Flexible loads such as electrolysers and shiftable heat users fit best, since they can run when generation is high and absorb power that would be curtailed; for electrolysers the output is also a storable product the grid can draw on later.",
+              "by": "Haiku"
+            },
+            {
+              "id": "Y7",
+              "text": "NESO's £500m–£3bn/yr 2030 range is the pool a siting rule acts on, so it is a ceiling on the prize and not a forecast of what a rule would capture, though even the low end shows the prize is real.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "How much of the constraint bill new large loads in surplus areas could absorb is a named gap; no per-boundary 2030 £ split was found."
+            },
+            {
+              "id": "L2",
+              "text": "A price rule leaves choice with firms and may spare the state from picking sites, but this is not worked through."
+            },
+            {
+              "id": "L3",
+              "text": "Nordic and Icelandic precedent of industry and data centres drawn to cheap power might show gains and side effects, but is not yet examined."
+            },
+            {
+              "id": "L4",
+              "text": "A planning rule with a presumption and an opt-out might reduce the cost of a wrong rule, not yet worked."
+            },
+            {
+              "id": "L5",
+              "text": "Siting near energy could spare some transmission build, since local demand absorbs local surplus, but this is not quantified."
+            },
+            {
+              "id": "L6",
+              "text": "Jobs and investment in generating regions, and a clearer reason for communities to host generation, are named but not worked."
+            },
+            {
+              "id": "L7",
+              "text": "Waste heat from heavy users captured for local housing and businesses is named but not worked."
+            },
+            {
+              "id": "L8",
+              "text": "A cluster of flexible loads behind a constraint could give the network operator a dispatchable response that fixed contracts cannot, named but not worked."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Because the £2.0bn is thermal-constraint cost, a new load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere, so it spares bill-payers both the turn-down payment and the replacement energy, and it applies to any generation stranded behind a constraint, not only wind.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Demand TNUoS is floored at £0/kW, so today's price signal for new demand is weak, and a default rule could supply the locational nudge that prices lack, which makes it a remedy for a known gap rather than a duplicate of the market.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "A connection-rule variant builds on the queue reform's priority for strategic demand, which is already moving, so it may be the cheapest form to adopt.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "A rule can be aimed at loads behind the most constrained boundaries NESO ranks (B0-B1, B6, EC5, B3-B4), which concentrates benefit where constraint cost arises, leaves siting elsewhere to prices, and is cheaper to explain and to be wrong about.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "A published siting default gives developers early certainty about where connection is quickest, saving wasted queue and planning effort, and can pair with queue reform that already rewards readiness.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y6",
+            "text": "Flexible loads such as electrolysers and shiftable heat users fit best, since they can run when generation is high and absorb power that would be curtailed; for electrolysers the output is also a storable product the grid can draw on later.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y7",
+            "text": "NESO's £500m–£3bn/yr 2030 range is the pool a siting rule acts on, so it is a ceiling on the prize and not a forecast of what a rule would capture, though even the low end shows the prize is real.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "How much of the constraint bill new large loads in surplus areas could absorb is a named gap; no per-boundary 2030 £ split was found."
+          },
+          {
+            "id": "L2",
+            "text": "A price rule leaves choice with firms and may spare the state from picking sites, but this is not worked through."
+          },
+          {
+            "id": "L3",
+            "text": "Nordic and Icelandic precedent of industry and data centres drawn to cheap power might show gains and side effects, but is not yet examined."
+          },
+          {
+            "id": "L4",
+            "text": "A planning rule with a presumption and an opt-out might reduce the cost of a wrong rule, not yet worked."
+          },
+          {
+            "id": "L5",
+            "text": "Siting near energy could spare some transmission build, since local demand absorbs local surplus, but this is not quantified."
+          },
+          {
+            "id": "L6",
+            "text": "Jobs and investment in generating regions, and a clearer reason for communities to host generation, are named but not worked."
+          },
+          {
+            "id": "L7",
+            "text": "Waste heat from heavy users captured for local housing and businesses is named but not worked."
+          },
+          {
+            "id": "L8",
+            "text": "A cluster of flexible loads behind a constraint could give the network operator a dispatchable response that fixed contracts cannot, named but not worked."
+          }
+        ],
+        "summary": "The hat has found seven values: a double saving on turn-down and replacement energy, a fix for the weak demand price signal, a cheap connection-rule route, a boundary-targeted rule, developer certainty, a fit with flexible loads, and the NESO range as a ceiling on the prize. Eight leads remain unworked, including the size of absorbable cost, precedent, avoided transmission build, local benefit, waste heat and dispatchable response."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Because the £2.0bn is thermal-constraint cost, a new load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere, so it spares bill-payers both the turn-down payment and the replacement energy, and it applies to any generation stranded behind a constraint, not only wind.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Demand TNUoS is floored at £0/kW, so today's price signal for new demand is weak, and a default rule could supply the locational nudge that prices lack, which makes it a remedy for a known gap rather than a duplicate of the market.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "A connection-rule variant builds on the queue reform's priority for strategic demand, which is already moving, so it may be the cheapest form to adopt.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y4",
+            "text": "A rule can be aimed at loads behind the most constrained boundaries NESO ranks (B0-B1, B6, EC5, B3-B4), which concentrates benefit where constraint cost arises, leaves siting elsewhere to prices, and is cheaper to explain and to be wrong about.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "A published siting default gives developers early certainty about where connection is quickest, saving wasted queue and planning effort, and can pair with queue reform that already rewards readiness.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y6",
+            "text": "Flexible loads such as electrolysers and shiftable heat users fit best, since they can run when generation is high and absorb power that would be curtailed; for electrolysers the output is also a storable product the grid can draw on later.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y7",
+            "text": "NESO's £500m–£3bn/yr 2030 range is the pool a siting rule acts on, so it is a ceiling on the prize and not a forecast of what a rule would capture, though even the low end shows the prize is real.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "How much of the constraint bill new large loads in surplus areas could absorb is a named gap; no per-boundary 2030 £ split was found."
+          },
+          {
+            "id": "L2",
+            "text": "A price rule leaves choice with firms and may spare the state from picking sites, but this is not worked through."
+          },
+          {
+            "id": "L3",
+            "text": "Nordic and Icelandic precedent of industry and data centres drawn to cheap power might show gains and side effects, but is not yet examined."
+          },
+          {
+            "id": "L4",
+            "text": "A planning rule with a presumption and an opt-out might reduce the cost of a wrong rule, not yet worked."
+          },
+          {
+            "id": "L5",
+            "text": "Siting near energy could spare some transmission build, since local demand absorbs local surplus, but this is not quantified."
+          },
+          {
+            "id": "L6",
+            "text": "Jobs and investment in generating regions, and a clearer reason for communities to host generation, are named but not worked."
+          },
+          {
+            "id": "L7",
+            "text": "Waste heat from heavy users captured for local housing and businesses is named but not worked."
+          },
+          {
+            "id": "L8",
+            "text": "A cluster of flexible loads behind a constraint could give the network operator a dispatchable response that fixed contracts cannot, named but not worked."
+          }
+        ],
+        "summary": "The hat has found seven values: a double saving on turn-down and replacement energy, a fix for the weak demand price signal, a cheap connection-rule route, a boundary-targeted rule, developer certainty, a fit with flexible loads, and the NESO range as a ceiling on the prize. Eight leads remain unworked, including the size of absorbable cost, precedent, avoided transmission build, local benefit, waste heat and dispatchable response.",
+        "loss": 8,
+        "baseline": 7
+      },
+      "stopReason": "share spent ($0.34 of $0.50)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.95,
+      "spentUsd": 1.18236018,
+      "state": "done",
+      "rounds": 2,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 11
+        },
+        {
+          "round": 2,
+          "loss": 4,
+          "newItems": 8
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.006988,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "A siting rule could lock in today's surplus map, which may shift as transmission is built, leaving stranded loads in places that stop being surplus."
+            },
+            {
+              "id": "L2",
+              "text": "Costs of moving or commuting workers, transport, fibre, water and lost customer proximity could outweigh the constraint savings, and the note gives no figure for either side."
+            },
+            {
+              "id": "L3",
+              "text": "The three rule types (price, planning, connection) constrain very differently, so a risk found under one may not hold under another and none has been assessed."
+            },
+            {
+              "id": "L4",
+              "text": "Surplus areas may be able to absorb only a small share of the constraint cost, so a rule could impose large costs for little saving."
+            },
+            {
+              "id": "L5",
+              "text": "If the rule proves wrong, who carries the cost (developers, local communities, bill payers or taxpayers) is unexamined."
+            },
+            {
+              "id": "L6",
+              "text": "Nordic and Icelandic precedent may not transfer to GB, and what followed there (local grid strain, dependence on a few industries) has not been examined."
+            },
+            {
+              "id": "L7",
+              "text": "A presumption in planning or connection queues could be gamed, or could delay projects that would otherwise proceed, with the delay cost unexamined."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The first risk is that the prize may be smaller than it looks. R3 gives NESO a £500m–£3bn a year total for 2030, while R1 gives a £6.8bn–£7.7bn peak in the same year. Both cannot describe the same quantity on the same basis. If the lower range is the one a siting rule can act on, Yellow's ceiling falls sharply. A sceptical economist would then ask whether the rule's siting costs, which are still unquantified, exceed what it spares.\n\nThe second risk is lock-in. R3 ranks today's worst boundaries, but transmission now being built is meant to relieve exactly those. A rule that steers loads behind B6 or B0-B1 could keep paying out its costs in fibre, labour and water long after the constraint saving has gone. The loss would fall on whoever the rule binds.\n\nThe third risk is that firm loads cut both ways. A data centre running flat out behind a boundary still draws power on still days. That power must then come back across the same wires or from local backup, so the rule could create new network or security costs.\n\nThe fourth risk is the regulator's objection. R2 shows the weak signal comes from the £0/kW demand floor, so the conventional answer would be to fix the charge, not to add a planning rule on top of it.",
+          "asks": [
+            "Do NESO's £500m–£3bn (R3) and £6.8bn–£7.7bn (R1) 2030 figures measure the same cost, on the same scenario and price basis?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.030647599999999997
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Opus",
+          "question": "Do NESO's £500m–£3bn (R3) and £6.8bn–£7.7bn (R1) 2030 figures measure the same cost, on the same scenario and price basis?",
+          "line": "Both are NESO annual 2030 thermal-constraint-cost projections, but they are not the same estimate. R1 (£6.8bn–£7.7bn) is the range across three net-zero pathways in NESO's later document, and R3 (£500m–£3bn) is background framing in the earlier Demand for Constraints report. I could not verify a common scenario or price basis for either.",
+          "sources": [
+            "https://www.neso.energy/document/390091/download",
+            "https://www.neso.energy/document/358366/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO reforming national electricity pricing R3 £500m £3bn R1 £6.8bn £7.7bn 2030 savings"
+            },
+            {
+              "step": "results",
+              "what": "https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf | https://www.lcp.com/en/insights/publications/cutting-gb-grid-constraint-costs-what-reformed-national-pricing-could-achieve-by-2030 | https://theenergyst.com/improving-network-operation-and-capacity-are-both-essential-to-maximising-the-benefits-of-renewable-power-and-reducing-wasted-wind-across-britain/ | https://committees.parliament.uk/writtenevidence/139569/html/"
+            },
+            {
+              "step": "search",
+              "what": "NESO Reformed National Pricing delivery plan analysis 2030 savings reduction in constraint costs £500m £3bn"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lcp.com/en/insights/publications/cutting-gb-grid-constraint-costs-what-reformed-national-pricing-could-achieve-by-2030 | https://committees.parliament.uk/writtenevidence/164404/html/ | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf | https://www.lcp.com/en/events/from-bottlenecks-to-balance-how-to-reduce-gb-grid-constraint-costs"
+            },
+            {
+              "step": "search",
+              "what": "NESO Reformed National Pricing delivery plan analysis 2030 savings reduction in constraint costs £500m £3bn"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lcp.com/en/insights/publications/cutting-gb-grid-constraint-costs-what-reformed-national-pricing-could-achieve-by-2030 | https://committees.parliament.uk/writtenevidence/164404/html/ | https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.lcp.com/en/events/from-bottlenecks-to-balance-how-to-reduce-gb-grid-constraint-costs"
+            },
+            {
+              "step": "search",
+              "what": "NESO REMA R1 R3 2030 £6.8bn £7.7bn balancing costs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://davidturver.substack.com/p/grid-costs-set-to-soar-even-higher | https://energynewsbeat.co/electrical-generation/who-pays-for-britains-wasted-wind-a-1-billion-treasury-top-up-and-a-bill-that-comes-due-in-2027/"
+            },
+            {
+              "step": "search",
+              "what": "NESO reformed national pricing R3 R1 cost of constraints 2030 FES"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lcp.com/en/insights/publications/cutting-gb-grid-constraint-costs-what-reformed-national-pricing-could-achieve-by-2030 | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf | https://theenergyst.com/improving-network-operation-and-capacity-are-both-essential-to-maximising-the-benefits-of-renewable-power-and-reducing-wasted-wind-across-britain/ | https://www.neso.energy/document/362561/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO reformed national pricing R3 constraint cost savings 2030 £500m to £3bn"
+            },
+            {
+              "step": "results",
+              "what": "https://www.lcp.com/en/insights/publications/cutting-gb-grid-constraint-costs-what-reformed-national-pricing-could-achieve-by-2030 | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://assets.publishing.service.gov.uk/media/69e788feb8bc5eda995ee7c2/reformed-national-pricing-delivery-plan-2026.pdf | https://www.lcp.com/en/events/from-bottlenecks-to-balance-how-to-reduce-gb-grid-constraint-costs | https://www.neso.energy/document/358366/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/358366/download"
+            }
+          ],
+          "costUsd": 1.032098,
+          "tokens": 472289,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Now find the R3 figure.The two figures do not appear to measure the same thing on the same basis. I could not confirm the price basis (real or nominal, and which year) for either figure. My fetch tool hit its limit before I could open the technical annexes.\n\n**R1, £6.8bn–£7.7bn.**\n- It comes from the NESO document at neso.energy/document/390091. It says the three net zero pathways follow a similar medium-term path, with projected costs peaking at between £6.8bn and £7.7bn in 2030.\n- NESO says the range reflects differences in generation and demand assumptions, explained in the Technical Annex.\n- That range is therefore an envelope across three net-zero pathways, which I take to be the Future Energy Scenarios pathways.\n- The figure is for total thermal constraint costs on the network. The same document says thermal constraints were the largest component of balancing costs in 2025/26, around 65% of the total, or about £2bn.\n- I did not open the annex, so I have not confirmed the price basis.\n\n**R3, £500m–£3bn.**\n- It comes from a different, earlier NESO document, the Demand for Constraints final report (neso.energy/document/358366). It describes the Constraints Collaboration Project as addressing thermal constraints and rising costs \"projected to reach £500m- £3bn annually by 2030\".\n- That sentence is background framing in a cost-benefit report on a demand-side service. It is not a result of the report.\n- The same report's cost-benefit analysis shows consumer savings of around £500m to £4bn across 2028-2035.\n- Its consumer-saving metric is defined differently. It includes constraint costs, changes in wholesale costs, renewable support obligations, and revenue from the Demand for Constraints contract.\n- Because of that definition, the \"£500m\" in the savings range is unrelated to the \"£500m\" in the cost range, even though the numbers match.\n\n**Comparison.**\n- Both figures are annual 2030 projections of constraint cost.\n- R3 is a much lower and wider range. R1 is a newer, higher projection that sits close to the \"over £7bn by 2030\" that LCP Delta also reports from NESO.\n- An LCP Delta report (March 2026) calls NESO's published figure a \"worst-case\" £7.4bn under the 2024 High Tech Future Energy Scenarios. LCP's own central case is £4.3bn.\n- So R3 appears to be an older, different-vintage projection from a different scenario set. R1 is a later update of the same measure, and I could not confirm this. It should not be read as a like-for-like comparison, and the two should not be stated side by side as one series."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the risk that the prize is smaller than it looks, R4 sharpens it. The two NESO figures come from different documents and pathways, so nobody can yet say which range a siting rule acts on. Worse, neither is a measure of what new load could absorb. Constraint cost is paid at specific boundaries, and a new load only saves money if it sits behind the right one and draws power at the right hours. White found that absorption capacity is unsupported, so the benefit side is an assertion.\n\nThe next risk is the rule's own blunt edge. A default aimed at surplus areas today could draw loads to places where the surplus is only relative, such as areas with little generation but even less demand. If those loads then sit behind a boundary that later tightens, the rule would add to the bill it meant to reduce.\n\nA further risk is the exemption. A planning presumption that developers can escape by showing a reason not to invites a contest over what counts. Data centre operators with fibre, latency and customer needs would likely win exceptions, leaving the rule to bind mainly those with weak arguments, typically smaller or less mobile firms. Cost would then land unevenly while the saving stays thin.\n\nFinally, the Treasury and rating view: if loads are steered to places with weaker local services, public cost for housing, roads and grid reinforcement could rise and fall on local authorities, not on the bill-payers who gain.",
+          "asks": [
+            "Does NESO or Ofgem give an estimate of how many GW of new demand behind the most constrained boundaries would be needed to remove a material share of constraint cost?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.011689799999999998
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The next risk is that a successful rule could undercut its own case. If new loads behind a boundary soak up curtailed power, measured constraint cost falls. Reinforcement is usually justified by that same cost, so the saving could weaken the argument for building the wires that would end the bottleneck. The rule would then lock in the constraint it was meant to use, and the people who lose are the ones paying for reinforcement that never gets approved.\n\nA second risk comes from the queue. R2 shows that strategic demand already gets priority and readiness tests now apply. A planning presumption layered on top gives developers two overlapping routes to the same capacity. Applicants would learn to meet whichever test is easier, and projects that are ready in the wrong place could hold queue positions that stop better-sited projects from connecting. Delay costs fall on the projects that were not gamed, which may be the smaller or less well-advised firms.\n\nFinally, the rule does not fix the signal it is meant to supply. Demand TNUoS stays floored at £0/kW, so the price still says nothing about location. A planning rule would then carry the whole locational burden, with no price to test whether it is right.",
+          "asks": [
+            "Do Ofgem's or NESO's approvals of boundary reinforcement count avoided constraint cost as a central benefit, and would a large fall in that cost change the approved case?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00102429
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 11,
+          "model": "Sonnet",
+          "costUsd": 0.019556,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "The size of the prize is unclear because NESO's 2030 constraint-cost figures (£500m–£3bn and £6.8bn–£7.7bn) come from different documents and pathways with no verified common basis, so the ceiling on what a siting rule could spare is uncertain.",
+              "by": "Black (Opus), R4 research"
+            },
+            {
+              "id": "B2",
+              "text": "Lock-in: a rule steering loads behind boundaries such as B6 or B0-B1 could keep imposing fibre, labour and water costs after planned transmission has removed the constraint saving.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B3",
+              "text": "Firm loads such as data centres draw power on still days, which must then come across the same wires or from local backup, so the rule could create new network or security costs.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B4",
+              "text": "The regulator's objection: the weak locational signal comes from the £0/kW demand TNUoS floor, so fixing the charge would be the conventional answer rather than adding a planning rule.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B5",
+              "text": "Constraint cost is incurred at specific boundaries and hours, so a new load saves money only if sited behind the right boundary and drawing at the right times; absorption capacity is unsupported and the benefit side is an assertion.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B6",
+              "text": "A default aimed at areas with relative surplus could draw loads to places with little generation but even less demand, which could add to the bill if a boundary later tightens.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "A presumption with an exemption lets well-resourced operators win exceptions on fibre, latency and customer grounds, so the rule would bind smaller or less mobile firms while the saving stays thin.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B8",
+              "text": "Steering loads to areas with weaker local services could shift housing, road and grid reinforcement costs onto local authorities rather than the bill-payers who gain.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B9",
+              "text": "If new loads soak up curtailed power, measured constraint cost falls, which could weaken the case for the reinforcement that would end the bottleneck and so entrench the constraint.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B10",
+              "text": "A planning presumption layered on queue priority and readiness tests gives developers overlapping routes to capacity, so ready projects in the wrong place could hold queue positions and delay better-sited ones.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B11",
+              "text": "With demand TNUoS still floored at £0/kW, a planning rule would carry the whole locational burden with no price signal to test whether it is right.",
+              "by": "Black (Haiku)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L5",
+              "text": "If the rule proves wrong, who carries the cost (developers, local communities, bill payers or taxpayers) is only touched on in pieces and has not been examined as a whole."
+            },
+            {
+              "id": "L6",
+              "text": "Nordic and Icelandic precedent may not transfer to GB, and what followed there (local grid strain, dependence on a few industries) has not been examined."
+            },
+            {
+              "id": "L2",
+              "text": "Costs of moving or commuting workers, transport, fibre, water and lost customer proximity have not been sized against the constraint savings."
+            },
+            {
+              "id": "L3",
+              "text": "The three rule types (price, planning, connection) constrain differently, and the risks found so far lean on the planning rule, leaving the connection rule and price rule largely unassessed."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's point that a working rule could talk the network out of its own reinforcement, the next risk is about who carries the loss. Generators behind a boundary are paid when they are turned down. A load that soaks up their output removes that income, so they have reason to contest the rule. If the rule is later judged wrong, the stranded cost lands on the loads it bound, not on the generators or bill-payers who gained in the meantime.\n\nA second risk is that the double saving Yellow found rests partly on an unchecked figure. White marked the three-quarters replacement share as unconfirmed, and R1 says the cost is thermal, not wind-only. The replacement-energy half of the saving may be smaller than claimed.\n\nA third risk concerns precedent. The note cites the Nordic and Icelandic pull of industry toward cheap power, but if that pull came from prices and contracts rather than any rule, the conventional economist would read it as evidence for fixing the price, not for a planning default. Nobody has checked this yet.",
+          "asks": [
+            "Was the siting of energy-intensive industry and data centres in Iceland and the Nordic countries driven by power prices and long-term contracts, or by a planning or connection rule?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0353596
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Black · round 2 · Sonnet]\nBuilding on the point that the Nordic and Icelandic pull may have come from prices and contracts, the risk sharpens: if the precedent is price-led, the note's strongest analogy supports the option the rule is meant to replace. Nobody has found a place where a default siting rule, rather than a tariff or long-term power contract, produced the result. Until that is checked, the evidence base for a rule rather than a price is empty.\n\nThe next risk is timing. The rule would bind decisions made now, while the £6.8bn–£7.7bn and £500m–£3bn figures are not on a common basis (R4). A rule justified by a figure that may swing by a factor of ten could be adopted on the high number and judged on the low one. Those who made siting commitments under it would carry the difference.\n\nA further risk is the net-zero pathway dependence. R4 says the higher range spans three pathways. If the pathway that actually unfolds differs, the surplus map the rule uses will be wrong, and relocation, fibre and water costs would already be sunk.\n\nFinally, the rule treats \"where energy is produced\" as one thing. Surplus at the generator is not spare capacity on the local wires. A load there may still need reinforcement, so the connection cost the rule was meant to spare could simply move from the transmission bill to the local network.",
+          "asks": [
+            "Did Nordic or Icelandic energy-intensive industry and data centre siting result from a planning or connection rule, or from power prices and long-term contracts?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0139758
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The next risk is in the cost that moves rather than disappears. Sonnet is right that surplus at the generator is not spare capacity on the local wires. A large load sited there may connect to the distribution network, not the transmission system. Its reinforcement would then be charged under distribution connection rules, which are a separate price control, so the saving on the transmission constraint bill could be matched by a rise in distribution charges. The people who pay would be distribution customers, who gain nothing from the constraint saving. The conventional view, from the network operator and the regulator, would be that the transmission figures cannot be used to judge a rule whose costs fall on another bill.\n\nA second risk follows from the first. If the surplus map shifts as transmission is built, a load that was sited for surplus power could end up behind a reinforced boundary with spare capacity it did not need, while its local connection costs stay sunk. The Treasury would see those costs as local, but the rule's authors would be the ones who assumed the surplus would last.",
+          "asks": [
+            "Under current GB rules, who pays for reinforcement of the distribution network when a large new load connects near surplus generation, and does any transmission constraint saving reach that charge?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0009510899999999999
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 4,
+          "newItems": 8,
+          "model": "Sonnet",
+          "costUsd": 0.03007,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "The size of the prize is unclear because NESO's 2030 constraint-cost figures (£500m–£3bn and £6.8bn–£7.7bn) come from different documents and pathways with no verified common basis, so the ceiling on what a siting rule could spare is uncertain.",
+              "by": "Black (Opus), R4 research"
+            },
+            {
+              "id": "B2",
+              "text": "Lock-in: a rule steering loads behind boundaries such as B6 or B0-B1 could keep imposing fibre, labour and water costs after planned transmission has removed the constraint saving.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B3",
+              "text": "Firm loads such as data centres draw power on still days, which must then come across the same wires or from local backup, so the rule could create new network or security costs.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B4",
+              "text": "The regulator's objection: the weak locational signal comes from the £0/kW demand TNUoS floor, so fixing the charge would be the conventional answer rather than adding a planning rule.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B5",
+              "text": "Constraint cost is incurred at specific boundaries and hours, so a new load saves money only if sited behind the right boundary and drawing at the right times; absorption capacity is unsupported and the benefit side is an assertion.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B6",
+              "text": "A default aimed at areas with relative surplus could draw loads to places with little generation but even less demand, which could add to the bill if a boundary later tightens.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B7",
+              "text": "A presumption with an exemption lets well-resourced operators win exceptions on fibre, latency and customer grounds, so the rule would bind smaller or less mobile firms while the saving stays thin.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B8",
+              "text": "Steering loads to areas with weaker local services could shift housing, road and grid reinforcement costs onto local authorities rather than the bill-payers who gain.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B9",
+              "text": "If new loads soak up curtailed power, measured constraint cost falls, which could weaken the case for the reinforcement that would end the bottleneck and so entrench the constraint.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B10",
+              "text": "A planning presumption layered on queue priority and readiness tests gives developers overlapping routes to capacity, so ready projects in the wrong place could hold queue positions and delay better-sited ones.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B11",
+              "text": "With demand TNUoS still floored at £0/kW, a planning rule would carry the whole locational burden with no price signal to test whether it is right.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B12",
+              "text": "Generators behind a boundary are paid when turned down, so loads absorbing their output remove that income; generators would contest the rule, and if it proves wrong the stranded cost lands on the loads it bound.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B13",
+              "text": "The saving rests partly on an unconfirmed three-quarters replacement-energy share, and the NESO cost is thermal rather than wind-only, so the replacement-energy part of the saving may be smaller than claimed.",
+              "by": "Black (Opus)"
+            },
+            {
+              "id": "B14",
+              "text": "The Nordic and Icelandic precedent may have been driven by prices and contracts rather than any siting rule, so the note's strongest analogy may support fixing the price and no case of a default siting rule producing the result has been found.",
+              "by": "Black (Opus), Black (Sonnet)"
+            },
+            {
+              "id": "B15",
+              "text": "A rule adopted on the high NESO figure but judged on the low one could leave those who made siting commitments to carry the difference.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B16",
+              "text": "The higher range spans three net-zero pathways, so if a different pathway unfolds the surplus map the rule relies on will be wrong and relocation, fibre and water costs will already be sunk.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B17",
+              "text": "Surplus at the generator is not spare capacity on local wires, so connection and reinforcement cost could shift from the transmission bill to the local network.",
+              "by": "Black (Sonnet)"
+            },
+            {
+              "id": "B18",
+              "text": "Loads connecting at distribution level would have reinforcement charged under a separate price control, so transmission savings could be matched by distribution charges paid by customers who gain nothing, and transmission figures cannot judge the rule.",
+              "by": "Black (Haiku)"
+            },
+            {
+              "id": "B19",
+              "text": "If the surplus map shifts as transmission is built, a load sited for surplus could end up behind a reinforced boundary with spare capacity it did not need while its local connection costs stay sunk.",
+              "by": "Black (Haiku)"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L5",
+              "text": "If the rule proves wrong, who carries the cost (developers, local communities, bill payers or taxpayers) is only touched on in pieces and has not been examined as a whole."
+            },
+            {
+              "id": "L6",
+              "text": "What followed in the Nordic and Icelandic cases (local grid strain, dependence on a few industries) and whether it transfers to GB has not been examined."
+            },
+            {
+              "id": "L2",
+              "text": "Costs of moving or commuting workers, transport, fibre, water and lost customer proximity have not been sized against the constraint savings."
+            },
+            {
+              "id": "L3",
+              "text": "The connection rule and price rule remain largely unassessed, since the risks found lean on the planning rule."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The size of the prize is unclear because NESO's 2030 constraint-cost figures (£500m–£3bn and £6.8bn–£7.7bn) come from different documents and pathways with no verified common basis, so the ceiling on what a siting rule could spare is uncertain.",
+            "by": "Black (Opus), R4 research"
+          },
+          {
+            "id": "B2",
+            "text": "Lock-in: a rule steering loads behind boundaries such as B6 or B0-B1 could keep imposing fibre, labour and water costs after planned transmission has removed the constraint saving.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B3",
+            "text": "Firm loads such as data centres draw power on still days, which must then come across the same wires or from local backup, so the rule could create new network or security costs.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B4",
+            "text": "The regulator's objection: the weak locational signal comes from the £0/kW demand TNUoS floor, so fixing the charge would be the conventional answer rather than adding a planning rule.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B5",
+            "text": "Constraint cost is incurred at specific boundaries and hours, so a new load saves money only if sited behind the right boundary and drawing at the right times; absorption capacity is unsupported and the benefit side is an assertion.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B6",
+            "text": "A default aimed at areas with relative surplus could draw loads to places with little generation but even less demand, which could add to the bill if a boundary later tightens.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "A presumption with an exemption lets well-resourced operators win exceptions on fibre, latency and customer grounds, so the rule would bind smaller or less mobile firms while the saving stays thin.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B8",
+            "text": "Steering loads to areas with weaker local services could shift housing, road and grid reinforcement costs onto local authorities rather than the bill-payers who gain.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B9",
+            "text": "If new loads soak up curtailed power, measured constraint cost falls, which could weaken the case for the reinforcement that would end the bottleneck and so entrench the constraint.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B10",
+            "text": "A planning presumption layered on queue priority and readiness tests gives developers overlapping routes to capacity, so ready projects in the wrong place could hold queue positions and delay better-sited ones.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B11",
+            "text": "With demand TNUoS still floored at £0/kW, a planning rule would carry the whole locational burden with no price signal to test whether it is right.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B12",
+            "text": "Generators behind a boundary are paid when turned down, so loads absorbing their output remove that income; generators would contest the rule, and if it proves wrong the stranded cost lands on the loads it bound.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B13",
+            "text": "The saving rests partly on an unconfirmed three-quarters replacement-energy share, and the NESO cost is thermal rather than wind-only, so the replacement-energy part of the saving may be smaller than claimed.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B14",
+            "text": "The Nordic and Icelandic precedent may have been driven by prices and contracts rather than any siting rule, so the note's strongest analogy may support fixing the price and no case of a default siting rule producing the result has been found.",
+            "by": "Black (Opus), Black (Sonnet)"
+          },
+          {
+            "id": "B15",
+            "text": "A rule adopted on the high NESO figure but judged on the low one could leave those who made siting commitments to carry the difference.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B16",
+            "text": "The higher range spans three net-zero pathways, so if a different pathway unfolds the surplus map the rule relies on will be wrong and relocation, fibre and water costs will already be sunk.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B17",
+            "text": "Surplus at the generator is not spare capacity on local wires, so connection and reinforcement cost could shift from the transmission bill to the local network.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B18",
+            "text": "Loads connecting at distribution level would have reinforcement charged under a separate price control, so transmission savings could be matched by distribution charges paid by customers who gain nothing, and transmission figures cannot judge the rule.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B19",
+            "text": "If the surplus map shifts as transmission is built, a load sited for surplus could end up behind a reinforced boundary with spare capacity it did not need while its local connection costs stay sunk.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L5",
+            "text": "If the rule proves wrong, who carries the cost (developers, local communities, bill payers or taxpayers) is only touched on in pieces and has not been examined as a whole."
+          },
+          {
+            "id": "L6",
+            "text": "What followed in the Nordic and Icelandic cases (local grid strain, dependence on a few industries) and whether it transfers to GB has not been examined."
+          },
+          {
+            "id": "L2",
+            "text": "Costs of moving or commuting workers, transport, fibre, water and lost customer proximity have not been sized against the constraint savings."
+          },
+          {
+            "id": "L3",
+            "text": "The connection rule and price rule remain largely unassessed, since the risks found lean on the planning rule."
+          }
+        ],
+        "summary": "Black has found 19 risks, centred on an uncertain and possibly much smaller prize, lock-in as transmission relieves boundaries, costs shifting to distribution or local bills, a price-led rather than rule-led precedent, and a rule that could undermine its own reinforcement case. Round 2 added 8 new risks; open leads remain on who carries the loss as a whole, the transferability of Nordic precedent, the unsized siting costs, and the connection and price rule options."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The size of the prize is unclear because NESO's 2030 constraint-cost figures (£500m–£3bn and £6.8bn–£7.7bn) come from different documents and pathways with no verified common basis, so the ceiling on what a siting rule could spare is uncertain.",
+            "by": "Black (Opus), R4 research"
+          },
+          {
+            "id": "B2",
+            "text": "Lock-in: a rule steering loads behind boundaries such as B6 or B0-B1 could keep imposing fibre, labour and water costs after planned transmission has removed the constraint saving.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B3",
+            "text": "Firm loads such as data centres draw power on still days, which must then come across the same wires or from local backup, so the rule could create new network or security costs.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B4",
+            "text": "The regulator's objection: the weak locational signal comes from the £0/kW demand TNUoS floor, so fixing the charge would be the conventional answer rather than adding a planning rule.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B5",
+            "text": "Constraint cost is incurred at specific boundaries and hours, so a new load saves money only if sited behind the right boundary and drawing at the right times; absorption capacity is unsupported and the benefit side is an assertion.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B6",
+            "text": "A default aimed at areas with relative surplus could draw loads to places with little generation but even less demand, which could add to the bill if a boundary later tightens.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B7",
+            "text": "A presumption with an exemption lets well-resourced operators win exceptions on fibre, latency and customer grounds, so the rule would bind smaller or less mobile firms while the saving stays thin.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B8",
+            "text": "Steering loads to areas with weaker local services could shift housing, road and grid reinforcement costs onto local authorities rather than the bill-payers who gain.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B9",
+            "text": "If new loads soak up curtailed power, measured constraint cost falls, which could weaken the case for the reinforcement that would end the bottleneck and so entrench the constraint.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B10",
+            "text": "A planning presumption layered on queue priority and readiness tests gives developers overlapping routes to capacity, so ready projects in the wrong place could hold queue positions and delay better-sited ones.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B11",
+            "text": "With demand TNUoS still floored at £0/kW, a planning rule would carry the whole locational burden with no price signal to test whether it is right.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B12",
+            "text": "Generators behind a boundary are paid when turned down, so loads absorbing their output remove that income; generators would contest the rule, and if it proves wrong the stranded cost lands on the loads it bound.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B13",
+            "text": "The saving rests partly on an unconfirmed three-quarters replacement-energy share, and the NESO cost is thermal rather than wind-only, so the replacement-energy part of the saving may be smaller than claimed.",
+            "by": "Black (Opus)"
+          },
+          {
+            "id": "B14",
+            "text": "The Nordic and Icelandic precedent may have been driven by prices and contracts rather than any siting rule, so the note's strongest analogy may support fixing the price and no case of a default siting rule producing the result has been found.",
+            "by": "Black (Opus), Black (Sonnet)"
+          },
+          {
+            "id": "B15",
+            "text": "A rule adopted on the high NESO figure but judged on the low one could leave those who made siting commitments to carry the difference.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B16",
+            "text": "The higher range spans three net-zero pathways, so if a different pathway unfolds the surplus map the rule relies on will be wrong and relocation, fibre and water costs will already be sunk.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B17",
+            "text": "Surplus at the generator is not spare capacity on local wires, so connection and reinforcement cost could shift from the transmission bill to the local network.",
+            "by": "Black (Sonnet)"
+          },
+          {
+            "id": "B18",
+            "text": "Loads connecting at distribution level would have reinforcement charged under a separate price control, so transmission savings could be matched by distribution charges paid by customers who gain nothing, and transmission figures cannot judge the rule.",
+            "by": "Black (Haiku)"
+          },
+          {
+            "id": "B19",
+            "text": "If the surplus map shifts as transmission is built, a load sited for surplus could end up behind a reinforced boundary with spare capacity it did not need while its local connection costs stay sunk.",
+            "by": "Black (Haiku)"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L5",
+            "text": "If the rule proves wrong, who carries the cost (developers, local communities, bill payers or taxpayers) is only touched on in pieces and has not been examined as a whole."
+          },
+          {
+            "id": "L6",
+            "text": "What followed in the Nordic and Icelandic cases (local grid strain, dependence on a few industries) and whether it transfers to GB has not been examined."
+          },
+          {
+            "id": "L2",
+            "text": "Costs of moving or commuting workers, transport, fibre, water and lost customer proximity have not been sized against the constraint savings."
+          },
+          {
+            "id": "L3",
+            "text": "The connection rule and price rule remain largely unassessed, since the risks found lean on the planning rule."
+          }
+        ],
+        "summary": "Black has found 19 risks, centred on an uncertain and possibly much smaller prize, lock-in as transmission relieves boundaries, costs shifting to distribution or local bills, a price-led rather than rule-led precedent, and a rule that could undermine its own reinforcement case. Round 2 added 8 new risks; open leads remain on who carries the loss as a whole, the transferability of Nordic precedent, the unsized siting costs, and the connection and price rule options.",
+        "loss": 4,
+        "baseline": 7
+      },
+      "stopReason": "share spent ($1.18 of $0.95)"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.5,
+      "spentUsd": 0.27456328999999996,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 0,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 3,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 0,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.002982,
+          "parseFailed": false,
+          "items": [],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Here is one design worked through: a sunset connection deal, built on the connection-rule variant rather than a planning presumption.\n\nA new load behind one of the boundaries NESO ranks most constrained (B0-B1, B6, EC5, B3-B4, per R3) gets queue priority, extending the strategic-demand priority already in queue reform (R2). In return it signs a flexibility commitment: it runs hard when the boundary is congested and stands down when wind is low, so it does not pull power back across the same wires.\n\nThe deal ends on a stated date, tied to the planned reinforcement of that boundary. After that the load stays connected on ordinary terms, with no obligation and no penalty. This answers lock-in: nobody is bound to a surplus map that transmission later erases.\n\nTwo further features answer other risks. The constraint relief the load provides is logged as avoided cost and kept in the reinforcement case, so absorbing curtailed power never makes the bottleneck look cheaper than it is. Firm loads such as data centres qualify only if they bring their own flexibility, which keeps the deal for electrolysers and shiftable heat.",
+          "asks": [
+            "Does NESO or Ofgem publish planned reinforcement completion dates for the B6 and B0-B1 boundaries?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0314356
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "Does NESO or Ofgem publish planned reinforcement completion dates for the B6 and B0-B1 boundaries?",
+          "line": "Partly unverified: NESO's ETYS 2024, NOA and CSNP cover the B6 and B0 boundaries, and B6 project dates appear in project documents (for example Eastern Green Link 1, \"before 2030\"), but I did not confirm a published per-boundary completion date for B6 or any for B0-B1.",
+          "sources": [
+            "https://www.neso.energy/document/352001/download",
+            "https://www.neso.energy/document/349171/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO Electricity Ten Year Statement B6 boundary reinforcement completion dates"
+            },
+            {
+              "step": "results",
+              "what": "https://www.scribd.com/document/711023142/23109-ETYS-2012-Document | https://www.neso.energy/document/91416/download | https://www.neso.energy/document/358366/download | https://www.neso.energy/publications/electricity-ten-year-statement-etys/our-year-round-system-needs | https://www.neso.energy/document/318021/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Electricity Ten Year Statement B6 boundary reinforcement completion dates"
+            },
+            {
+              "step": "results",
+              "what": "https://www.scribd.com/document/711023142/23109-ETYS-2012-Document | https://www.neso.energy/document/91416/download | https://www.neso.energy/document/358366/download | https://www.neso.energy/publications/electricity-ten-year-statement-etys/our-year-round-system-needs | https://www.neso.energy/document/318021/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Network Options Assessment B6 boundary Eastern Green Link completion year"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nationalgrid.com/document/559111/download | https://www.neso.energy/document/137321/download | https://marine.gov.scot/sites/default/files/environmental_appraisal_report_v2_-_chapter_5_alternatives_and_design_development_-_redacted.pdf | https://www.nationalgrid.com/document/151426/download | https://marine.gov.scot/sites/default/files/environmental_appraisal_report_v2_-_chapter_1_introduction_-_redacted.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem B6 boundary reinforcement delivery dates Scotland England transfer capability"
+            },
+            {
+              "step": "results",
+              "what": "https://riiot3.nationalgrid.com/document/30033/download | https://www.ofgem.gov.uk/sites/default/files/docs/2010/07/derogation-granted-to-national-grid-from-standard-condition-c17.pdf | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/48275/4264-ensg-summary.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-04/Onshore%20competition%20in%20electricity%20transmission%20-%20Decision%20on%20the%20first%20project%20to%20be%20competitively%20tendered_0.pdf | https://www.spenergynetworks.co.uk/userfiles/file/Elvanfoot-Harker-400kV-OHL-Uprating-WorksEJP-RIIO-T3-BusinessPlan-SP-Energy-Networks.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO Electricity Ten Year Statement B6 boundary reinforcement completion dates"
+            },
+            {
+              "step": "results",
+              "what": "https://www.scribd.com/document/711023142/23109-ETYS-2012-Document | https://www.neso.energy/document/91416/download | https://www.neso.energy/document/358366/download | https://www.neso.energy/publications/electricity-ten-year-statement-etys/our-year-round-system-needs | https://www.neso.energy/document/318021/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Network Options Assessment B6 boundary Eastern Green Link completion year"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nationalgrid.com/document/559111/download | https://www.neso.energy/document/137321/download | https://marine.gov.scot/sites/default/files/environmental_appraisal_report_v2_-_chapter_5_alternatives_and_design_development_-_redacted.pdf | https://www.nationalgrid.com/document/151426/download | https://marine.gov.scot/sites/default/files/environmental_appraisal_report_v2_-_chapter_1_introduction_-_redacted.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem B6 boundary reinforcement delivery dates Scotland England transfer capability"
+            },
+            {
+              "step": "results",
+              "what": "https://riiot3.nationalgrid.com/document/30033/download | https://www.ofgem.gov.uk/sites/default/files/docs/2010/07/derogation-granted-to-national-grid-from-standard-condition-c17.pdf | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/48275/4264-ensg-summary.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-04/Onshore%20competition%20in%20electricity%20transmission%20-%20Decision%20on%20the%20first%20project%20to%20be%20competitively%20tendered_0.pdf | https://www.spenergynetworks.co.uk/userfiles/file/Elvanfoot-Harker-400kV-OHL-Uprating-WorksEJP-RIIO-T3-BusinessPlan-SP-Energy-Networks.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO ETYS 2024 B6 boundary 'B0' 'B1' reinforcements earliest in service date"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/358366/download | https://www.neso.energy/document/380236/download | https://www.neso.energy/document/349171/download | https://www.neso.energy/document/352001/download | https://www.neso.energy/document/285321/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/publications/electricity-ten-year-statement-etys/our-year-round-system-needs"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_accessible"
+            }
+          ],
+          "costUsd": 0.213482,
+          "tokens": 58921,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Let me check the ETYS \"system needs\" page for dates.I couldn't open the NESO or Ofgem pages that would settle this. My search tool ran out of calls, and the ETYS system-needs page wouldn't load. So the answer below is partly inferred.\n\n**What I found**\n- **ETYS:** NESO's Electricity Ten Year Statement (ETYS 2024) has boundary-level material for B0 (Upper North, SSEN Transmission) and B6 (SP Transmission to NGET). The search returned the document and a \"year-round system needs\" page covering B6.\n- **NOA and CSNP:** NESO's Network Options Assessment, the Transitional Centralised Strategic Network Plan (December 2024) and the draft options assessments (Issue 10.1) list reinforcement options by boundary. The NOA series has covered B6 since at least 2018/19. I did not open these to check whether they give completion or earliest in-service dates for B6 and B0-B1.\n- **Project-level dates:** B6 projects carry stated delivery targets in other documents. The Eastern Green Link 1 (Scotland England Green Link 1) marine scheme documents say it is to increase B6 capacity \"before 2030\". Ofgem's April 2025 decision on the first competitively tendered project covers WCN2 (Western Link 2), a new circuit that increases B6 capability.\n- **Capability figures:** the B6 figures are inconsistent between sources (about 6.3 GW in the National Grid CPO document and about 6.7 GW in the SPEN document), and I did not reconcile them.\n- **B0-B1:** I found no B0-B1-specific reinforcement completion schedule in what I retrieved.\n\n**Conclusion:** NESO publishes boundary-level needs and option assessments for B6 and B0, and project sponsors and Ofgem publish project-level target dates. I did not confirm that NESO or Ofgem publish a single planned completion date per boundary for B6 or B0-B1. For B0-B1 I found nothing at all. The NOA and ETYS option tables are where such dates would sit, and I did not check them."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the sunset connection deal, here is a way to deal with its weakest joint: the end date. R5 found no confirmed per-boundary completion date for B6 or B0-B1, so a date written into the deal today would be a guess.\n\nThe alternative is a trigger-based sunset. The deal ends when a measured condition is met, not on a calendar date. For example, it ends once the boundary's published constraint cost has fallen below a set level for a stated run of years. NESO already reports constraint cost, so the test uses a number that exists. Delay to reinforcement then extends the deal, and early delivery shortens it, with no one having to forecast the date.\n\nThe same trigger can carry a step-down. As the boundary relaxes, the flexibility duty eases in stages, so the load moves gradually towards ordinary terms and has no cliff edge.\n\nOne more addition: a review point set before the first connection. If the sunset trigger turns out badly drawn, a fixed review lets the rule be amended for later entrants without changing terms for those already connected. That limits the loss from a wrong rule to the next cohort, and it answers the black hat's worry about who carries the cost.\n\nThe threshold level and the run of years are open design choices. The prize may be well below the NESO ceiling, so these are best set only after the absorbable-cost question is answered.",
+          "asks": [
+            "Does NESO publish constraint cost per boundary per year, in a form that could serve as a sunset trigger for B6 or B0-B1?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.014149799999999999
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the trigger-based sunset, I would let the trigger do double duty as a price. The measure that ends the deal is already a boundary-level constraint cost. If that same measure set a charge or credit for loads behind the boundary, the rule would become a locational signal rather than a planning presumption. That fills the gap R2 found: demand TNUoS is floored at £0/kW, so new load has no reason to choose one boundary over another.\n\nWhile the deal runs, a load behind a constrained boundary pays a locational charge that tracks that boundary's published constraint cost. It earns a credit when it stands down during congestion. When the trigger is met, both fall to zero and the load moves to ordinary terms. Nothing is forecast, and the load is bound only while the boundary is congested.\n\nThis also meets the regulator's objection in the black hat list. The fix is a price with a sunset, not a rule layered on a price that is still broken. A wrong call then falls mainly on the operator's own charge, rather than on the siting choices of later entrants, which is a narrower loss than a planning presumption would impose.\n\nStill open: whether the charge should be set hourly or annually, and whether generators behind the boundary lose income that the credit does not replace.",
+          "asks": [
+            "Does NESO publish constraint cost by named boundary and by settlement period, in a form a locational charge could be calculated from?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00124789
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 3,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.011266,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Sunset connection deal: a connection-rule variant giving queue priority to new flexible loads behind the most constrained boundaries, in return for a flexibility commitment, ending on a date tied to reinforcement, with constraint relief logged as avoided cost in the reinforcement case and firm loads such as data centres qualifying only with their own flexibility.",
+              "by": "Green · Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Trigger-based sunset: the deal ends when a measured condition is met, such as boundary constraint cost staying below a set level for a stated run of years, with a staged step-down of the flexibility duty and a pre-set review point that changes terms only for later entrants.",
+              "by": "Green · Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Sunset locational price: the boundary constraint-cost measure sets a charge for loads behind a constrained boundary and a credit for standing down during congestion, both falling to zero when the trigger is met, replacing the £0/kW-floored demand TNUoS signal instead of adding a planning presumption.",
+              "by": "Green · Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Whether the locational charge should be set hourly or annually."
+            },
+            {
+              "id": "L2",
+              "text": "Whether generators behind the boundary lose income that the credit does not replace, and how that would be compensated."
+            },
+            {
+              "id": "L3",
+              "text": "Setting the trigger threshold and run of years, which depends on first answering how much constraint cost new loads could absorb."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Sunset connection deal: a connection-rule variant giving queue priority to new flexible loads behind the most constrained boundaries, in return for a flexibility commitment, ending on a date tied to reinforcement, with constraint relief logged as avoided cost in the reinforcement case and firm loads such as data centres qualifying only with their own flexibility.",
+            "by": "Green · Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Trigger-based sunset: the deal ends when a measured condition is met, such as boundary constraint cost staying below a set level for a stated run of years, with a staged step-down of the flexibility duty and a pre-set review point that changes terms only for later entrants.",
+            "by": "Green · Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Sunset locational price: the boundary constraint-cost measure sets a charge for loads behind a constrained boundary and a credit for standing down during congestion, both falling to zero when the trigger is met, replacing the £0/kW-floored demand TNUoS signal instead of adding a planning presumption.",
+            "by": "Green · Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Whether the locational charge should be set hourly or annually."
+          },
+          {
+            "id": "L2",
+            "text": "Whether generators behind the boundary lose income that the credit does not replace, and how that would be compensated."
+          },
+          {
+            "id": "L3",
+            "text": "Setting the trigger threshold and run of years, which depends on first answering how much constraint cost new loads could absorb."
+          }
+        ],
+        "summary": "The hat has worked three linked designs, each a sunset arrangement: a date-limited connection deal, a trigger-based end condition replacing the date, and a locational charge and credit using the same trigger. All three aim to limit lock-in and confine the cost of a wrong call, and three open design questions remain unworked (charge timing, generator income, threshold setting)."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Sunset connection deal: a connection-rule variant giving queue priority to new flexible loads behind the most constrained boundaries, in return for a flexibility commitment, ending on a date tied to reinforcement, with constraint relief logged as avoided cost in the reinforcement case and firm loads such as data centres qualifying only with their own flexibility.",
+            "by": "Green · Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Trigger-based sunset: the deal ends when a measured condition is met, such as boundary constraint cost staying below a set level for a stated run of years, with a staged step-down of the flexibility duty and a pre-set review point that changes terms only for later entrants.",
+            "by": "Green · Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Sunset locational price: the boundary constraint-cost measure sets a charge for loads behind a constrained boundary and a credit for standing down during congestion, both falling to zero when the trigger is met, replacing the £0/kW-floored demand TNUoS signal instead of adding a planning presumption.",
+            "by": "Green · Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Whether the locational charge should be set hourly or annually."
+          },
+          {
+            "id": "L2",
+            "text": "Whether generators behind the boundary lose income that the credit does not replace, and how that would be compensated."
+          },
+          {
+            "id": "L3",
+            "text": "Setting the trigger threshold and run of years, which depends on first answering how much constraint cost new loads could absorb."
+          }
+        ],
+        "summary": "The hat has worked three linked designs, each a sunset arrangement: a date-limited connection deal, a trigger-based end condition replacing the date, and a locational charge and credit using the same trigger. All three aim to limit lock-in and confine the cost of a wrong call, and three open design questions remain unworked (charge timing, generator income, threshold setting).",
+        "loss": 3,
+        "baseline": 0
+      },
+      "stopReason": "the run budget left for hats is spent; the close reserve is untouched"
+    }
+  ],
+  "researchCount": 5,
+  "researchBase": 0,
+  "verdict": {
+    "text": "Not as a blanket planning default. The prize is real but unsized: NESO's 2030 figures (£500m–£3bn and £6.8bn–£7.7bn) come from different documents with no verified common basis, and absorbable cost, siting cost and lock-in are all unquantified. The existing weak signal comes from the £0/kW demand TNUoS floor, so the conventional fix is the price. No precedent shows a siting rule, as opposed to prices and contracts, drawing loads to cheap power.\n\nThe run changed the design from a permanent presumption to a narrow, sunset arrangement. Flexible loads behind the most constrained boundaries (B0-B1, B6, EC5, B3-B4) would get queue priority or a locational charge and credit, both ending on a measured trigger such as constraint cost staying low. Firm loads such as data centres would qualify only with their own flexibility. Lock-in risk is therefore confined to later entrants and the review point.\n\nIf it were wrong, the loss would fall on committed loads with sunk fibre, labour and water costs, on local authorities and distribution customers through reinforcement, and on generators who lose turn-down income. Bill-payers would also lose the saving.\n\nStill open: charge timing, generator income, thresholds, and per-boundary completion dates (R5 unconfirmed).\n\nNext check: obtain NESO's per-boundary constraint cost and reinforcement dates for B6 and B0-B1, to size what new flexible load could absorb before reinforcement.",
+    "recommend": "Recast the note from a general siting default to a conditional, trigger-ended boundary-specific connection or price measure, stating that the prize is unsized and that fixing the demand TNUoS floor is the main alternative."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sagredo",
+        "text": "Salviati, the proposal is that Britain should, by default, put new power-hungry sites where the electricity is made. Start with what is actually known."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "In 2025/26 Great Britain spent £2.0bn paying generators to change output because the network could not carry their power. That was thermal-constraint cost, part of a £3.1bn balancing bill, and not a wind-only cost as the original note implied (R1). NESO projects the constraint bill peaking at £6.8bn–£7.7bn in 2030, also thermal, though I could not verify that it uses the same price year as the outturn (R1)."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "And what steers where large new users go today?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Prices steer them only weakly. Zonal demand transmission charges are floored at £0/kW, with an average 2026/27 half-hourly tariff of £2.79/kW. The main lever is connection-queue reform, meaning readiness tests and priority for strategic demand. Ofgem's decision on CMP444, which would weaken the signal further, is unconfirmed (R2). The note also claims that land, labour, customers, fibre and planning decide most siting. That claim is unchecked."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then what does putting load beside the power buy us?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "A new load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere. Bill-payers are spared both the turn-down payment and the replacement energy, whatever kind of generation is stranded. It also fills the gap the £0/kW floor leaves. A rule could be aimed only at the most constrained boundaries NESO ranks: B0-B1, B6, EC5 and B3-B4 (R3). Developers would get early certainty about where connection is quickest. Flexible loads such as electrolysers suit it best."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "You speak of a prize, but you cannot say how large it is. NESO's £500m–£3bn and £6.8bn–£7.7bn for 2030 come from different documents and pathways, with no verified common scenario or price basis (R4). Your saving also leans on the claim that three-quarters of the cost is replacement energy. That share is unconfirmed, and since the cost is thermal rather than wind-only, it may be smaller still. Constraint cost arises at particular boundaries in particular hours. NESO gives no per-boundary split (R3), and nobody knows how much a new load could absorb. Your benefit is an assertion."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "I grant it. Even the NESO range is a ceiling on the prize, not a forecast of what a rule would capture."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then hear the conventional answer. If the signal is weak because the demand charge is floored at £0/kW, fix the charge. Do not add a planning rule that carries the whole locational burden with nothing to test it. Your Nordic and Icelandic example was likely driven by prices and contracts. No case has been found of a siting rule producing that result."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "That seems a strong point, Salviati."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "It reshaped the design. The run dropped a permanent presumption and worked out three sunset arrangements. The first is a connection deal: flexible loads behind the worst boundaries get queue priority in return for a flexibility commitment. The second ends that deal on a measured trigger, such as boundary constraint cost staying low for a stated run of years, with the duty stepped down and terms changed only for later entrants. The third is closest to Simplicio's own remedy: a locational charge and credit, set from the same boundary measure, which replaces the floored transmission signal and falls to zero when the trigger is met."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Transmission gets built. Steer data centres behind B6 or B0-B1, and they carry fibre, labour and water costs long after the constraint saving is gone. Nobody has confirmed when B6 or B0-B1 will be relieved (R5). The higher NESO range spans three pathways. If another pathway unfolds, your surplus map is wrong and the money is already sunk."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The trigger is meant to confine that. Lock-in risk then rests on later entrants and the review point. But I cannot give you the completion dates."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Data centres draw power on still days. That power must cross the same wires or come from local backup."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Under the design, firm loads qualify only with their own flexibility."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then the costs that move. Surplus at the generator is not spare capacity on local wires. Loads connecting at distribution level pay reinforcement under a separate price control, charged to customers who gain nothing, so transmission figures alone cannot judge your rule. Housing, roads and grid reinforcement fall on local authorities. Rich operators will win exemptions on fibre and latency grounds, so the rule binds only smaller firms. Ready projects in the wrong place could hold queue positions through overlapping routes and delay better-sited ones. Generators lose their turn-down income and will contest the rule. And if new loads soak up curtailed power, measured constraint cost falls, which weakens the case for the reinforcement that would end the bottleneck."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "On that last point, the design logs constraint relief as avoided cost in the reinforcement case. On the rest the run gives no answer. Generator income, charge timing and threshold-setting are still open questions. If the rule were wrong, the loss would fall on committed loads with sunk costs, on local authorities and distribution customers, and on generators. Bill-payers would also lose the saving."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "And a rule adopted on the high figure but judged on the low one leaves the firms that committed to sites carrying the difference."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "So what is the next step?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Obtain NESO's per-boundary constraint cost and the reinforcement dates for B6 and B0-B1. That would size what new flexible load could absorb before reinforcement arrives."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I land against a blanket default, but open to a narrow, trigger-ended arrangement for flexible loads behind the worst boundaries, once someone sizes the prize and settles who pays the costs Simplicio named that are still unanswered."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.070624
+  },
+  "checkpoint": {
+    "text": "# Siting by default — should new energy-hungry activity go where the energy is, as a rule\n\n_Published live (2026-12-06), at `forming`. Piece 8 of the [UK energy series](/open/NOTES-uk-energy-series), long term (2040 on). The question: should new energy-hungry activity in Great Britain — data centres, electrolysers, heavy industry, large heat users — be sited where energy is produced, as a default rule, and what would that rule cost, and what would it spare? This note is the starting point for its six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-010): the note no longer leans towards a general siting default and instead sets out a narrow, trigger-ended connection or price measure for flexible loads behind the most constrained boundaries, says the prize is unsized, and names fixing the demand charge as the main alternative._\n\n---\n\n## Why it is asked\n\nIn 2025/26 GB spent £2.0bn paying generators to change output because the wires could not carry power from where it was made to where it was used. This is thermal-constraint cost from all generation, not wind alone, and it is part of a £3.1bn total balancing cost ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). The note earlier said three-quarters of the wind-linked cost was replacement energy. Neither that share nor the size of the wind-linked base has been confirmed.\n\nNESO projects the thermal-constraint bill to peak at £6.8bn–£7.7bn in 2030. That range spans three net-zero pathways, and it is not known whether it uses the same price year as the 2025/26 outturn ([NESO update, pdf](https://www.neso.energy/document/390091/download)). An earlier NESO report gives a different 2030 figure of £500m–£3bn/yr ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download)). No common scenario or price basis for the two figures has been verified. The prize a rule could act on is real but unsized.\n\nMost siting decisions are thought to follow land, labour, customers, fibre and planning, with the location of energy rarely the deciding factor. This has not been checked. What is established is that large new demand faces only a weak locational price signal. Zonal demand TNUoS is floored at £0/kW, and the average 2026/27 half-hourly tariff is £2.79/kW ([NESO tariffs, pdf](https://www.neso.energy/document/376336/download)). The main siting influence today is connection-queue reform: readiness tests and priority for \"strategic\" demand ([Ofgem data-centre connection consultation, pdf](https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf)). Ofgem's decision on CMP444, which would weaken the locational signal further, is unconfirmed ([Ofgem open letter, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf)).\n\n## What \"a rule\" could mean\n\n- **A price rule** — energy is cheaper where it is plentiful, and siting follows by choice.\n- **A planning rule** — large new loads are presumed to go to areas with surplus power unless they show a reason not to.\n- **A connection rule** — loads that site near surplus connect first.\n\nThese differ a great deal in how much they constrain anyone.\n\nThe conventional answer to a weak locational signal is to fix the price, not to add a planning rule. With the demand charge floored at £0/kW, a planning rule would carry the whole locational burden. No price signal would test whether it was right. Fixing the demand TNUoS floor is therefore the main alternative to any rule. The connection-rule variant builds on queue reform that is already moving, so it may be the cheapest form to adopt.\n\n## The design the run arrived at\n\nThe design is not a blanket planning presumption. It is a narrow arrangement that ends itself, aimed at the boundaries NESO ranks as most constrained: B0-B1, B6, EC5 and B3-B4 ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download); [NESO, pdf](https://www.neso.energy/document/362561/download)). It has three parts.\n\n- **Who qualifies.** New flexible loads behind those boundaries, such as electrolysers and shiftable heat users, would qualify. Firm loads such as data centres would qualify only if they bring their own flexibility. Firm loads draw power on still days, and that power must then cross the same wires or come from local backup.\n- **What they get.** Either queue priority in return for a flexibility commitment, or a locational charge with a credit for standing down during congestion. The charge would replace the floored demand TNUoS signal, not sit on top of it.\n- **How it ends.** Both forms would end on a measured trigger, such as boundary constraint cost staying below a set level for a stated run of years. The flexibility duty would step down in stages. A review point set in advance would change terms only for later entrants. Constraint relief would be logged as avoided cost in the reinforcement case, so that absorbing curtailed power does not weaken the case for the reinforcement that would end the bottleneck.\n\n**What it could spare.** A load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere. Bill-payers could save both the turn-down payment and the replacement energy. This holds only if the load is behind the right boundary and draws at the right hours.\n\n**Who carries the cost if it is wrong.**\n- Committed loads, which would have sunk fibre, labour and water costs.\n- Local authorities and distribution customers, through reinforcement. Surplus at the generator is not spare capacity on local wires, and distribution reinforcement is charged under a separate price control.\n- Generators behind the boundary, who lose turn-down income and would contest the measure.\n- Bill-payers, who would lose the saving.\n\nEnding on a trigger confines lock-in risk to later entrants and the review point.\n\n**Risks that remain.**\n- A rule adopted on the high NESO figure but judged on the low one could leave committed loads carrying the difference.\n- If a different pathway unfolds, the surplus map could prove wrong after costs are sunk.\n- An exemption route could favour well-resourced operators and bind smaller or less mobile firms.\n- Overlapping routes to capacity could let ready projects in the wrong place hold queue positions.\n- A default aimed at areas of relative surplus could draw loads to places with little generation but even less demand.\n\n## What is not known yet (every figure here is a named gap)\n\n- How much of the constraint cost new large loads in the surplus areas could absorb. NESO's per-boundary split of the 2030 cost was not found ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download)). The next check is NESO's per-boundary constraint cost and reinforcement dates for B6 and B0-B1, to size what new flexible load could absorb before reinforcement.\n- What a rule would cost: workers moving or commuting, transport, fibre, water, lost proximity to customers.\n- Whether a rule would lock in today's surplus map, when the map may change as transmission is built. Published per-boundary completion dates were not confirmed for B6, beyond project documents such as Eastern Green Link 1 \"before 2030\", nor for B0-B1 ([NESO ETYS, pdf](https://www.neso.energy/document/352001/download); [NESO, pdf](https://www.neso.energy/document/349171/download)).\n- Precedent: places that have tried it — for example, the Nordic and Icelandic pull of energy-intensive industry and data centres toward cheap power — and what followed. That pull may have come from prices and contracts rather than any siting rule. No case has been found of a default siting rule producing the result.\n- For the design above: when a charge would apply, how generators' turn-down income would be treated, and how trigger thresholds would be set.\n\n## The run's job\n\nSay whether a default rule is better than leaving siting to prices, what it would cost and what it would spare, and who would carry the cost if it were wrong.\n\n## Sources\n\n- NESO, balancing cost outturn 2025/26: https://www.neso.energy/document/390086/download\n- NESO, constraint cost update (2030 projection): https://www.neso.energy/document/390091/download\n- NESO, Demand for Constraints (March 2025): https://www.neso.energy/document/358366/download\n- NESO, constrained boundaries: https://www.neso.energy/document/362561/download\n- NESO, TNUoS tariffs 2026/27: https://www.neso.energy/document/376336/download\n- Ofgem, open letter on prioritising transmission charging modifications: https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf\n- Ofgem, proposed data-centre connection reforms consultation: https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf\n- NESO, ETYS 2024: https://www.neso.energy/document/352001/download\n- NESO, network options: https://www.neso.energy/document/349171/download\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 8 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-010): the note no longer leans towards a general siting default and instead sets out a narrow, trigger-ended connection or price measure for flexible loads behind the most constrained boundaries, says the prize is unsized, and names fixing the demand charge as the main alternative._+}\n\n@@ -9 +11,5 @@ _Published live (2026-12-06), at `forming`. Piece 8 of the [UK energy series](/o\nIn 2025/26 GB spent £2.0bn paying generators to change output because the wires could not carry power from where it was made to where it was [-used;-]{+used. This is thermal-constraint cost from all generation, not wind alone, and it is part of a £3.1bn total balancing cost ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). The note earlier said+} three-quarters of the wind-linked cost was replacement [-energy ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)).-]{+energy. Neither that share nor the size of the wind-linked base has been confirmed.+}\n\nNESO projects [-that-]{+the thermal-constraint+} bill to peak at £6.8bn–£7.7bn in [-2030-]{+2030. That range spans three net-zero pathways, and it is not known whether it uses the same price year as the 2025/26 outturn+} ([NESO update, pdf](https://www.neso.energy/document/390091/download)). [-Today most-]{+An earlier NESO report gives a different 2030 figure of £500m–£3bn/yr ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download)). No common scenario or price basis for the two figures has been verified. The prize a rule could act on is real but unsized.+}\n\n{+Most+} siting decisions {+are thought to+} follow land, labour, customers, fibre and [-planning;-]{+planning, with+} the location of energy[-is-] rarely the deciding factor. {+This has not been checked. What is established is that large new demand faces only a weak locational price signal. Zonal demand TNUoS is floored at £0/kW, and the average 2026/27 half-hourly tariff is £2.79/kW ([NESO tariffs, pdf](https://www.neso.energy/document/376336/download)). The main siting influence today is connection-queue reform: readiness tests and priority for \"strategic\" demand ([Ofgem data-centre connection consultation, pdf](https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf)). Ofgem's decision on CMP444, which would weaken the locational signal further, is unconfirmed ([Ofgem open letter, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf)).+}\n@@ -18,0 +25,27 @@ These differ a great deal in how much they constrain anyone.\n{+The conventional answer to a weak locational signal is to fix the price, not to add a planning rule. With the demand charge floored at £0/kW, a planning rule would carry the whole locational burden. No price signal would test whether it was right. Fixing the demand TNUoS floor is therefore the main alternative to any rule. The connection-rule variant builds on queue reform that is already moving, so it may be the cheapest form to adopt.+}\n\n{+## The design the run arrived at+}\n\n{+The design is not a blanket planning presumption. It is a narrow arrangement that ends itself, aimed at the boundaries NESO ranks as most constrained: B0-B1, B6, EC5 and B3-B4 ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download); [NESO, pdf](https://www.neso.energy/document/362561/download)). It has three parts.+}\n\n{+- **Who qualifies.** New flexible loads behind those boundaries, such as electrolysers and shiftable heat users, would qualify. Firm loads such as data centres would qualify only if they bring their own flexibility. Firm loads draw power on still days, and that power must then cross the same wires or come from local backup.+}\n{+- **What they get.** Either queue priority in return for a flexibility commitment, or a locational charge with a credit for standing down during congestion. The charge would replace the floored demand TNUoS signal, not sit on top of it.+}\n{+- **How it ends.** Both forms would end on a measured trigger, such as boundary constraint cost staying below a set level for a stated run of years. The flexibility duty would step down in stages. A review point set in advance would change terms only for later entrants. Constraint relief would be logged as avoided cost in the reinforcement case, so that absorbing curtailed power does not weaken the case for the reinforcement that would end the bottleneck.+}\n\n{+**What it could spare.** A load behind a bottleneck uses power that would otherwise be turned down and then replaced elsewhere. Bill-payers could save both the turn-down payment and the replacement energy. This holds only if the load is behind the right boundary and draws at the right hours.+}\n\n{+**Who carries the cost if it is wrong.**+}\n{+- Committed loads, which would have sunk fibre, labour and water costs.+}\n{+- Local authorities and distribution customers, through reinforcement. Surplus at the generator is not spare capacity on local wires, and distribution reinforcement is charged under a separate price control.+}\n{+- Generators behind the boundary, who lose turn-down income and would contest the measure.+}\n{+- Bill-payers, who would lose the saving.+}\n\n{+Ending on a trigger confines lock-in risk to later entrants and the review point.+}\n\n{+**Risks that remain.**+}\n{+- A rule adopted on the high NESO figure but judged on the low one could leave committed loads carrying the difference.+}\n{+- If a different pathway unfolds, the surplus map could prove wrong after costs are sunk.+}\n{+- An exemption route could favour well-resourced operators and bind smaller or less mobile firms.+}\n{+- Overlapping routes to capacity could let ready projects in the wrong place hold queue positions.+}\n{+- A default aimed at areas of relative surplus could draw loads to places with little generation but even less demand.+}\n\n@@ -21 +54 @@ These differ a great deal in how much they constrain anyone.\n- How much of the constraint cost new large loads in the surplus areas could absorb. {+NESO's per-boundary split of the 2030 cost was not found ([NESO Demand for Constraints, pdf](https://www.neso.energy/document/358366/download)). The next check is NESO's per-boundary constraint cost and reinforcement dates for B6 and B0-B1, to size what new flexible load could absorb before reinforcement.+}\n@@ -23,2 +56,3 @@ These differ a great deal in how much they constrain anyone.\n- Whether a rule would lock in today's surplus map, when the map may change as transmission is built. {+Published per-boundary completion dates were not confirmed for B6, beyond project documents such as Eastern Green Link 1 \"before 2030\", nor for B0-B1 ([NESO ETYS, pdf](https://www.neso.energy/document/352001/download); [NESO, pdf](https://www.neso.energy/document/349171/download)).+}\n- Precedent: places that have tried it — for example, the Nordic and Icelandic pull of energy-intensive industry and data centres toward cheap power — and what followed. {+That pull may have come from prices and contracts rather than any siting rule. No case has been found of a default siting rule producing the result.+}\n{+- For the design above: when a charge would apply, how generators' turn-down income would be treated, and how trigger thresholds would be set.+}\n@@ -28,0 +63,12 @@ Say whether a default rule is better than leaving siting to prices, what it woul\n\n{+## Sources+}\n\n{+- NESO, balancing cost outturn 2025/26: https://www.neso.energy/document/390086/download+}\n{+- NESO, constraint cost update (2030 projection): https://www.neso.energy/document/390091/download+}\n{+- NESO, Demand for Constraints (March 2025): https://www.neso.energy/document/358366/download+}\n{+- NESO, constrained boundaries: https://www.neso.energy/document/362561/download+}\n{+- NESO, TNUoS tariffs 2026/27: https://www.neso.energy/document/376336/download+}\n{+- Ofgem, open letter on prioritising transmission charging modifications: https://www.ofgem.gov.uk/sites/default/files/2025-01/Open-letter-in-respect-of-our-approach-to-prioritisation-of-electricity-transmission-network-charging-modifications.pdf+}\n{+- Ofgem, proposed data-centre connection reforms consultation: https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf+}\n{+- NESO, ETYS 2024: https://www.neso.energy/document/352001/download+}\n{+- NESO, network options: https://www.neso.energy/document/349171/download+}",
+    "changed": true,
+    "costUsd": 0.1048676,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": true,
+    "score": 7,
+    "better": [
+      "Corrects and qualifies the headline figures: £2.0bn now stated as thermal-constraint cost from all generation within a £3.1bn balancing total, with the 'three-quarters wind-linked' claim explicitly marked unconfirmed rather than silently kept or dropped.",
+      "Surfaces a conflicting NESO 2030 figure (£500m–£3bn vs £6.8–7.7bn) and states that no common scenario or price basis has been verified, so the prize is honestly 'unsized'.",
+      "Marks the original's unsourced assertion about what drives siting decisions as unchecked, and replaces it with a sourced, concrete fact (demand TNUoS floored at £0/kW, £2.79/kW average) that actually bears on the question.",
+      "Names the main alternative to any rule — fixing the demand-charge floor — and explains why a planning rule on top of a zero-floored price has no price signal to test it.",
+      "Replaces a blank with a narrow, trigger-ended design that distinguishes flexible from firm loads, states what it spares and under what conditions, and lists who bears the cost if wrong (including distribution customers and generators losing turn-down income, both absent from the original).",
+      "Gaps section is extended rather than pruned; every original gap survives and the precedent gap is sharpened by noting that Nordic/Icelandic pull may be price-driven, with 'no case found' of a siting rule producing it.",
+      "Adds a sources list."
+    ],
+    "worse": [
+      "The lead italic line still says the note 'moves only if the run's critic passes a revision' while the next line says it has moved; the two are now inconsistent on the page.",
+      "The 'moved' line says the note 'no longer leans towards a general siting default' — the original did not visibly lean; this slightly misdescribes what was changed.",
+      "'The run's job' section is retained verbatim as if still forthcoming, though the design section has already answered part of it; the note does not say which parts of the job remain open.",
+      "The 'logged as avoided cost in the reinforcement case' mechanism is asserted as a safeguard without saying who would do the logging or under what process."
+    ],
+    "unsupported": [
+      "'The conventional answer to a weak locational signal is to fix the price' — stated as received wisdom with no source.",
+      "'Distribution reinforcement is charged under a separate price control' — true as general knowledge but unsourced on the page.",
+      "The ranking of B0-B1, B6, EC5 and B3-B4 as 'most constrained' is cited to two NESO documents but the reader cannot see from the page that those documents rank them in that order or on that basis.",
+      "'The connection-rule variant ... may be the cheapest form to adopt' — hedged but not argued or sourced."
+    ],
+    "verdict": "The revision is clearly better: it audits its own figures, flags conflicts and unverified shares, adds the missing price-fix alternative, and proposes a bounded design with named losers and surviving risks, without dropping any original caveat or rule option. It passes, held back from a higher score by a now-inconsistent header, a few unsourced normative assertions, and a retained 'run's job' section that no longer reflects what has been done.",
+    "model": "Fable",
+    "costUsd": 0.18159
+  },
+  "published": true
+}
