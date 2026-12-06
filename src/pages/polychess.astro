@@ -21,44 +21,26 @@
 // reality (legibility-truth-tradeoff). It makes the structure felt; it does not
 // simulate or predict. Cell-counts are illustrative, not measurements.
 
-import { VERSION, BUILD } from '../lib/version';
-import PhoneNav from '../components/PhoneNav.astro';
+import Sheet from '../layouts/Sheet.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Polychess — Configuration Economics</title>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/overview" class="nav-link">Overview</a>
-        <a href="/essay" class="nav-link">Essay</a>
-        <a href="/explore" class="nav-link">Explore</a>
-        <a href="/applications/moves" class="nav-link">Moves</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
-
-    <main>
-      <header class="page-header">
-        <h1>Polychess</h1>
-        <p class="subtitle">A bridge to a different kind of game.</p>
-        <p class="note">
+<Sheet
+  pageTitle="Polychess"
+  section="also in the set"
+  refLabel="sheet X-02 · polychess"
+  statusLabel="a toy model, playable"
+>
+  <div class="pc">
+      <h1>Polychess</h1>
+      <p class="lede">A bridge to a different kind of game.</p>
+      <p class="note">
           This is not a game to win. It is a short crossing to a realization.
           Standard economics keeps score on one board, and the moves that win
           there are <em>taking</em> moves on boards nobody is counting. Make a
           few. Watch option space open and close. There is no high score to
           chase here — only the one thing that ends the play, and what you learn
           when it does.
-        </p>
-      </header>
+      </p>
 
       <!-- ===== THE FINITE PLAYER'S SCOREBOARD ===== -->
       <!-- One number only. It is here to be resisted, not pursued. -->
@@ -204,7 +186,7 @@ import PhoneNav from '../components/PhoneNav.astro';
           or <a href="/research-frontier">/research-frontier</a> for what the work cannot yet close.
         </p>
       </footer>
-    </main>
+  </div>
 
     <script is:inline>
       // ====================================================================
@@ -763,495 +745,186 @@ import PhoneNav from '../components/PhoneNav.astro';
       paint();
     </script>
 
-    <style>
-      :root { --cell-lit: var(--c-green); --cell-lit-glow: rgba(var(--c-green-rgb), 0.55); --cell-dark: var(--depth-2); }
+  <!-- Global on purpose: the boards, cards, log rows and reflection are built
+       by the script below, so a scoped style never reaches them. Everything is
+       held under .pc so nothing leaks onto the sheet chrome. -->
+  <style is:global>
+    .pc { --cell-lit: var(--c-green); --cell-lit-glow: rgba(var(--c-green-rgb), 0.55); --cell-dark: var(--depth-2);
+      --line: rgba(var(--ink-rgb), 0.45); --hair: rgba(var(--ink-rgb), 0.16); line-height: 1.7; }
+    /* Small kind labels are lettered by hand, as on a drawing. */
+    .pc .score-label, .pc .turn-label, .pc .board-1-tag, .pc .preview-label, .pc .card-verdict { font-family: var(--font-hand); font-weight: 400; }
 
-      * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ---------- header ---------- */
+    .pc .lede { margin: 0.9rem 0 1.2rem; }
+    .pc .note { color: var(--text-secondary); font-size: 1rem; max-width: 60ch; margin-bottom: 2.4rem; }
+    .pc .note em { color: var(--text-primary); }
 
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
+    /* ---------- the finite player's scoreboard (one box, to be resisted) ---------- */
+    .pc .scores { margin-bottom: 1.25rem; }
+    .pc .score-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.2rem 1.1rem; max-width: 30rem;
+      border: 1.5px solid var(--line); border-left: 4px solid var(--verdict-degrading); background: var(--raised); }
+    .pc .score-label { font-size: 0.8rem; color: var(--text-secondary); }
+    .pc .score-value { font-family: var(--font-display); font-size: 2.6rem; line-height: 1.05; font-weight: 500; color: var(--verdict-degrading); font-variant-numeric: tabular-nums; }
+    .pc .score-cap { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; max-width: 38ch; }
+    .pc .score-cap em { color: var(--text-secondary); }
 
-      /* ---------- nav (mirrors research-frontier) ---------- */
-      .top-nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 0 2rem;
-        z-index: 100;
-      }
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-      }
-      .nav-link { font-size: 0.875rem; color: var(--text-secondary); text-decoration: none; }
-      .nav-link:hover { color: var(--accent); }
-      .nav-right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
-      .nav-version { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
-      .nav-build { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); opacity: 0.7; }
+    /* ---------- turn line ---------- */
+    .pc .turn-line { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem; max-width: none;
+      display: flex; align-items: baseline; gap: 0.3rem 0.5rem; flex-wrap: wrap; }
+    .pc .turn-label { font-size: 0.85rem; color: var(--text-secondary); }
+    .pc .turn-sep { opacity: 0.4; }
+    .pc .poly-readout { color: var(--text-secondary); }
+    .pc .poly-readout.readout-alarm { color: var(--danger); }
+    .pc .game-state { font-family: var(--font-body); font-size: 0.9rem; }
+    .pc .state-open { color: var(--cell-lit); }
+    .pc .state-warn { color: var(--verdict-expanding); }
+    .pc .state-closed { color: var(--danger); }
 
-      main {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 100px 2rem 6rem;
-      }
+    /* ---------- boards: four drawn panels ---------- */
+    .pc .boards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .pc .board { background: var(--raised); border: 1.5px solid var(--line); padding: 1rem 1.1rem 1.1rem; transition: opacity 0.5s ease, border-color 0.5s ease; }
+    .pc .board-closed { border-color: rgba(var(--c-red-rgb), 0.6); border-style: dashed; opacity: 0.82; }
+    .pc .board-head { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; min-height: 2.6rem; }
+    .pc .board-glyph { font-size: 1.1rem; color: var(--accent); line-height: 1.5; flex-shrink: 0; }
+    .pc .board-titles { display: flex; flex-direction: column; gap: 0.15rem; }
+    .pc .board-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; line-height: 1.25; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .pc .board-1-tag { font-size: 0.78rem; color: var(--verdict-degrading); }
+    .pc .board-gist { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
 
-      /* ---------- header ---------- */
-      .page-header { margin-bottom: 2.5rem; }
-      .page-header h1 {
-        font-family: var(--font-display);
-        font-size: 2.25rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-      }
-      .subtitle {
-        color: var(--text-secondary);
-        font-size: 1.0625rem;
-        font-style: italic;
-        font-family: var(--font-display);
-        margin-bottom: 0.85rem;
-      }
-      .note {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        max-width: 60ch;
-      }
-      .note em, .subtitle em { color: var(--text-primary); font-style: italic; }
+    .pc .grid { display: grid; gap: 4px; margin-bottom: 0.85rem; }
+    .pc .cell { aspect-ratio: 1 / 1; border-radius: 2px; background: var(--cell-dark); transition: background 0.45s ease, box-shadow 0.45s ease, transform 0.2s ease; }
+    .pc .cell.lit { background: var(--cell-lit); box-shadow: 0 0 6px var(--cell-lit-glow); }
+    .pc .cell.dark { background: var(--cell-dark); box-shadow: none; }
+    .pc .cell.ghost-close { background: var(--verdict-degrading); box-shadow: 0 0 6px rgba(var(--c-red-rgb), 0.6); transform: scale(0.86); }
+    .pc .cell.ghost-open { background: rgba(var(--c-green-rgb), 0.45); box-shadow: 0 0 6px rgba(var(--c-green-rgb), 0.4); transform: scale(0.86); outline: 1px dashed rgba(var(--c-green-rgb), 0.7); }
 
-      /* ---------- the finite player's scoreboard (one card, to be resisted) ---------- */
-      .scores {
-        margin-bottom: 1.25rem;
-      }
-      .score-card {
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-        padding: 1.1rem 1.25rem;
-        border-radius: 8px;
-        border: 1px solid rgba(var(--ink-rgb), 0.07);
-        background: var(--depth-1);
-        max-width: 30rem;
-      }
-      .score-board1 { border-left: 3px solid var(--verdict-degrading); }
-      .score-label {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--text-muted);
-      }
-      .score-value {
-        font-family: var(--font-display);
-        font-size: 2.4rem;
-        line-height: 1.05;
-        font-weight: 500;
-        color: var(--verdict-degrading);
-        font-variant-numeric: tabular-nums;
-      }
-      .score-cap { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; max-width: 36ch; }
-      .score-cap em { color: var(--text-secondary); font-style: italic; }
+    .pc .meter { display: flex; flex-direction: column; gap: 0.35rem; }
+    .pc .meter-track { position: relative; height: 5px; background: rgba(var(--ink-rgb), 0.1); overflow: visible; }
+    .pc .meter-fill { height: 100%; background: var(--cell-lit); transition: width 0.5s ease, background 0.5s ease; }
+    .pc .meter-fill.fill-danger { background: var(--verdict-expanding); }
+    .pc .meter-fill.fill-dead { background: var(--danger); }
+    .pc .meter-floor { position: absolute; top: -3px; bottom: -3px; width: 1px; background: rgba(var(--c-red-rgb), 0.8); }
+    .pc .meter-readout { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+    .pc .openness { color: var(--cell-lit); }
+    .pc .openness-danger { color: var(--verdict-expanding); }
+    .pc .openness-dead { color: var(--danger); }
 
-      /* ---------- turn line ---------- */
-      .turn-line {
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        color: var(--text-muted);
-        margin-bottom: 2rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-      }
-      .turn-label { text-transform: uppercase; letter-spacing: 0.08em; }
-      .turn-sep { opacity: 0.4; }
-      .poly-readout { color: var(--text-secondary); }
-      .poly-readout.readout-alarm { color: var(--danger); }
-      .game-state { font-family: var(--font-body); font-style: normal; }
-      .state-open { color: var(--cell-lit); }
-      .state-warn { color: var(--verdict-expanding); }
-      .state-closed { color: var(--danger); }
+    /* ---------- preview: a detail call-out ---------- */
+    .pc .preview { border: 1.5px dashed rgba(var(--accent-rgb), 0.6); background: rgba(var(--accent-rgb), 0.05); padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; }
+    .pc .preview-label { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 0.6rem; }
+    .pc .preview-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.5rem; }
+    .pc .preview-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+    .pc .preview-glyph { color: var(--accent); width: 1.1rem; text-align: center; }
+    .pc .preview-name { color: var(--text-secondary); min-width: 6.5rem; }
+    .pc .preview-dir { font-family: var(--font-mono); font-size: 0.78rem; }
+    .pc .preview-up .preview-dir { color: var(--cell-lit); }
+    .pc .preview-down .preview-dir { color: var(--verdict-degrading); }
+    .pc .preview-flat .preview-dir { color: var(--verdict-ambiguous); }
+    .pc .preview-onclosed .preview-dir { color: var(--text-muted); }
+    .pc .preview-note { display: block; margin-top: 0.65rem; font-size: 0.8rem; color: var(--text-muted); }
 
-      /* ---------- boards ---------- */
-      .boards {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.25rem;
-        margin-bottom: 1.5rem;
-      }
-      .board {
-        background: var(--depth-1);
-        border: 1px solid rgba(var(--ink-rgb), 0.06);
-        border-radius: 10px;
-        padding: 1rem 1.1rem 1.1rem;
-        transition: opacity 0.5s ease, border-color 0.5s ease;
-      }
-      .board-closed {
-        border-color: rgba(var(--c-red-rgb), 0.4);
-        opacity: 0.82;
-      }
-      .board-head { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; min-height: 2.6rem; }
-      .board-glyph {
-        font-size: 1.1rem;
-        color: var(--accent);
-        line-height: 1.5;
-        flex-shrink: 0;
-      }
-      .board-titles { display: flex; flex-direction: column; gap: 0.1rem; }
-      .board-name {
-        font-family: var(--font-display);
-        font-size: 1.2rem;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .board-1-tag {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--verdict-degrading);
-        border: 1px solid rgba(var(--c-red-rgb), 0.4);
-        border-radius: 3px;
-        padding: 0.1rem 0.3rem;
-      }
-      .board-gist { font-size: 0.75rem; color: var(--text-muted); line-height: 1.35; }
+    /* ---------- deck ---------- */
+    .pc .deck-section { margin-bottom: 3rem; }
+    .pc .deck-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+    .pc .deck-title, .pc .log-title { font-size: 1.5rem; }
+    .pc .reset-btn, .pc .again-btn { font-family: var(--font-body); font-size: 0.85rem; color: var(--text-secondary); background: transparent;
+      border: 1.5px solid var(--line); border-radius: 3px; padding: 0.45rem 0.9rem; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+    .pc .reset-btn:hover, .pc .again-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .pc .deck-hint { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.5rem; max-width: 62ch; }
 
-      .grid {
-        display: grid;
-        gap: 4px;
-        margin-bottom: 0.85rem;
-      }
-      .cell {
-        aspect-ratio: 1 / 1;
-        border-radius: 3px;
-        background: var(--cell-dark);
-        transition: background 0.45s ease, box-shadow 0.45s ease, transform 0.2s ease;
-      }
-      .cell.lit {
-        background: var(--cell-lit);
-        box-shadow: 0 0 6px var(--cell-lit-glow);
-      }
-      .cell.dark {
-        background: var(--cell-dark);
-        box-shadow: none;
-      }
-      .cell.ghost-close {
-        background: var(--verdict-degrading);
-        box-shadow: 0 0 6px rgba(var(--c-red-rgb), 0.6);
-        transform: scale(0.86);
-      }
-      .cell.ghost-open {
-        background: rgba(var(--c-green-rgb), 0.45);
-        box-shadow: 0 0 6px rgba(var(--c-green-rgb), 0.4);
-        transform: scale(0.86);
-        outline: 1px dashed rgba(var(--c-green-rgb), 0.7);
-      }
+    /* The cards. Each is a small sheet of its own: name and verdict, what the
+       move is, where it comes from, then its mark on each board. Room first —
+       one card to a row on a phone, read at arm's length. */
+    .pc .deck { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .pc .card { appearance: none; width: 100%; text-align: left; font-family: var(--font-body); color: var(--text-primary);
+      display: flex; flex-direction: column; gap: 0.65rem; padding: 1.1rem 1.15rem 1.15rem;
+      background: var(--raised); border: 1.5px solid var(--line); border-left: 4px solid var(--verdict-ambiguous); border-radius: 0;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease; }
+    .pc .card:hover:not(:disabled) { transform: translateY(-2px); background: rgba(var(--accent-rgb), 0.06); }
+    .pc .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pc .card:disabled { opacity: 0.4; cursor: default; }
+    .pc .card.verdict-degrading { border-left-color: var(--verdict-degrading); }
+    .pc .card.verdict-preserving { border-left-color: var(--verdict-preserving); }
+    .pc .card.verdict-expanding { border-left-color: var(--verdict-expanding); }
+    .pc .card.verdict-ambiguous { border-left-color: var(--verdict-ambiguous); }
 
-      /* meter */
-      .meter { display: flex; flex-direction: column; gap: 0.3rem; }
-      .meter-track {
-        position: relative;
-        height: 5px;
-        border-radius: 3px;
-        background: rgba(var(--ink-rgb), 0.07);
-        overflow: visible;
-      }
-      .meter-fill {
-        height: 100%;
-        border-radius: 3px;
-        background: var(--cell-lit);
-        transition: width 0.5s ease, background 0.5s ease;
-      }
-      .meter-fill.fill-danger { background: var(--verdict-expanding); }
-      .meter-fill.fill-dead { background: var(--danger); }
-      .meter-floor {
-        position: absolute;
-        top: -2px; bottom: -2px;
-        width: 1px;
-        background: rgba(var(--c-red-rgb), 0.7);
-      }
-      .meter-readout {
-        display: flex;
-        justify-content: space-between;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--text-muted);
-      }
-      .openness { color: var(--cell-lit); }
-      .openness-danger { color: var(--verdict-expanding); }
-      .openness-dead { color: var(--danger); }
-      .floor-label { opacity: 0.7; }
+    .pc .card-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.15rem 0.9rem; }
+    .pc .card-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.25; }
+    .pc .card-verdict { font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+    .pc .verdict-degrading .card-verdict { color: var(--verdict-degrading); }
+    .pc .verdict-preserving .card-verdict { color: var(--verdict-preserving); }
+    .pc .verdict-expanding .card-verdict { color: var(--verdict-expanding); }
+    .pc .verdict-ambiguous .card-verdict { color: var(--verdict-ambiguous); }
+    .pc .card-blurb { font-size: 0.94rem; color: var(--text-secondary); line-height: 1.55; }
+    .pc .card-source { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; overflow-wrap: anywhere; }
+    .pc .card-minis { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.15rem; padding-top: 0.75rem; border-top: 1px solid var(--hair); }
+    .pc .mini { font-family: var(--font-mono); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.55rem; border: 1px solid var(--hair); }
+    .pc .mini-board { opacity: 0.7; font-size: 0.8rem; }
+    .pc .mini-up { color: var(--cell-lit); }
+    .pc .mini-down { color: var(--verdict-degrading); }
+    .pc .mini-flat { color: var(--verdict-ambiguous); }
+    @media (min-width: 620px) {
+      .pc .deck { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+      .pc .card { padding: 1rem 1.1rem 1.05rem; gap: 0.55rem; }
+      .pc .card-name { font-size: 1.08rem; }
+      .pc .card-blurb { font-size: 0.88rem; }
+    }
 
-      /* ---------- preview ---------- */
-      .preview {
-        background: var(--depth-2);
-        border: 1px solid rgba(var(--accent-rgb), 0.18);
-        border-radius: 8px;
-        padding: 0.9rem 1.1rem;
-        margin-bottom: 1.5rem;
-      }
-      .preview-label {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--accent);
-        margin-bottom: 0.6rem;
-      }
-      .preview-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.5rem; }
-      .preview-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
-      .preview-glyph { color: var(--accent); width: 1.1rem; text-align: center; }
-      .preview-name { color: var(--text-secondary); min-width: 6.5rem; }
-      .preview-dir { font-family: var(--font-mono); font-size: 0.78rem; }
-      .preview-up .preview-dir { color: var(--cell-lit); }
-      .preview-down .preview-dir { color: var(--verdict-degrading); }
-      .preview-flat .preview-dir { color: var(--verdict-ambiguous); }
-      .preview-onclosed .preview-dir { color: var(--text-muted); font-style: normal; }
-      .preview-note { display: block; margin-top: 0.65rem; font-size: 0.74rem; color: var(--text-muted); font-style: normal; }
+    /* ---------- move log ---------- */
+    .pc .log-section { margin-bottom: 3rem; }
+    .pc .log-title { margin-bottom: 1rem; }
+    .pc .log { list-style: none; border-top: 1px solid var(--hair); }
+    .pc .log-empty { color: var(--text-muted); font-size: 0.92rem; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+    .pc .log-item { display: flex; align-items: baseline; gap: 0.3rem 0.75rem; flex-wrap: wrap; font-size: 0.9rem; padding: 0.6rem 0 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--hair); border-left: 3px solid var(--verdict-ambiguous); }
+    .pc .log-item.verdict-degrading { border-left-color: var(--verdict-degrading); }
+    .pc .log-item.verdict-preserving { border-left-color: var(--verdict-preserving); }
+    .pc .log-item.verdict-expanding { border-left-color: var(--verdict-expanding); }
+    .pc .log-turn { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); width: 1.5rem; }
+    .pc .log-name { color: var(--text-primary); font-weight: 500; min-width: 10rem; }
+    .pc .log-delta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); }
+    .pc .log-scores { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-left: auto; }
+    .pc .log-closed { font-family: var(--font-mono); font-size: 0.72rem; color: var(--danger); flex-basis: 100%; }
 
-      /* ---------- deck ---------- */
-      .deck-section { margin-bottom: 2.5rem; }
-      .deck-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
-      .deck-title {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 500;
-      }
-      .reset-btn, .again-btn {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-secondary);
-        background: transparent;
-        border: 1px solid rgba(var(--ink-rgb), 0.15);
-        border-radius: 4px;
-        padding: 0.4rem 0.8rem;
-        cursor: pointer;
-        transition: color 0.2s, border-color 0.2s;
-      }
-      .reset-btn:hover, .again-btn:hover { color: var(--accent); border-color: var(--accent); }
-      .deck-hint { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem; max-width: 62ch; }
-      .deck-hint a, .deck-section a { color: var(--accent); text-decoration: none; }
-      .deck-hint a:hover { text-decoration: underline; }
+    /* ---------- reflection ---------- */
+    .pc .reflection { border: 1.5px solid var(--line); border-top: 4px solid var(--danger); background: var(--raised); padding: 1.6rem 1.3rem; margin-bottom: 3rem; opacity: 0; transform: translateY(8px); }
+    .pc .reflection.reflection-in { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .pc .reflection-title { font-size: 1.6rem; margin-bottom: 1rem; color: var(--danger); }
+    .pc .reflection-body p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7; }
+    .pc .reflection-body strong { color: var(--text-primary); }
+    .pc .reflection-props { border-left: 2px solid var(--accent); padding-left: 1rem; }
+    .pc .reflection-cta { margin-top: 1.5rem; }
+    @media (min-width: 700px) { .pc .reflection { padding: 2rem; } }
 
-      .deck {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 0.85rem;
-      }
-      .card {
-        text-align: left;
-        font-family: var(--font-body);
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-        padding: 0.85rem 0.95rem 0.9rem;
-        background: var(--depth-1);
-        border: 1px solid rgba(var(--ink-rgb), 0.07);
-        border-left: 3px solid var(--verdict-ambiguous);
-        border-radius: 8px;
-        cursor: pointer;
-        transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-      }
-      .card:hover:not(:disabled) {
-        transform: translateY(-2px);
-        background: var(--depth-2);
-      }
-      .card:disabled { opacity: 0.4; cursor: default; }
-      .card.verdict-degrading { border-left-color: var(--verdict-degrading); }
-      .card.verdict-preserving { border-left-color: var(--verdict-preserving); }
-      .card.verdict-expanding { border-left-color: var(--verdict-expanding); }
-      .card.verdict-ambiguous { border-left-color: var(--verdict-ambiguous); }
+    /* ---------- the honest note: a standing passage, marked by rule and tint ---------- */
+    .pc .disclaimer { border-top: 1px solid var(--hair); padding-top: 2rem; margin-bottom: 3rem; }
+    .pc .disclaimer-title { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+    .pc .disclaimer p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.7; }
+    .pc .disclaimer em { color: var(--text-secondary); }
 
-      .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-      .card-name { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); line-height: 1.25; }
-      .card-verdict {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .verdict-degrading .card-verdict { color: var(--verdict-degrading); }
-      .verdict-preserving .card-verdict { color: var(--verdict-preserving); }
-      .verdict-expanding .card-verdict { color: var(--verdict-expanding); }
-      .verdict-ambiguous .card-verdict { color: var(--verdict-ambiguous); }
-      .card-blurb { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
-      .card-source { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+    /* ---------- the infinite game (destination of the bridge) ---------- */
+    .pc .infinite { border-top: 1.5px solid rgba(var(--accent-rgb), 0.5); padding-top: 2.5rem; margin-bottom: 3rem; }
+    .pc .infinite-title { font-size: 1.6rem; color: var(--text-primary); margin-bottom: 1.25rem; }
+    .pc .infinite p { color: var(--text-secondary); line-height: 1.75; margin-bottom: 1.1rem; max-width: 64ch; }
+    .pc .infinite em { color: var(--text-primary); }
+    /* The quotation stands upright: the display face and the rule mark it. */
+    .pc .infinite-quote { font-family: var(--font-display); font-size: 1.5rem; font-style: normal; line-height: 1.4; color: var(--text-primary);
+      border-left: 2px solid var(--accent); padding: 0.25rem 0 0.25rem 1.5rem; margin: 1.75rem 0; max-width: 30ch; }
+    .pc .infinite .infinite-foot { font-size: 0.92rem; color: var(--text-muted); margin-top: 1.5rem; }
 
-      .card-minis { display: flex; gap: 0.4rem; margin-top: 0.2rem; flex-wrap: wrap; }
-      .mini {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.15rem;
-        padding: 0.1rem 0.3rem;
-        border-radius: 3px;
-        background: rgba(var(--ink-rgb), 0.04);
-      }
-      .mini-board { opacity: 0.65; font-size: 0.7rem; }
-      .mini-up { color: var(--cell-lit); }
-      .mini-down { color: var(--verdict-degrading); }
-      .mini-flat { color: var(--verdict-ambiguous); }
+    .pc .page-footer { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--hair); color: var(--text-muted); font-size: 0.92rem; }
 
-      /* ---------- move log ---------- */
-      .log-section { margin-bottom: 3rem; }
-      .log-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; margin-bottom: 1rem; }
-      .log { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-      .log-empty { color: var(--text-muted); font-size: 0.875rem; font-style: normal; }
-      .log-item {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        font-size: 0.82rem;
-        padding: 0.5rem 0.75rem;
-        border-radius: 5px;
-        background: var(--depth-1);
-        border-left: 2px solid var(--verdict-ambiguous);
-      }
-      .log-item.verdict-degrading { border-left-color: var(--verdict-degrading); }
-      .log-item.verdict-preserving { border-left-color: var(--verdict-preserving); }
-      .log-item.verdict-expanding { border-left-color: var(--verdict-expanding); }
-      .log-item.verdict-ambiguous { border-left-color: var(--verdict-ambiguous); }
-      .log-turn { font-family: var(--font-mono); color: var(--text-muted); width: 1.5rem; }
-      .log-name { color: var(--text-primary); font-weight: 500; min-width: 10rem; }
-      .log-delta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); letter-spacing: 0.02em; }
-      .log-scores { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-left: auto; }
-      .log-closed { font-family: var(--font-mono); font-size: 0.72rem; color: var(--danger); flex-basis: 100%; }
-
-      /* ---------- reflection ---------- */
-      .reflection {
-        background: var(--depth-1);
-        border: 1px solid rgba(var(--accent-rgb), 0.2);
-        border-radius: 10px;
-        padding: 2rem;
-        margin-bottom: 3rem;
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      .reflection.reflection-in {
-        opacity: 1;
-        transform: translateY(0);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-      }
-      .reflection-title {
-        font-family: var(--font-display);
-        font-size: 1.6rem;
-        font-weight: 500;
-        margin-bottom: 1rem;
-        color: var(--danger);
-      }
-      .reflection-body p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7; }
-      .reflection-body strong { color: var(--text-primary); }
-      .reflection-body a { color: var(--accent); text-decoration: none; }
-      .reflection-body a:hover { text-decoration: underline; }
-      .reflection-props { border-left: 2px solid var(--accent); padding-left: 1rem; }
-      .reflection-cta { margin-top: 1.5rem; }
-
-      /* ---------- disclaimer ---------- */
-      .disclaimer {
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
-        padding-top: 2rem;
-        margin-bottom: 3rem;
-      }
-      .disclaimer-title {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-weight: 500;
-        color: var(--text-secondary);
-        margin-bottom: 1rem;
-      }
-      .disclaimer p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.7; max-width: 68ch; }
-      .disclaimer em { color: var(--text-secondary); font-style: italic; }
-      .disclaimer a { color: var(--accent); text-decoration: none; }
-      .disclaimer a:hover { text-decoration: underline; }
-      .disclaimer-foot { font-style: normal; }
-
-      /* ---------- the infinite game (destination of the bridge) ---------- */
-      .infinite {
-        border-top: 1px solid rgba(var(--accent-rgb), 0.18);
-        padding-top: 2.5rem;
-        margin-bottom: 3rem;
-      }
-      .infinite-title {
-        font-family: var(--font-display);
-        font-size: 1.6rem;
-        font-weight: 500;
-        color: var(--text-primary);
-        margin-bottom: 1.25rem;
-      }
-      .infinite p {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.75;
-        margin-bottom: 1.1rem;
-        max-width: 64ch;
-      }
-      .infinite em { color: var(--text-primary); font-style: italic; }
-      .infinite a { color: var(--accent); text-decoration: none; }
-      .infinite a:hover { text-decoration: underline; }
-      .infinite-quote {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-style: italic;
-        line-height: 1.4;
-        color: var(--text-primary);
-        border-left: 2px solid var(--accent);
-        padding: 0.25rem 0 0.25rem 1.5rem;
-        margin: 1.75rem 0;
-        max-width: 30ch;
-      }
-      .infinite-foot {
-        font-size: 0.875rem;
-        color: var(--text-muted);
-        font-style: normal;
-        margin-top: 1.5rem;
-      }
-      .infinite-foot a { color: var(--accent); font-style: normal; }
-
-      /* ---------- footer ---------- */
-      .page-footer {
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
-        color: var(--text-muted);
-        font-size: 0.875rem;
-      }
-      .page-footer a { color: var(--accent); text-decoration: none; }
-      .page-footer a:hover { text-decoration: underline; }
-
-      /* ---------- responsive ---------- */
-      @media (max-width: 760px) {
-        .boards { grid-template-columns: 1fr; }
-        .preview-rows { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 600px) {
-        main { padding: 80px 1.25rem 4rem; }
-        .page-header h1 { font-size: 1.75rem; }
-        .score-card { max-width: none; }
-        .score-value { font-size: 2rem; }
-        .deck { grid-template-columns: 1fr; }
-        .log-scores { margin-left: 0; flex-basis: 100%; }
-        .infinite-quote { font-size: 1.25rem; }
-      }
-    </style>
-  </body>
-</html>
+    @media (max-width: 760px) {
+      .pc .boards { grid-template-columns: 1fr; }
+      .pc .preview-rows { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .pc .score-card { max-width: none; }
+      .pc .log-scores { margin-left: 0; flex-basis: 100%; }
+      .pc .infinite-quote { font-size: 1.25rem; padding-left: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pc .card, .pc .cell, .pc .meter-fill, .pc .reflection.reflection-in { transition: none; }
+    }
+  </style>
+</Sheet>
