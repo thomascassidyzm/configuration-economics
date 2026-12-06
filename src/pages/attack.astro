@@ -11,10 +11,9 @@
 // close it." The blast-radius chips are computed from the real link graph, so
 // they cannot drift from canon. Live attack buttons hand off to Alexander.
 
-import { VERSION, BUILD } from '../lib/version';
 import { getPropositionById, getNeighbourhood } from '../content/propositions';
 import GuidePanel from '../components/GuidePanel.astro';
-import PhoneNav from '../components/PhoneNav.astro';
+import Sheet from '../layouts/Sheet.astro';
 
 // The three worked cases, one per epistemic-status tier. The premise text is
 // pulled from canon by index so it stays in sync with propositions.ts.
@@ -38,34 +37,23 @@ const value = caseData('value-option-space', 0);
 const measure = caseData('option-space-measurability', 2);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Attack a Premise — Configuration Economics</title>
-    <script is:inline>
-      window.currentMode = 'attack';
-      window.currentSection = 'Attack a Premise';
-    </script>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/explore" class="nav-link">Explore</a>
-        <a href="/objections" class="nav-link">Objections</a>
-        <a href="/lineage" class="nav-link">Lineage</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="Attack a Premise"
+  description="A claim is not a monolith. Pick it apart at the joint."
+  section="test it"
+  refLabel="sheet T-02 · attack a premise"
+  statusLabel="worked cases, live"
+  wide
+  guide
+>
+  <script is:inline slot="head">
+    window.currentMode = 'attack';
+    window.currentSection = 'Attack a Premise';
+  </script>
 
-    <main>
       <header class="page-header">
         <h1>Attack a Premise</h1>
-        <p class="subtitle">A claim is not a monolith. Pick it apart at the joint.</p>
+        <p class="lede">A claim is not a monolith. Pick it apart at the joint.</p>
         <p class="note">The format's sharpest demonstration, and the one a printed paper cannot offer.</p>
       </header>
 
@@ -81,19 +69,24 @@ const measure = caseData('option-space-measurability', 2);
         </p>
       </section>
 
+      <div class="cases-bench">
       <!-- CASE 1: ESTABLISHED -->
       <section class="attack-case">
+        <div class="case-brief">
         <div class="case-head">
           <span class={`status status-${exergy.prop.epistemicStatus}`}>{exergy.prop.epistemicStatus}</span>
           <h2><a href={`/explore#${exergy.prop.id}`}>{exergy.prop.title}</a></h2>
         </div>
         <p class="case-claim">{exergy.prop.logic.claim}</p>
 
-        <div class="premise-under-attack">
+        <div class="premise-under-attack callout">
           <span class="pua-label">Premise under attack</span>
           <p>{exergy.premise}</p>
         </div>
 
+        </div>
+
+        <div class="case-work">
         <blockquote class="steelman">
           <span class="block-label">Steelman</span>
           <p>"Closed process" is doing all the work and it is the wrong idealisation. The economy is wide open — it runs on a continuous ~175 PW solar throughput. Appealing to conservation in a <em>closed</em> system to describe an <em>open</em> one is a sleight of hand. Energy crosses the boundary constantly, so "energy is conserved, therefore what you spend is exergy" is a definitional trick, not a finding.</p>
@@ -128,21 +121,26 @@ const measure = caseData('option-space-measurability', 2);
           data-status={exergy.prop.epistemicStatus}
           data-premise={exergy.premise}
         >⚔ Attack this premise yourself</button>
+        </div>
       </section>
 
       <!-- CASE 2: CONTESTED -->
       <section class="attack-case">
+        <div class="case-brief">
         <div class="case-head">
           <span class={`status status-${value.prop.epistemicStatus}`}>{value.prop.epistemicStatus}</span>
           <h2><a href={`/explore#${value.prop.id}`}>{value.prop.title}</a></h2>
         </div>
         <p class="case-claim">{value.prop.logic.claim}</p>
 
-        <div class="premise-under-attack">
+        <div class="premise-under-attack callout">
           <span class="pua-label">Premise under attack</span>
           <p>{value.premise}</p>
         </div>
 
+        </div>
+
+        <div class="case-work">
         <blockquote class="steelman">
           <span class="block-label">Steelman</span>
           <p>This premise is teleological and it smuggles the conclusion. Life does not "maintain local order <em>to</em> preserve future action possibilities" — that imports purpose into physics. A dissipative structure maintains order because it is downhill in free energy, full stop; "future action possibilities" is a gloss you have added so that the keystone claim, <em>value is option space</em>, falls out of a premise that already contains it. Strip the teleology and the premise says only "ordered systems persist while they persist," which entails nothing about value.</p>
@@ -177,21 +175,26 @@ const measure = caseData('option-space-measurability', 2);
           data-status={value.prop.epistemicStatus}
           data-premise={value.premise}
         >⚔ Attack this premise yourself</button>
+        </div>
       </section>
 
       <!-- CASE 3: OPEN -->
       <section class="attack-case">
+        <div class="case-brief">
         <div class="case-head">
           <span class={`status status-${measure.prop.epistemicStatus}`}>{measure.prop.epistemicStatus}</span>
           <h2><a href={`/explore#${measure.prop.id}`}>{measure.prop.title}</a></h2>
         </div>
         <p class="case-claim">{measure.prop.logic.claim}</p>
 
-        <div class="premise-under-attack">
+        <div class="premise-under-attack callout">
           <span class="pua-label">Premise under attack</span>
           <p>{measure.premise}</p>
         </div>
 
+        </div>
+
+        <div class="case-work">
         <blockquote class="steelman">
           <span class="block-label">Steelman</span>
           <p>Then the entire value theory is vacuous. You define value as configurations that expand future option space, and here you admit there is no demonstrated way to measure that option space at the level of a state. A quantity you cannot compute cannot rank economies, cannot price a policy, cannot do the one job — replacing GDP — you built it to do. "Candidate measures exist but none is operational" is a confession that the centre of the framework is empty.</p>
@@ -226,7 +229,10 @@ const measure = caseData('option-space-measurability', 2);
           data-status={measure.prop.epistemicStatus}
           data-premise={measure.premise}
         >⚔ Attack this premise yourself</button>
+        </div>
       </section>
+
+      </div>
 
       <!-- BRING YOUR OWN -->
       <section class="byo">
@@ -249,378 +255,125 @@ const measure = caseData('option-space-measurability', 2);
           or the <a href="/research-frontier">research frontier</a> for what remains open.
         </p>
       </footer>
-    </main>
 
     <GuidePanel currentSection="Attack a Premise" epistemicStatus="contested" />
 
     <style>
-      
+      .page-header { margin-bottom: 2.5rem; }
+      .page-header h1 { margin-bottom: 0.8rem; }
+      .page-header .lede { margin-bottom: 0.7rem; }
+      .note { color: var(--text-muted); font-size: 0.9rem; }
 
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
-
-      .top-nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 0 2rem;
-        z-index: 100;
-      }
-
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-      }
-
-      .nav-link {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        text-decoration: none;
-      }
-
-      .nav-link:hover { color: var(--accent); }
-
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-left: auto;
-      }
-
-      .nav-version {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-      }
-
-      .nav-build {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        opacity: 0.7;
-      }
-
-      main {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 100px 2rem 6rem;
-      }
-
-      @media (min-width: 1101px) {
-        main { margin-right: 460px; }
-      }
-
-      .page-header { margin-bottom: 3rem; }
-
-      .page-header h1 {
-        font-family: var(--font-display);
-        font-size: 2.25rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-      }
-
-      .subtitle {
-        color: var(--text-secondary);
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .note { color: var(--text-muted); font-size: 0.875rem; }
-
-      a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      .intent a:hover, .byo a:hover, .page-footer a:hover,
-      .response a:hover, .case-head a:hover { text-decoration: underline; }
-
-      .intent {
-        margin-bottom: 3.5rem;
-        padding-bottom: 2.5rem;
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
-      }
-
-      .intent p {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        line-height: 1.75;
-        margin-bottom: 1rem;
-      }
-
+      .intent { margin-bottom: 3.5rem; }
+      .intent p { color: var(--text-secondary); font-size: 1rem; line-height: 1.75; margin-bottom: 1rem; }
       .intent p:last-child { margin-bottom: 0; }
+      .intent strong { color: var(--text-primary); font-weight: 600; }
+      /* A standing paragraph: upright, set off by a rule. */
+      .intent .differs { margin-top: 1.5rem; border-left: 2px solid rgba(var(--ink-rgb), 0.25); padding-left: 0.9rem; font-size: 0.95rem; }
 
-      .differs {
-        margin-top: 1.5rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.04);
-      }
-
-      .differs strong, .intent strong { color: var(--text-primary); font-weight: 500; }
-
-      /* Worked cases */
+      /* ── A worked case, laid on the bench: the claim and the premise under
+         attack stay in view on the left while the four steps run on the right.
+         Sized on the sheet itself, since the Guide's column narrows it. ── */
+      .cases-bench { container: bench / inline-size; }
       .attack-case {
-        margin-bottom: 4rem;
-        padding-bottom: 3rem;
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
+        border-top: 1.5px solid rgba(var(--ink-rgb), 0.45);
+        padding-top: 1.5rem; margin-bottom: 4rem;
+      }
+      @container bench (min-width: 800px) {
+        .attack-case { display: grid; grid-template-columns: 18rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+        .case-brief { position: sticky; top: 1.25rem; }
       }
 
-      .case-head {
-        display: flex;
-        align-items: baseline;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        margin-bottom: 0.75rem;
-      }
-
-      .case-head h2 {
-        font-family: var(--font-display);
-        font-size: 1.75rem;
-        font-weight: 500;
-      }
-
+      .case-head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; margin-bottom: 0.8rem; }
+      .case-head h2 { font-size: 1.6rem; line-height: 1.2; }
       .case-head h2 a { color: var(--text-primary); }
 
-      .status {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0.25rem 0.5rem;
-        border-radius: 3px;
-        border: 1px solid;
-        white-space: nowrap;
-      }
+      /* A rung, hand-lettered in its colour — the set's inline status mark. */
+      .status { font-family: var(--font-hand); font-size: 0.85rem; white-space: nowrap; }
+      .status-established { color: var(--established); }
+      .status-derived { color: var(--derived); }
+      .status-contested { color: var(--contested); }
+      .status-open { color: var(--open); }
 
-      .status-established { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.05); }
-      .status-derived { color: var(--c-green); border-color: rgba(var(--c-green-rgb), 0.3); background: rgba(var(--c-green-rgb), 0.05); }
-      .status-contested { color: var(--c-amber); border-color: rgba(var(--c-amber-rgb), 0.3); background: rgba(var(--c-amber-rgb), 0.05); }
-      .status-open { color: var(--c-purple); border-color: rgba(var(--c-purple-rgb), 0.3); background: rgba(var(--c-purple-rgb), 0.05); }
+      .case-claim { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.65; margin-bottom: 1.6rem; }
 
-      .case-claim {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        margin-bottom: 1.5rem;
-      }
+      /* The premise under attack: the detail this case is drawn around, so it
+         takes the set's corner-ticked call-out. */
+      .attack-case .premise-under-attack { margin: 0 0 2rem; padding: 1rem 1.15rem 1.1rem; max-width: 640px; background: var(--raised); }
+      .pua-label { display: block; font-family: var(--font-hand); font-size: 0.8rem; color: var(--contested); margin-bottom: 0.45rem; }
+      .premise-under-attack p { color: var(--text-primary); font-size: 1rem; line-height: 1.6; }
+      @container bench (min-width: 800px) { .attack-case .premise-under-attack { margin-bottom: 0; } }
 
-      .premise-under-attack {
-        padding: 1rem 1.25rem;
-        background: rgba(var(--c-amber-rgb), 0.05);
-        border: 1px solid rgba(var(--c-amber-rgb), 0.2);
-        border-radius: 4px;
-        margin-bottom: 2rem;
-      }
+      /* The four steps. Small kind labels are hand-lettered. */
+      .block-label { display: block; font-family: var(--font-hand); font-size: 0.8rem; margin-bottom: 0.45rem; }
 
-      .pua-label {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--amber);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 0.5rem;
-      }
-
-      .premise-under-attack p {
-        color: var(--text-primary);
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-
-      .block-label {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 0.5rem;
-      }
-
-      .steelman {
-        margin: 0 0 1.5rem;
-        padding: 1.25rem 1.5rem;
-        border-left: 3px solid var(--steelman-red);
-        background: rgba(var(--c-red-rgb), 0.05);
-        border-radius: 0 4px 4px 0;
-      }
-
+      .steelman { margin: 0 0 1.75rem; padding: 1rem 1.25rem 1.1rem; border-left: 3px solid var(--steelman-red); background: rgba(var(--c-red-rgb), 0.06); max-width: calc(var(--measure) + 2.5rem); }
       .steelman .block-label { color: var(--steelman-red); }
+      .steelman p { color: var(--text-primary); font-style: normal; font-size: 1rem; line-height: 1.7; }
 
-      .steelman p {
-        color: var(--text-primary);
-        font-style: normal;
-        font-size: 0.9375rem;
-        line-height: 1.7;
-      }
+      .response { margin-bottom: 1.75rem; }
+      .response .block-label { color: var(--text-secondary); }
+      .response p { color: var(--text-primary); font-size: 1rem; line-height: 1.75; }
 
-      .response { margin-bottom: 1.5rem; }
-
-      .response .block-label { color: var(--text-muted); }
-
-      .response p {
-        color: var(--text-primary);
-        font-size: 0.9375rem;
-        line-height: 1.75;
-      }
-
-      .concession {
-        padding: 1rem 1.25rem;
-        background: rgba(var(--accent-rgb), 0.04);
-        border: 1px solid rgba(var(--accent-rgb), 0.15);
-        border-left: 2px solid var(--accent);
-        border-radius: 4px;
-        margin-bottom: 1.5rem;
-      }
-
+      .concession { padding: 1rem 1.25rem 1.1rem; border: 1.5px solid rgba(var(--ink-rgb), 0.65); border-left: 3px solid var(--accent); background: rgba(var(--accent-rgb), 0.05); margin-bottom: 1.75rem; max-width: calc(var(--measure) + 2.5rem); }
       .concession .block-label { color: var(--accent); }
+      .concession p { color: var(--text-primary); font-size: 1rem; line-height: 1.7; }
 
-      .concession p {
-        color: var(--text-primary);
-        font-size: 0.9375rem;
-        line-height: 1.7;
-      }
+      .blast-radius { margin-bottom: 1.75rem; }
+      .blast-radius .block-label { color: var(--text-secondary); }
+      .blast-radius p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.9rem; }
 
-      .blast-radius { margin-bottom: 1.5rem; }
-
-      .blast-radius .block-label { color: var(--text-muted); }
-
-      .blast-radius p {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        line-height: 1.7;
-        margin-bottom: 1rem;
-      }
-
-      .neighbours {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
+      /* Neighbouring sheets, drawn as tags with the rung's colour on the spine. */
+      .neighbours { display: flex; flex-wrap: wrap; gap: 0.5rem; }
       .neighbour {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        font-size: 0.8125rem;
-        color: var(--text-secondary);
-        padding: 0.3rem 0.6rem;
-        border: 1px solid rgba(var(--ink-rgb), 0.1);
-        border-left-width: 2px;
-        border-radius: 4px;
-        transition: all 0.15s ease;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-size: 0.85rem; color: var(--text-secondary);
+        padding: 0.3rem 0.65rem;
+        border: 1px solid rgba(var(--ink-rgb), 0.35); border-left-width: 3px;
+        background: var(--raised);
       }
+      :global(.sheet) .neighbour { color: var(--text-secondary); }
+      :global(.sheet) .neighbour:hover { color: var(--text-primary); border-top-color: rgba(var(--ink-rgb), 0.7); border-right-color: rgba(var(--ink-rgb), 0.7); border-bottom-color: rgba(var(--ink-rgb), 0.7); text-decoration: none; }
+      .status-border-established { border-left-color: var(--established); }
+      .status-border-derived { border-left-color: var(--derived); }
+      .status-border-contested { border-left-color: var(--contested); }
+      .status-border-open { border-left-color: var(--open); }
+      .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+      .status-dot-established { background: var(--established); }
+      .status-dot-derived { background: var(--derived); }
+      .status-dot-contested { background: var(--contested); }
+      .status-dot-open { background: var(--open); }
 
-      .neighbour:hover {
-        color: var(--text-primary);
-        border-color: rgba(var(--ink-rgb), 0.25);
-        text-decoration: none;
-      }
-
-      .status-border-established { border-left-color: var(--accent); }
-      .status-border-derived { border-left-color: var(--c-green); }
-      .status-border-contested { border-left-color: var(--c-amber); }
-      .status-border-open { border-left-color: var(--c-purple); }
-
-      .status-dot {
-        width: 7px; height: 7px; border-radius: 50%;
-        display: inline-block;
-      }
-      .status-dot-established { background: var(--accent); }
-      .status-dot-derived { background: var(--c-green); }
-      .status-dot-contested { background: var(--c-amber); }
-      .status-dot-open { background: var(--c-purple); }
-
+      /* Gold: the one live thing on this sheet — handing a premise to the guide. */
       .attack-cta {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        border: 1px solid rgba(var(--c-amber-rgb), 0.4);
-        background: transparent;
-        color: var(--amber);
+        font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+        padding: 0.65rem 1.2rem;
+        border: 0; border-radius: 6px;
+        background: var(--c-sun); color: var(--void);
         cursor: pointer;
-        transition: all 0.15s ease;
       }
-
-      .attack-cta:hover {
-        background: rgba(var(--c-amber-rgb), 0.1);
-        border-color: var(--amber);
-        color: var(--on-accent);
-      }
+      .attack-cta:hover { filter: brightness(1.08); }
+      .attack-cta:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
 
       /* Bring your own */
-      .byo {
-        margin-bottom: 3rem;
-        padding-bottom: 2rem;
-      }
+      .byo { border-top: 1.5px solid rgba(var(--ink-rgb), 0.45); padding-top: 1.5rem; margin-bottom: 3rem; }
+      .byo h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+      .byo p { color: var(--text-secondary); font-size: 1rem; line-height: 1.75; margin-bottom: 1rem; }
+      .byo .byo-note { color: var(--text-muted); font-size: 0.92rem; border-left: 2px solid rgba(var(--ink-rgb), 0.25); padding-left: 0.9rem; }
 
-      .byo h2 {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 500;
-        margin-bottom: 1rem;
-      }
-
-      .byo p {
-        color: var(--text-secondary);
-        font-size: 0.9375rem;
-        line-height: 1.75;
-        margin-bottom: 1rem;
-      }
-
-      .byo-note { color: var(--text-muted); font-size: 0.875rem; }
-
-      .inline-attack {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--amber);
-        border: 1px solid rgba(var(--c-amber-rgb), 0.3);
-        border-radius: 3px;
-        padding: 0.05em 0.4em;
-        white-space: nowrap;
-      }
+      /* A picture of the control on the propositions sheet, not a control. */
+      .inline-attack { font-family: var(--font-mono); font-size: 0.75rem; color: var(--contested); border: 1px solid rgba(var(--c-amber-rgb), 0.45); padding: 0.05em 0.4em; white-space: nowrap; }
 
       .response code, .concession code, .blast-radius code, .intent code {
-        font-family: var(--font-mono);
-        font-size: 0.85em;
-        color: var(--accent);
-        background: rgba(var(--accent-rgb), 0.06);
-        padding: 0.05em 0.35em;
-        border-radius: 3px;
+        font-family: var(--font-mono); font-size: 0.85em; color: var(--accent);
+        background: rgba(var(--accent-rgb), 0.07); padding: 0.05em 0.35em;
       }
 
-      .page-footer {
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
-        color: var(--text-muted);
-        font-size: 0.875rem;
-      }
+      .page-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.25); color: var(--text-muted); font-size: 0.9rem; }
 
       @media (max-width: 600px) {
-        main { padding: 80px 1.25rem 4rem; }
-        .page-header h1 { font-size: 1.75rem; }
-        .case-head h2 { font-size: 1.375rem; }
-        .steelman, .concession, .premise-under-attack { padding: 1rem; }
+        .case-head h2 { font-size: 1.4rem; }
+        .attack-cta { width: 100%; }
       }
     </style>
 
@@ -643,5 +396,4 @@ const measure = caseData('option-space-measurability', 2);
         });
       });
     </script>
-  </body>
-</html>
+</Sheet>
