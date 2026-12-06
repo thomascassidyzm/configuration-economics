@@ -777,7 +777,7 @@ import Sheet from '../layouts/Sheet.astro';
     .pc .poly-readout.readout-alarm { color: var(--danger); }
     .pc .game-state { font-family: var(--font-body); font-size: 0.9rem; }
     .pc .state-open { color: var(--cell-lit); }
-    .pc .state-warn { color: var(--verdict-expanding); }
+    .pc .state-warn { color: var(--c-orange); }
     .pc .state-closed { color: var(--danger); }
 
     /* ---------- boards: four drawn panels ---------- */
@@ -801,12 +801,12 @@ import Sheet from '../layouts/Sheet.astro';
     .pc .meter { display: flex; flex-direction: column; gap: 0.35rem; }
     .pc .meter-track { position: relative; height: 5px; background: rgba(var(--ink-rgb), 0.1); overflow: visible; }
     .pc .meter-fill { height: 100%; background: var(--cell-lit); transition: width 0.5s ease, background 0.5s ease; }
-    .pc .meter-fill.fill-danger { background: var(--verdict-expanding); }
+    .pc .meter-fill.fill-danger { background: var(--c-orange); }
     .pc .meter-fill.fill-dead { background: var(--danger); }
     .pc .meter-floor { position: absolute; top: -3px; bottom: -3px; width: 1px; background: rgba(var(--c-red-rgb), 0.8); }
     .pc .meter-readout { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
     .pc .openness { color: var(--cell-lit); }
-    .pc .openness-danger { color: var(--verdict-expanding); }
+    .pc .openness-danger { color: var(--c-orange); }
     .pc .openness-dead { color: var(--danger); }
 
     /* ---------- preview: a detail call-out ---------- */

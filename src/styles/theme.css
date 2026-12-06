@@ -121,7 +121,7 @@
   --forming: var(--c-teal);
   --verdict-degrading: var(--c-red);
   --verdict-preserving: var(--c-teal);
-  --verdict-expanding: var(--c-gold);
+  --verdict-expanding: var(--c-green);
   --verdict-ambiguous: var(--text-muted);
 
   /* The Guide reads these. */

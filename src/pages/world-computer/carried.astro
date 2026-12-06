@@ -206,6 +206,8 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
       .stance-open, .stance-close { border:none; border-top:1.5px dashed rgba(var(--ink-rgb), 0.5); border-bottom:1.5px dashed rgba(var(--ink-rgb), 0.5); border-radius:0; background:none; padding:0.7rem 0; }
       .move { border:1px solid rgba(var(--ink-rgb), 0.45); border-radius:0; background:none; }
       .page-footer { border-top:2px solid rgba(var(--ink-rgb), 0.55); }
-      .sheet-body .lede { border-left:none; padding-left:0; }
+      .sheet-body .lede { border-left:none; padding-left:0; margin-top:0.8rem; }
+      .charter > div > p:first-child { border-left:2px solid rgba(var(--ink-rgb), 0.25); padding-left:0.9rem; color:var(--text-muted); }
+      .charter > div > p:first-child em { font-style:normal; color:inherit; }
   </style>
 </Sheet>
