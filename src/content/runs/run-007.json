@@ -1,0 +1,2320 @@
+{
+  "engine": "hats",
+  "id": "run-007",
+  "title": "UK energy 5: Heat already thrown away — six hats",
+  "question": "Heat already thrown away: how much GB heat demand could be met from waste heat (data centres, industry, sewers, the Underground), and what stands in the way?",
+  "note": "src/content/open/NOTES-uk-energy-5-waste-heat.md",
+  "noteSlug": "NOTES-uk-energy-5-waste-heat",
+  "noteSha": "0ea399b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic passed the checkpoint",
+  "startedAt": "2026-12-06T11:04:31.784Z",
+  "updatedAt": "2026-12-06T11:14:58.794Z",
+  "endedAt": "2026-12-06T11:14:58.794Z",
+  "spentUsd": 2.8341,
+  "spentTokens": 904348,
+  "blueSpentUsd": 0.0225,
+  "opening": {
+    "question": "What defensible share of GB heat demand (homes, other buildings, industry) could waste heat from data centres, industry, sewers and the Underground meet between 2030 and 2040, and which single obstacle binds hardest?",
+    "text": "The note names every key figure as a gap: total heat demand, recoverable waste heat by source and temperature, how much sits near demand, and what existing schemes deliver at what price. White gets the largest share to fill those with official or peer-reviewed numbers. Black then tests which obstacle binds hardest, since the run must name one. Yellow and Green get smaller, bounded runs: where value is concentrated, and whether a different route to the same heat is cheaper."
+  },
+  "split": {
+    "white": {
+      "usd": 1.2,
+      "reason": "Every core figure is an unchecked gap; the share can't be defended without sourced demand, supply, proximity and scheme-cost numbers."
+    },
+    "yellow": {
+      "usd": 0.4,
+      "reason": "Value is likely concentrated in a few places (dense cities, large sources); one bounded run to locate it."
+    },
+    "black": {
+      "usd": 0.6,
+      "reason": "The question asks for the binding obstacle; temperature, pipes, timing, contracts and regulation each need testing against evidence."
+    },
+    "green": {
+      "usd": 0.35,
+      "reason": "Test alternatives such as heat pumps with no network, or sources used on site, as the comparison for the share."
+    }
+  },
+  "pool": 0.4082,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "white",
+      "usd": 0.04,
+      "reason": "share spent ($1.16 of $1.20)",
+      "at": "2026-12-06T11:07:58.722Z"
+    },
+    {
+      "kind": "return",
+      "hat": "black",
+      "usd": 0.17,
+      "reason": "share spent ($0.43 of $0.60)",
+      "at": "2026-12-06T11:11:36.716Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.2,
+      "reason": "the run budget left for hats is spent; the close reserve is untouched",
+      "at": "2026-12-06T11:12:56.516Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 1.2,
+      "spentUsd": 1.1602042750000001,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008882,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "Ofgem's price cap for January to March 2027 puts gas at 10.96p per kWh, up from 7.97p.",
+              "status": "unchecked",
+              "by": "The note cites Ofgem (read 6 December 2026), but no thread result has confirmed it; the thread is empty."
+            },
+            {
+              "id": "F2",
+              "text": "GB heat demand in TWh a year, split into homes, other buildings and industry, is not yet established from an official source.",
+              "status": "unchecked",
+              "by": "The note lists it as a named gap; no research result yet."
+            },
+            {
+              "id": "F3",
+              "text": "No official or peer-reviewed estimate of recoverable waste heat by source and temperature is in hand.",
+              "status": "unchecked",
+              "by": "The note lists it as a named gap; no research result yet."
+            },
+            {
+              "id": "F4",
+              "text": "How much recoverable waste heat sits near enough to heat demand to be piped there is unknown.",
+              "status": "unchecked",
+              "by": "The note lists it as a named gap; no research result yet."
+            },
+            {
+              "id": "F5",
+              "text": "What existing UK schemes taking heat from sewers, Tube lines or data centres deliver, and at what customer price, is unknown.",
+              "status": "unchecked",
+              "by": "The note lists it as a named gap; no research result yet."
+            },
+            {
+              "id": "F6",
+              "text": "Much waste heat is too cool to use without a heat pump, and heat networks are few in GB.",
+              "status": "unchecked",
+              "by": "The note marks the obstacles as 'to be checked'; no source cited."
+            },
+            {
+              "id": "F7",
+              "text": "Heat-network regulation and zoning in England are new.",
+              "status": "unchecked",
+              "by": "The note asserts this without a cited source."
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on the clerk's count of seven unchecked facts, here is what the note actually rests on.\n\nOnly one figure is sourced. Ofgem's cap for January to March 2027 puts gas at 10.96p per kWh, up from 7.97p, read 6 December 2026. That is a unit price. It says nothing about how much heat GB uses or how much waste heat exists.\n\nThese claims carry weight but have no source in the note:\n- Heat is most of the energy GB households use.\n- Gas makes most of that heat.\n- GB has few heat networks.\n- Heat-network regulation and zoning in England are new.\n- Each listed source has a temperature and timing profile (\"low-grade, all year\", \"warmer than the air above\").\n\nThe note itself names four empty gaps:\n- Total heat demand in TWh, split into homes, other buildings and industry.\n- Recoverable waste heat by source and temperature.\n- How close that heat sits to demand.\n- What existing UK schemes deliver, and at what price.\n\nThe question asks for a share, which is a ratio. Both the numerator and the denominator are currently unknown.",
+          "asks": [
+            "What is GB (or UK) annual heat demand in TWh, split into domestic, non-domestic buildings and industry, according to the most recent official government source?",
+            "Has a UK government or peer-reviewed study estimated recoverable waste heat by source (data centres, industry, sewers, Underground), and in TWh a year at what temperatures?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.021751
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "What is GB (or UK) annual heat demand in TWh, split into domestic, non-domestic buildings and industry, according to the most recent official government source?",
+          "line": "Not found as a TWh split from a current official source; the only official figure I saw is that heat networks' ~10 TWh is \"just under 2%\" of UK heat demand (BEIS, 2020), implying roughly 500 TWh or more in total, with a dated non-government split of about 62% domestic, 21% non-domestic and 17% industry (inferred) for 2012.",
+          "sources": [
+            "https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf",
+            "https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "UK heat demand TWh domestic non-domestic industry DESNZ Heat and Buildings Strategy final energy consumption for heat"
+            },
+            {
+              "step": "results",
+              "what": "https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf | https://www.ofgem.gov.uk/sites/default/files/docs/2016/11/ofgem_future_insights_programme_-_the_decarbonisation_of_heat.pdf | https://assets.publishing.service.gov.uk/media/5c191c05ed915d0b9211b9c5/decarbonising-heating.pdf | https://en.wikipedia.org/wiki/Renewable_heat | https://assets.publishing.service.gov.uk/media/61371cdbd3bf7f05b166a517/opps_for_dhnnca_hc.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Heat and Buildings Strategy 2021 heat demand 2019 TWh buildings industry share UK greenhouse gas emissions"
+            },
+            {
+              "step": "results",
+              "what": "https://www.theccc.org.uk/wp-content/uploads/2022/03/CCC-Independent-Assessment-The-UKs-Heat-and-Buildings-Strategy.pdf | https://hoarelea.com/2022/03/31/hot-topic-part-1/ | https://bregroup.com/documents/d/bre-group/bre_decarbonising-heat-in-britain-s-buildings-report-dec-2022-pdf | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1036227/E02666137_CP_388_Heat_and_Buildings_Elay.pdf | https://bregroup.com/documents/d/bre-group/bre_decarbonising-heat-in-britain-s-buildings-report-dec-2022-1"
+            },
+            {
+              "step": "search",
+              "what": "DESNZ UK heat demand TWh domestic non-domestic industrial 2023 heat consumption estimate"
+            },
+            {
+              "step": "results",
+              "what": "https://www.theade.co.uk/media/lilkm3tu/tees-valley-heat-network-report.pdf | https://cdn.threerivers.gov.uk/files/2024/09/be7d62e0-798e-11ef-ba8e-ed267910e33d-I43-DESNZ-DUKES_2024_Chapter_5.pdf | https://assets.publishing.service.gov.uk/media/6abcf5f355bc01d752a7f136/nd-need-2026-report.pdf | https://assets.publishing.service.gov.uk/media/69449d1f9273c48f554cf643/einas-2025-heat-and-buildings.pdf | https://en.wikipedia.org/wiki/Energy_in_the_United_Kingdom"
+            },
+            {
+              "step": "search",
+              "what": "Heat Networks Market Framework UK heat demand TWh buildings industry government"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf | https://assets.publishing.service.gov.uk/media/66a23740a3c2a28abb50d711/uk-heat-networks-market-overview.pdf | https://www.legislation.gov.uk/ukia/2025/1/pdfs/ukia_20250001_en.pdf | https://hansard.parliament.uk/lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025 | https://www.energy-uk.org.uk/wp-content/uploads/2026/08/Energy-UK-and-HeatNIC-Heat-Networks-Driving-local-growth-August-2026.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Energy Consumption in the UK heat 2023 final consumption for heat by sector TWh"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/68dbe477ef1c2f72bc1e4c4d/DUKES_2025_Chapters_1-7.pdf | https://assets.publishing.service.gov.uk/media/664c827ff34f9b5a56adcb5d/UK_Energy_in_Brief_2023.pdf | https://assets.publishing.service.gov.uk/media/66a7e14da3c2a28abb50d922/DUKES_2024_Chapters_1-7.pdf | https://en.wikipedia.org/wiki/Energy_in_the_United_Kingdom | https://en.wikipedia.org/wiki/Energy_in_Scotland"
+            },
+            {
+              "step": "fetch",
+              "what": "https://assets.publishing.service.gov.uk/media/66a23740a3c2a28abb50d711/uk-heat-networks-market-overview.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://assets.publishing.service.gov.uk/media/69449d1f9273c48f554cf643/einas-2025-heat-and-buildings.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf"
+            },
+            {
+              "step": "search",
+              "what": "UK heat demand around 600 TWh buildings industry domestic non-domestic government Heat and Buildings Strategy"
+            },
+            {
+              "step": "results",
+              "what": "https://www.theccc.org.uk/wp-content/uploads/2022/03/CCC-Independent-Assessment-The-UKs-Heat-and-Buildings-Strategy.pdf | https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf | https://www.guildfordsociety.org.uk/2021-10_Government_heat-buildings-strategy.pdf | https://bregroup.com/documents/d/bre-group/bre_decarbonising-heat-in-britain-s-buildings-report-dec-2022-1 | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1036227/E02666137_CP_388_Heat_and_Buildings_Elay.pdf"
+            }
+          ],
+          "costUsd": 0.288786,
+          "tokens": 102257,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Not official. Search more.Check the heat networks market overview and the EINAS heat and buildings doc.I could not find an official government figure for UK heat demand split into domestic, non-domestic and industry, and the search tool hit its usage limit before I could check further.\n\n- **What I searched:** DESNZ, the Heat and Buildings Strategy, Energy Consumption in the UK (ECUK) 2024, DUKES (the Digest of UK Energy Statistics) 2024 and 2025, and the 2020 heat networks consultation.\n- **What I opened:** I fetched the 2020 heat networks consultation, the EINAS 2025 heat and buildings document and the UK heat networks market overview. I never got a usable read of the heat-demand passages in them.\n- **Official figures I did see in search results:**\n  - The 2020 BEIS heat networks market framework consultation says district heat networks supply around 10TWh of heat, just under 2% of UK heat demand. That implies UK heat demand of roughly 500 TWh or more, but no sector split was visible in the snippet.\n  - DUKES covers electricity and fuel consumption by sector, not heat, so it does not answer the question.\n- **Non-official split:** A UKERC working paper, which is not government, gives 2012 shares of 62% for domestic buildings and 21% for non-domestic buildings. That leaves about 17% for industry, which I inferred and which the paper does not state. These are dated shares, not TWh.\n- **Where to look next:** The most likely official source for the TWh split is the DESNZ/BEIS Heat and Buildings Strategy (October 2021) annex, or the DESNZ heat networks zoning and market overview documents. I did not confirm that any of these gives the split."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "Has a UK government or peer-reviewed study estimated recoverable waste heat by source (data centres, industry, sewers, Underground), and in TWh a year at what temperatures?",
+          "line": "Peer-reviewed and Royal Society work gives separate estimates (UK industry about 46 TWh a year lost, of which 14–23 TWh may be recoverable; London data centres about 1.85 TWh a year; a total waste-heat resource of about 391 TWh a year, mostly from power generation), but I found no single government or peer-reviewed study giving TWh by source (data centres, industry, sewers, Underground) with temperatures, and I couldn't verify sewer or Underground national figures.",
+          "sources": [
+            "https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf",
+            "https://doi.org/10.3390/app9163332"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "UK waste heat potential TWh per year by source industry data centres sewage study"
+            },
+            {
+              "step": "results",
+              "what": "https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf | https://openresearch.lsbu.ac.uk/item/958z4 | https://www.researchgate.net/publication/373099271_Evaluation_of_low_temperature_waste_heat_as_a_low_carbon_heat_resource_in_the_UK | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.bcs.org/articles-opinion-and-research/how-the-heat-from-wastewater-can-be-a-source-of-renewable-energy"
+            },
+            {
+              "step": "search",
+              "what": "UK waste heat potential TWh per year by source industry data centres sewage study"
+            },
+            {
+              "step": "results",
+              "what": "https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf | https://openresearch.lsbu.ac.uk/item/958z4 | https://www.researchgate.net/publication/373099271_Evaluation_of_low_temperature_waste_heat_as_a_low_carbon_heat_resource_in_the_UK | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://assets.kpmg.com/content/dam/kpmgsites/uk/pdf/2023/01/waste-heat-beneath-our-feet.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Heat Networks Zoning waste heat sources potential TWh UK government DESNZ"
+            },
+            {
+              "step": "results",
+              "what": "https://www.london.gov.uk/sites/default/files/2026-06/1786%20-%20Environment%20Committee%20-%20MDA%20Form%20-%20Expanding%20Heat%20Networks%20in%20London.pdf | https://www.savills.co.uk/landing-pages/rural-knowledge-portal/rrbn--heat-networks-october-2026.pdf | https://assets.publishing.service.gov.uk/media/65801e141c0c2a001318ced6/heat-network-zoning-consultation-stage-impact-assessment.pdf | https://assets.publishing.service.gov.uk/media/679b6cbde4fd11226828f5a5/heat-network-zone-opportunity-report-southwark.pdf | https://assets.publishing.service.gov.uk/media/679b5f1a15f01fdf8e05e7ad/heat-network-zone-opportunity-report-leeds.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Heat Networks Zoning waste heat sources potential TWh UK government DESNZ"
+            },
+            {
+              "step": "results",
+              "what": "https://www.london.gov.uk/sites/default/files/2026-06/1786%20-%20Environment%20Committee%20-%20MDA%20Form%20-%20Expanding%20Heat%20Networks%20in%20London.pdf | https://www.savills.co.uk/landing-pages/rural-knowledge-portal/rrbn--heat-networks-october-2026.pdf | https://assets.publishing.service.gov.uk/media/65801e141c0c2a001318ced6/heat-network-zoning-consultation-stage-impact-assessment.pdf | https://assets.publishing.service.gov.uk/media/679b6cbde4fd11226828f5a5/heat-network-zone-opportunity-report-southwark.pdf | https://assets.publishing.service.gov.uk/media/679b5f1a15f01fdf8e05e7ad/heat-network-zone-opportunity-report-leeds.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Industrial waste heat UK potential TWh temperature Hybrid study peer-reviewed"
+            },
+            {
+              "step": "results",
+              "what": "https://www.sciencedirect.com/science/article/pii/S0959652622033364?via=ihub | https://ui.adsabs.harvard.edu/abs/2024AppTE.24622957K/abstract | https://www.sciencedirect.com/science/article/abs/pii/S1359431124006252 | https://iris.unipa.it/retrieve/handle/10447/291898/575744/Papapetrou%20et%20al._2018.pdf | https://openresearch.lsbu.ac.uk/download/8ae893ed45223aab0ac7a2bf59d3fc1c8d95b570e61b53eda2cf90664953a7ab/1659190/1-s2.0-S1359431123013121-main.pdf"
+            },
+            {
+              "step": "search",
+              "what": "UK data centre waste heat recoverable TWh temperature 30-40C heat network"
+            },
+            {
+              "step": "results",
+              "what": "https://www.scottish-enterprise.com/media/0htbuxzy/data-centre-waste-heat-a-strategic-review-for-scotland_external.pdf | https://warwick.ac.uk/fac/sci/eng/research/grouplist/sustainableenergy/projects/lot-net/external_presentations/gshp_conference_2024.pdf | https://www.sciencedirect.com/science/article/pii/S1359431123013121 | https://www.london.gov.uk/sites/default/files/2025-06/Optimising_Data_Centres_in_London_-_Heat_Reuse_250605.pdf | https://www.energymanagermagazine.co.uk/data-centres-and-the-future-of-low-carbon-heat-in-the-uk/"
+            },
+            {
+              "step": "search",
+              "what": "London Underground waste heat potential GWh Bunhill heat network study"
+            },
+            {
+              "step": "results",
+              "what": "https://doi.org/10.3390/app9163332 | https://www.researchgate.net/publication/359595490_Investigating_the_opportunity_for_cooling_the_London_underground_through_waste_heat_recovery | https://openresearch.lsbu.ac.uk/item/96591 | https://openresearch.lsbu.ac.uk/item/91w8v | https://journals.sagepub.com/doi/10.1177/01436244221084913"
+            },
+            {
+              "step": "search",
+              "what": "sewage heat recovery UK potential TWh heat demand"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/ew/article/7/10/1760/727811/The-heat-recovery-potential-of-wastewater-a | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://journals.sagepub.com/doi/full/10.1177/01436244211034739 | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://researchportal.lsbu.ac.uk/en/publications/heat-recovery-opportunities-from-wastewater-treatment-plants-3/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://doi.org/10.3390/app9163332"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.mdpi.com/2076-3417/9/16/3332"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.sciencedirect.com/science/article/pii/S1359431122015873"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            }
+          ],
+          "costUsd": 0.33055,
+          "tokens": 113915,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Some results are errors; handle.Items are dicts but printed oddly; print differently.I couldn't find one study that gives recoverable waste heat for all four sources in TWh a year at stated temperatures. The estimates I found are split across separate studies, and I only partly checked them.\n\n**What I could check.** The Royal Society report \"Unlocking thermal energy: capture, storage and re-use of industrial waste heat\" is the only source I read, and I saw it only as a search-result extract. I couldn't open the full report because my tool limit ran out.\n- It cites a UK waste-heat mapping study that put the total resource at about 391 TWh a year. Most of that comes from electricity generation, and about 46 TWh is emitted by industry.\n- For industry, it says other studies find 14–23 TWh a year is potentially recoverable, depending on system boundaries and recovery technology. It also says industrial waste heat could supply 8–40 TWh a year.\n- For data centres, it says London data centres alone could contribute 1.85 TWh a year, enough for over 10,000 homes.\n- I did not see temperature figures in the extract.\n\n**What I found but couldn't read in full.**\n- A ScienceDirect paper, \"Decarbonisation of heat: Analysis of the potential of low temperature waste heat in UK industries\". It is peer-reviewed and likely gives temperature bands, but I didn't read its figures.\n- An RSC paper, \"The heat recovery potential of 'wastewater': a national analysis of sewage effluent discharge temperatures\". It is the likely source for sewers.\n- The Scottish Enterprise report \"Waste Heat from Data Centres: A Strategic Review for Scotland\".\n- A 2019 review in Applied Sciences by Lagoeiro and others (London South Bank University and Transport for London), on the Underground. The page I opened gave no GWh or TWh figure. Its reference list points to \"Heat from Underground Energy London\" as the Underground source.\n\n**Not found.** I did not find a UK government study (DESNZ or heat network zoning) that gives TWh by source with temperatures. I also didn't find a national TWh figure for sewers or the Underground. The Underground evidence I saw is London-specific and qualitative."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "White hat, building on Opus's list and the two research results.\n\nDenominator. R1 found no current official TWh split. The only official anchor is BEIS (2020): heat networks' ~10 TWh is \"just under 2%\" of UK heat demand. That implies roughly 500 TWh or more. That is arithmetic on a rounded percentage, so it is an order of magnitude, not a figure. The 62/21/17 split (domestic, non-domestic, industry) is from 2012, non-government, and inferred. It is also UK, while the note asks about GB.\n\nNumerator. R2 gives separate, non-comparable pieces:\n- UK industry: about 46 TWh a year lost, of which 14–23 TWh may be recoverable.\n- London data centres: about 1.85 TWh a year. This is one city, not GB.\n- Total waste-heat resource: about 391 TWh a year, mostly from power generation. Power-station heat is not among the four sources the question names.\n- Sewers and the Underground: no national figure verified.\n\nWhat can be said. Taking industry's 14–23 TWh against a ~500 TWh denominator gives a ratio of roughly 3 to 5%. That is only a comparison of two sourced numbers, not a finding. It is a recoverable-resource ratio, not demand met, because it ignores location, temperature and timing. Data centres, sewers and the Underground cannot be added from what is sourced.\n\nStill unknown: any figure for proximity to demand, and any figure for existing scheme delivery or customer price.",
+          "asks": [
+            "Does a government or peer-reviewed source give a UK or GB national estimate, in TWh a year, of recoverable heat from sewers or wastewater and from the London Underground?",
+            "What proportion of UK industrial waste heat or data-centre heat sits within a stated distance of existing or planned heat networks or heat demand, per any government or peer-reviewed study?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0128375
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Sonnet",
+          "question": "Does a government or peer-reviewed source give a UK or GB national estimate, in TWh a year, of recoverable heat from sewers or wastewater and from the London Underground?",
+          "line": "A peer-reviewed 2021 paper (England data, 2000–2019) estimates about 18.3 TWh a year of recoverable heat from final sewage effluent, about 3.6% of UK heat demand, but I found no government or peer-reviewed national TWh-a-year estimate for the London Underground.",
+          "sources": [
+            "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e",
+            "https://ior.org.uk/public/downloads/70OU9/2%20Cat%20and%20Hen%20LotNet.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.cibsejournal.com/general/londons-hidden-energy-source-recovering-heat-from-sewage/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.cibsejournal.com/general/londons-hidden-energy-source-recovering-heat-from-sewage/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "London Underground waste heat recovery TWh per year estimate"
+            },
+            {
+              "step": "results",
+              "what": "https://www.academia.edu/100802487/Heat_Recovery_Potential_from_Urban_Underground_Infrastructures?uc-sb-sw=37749825 | https://www.sciencedirect.com/science/article/abs/pii/S2210670718318067 | https://www.sciencedirect.com/science/article/pii/S1359431123013121 | https://refindustry.com/news/market-research/recovering-waste-heat-from-the-london-underground/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "DESNZ waste heat potential UK TWh sewage heat Underground study"
+            },
+            {
+              "step": "results",
+              "what": "https://ior.org.uk/public/downloads/70OU9/2%20Cat%20and%20Hen%20LotNet.pdf | https://www.sciencedirect.com/science/article/pii/S1359431123013121 | https://openresearch.lsbu.ac.uk/download/8ae893ed45223aab0ac7a2bf59d3fc1c8d95b570e61b53eda2cf90664953a7ab/1659190/1-s2.0-S1359431123013121-main.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.researchgate.net/publication/373099271_Evaluation_of_low_temperature_waste_heat_as_a_low_carbon_heat_resource_in_the_UK"
+            },
+            {
+              "step": "search",
+              "what": "UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.cibsejournal.com/general/londons-hidden-energy-source-recovering-heat-from-sewage/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.cibsejournal.com/general/londons-hidden-energy-source-recovering-heat-from-sewage/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential"
+            },
+            {
+              "step": "results",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search | https://researchportal.lsbu.ac.uk/ws/portalfiles/portal/10813117/Heat%20Recovery%20Opportunities%20from%20Wastewater%20Treatment%20Plants%20v3.pdf | https://www.researchgate.net/publication/353574814_Opportunities_to_decarbonize_heat_in_the_UK_using_Urban_Wastewater_Heat_Recovery | https://www.cibsejournal.com/general/londons-hidden-energy-source-recovering-heat-from-sewage/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "search",
+              "what": "London Underground waste heat recovery TWh per year estimate"
+            },
+            {
+              "step": "results",
+              "what": "https://www.academia.edu/100802487/Heat_Recovery_Potential_from_Urban_Underground_Infrastructures?uc-sb-sw=37749825 | https://www.sciencedirect.com/science/article/abs/pii/S2210670718318067 | https://www.sciencedirect.com/science/article/pii/S1359431123013121 | https://refindustry.com/news/market-research/recovering-waste-heat-from-the-london-underground/ | https://journals.sagepub.com/doi/full/10.1177/01436244211034739"
+            },
+            {
+              "step": "fetch",
+              "what": "https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e?page=search"
+            }
+          ],
+          "costUsd": 0.245716,
+          "tokens": 73666,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results are lists of dicts printed oddly; inspect.The sewage figure is confirmed in a peer-reviewed paper. I found no national figure for the Underground.\n\n**Sewers and wastewater:** A peer-reviewed paper in *Environmental Science: Water Research & Technology* (RSC, 2021) analyses England's sewage effluent temperatures for 2000–2019. I opened the paper and read the figures. It estimates the annual heat recovery potential of final sewage effluent at about 18.3 TWh, which it says could meet about 3.6% of UK heat demand. It adds that crude sewage is about 1.5 °C warmer than final effluent. It puts the further heat lost during treatment before discharge at about 12.5 TWh a year.\n\nThe data cover England only, and the 3.6% is set against UK demand. It is a theoretical potential, not what could practically be delivered. I did not check whether a government publication gives its own sewer figure.\n\n**London Underground:** I did not find a government or peer-reviewed UK or GB national estimate in TWh a year. My search was cut off by a tool limit before I could open any Underground source. Search snippets showed two items I did not open or verify:\n- An academia.edu paper on heat recovery from urban underground infrastructure, with a figure of 71 TWh a year. It was not clear what area or scope that figure covers, so don't use it as a UK Underground number.\n- An Institute of Refrigeration slide deck citing DESNZ 2021 for up to 95 TWh a year. It appears to be a total for all waste heat sources, not the Underground.\n\n**Searches run:** \"UK national estimate recoverable heat wastewater sewers TWh per year heat networks potential\"; \"London Underground waste heat recovery TWh per year estimate\"; \"DESNZ waste heat potential UK TWh sewage heat Underground study\"."
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Sonnet",
+          "question": "What proportion of UK industrial waste heat or data-centre heat sits within a stated distance of existing or planned heat networks or heat demand, per any government or peer-reviewed study?",
+          "line": "No UK-wide percentage found: the closest sources are the Scotland waste heat proximity study (Nov 2020, 250 m and 500 m buffers, results by source type that I did not read in full) and Manz et al. 2021 (industrial sites within 2 km and 10 km of district heating areas, UK-specific share not read).",
+          "sources": [],
+          "loop": [
+            {
+              "step": "search",
+              "what": "proportion UK industrial waste heat within km of heat network or heat demand study"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/61371cdbd3bf7f05b166a517/opps_for_dhnnca_hc.pdf | https://www.researchgate.net/publication/348892778_Decarbonizing_District_Heating_in_EU-27_UK_How_Much_Excess_Heat_Is_Available_from_Industrial_Sites | https://www.edie.net/uk-urged-to-unlock-waste-heat-sources-to-decarbonise-heating/ | https://arxiv.org/pdf/2505.00273 | https://smartenergysystems.eu/wp-content/uploads/2021/02/0003.pdf"
+            },
+            {
+              "step": "search",
+              "what": "proportion UK industrial waste heat within km of heat network or heat demand study"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/61371cdbd3bf7f05b166a517/opps_for_dhnnca_hc.pdf | https://www.researchgate.net/publication/348892778_Decarbonizing_District_Heating_in_EU-27_UK_How_Much_Excess_Heat_Is_Available_from_Industrial_Sites | https://www.edie.net/uk-urged-to-unlock-waste-heat-sources-to-decarbonise-heating/ | https://arxiv.org/pdf/2505.00273 | https://smartenergysystems.eu/wp-content/uploads/2021/02/0003.pdf"
+            },
+            {
+              "step": "search",
+              "what": "proportion UK industrial waste heat within km of heat network or heat demand study"
+            },
+            {
+              "step": "results",
+              "what": "https://assets.publishing.service.gov.uk/media/61371cdbd3bf7f05b166a517/opps_for_dhnnca_hc.pdf | https://www.researchgate.net/publication/348892778_Decarbonizing_District_Heating_in_EU-27_UK_How_Much_Excess_Heat_Is_Available_from_Industrial_Sites | https://www.edie.net/uk-urged-to-unlock-waste-heat-sources-to-decarbonise-heating/ | https://arxiv.org/pdf/2505.00273 | https://smartenergysystems.eu/wp-content/uploads/2021/02/0003.pdf"
+            },
+            {
+              "step": "search",
+              "what": "UK data centre waste heat proximity heat network heat demand within km DESNZ study"
+            },
+            {
+              "step": "results",
+              "what": "https://www.datacenterdynamics.com/en/news/uk-district-heating-networks-look-to-data-centers-for-waste-heat/ | https://www.london.gov.uk/sites/default/files/2025-06/Optimising_Data_Centres_in_London_-_Heat_Reuse_250605.pdf | https://www.edie.net/uk-urged-to-unlock-waste-heat-sources-to-decarbonise-heating/ | https://aecom.com/projects/pioneering-waste-heat-from-data-centres-at-scale-in-uk-first/ | https://assets.publishing.service.gov.uk/media/67aa009e5dea3871ea1ceae0/heat-network-zoning-pilot-methodology.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Industrial waste heat UK potential heat networks proximity analysis BEIS 2014 'Opportunities for utilising waste heat' 'within' km"
+            },
+            {
+              "step": "results",
+              "what": "https://durham-repository.worktribe.com/OutputFile/1216304 | https://www.climatexchange.org.uk/publications/national-assessment-of-low-temperature-heat-network-opportunities/ | https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Potential for use of heat rejected from industry in district heating networks GB perspective"
+            },
+            {
+              "step": "results",
+              "what": "https://www.researchgate.net/publication/319353032_Potential_for_use_of_heat_rejected_from_industry_in_district_heating_networks_GB_perspective | https://www.researchgate.net/publication/368175493_District_heating_and_cogeneration_in_the_EU-28_Current_situation_potential_and_proposed_energy_strategy_for_its_generalisation | https://www.sciencedirect.com/science/article/abs/pii/S1359431112006977 | https://dbdh.org/the-waste-heat-knowledge-and-communications-gap/ | https://www.sciencedirect.com/science/article/pii/S1359431124000498"
+            },
+            {
+              "step": "search",
+              "what": "Waste heat mapping UK study Durham proximity heat demand"
+            },
+            {
+              "step": "results",
+              "what": "https://committees.parliament.uk/writtenevidence/15127/pdf/ | https://www.mygridgb.co.uk/wp-content/uploads/2020/08/Waste-Heat-Mapping.pdf | https://durham-repository.worktribe.com/output/1216280/waste-heat-mapping-a-uk-study | https://committees.parliament.uk/writtenevidence/15127/html | https://idric.org/wp-content/uploads/4.2-Mapping-and-distributing-GC-and-ITP-waste-heat-within-ICs-and-local-regions.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Potential sources of waste heat for heat networks in Scotland proximity analysis 250m"
+            },
+            {
+              "step": "results",
+              "what": "https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://cairngorms.co.uk/uploads/documents/Local-Development-Plan-Evidence-Report/External-documents/CNPA1311-heat-networks-delivery-plan-review-report-2024.pdf | https://www.scottish-enterprise.com/media/osopjiib/analysis-of-potential-for-scotland-to-be-leader-in-5th-generation-heating-and-cooling-networks.pdf | https://www.climatexchange.org.uk/publications/national-assessment-of-low-temperature-heat-network-opportunities/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_accessible"
+            }
+          ],
+          "costUsd": 0.232398,
+          "tokens": 66971,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Check the Scotland study, Manz et al (Sustainability), and the GB perspective paper.I found studies that ask this question, but I did not read a UK-wide percentage in any of them. My search tool hit its usage limit before I could open the key tables.\n\n- **Scotland, waste heat sources:** The Scottish Government-funded study \"Potential sources of waste heat for heat networks in Scotland\" (ClimateXChange, Nov 2020) did a GIS proximity analysis. It mapped each waste heat source against existing heat demand points and existing district heating schemes, using 250 m and 500 m buffers. It gives results by source type, including breweries, distilleries and data centres. For example, the snippets I saw mention 14 breweries and 93 distilleries within range, but I did not read the totals or shares. The study is Scotland-only and does not give a single UK-wide percentage.\n- **EU-27 + UK, industrial excess heat:** Manz et al. (Sustainability 2021, 13(3), 1439, doi 10.3390/su13031439) looked at industrial excess heat inside or within 10 km of district heating areas. It also looked at industrial sites within about 2 km of those areas. This covers the UK together with the EU-27, and I did not read the UK-specific share.\n- **Royal Society:** The Royal Society's industrial waste heat report says up to 14% of UK homes could be heated by industrial waste heat. That is a demand-side figure, not a share of waste heat within a set distance.\n- **Not opened:** I did not open the Durham \"Waste heat mapping: a UK study\" or the GB-perspective industrial heat paper on ResearchGate. The GLA data-centre heat reuse report (2025) also stayed unopened.\n\nI did not find a government or peer-reviewed UK figure for the share of industrial or data-centre waste heat within a stated distance of heat networks or heat demand. The nearest sources are the Scottish proximity analysis and the Manz et al. paper above."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "White hat, round 1. Facts only.\n\n**Cross-check on the denominator.** R3's sewage figure (18.3 TWh) is given as 3.6% of UK heat demand. That implies about 508 TWh. This agrees with R1's inferred 500 TWh or more, but both rest on rounded percentages, so the agreement is consistency, not confirmation.\n\n**Scope mismatch.** The sewage figure uses England data, yet it is set against a UK denominator. The note asks about GB, and no GB figure is sourced in this run.\n\n**Industry range.** The 14–23 TWh is \"may be recoverable\" in the source. It is a recoverable estimate, not heat delivered, and R2 gives no temperature split for it.\n\n**Unverified in this run.** The Ofgem prices (10.96p and 7.97p per kWh) appear in the note and in Opus's turn, but no research result in this run checks them. \"Heat is most of the energy GB households use\" and \"GB has few heat networks\" also have no source here.\n\n**Known:** the 2012 62/21/17 split is non-government and inferred. No source in this run gives a current GB TWh split, a Tube figure, or a delivered-scheme figure.",
+          "asks": [
+            "Does the Ofgem page for the January to March 2027 cap state 10.96p and 7.97p per kWh for gas, and what is the cited source for the price-cap figure?",
+            "What is the most recent official (DESNZ or Ofgem) GB heat demand in TWh, split into domestic, non-domestic and industry, and does it say whether it covers GB or UK?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0011817750000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.018102,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "Ofgem's price cap for January to March 2027 puts gas at 10.96p per kWh, up from 7.97p.",
+              "status": "unchecked",
+              "by": "The note cites Ofgem (read 6 December 2026), but no research result in the thread checked it."
+            },
+            {
+              "id": "F2",
+              "text": "GB heat demand in TWh a year, split into homes, other buildings and industry, is not established from a current official source.",
+              "status": "checked",
+              "by": "R1: no current official TWh split found. Only an implied ~500 TWh or more for the UK (BEIS 2020: 10 TWh is just under 2%) and a 2012 non-government split of about 62/21/17 (inferred). R3's 18.3 TWh as 3.6% implies about 508 TWh, which is consistent but rests on rounded percentages."
+            },
+            {
+              "id": "F3",
+              "text": "No single official or peer-reviewed estimate gives recoverable waste heat by source and temperature; separate estimates exist: UK industry about 46 TWh a year lost, of which 14–23 TWh may be recoverable; London data centres about 1.85 TWh a year; sewage effluent about 18.3 TWh a year (England data); total waste-heat resource about 391 TWh a year, mostly power generation.",
+              "status": "checked",
+              "by": "R2, R3: separate estimates found, no unified by-source study with temperatures, and no national Underground figure."
+            },
+            {
+              "id": "F4",
+              "text": "The share of recoverable waste heat near enough to heat demand to be piped is unknown at UK level.",
+              "status": "checked",
+              "by": "R4: no UK-wide percentage found. Candidate studies (Scotland proximity study 2020; Manz et al. 2021) were not read in full."
+            },
+            {
+              "id": "F5",
+              "text": "What existing UK schemes taking heat from sewers, Tube lines or data centres deliver, and at what customer price, is unknown.",
+              "status": "unchecked",
+              "by": "No research result in this run addressed delivered scheme output or price."
+            },
+            {
+              "id": "F6",
+              "text": "Much waste heat is too cool to use without a heat pump, and heat networks are few in GB.",
+              "status": "unchecked",
+              "by": "No source in the thread checks either claim. The only related figure is heat networks at about 10 TWh, just under 2% of UK heat demand (R1), which is consistent with 'few' but does not test the temperature claim."
+            },
+            {
+              "id": "F7",
+              "text": "Heat-network regulation and zoning in England are new.",
+              "status": "unchecked",
+              "by": "The note asserts this and no research result checked it."
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "Ofgem's price cap for January to March 2027 puts gas at 10.96p per kWh, up from 7.97p.",
+            "status": "unchecked",
+            "by": "The note cites Ofgem (read 6 December 2026), but no research result in the thread checked it."
+          },
+          {
+            "id": "F2",
+            "text": "GB heat demand in TWh a year, split into homes, other buildings and industry, is not established from a current official source.",
+            "status": "checked",
+            "by": "R1: no current official TWh split found. Only an implied ~500 TWh or more for the UK (BEIS 2020: 10 TWh is just under 2%) and a 2012 non-government split of about 62/21/17 (inferred). R3's 18.3 TWh as 3.6% implies about 508 TWh, which is consistent but rests on rounded percentages."
+          },
+          {
+            "id": "F3",
+            "text": "No single official or peer-reviewed estimate gives recoverable waste heat by source and temperature; separate estimates exist: UK industry about 46 TWh a year lost, of which 14–23 TWh may be recoverable; London data centres about 1.85 TWh a year; sewage effluent about 18.3 TWh a year (England data); total waste-heat resource about 391 TWh a year, mostly power generation.",
+            "status": "checked",
+            "by": "R2, R3: separate estimates found, no unified by-source study with temperatures, and no national Underground figure."
+          },
+          {
+            "id": "F4",
+            "text": "The share of recoverable waste heat near enough to heat demand to be piped is unknown at UK level.",
+            "status": "checked",
+            "by": "R4: no UK-wide percentage found. Candidate studies (Scotland proximity study 2020; Manz et al. 2021) were not read in full."
+          },
+          {
+            "id": "F5",
+            "text": "What existing UK schemes taking heat from sewers, Tube lines or data centres deliver, and at what customer price, is unknown.",
+            "status": "unchecked",
+            "by": "No research result in this run addressed delivered scheme output or price."
+          },
+          {
+            "id": "F6",
+            "text": "Much waste heat is too cool to use without a heat pump, and heat networks are few in GB.",
+            "status": "unchecked",
+            "by": "No source in the thread checks either claim. The only related figure is heat networks at about 10 TWh, just under 2% of UK heat demand (R1), which is consistent with 'few' but does not test the temperature claim."
+          },
+          {
+            "id": "F7",
+            "text": "Heat-network regulation and zoning in England are new.",
+            "status": "unchecked",
+            "by": "The note asserts this and no research result checked it."
+          }
+        ],
+        "summary": "The thread now shows a UK heat demand of roughly 500 TWh or more, and separate recoverable-heat estimates: industry 14–23 TWh, sewage effluent about 18.3 TWh (England data), London data centres about 1.85 TWh. No source gives a current official GB demand split, a Tube figure, a proximity share, or delivered-scheme output and price, and the Ofgem prices, heat-pump temperature point and regulation claim are still unchecked.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "Ofgem's price cap for January to March 2027 puts gas at 10.96p per kWh, up from 7.97p.",
+            "status": "unchecked",
+            "by": "The note cites Ofgem (read 6 December 2026), but no research result in the thread checked it."
+          },
+          {
+            "id": "F2",
+            "text": "GB heat demand in TWh a year, split into homes, other buildings and industry, is not established from a current official source.",
+            "status": "checked",
+            "by": "R1: no current official TWh split found. Only an implied ~500 TWh or more for the UK (BEIS 2020: 10 TWh is just under 2%) and a 2012 non-government split of about 62/21/17 (inferred). R3's 18.3 TWh as 3.6% implies about 508 TWh, which is consistent but rests on rounded percentages."
+          },
+          {
+            "id": "F3",
+            "text": "No single official or peer-reviewed estimate gives recoverable waste heat by source and temperature; separate estimates exist: UK industry about 46 TWh a year lost, of which 14–23 TWh may be recoverable; London data centres about 1.85 TWh a year; sewage effluent about 18.3 TWh a year (England data); total waste-heat resource about 391 TWh a year, mostly power generation.",
+            "status": "checked",
+            "by": "R2, R3: separate estimates found, no unified by-source study with temperatures, and no national Underground figure."
+          },
+          {
+            "id": "F4",
+            "text": "The share of recoverable waste heat near enough to heat demand to be piped is unknown at UK level.",
+            "status": "checked",
+            "by": "R4: no UK-wide percentage found. Candidate studies (Scotland proximity study 2020; Manz et al. 2021) were not read in full."
+          },
+          {
+            "id": "F5",
+            "text": "What existing UK schemes taking heat from sewers, Tube lines or data centres deliver, and at what customer price, is unknown.",
+            "status": "unchecked",
+            "by": "No research result in this run addressed delivered scheme output or price."
+          },
+          {
+            "id": "F6",
+            "text": "Much waste heat is too cool to use without a heat pump, and heat networks are few in GB.",
+            "status": "unchecked",
+            "by": "No source in the thread checks either claim. The only related figure is heat networks at about 10 TWh, just under 2% of UK heat demand (R1), which is consistent with 'few' but does not test the temperature claim."
+          },
+          {
+            "id": "F7",
+            "text": "Heat-network regulation and zoning in England are new.",
+            "status": "unchecked",
+            "by": "The note asserts this and no research result checked it."
+          }
+        ],
+        "leads": [],
+        "summary": "The thread now shows a UK heat demand of roughly 500 TWh or more, and separate recoverable-heat estimates: industry 14–23 TWh, sewage effluent about 18.3 TWh (England data), London data centres about 1.85 TWh. No source gives a current official GB demand split, a Tube figure, a proximity share, or delivered-scheme output and price, and the Ofgem prices, heat-pump temperature point and regulation claim are still unchecked.",
+        "loss": 4,
+        "baseline": 7
+      },
+      "stopReason": "share spent ($1.16 of $1.20)"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.4,
+      "spentUsd": 0.6708865700000001,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 10,
+          "newItems": 6
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.007486,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Gas at 10.96p per kWh, up from 7.97p, raises the value of any heat that can displace gas, but nobody has worked out what a waste-heat supply would cost against it."
+            },
+            {
+              "id": "L2",
+              "text": "Data centres spend electricity on cooling, so selling their heat could save them that cost as well as earn revenue; this has not been quantified."
+            },
+            {
+              "id": "L3",
+              "text": "Industrial plants running cooling towers could avoid cooling costs and use some heat directly at high enough temperatures; no figures have been worked."
+            },
+            {
+              "id": "L4",
+              "text": "Sewers and Tube tunnels sit warmer than winter air and lie close to homes, which could give a low-carbon local heat supply; the scale is not yet worked."
+            },
+            {
+              "id": "L5",
+              "text": "Supermarket refrigeration, power stations and energy-from-waste plants are named as other sources, but no value has been assessed for any of them."
+            },
+            {
+              "id": "L6",
+              "text": "Steady all-year sources such as data centres could give a predictable base load for heat networks; this has not been tested against winter-evening demand."
+            },
+            {
+              "id": "L7",
+              "text": "New heat-network regulation and zoning in England could reduce contract and closure risk and so unlock investment; this has not been worked."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The strongest value is that the resource is already large next to what heat networks deliver today. R1 puts all UK heat networks at about 10 TWh, just under 2% of demand. Recoverable sewage effluent alone is about 18.3 TWh, or about 3.6% (R3), and industry's recoverable 14 to 23 TWh (R2) is of the same order. Even before data centres, waste heat could feed networks several times larger than today's without burning any extra fuel.\n\nEach party gains. Households near sewage works or industrial sites get heat that does not track the gas price. Data centre operators and industrial plants turn a cooling cost into a saleable product. Water companies earn from an asset they already run.\n\nThe note misses one benefit. Sources that are warmer than winter air let a heat pump lift heat with less electricity than an air-source unit would need. That could ease the winter peak on the grid as well as cut fuel. Steady all-year sources also suit hot water, which is wanted year-round.",
+          "asks": [
+            "What share of Scotland's waste heat, by source type, lies within 500 m of heat demand in the Scotland waste heat proximity study (November 2020)?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.023718799999999998
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "What share of Scotland's waste heat, by source type, lies within 500 m of heat demand in the Scotland waste heat proximity study (November 2020)?",
+          "line": "The study (5 Nov 2020) gives no by-type share in the extracts I could read; overall, 237 of 932 sites (25%, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) have an existing district heating scheme within 500 m, none of the paper and pulp sites do, and 86% of sites have over 250 MWh of heat demand within 500 m.",
+          "sources": [
+            "https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/",
+            "https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "Scotland waste heat proximity study November 2020 within 500 m of heat demand share of waste heat by source"
+            },
+            {
+              "step": "results",
+              "what": "https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ | https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://era.ed.ac.uk/items/9f496278-e5c5-4108-847e-db0f865da935 | https://www.sciencedirect.com/science/article/pii/S1359431123013121"
+            },
+            {
+              "step": "fetch",
+              "what": "https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y"
+            },
+            {
+              "step": "search",
+              "what": "Potential sources of waste heat for heat networks in Scotland Table 5 proximity existing DH schemes data centres distilleries within 500m"
+            },
+            {
+              "step": "results",
+              "what": "https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ | https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://cairngorms.co.uk/uploads/documents/Local-Development-Plan-Evidence-Report/External-documents/CNPA1311-heat-networks-delivery-plan-review-report-2024.pdf | https://www.scottish-enterprise.com/media/osopjiib/analysis-of-potential-for-scotland-to-be-leader-in-5th-generation-heating-and-cooling-networks.pdf"
+            },
+            {
+              "step": "search",
+              "what": "waste heat Scotland 2020 sites heat demand 250 MWh within 500m by sector distilleries wastewater data centres"
+            },
+            {
+              "step": "results",
+              "what": "https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ | https://era.ed.ac.uk/items/9f496278-e5c5-4108-847e-db0f865da935 | https://www.gov.scot/binaries/content/documents/govscot/publications/consultation-paper/2021/11/draft-heat-networks-delivery-plan/documents/draft-heat-networks-delivery-plan/draft-heat-networks-delivery-plan/govscot:document/draft-heat-networks-delivery-plan.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Potential sources of waste heat for heat networks in Scotland 2020 proximity 500m heat demand"
+            },
+            {
+              "step": "results",
+              "what": "https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ | https://www.climatexchange.org.uk/publications/national-assessment-of-low-temperature-heat-network-opportunities/ | https://www.climatexchange.org.uk/wp-content/uploads/2026/03/National-assessment-of-low-temperature-heat-network-opportunities%E2%80%8B-CXC.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_accessible"
+            },
+            {
+              "step": "fetch",
+              "what": "https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf"
+            },
+            {
+              "step": "search",
+              "what": "waste heat Scotland proximity analysis sites heat demand greater than 250 MWh within 500m radius distilleries wastewater data centres percent"
+            },
+            {
+              "step": "results",
+              "what": "https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y | https://www.climatexchange.org.uk/wp-content/uploads/2023/09/waste-heat-sources-for-heat-networks-scotland-final-nov-20.pdf | https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ | https://www.gov.scot/publications/waste-heat-recovery-introductory-guide/pages/8/ | https://www.climatexchange.org.uk/wp-content/uploads/2023/09/mapping-of-dh-feasibility-studies-in-scotland-nov-2020.pdf"
+            }
+          ],
+          "costUsd": 0.6097400000000001,
+          "tokens": 266754,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need the by-sector table. Fetch PDF.r is a string apparently.I couldn't retrieve the by-source-type breakdown, so this is only a partial answer. The full-text PDF would not load (the Edinburgh repository returned binary, the ClimateXChange URL was \"not accessible\", and my fetch quota ran out). I could only read search extracts of the report (Sinclair and Unkaya, BRE, for ClimateXChange, published 5 November 2020), not Tables 4–6 themselves.\n\nThe study measures proximity in two ways, and neither is a share of waste heat by source type:\n\n- **Existing district heating within 500 m:** 237 sites, equivalent to 25% of the 932 waste heat sites identified and with a total waste heat potential of 146,554 MWh, have an existing district heating scheme within 500 m. Against the study's total of about 1,677 GWh, that is roughly 8.7% of waste heat potential. This is my own arithmetic.\n- **Heat demand above 250 MWh within 500 m:** 798 sites (86% of those assessed) have more than 250 MWh of heat demand within a 500 m radius.\n\nTwo by-type findings did surface:\n\n- **Paper and pulp:** None of the paper and pulp sites has an existing district heating scheme within 500 m.\n- **Sectors with many sites near demand:** the report says data centres and bakeries have a relatively high number of sites within 500 m of 250 MWh of heat demand. I did not see the counts.\n\nTable 5 (proximity to existing district heating schemes) and Table 4 (sites with more than 250 MWh of demand within each buffer) hold the per-sector figures. Those tables are the place to get the by-type numbers."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the last turn, the proximity finding in R5 adds value the note had not counted. In Scotland, 86% of the 932 sites have over 250 MWh of heat demand within 500 m. That suggests demand is often right beside the source, so the pipe run could be short for many sites. Short pipes mean lower capital cost per unit of heat, which is where the value of a scheme is won or lost.\n\nThe 25% of sites that already have a district heating scheme within 500 m (R5) are the cheapest first step. Those schemes already have pipes and customers, so a new source could connect to them. That helps the network operator, who gains a cheaper supply, and the heat customers who share the saving.\n\nThere is also value in what waste heat does for planning. Sewage works and industrial sites are fixed and known, so they can anchor a heating zone with predictable supply. A zone coordinator could then attract finance for the network, because the customers and the source are both known at the outset.\n\nFinally, the note's list of sources is useful as a portfolio. Sewage heat is spread widely, industrial heat is concentrated, and data centre heat is steady. Together they are more resilient than any single source.",
+          "asks": [
+            "Does the Scotland waste heat proximity study (November 2020) give the share of sites within 500 m of heat demand for sewage works or data centres specifically?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0096994
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The portfolio point gains value once the Scottish proximity method is reused. If a short-pipe test can be run on each source type, the note gets a screening tool, not just a list. Sites that pass cheaply can be ranked before any engineering starts, so early effort goes where a scheme is most likely to pay.\n\nThe Underground case may be stronger than the note allows. Tube heat sits along lines that run under dense, mostly flatted neighbourhoods. Flats have less roof and wall for their own heat, so a shared network may suit them better than individual boilers would. That is a value to households who currently have the fewest low-carbon options.\n\nData centres add a second gain. Their operators already pay for cooling, so a heat sale turns an existing cost into a revenue line. Where a site is near a network, that revenue can be shared on a fixed contract, which gives the heat buyer a price that does not follow the gas cap.\n\nFinally, the resource is not only heat but timing. Steady sources such as sewers and data centres can fill summer and shoulder months, when networks run below peak. That spreads the fixed cost of pipes across more hours, which lowers the cost per unit for all customers.",
+          "asks": [
+            "Is there an England or UK-wide proximity study giving the share of waste heat within 500 m of heat demand, broken down by source type?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00075037
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 10,
+          "newItems": 6,
+          "model": "Sonnet",
+          "costUsd": 0.019492,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "The recoverable resource is large against what networks deliver today: UK heat networks supply about 10 TWh (just under 2% of demand), while recoverable sewage effluent heat alone is about 18.3 TWh (about 3.6%) and recoverable industrial heat is 14 to 23 TWh.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "Waste heat sits close to demand in Scotland: 86% of 932 sites have over 250 MWh of heat demand within 500 m, which suggests short pipe runs and lower capital cost per unit of heat for many sites.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y3",
+              "text": "A quarter of Scottish sites (237 of 932, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) already have a district heating scheme within 500 m, so a new source could connect to existing pipes and customers as a cheap first step.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y4",
+              "text": "Fixed, known sites such as sewage works and industrial plants can anchor a heating zone with predictable supply and known customers, which could help a zone coordinator attract finance.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y5",
+              "text": "Reusing the 500 m proximity test for each source type would give a screening tool that ranks sites cheaply before engineering starts, so early effort goes where schemes are likeliest to pay.",
+              "by": "Haiku"
+            },
+            {
+              "id": "Y6",
+              "text": "Steady sources such as sewers and data centres can fill summer and shoulder months, which spreads fixed pipe cost over more hours and lowers the unit cost for all customers.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Gas at 10.96p per kWh, up from 7.97p, raises the value of any heat that can displace gas, but nobody has worked out what a waste-heat supply would cost against it."
+            },
+            {
+              "id": "L2",
+              "text": "Data centres spend electricity on cooling, so selling their heat could save them that cost as well as earn revenue, and a fixed contract could give buyers a price that does not follow the gas cap; this has not been quantified."
+            },
+            {
+              "id": "L3",
+              "text": "Industrial plants running cooling towers could avoid cooling costs and use some heat directly at high enough temperatures; no figures have been worked."
+            },
+            {
+              "id": "L4",
+              "text": "Tube tunnel heat lies under dense, flatted neighbourhoods where shared networks may suit households with few low-carbon options; the scale has not been worked."
+            },
+            {
+              "id": "L5",
+              "text": "Supermarket refrigeration, power stations and energy-from-waste plants are named as other sources, but no value has been assessed for any of them."
+            },
+            {
+              "id": "L6",
+              "text": "Steady all-year sources could give a predictable base load and suit year-round hot water; this has not been tested against winter-evening demand."
+            },
+            {
+              "id": "L7",
+              "text": "New heat-network regulation and zoning in England could reduce contract and closure risk and so unlock investment; this has not been worked."
+            },
+            {
+              "id": "L8",
+              "text": "Sources warmer than winter air let a heat pump lift heat with less electricity than an air-source unit, which could ease the winter grid peak; this has not been quantified."
+            },
+            {
+              "id": "L9",
+              "text": "Water companies could earn from sewage heat as an asset they already run; the revenue has not been worked."
+            },
+            {
+              "id": "L10",
+              "text": "A portfolio of sewage (widespread), industrial (concentrated) and data centre (steady) sources could be more resilient than any single source; this has not been tested."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "The recoverable resource is large against what networks deliver today: UK heat networks supply about 10 TWh (just under 2% of demand), while recoverable sewage effluent heat alone is about 18.3 TWh (about 3.6%) and recoverable industrial heat is 14 to 23 TWh.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Waste heat sits close to demand in Scotland: 86% of 932 sites have over 250 MWh of heat demand within 500 m, which suggests short pipe runs and lower capital cost per unit of heat for many sites.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y3",
+            "text": "A quarter of Scottish sites (237 of 932, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) already have a district heating scheme within 500 m, so a new source could connect to existing pipes and customers as a cheap first step.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Fixed, known sites such as sewage works and industrial plants can anchor a heating zone with predictable supply and known customers, which could help a zone coordinator attract finance.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Reusing the 500 m proximity test for each source type would give a screening tool that ranks sites cheaply before engineering starts, so early effort goes where schemes are likeliest to pay.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y6",
+            "text": "Steady sources such as sewers and data centres can fill summer and shoulder months, which spreads fixed pipe cost over more hours and lowers the unit cost for all customers.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Gas at 10.96p per kWh, up from 7.97p, raises the value of any heat that can displace gas, but nobody has worked out what a waste-heat supply would cost against it."
+          },
+          {
+            "id": "L2",
+            "text": "Data centres spend electricity on cooling, so selling their heat could save them that cost as well as earn revenue, and a fixed contract could give buyers a price that does not follow the gas cap; this has not been quantified."
+          },
+          {
+            "id": "L3",
+            "text": "Industrial plants running cooling towers could avoid cooling costs and use some heat directly at high enough temperatures; no figures have been worked."
+          },
+          {
+            "id": "L4",
+            "text": "Tube tunnel heat lies under dense, flatted neighbourhoods where shared networks may suit households with few low-carbon options; the scale has not been worked."
+          },
+          {
+            "id": "L5",
+            "text": "Supermarket refrigeration, power stations and energy-from-waste plants are named as other sources, but no value has been assessed for any of them."
+          },
+          {
+            "id": "L6",
+            "text": "Steady all-year sources could give a predictable base load and suit year-round hot water; this has not been tested against winter-evening demand."
+          },
+          {
+            "id": "L7",
+            "text": "New heat-network regulation and zoning in England could reduce contract and closure risk and so unlock investment; this has not been worked."
+          },
+          {
+            "id": "L8",
+            "text": "Sources warmer than winter air let a heat pump lift heat with less electricity than an air-source unit, which could ease the winter grid peak; this has not been quantified."
+          },
+          {
+            "id": "L9",
+            "text": "Water companies could earn from sewage heat as an asset they already run; the revenue has not been worked."
+          },
+          {
+            "id": "L10",
+            "text": "A portfolio of sewage (widespread), industrial (concentrated) and data centre (steady) sources could be more resilient than any single source; this has not been tested."
+          }
+        ],
+        "summary": "The hat has found that recoverable sewage and industrial heat are each of the same order as or larger than today's roughly 10 TWh of heat network supply, and that Scottish proximity data shows demand often within 500 m, with a quarter of sites already near a scheme. It has also found plausible planning, screening and load-spreading benefits, while costs against gas, data centre savings, Tube scale and heat pump gains remain unworked."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "The recoverable resource is large against what networks deliver today: UK heat networks supply about 10 TWh (just under 2% of demand), while recoverable sewage effluent heat alone is about 18.3 TWh (about 3.6%) and recoverable industrial heat is 14 to 23 TWh.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "Waste heat sits close to demand in Scotland: 86% of 932 sites have over 250 MWh of heat demand within 500 m, which suggests short pipe runs and lower capital cost per unit of heat for many sites.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y3",
+            "text": "A quarter of Scottish sites (237 of 932, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) already have a district heating scheme within 500 m, so a new source could connect to existing pipes and customers as a cheap first step.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Fixed, known sites such as sewage works and industrial plants can anchor a heating zone with predictable supply and known customers, which could help a zone coordinator attract finance.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y5",
+            "text": "Reusing the 500 m proximity test for each source type would give a screening tool that ranks sites cheaply before engineering starts, so early effort goes where schemes are likeliest to pay.",
+            "by": "Haiku"
+          },
+          {
+            "id": "Y6",
+            "text": "Steady sources such as sewers and data centres can fill summer and shoulder months, which spreads fixed pipe cost over more hours and lowers the unit cost for all customers.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Gas at 10.96p per kWh, up from 7.97p, raises the value of any heat that can displace gas, but nobody has worked out what a waste-heat supply would cost against it."
+          },
+          {
+            "id": "L2",
+            "text": "Data centres spend electricity on cooling, so selling their heat could save them that cost as well as earn revenue, and a fixed contract could give buyers a price that does not follow the gas cap; this has not been quantified."
+          },
+          {
+            "id": "L3",
+            "text": "Industrial plants running cooling towers could avoid cooling costs and use some heat directly at high enough temperatures; no figures have been worked."
+          },
+          {
+            "id": "L4",
+            "text": "Tube tunnel heat lies under dense, flatted neighbourhoods where shared networks may suit households with few low-carbon options; the scale has not been worked."
+          },
+          {
+            "id": "L5",
+            "text": "Supermarket refrigeration, power stations and energy-from-waste plants are named as other sources, but no value has been assessed for any of them."
+          },
+          {
+            "id": "L6",
+            "text": "Steady all-year sources could give a predictable base load and suit year-round hot water; this has not been tested against winter-evening demand."
+          },
+          {
+            "id": "L7",
+            "text": "New heat-network regulation and zoning in England could reduce contract and closure risk and so unlock investment; this has not been worked."
+          },
+          {
+            "id": "L8",
+            "text": "Sources warmer than winter air let a heat pump lift heat with less electricity than an air-source unit, which could ease the winter grid peak; this has not been quantified."
+          },
+          {
+            "id": "L9",
+            "text": "Water companies could earn from sewage heat as an asset they already run; the revenue has not been worked."
+          },
+          {
+            "id": "L10",
+            "text": "A portfolio of sewage (widespread), industrial (concentrated) and data centre (steady) sources could be more resilient than any single source; this has not been tested."
+          }
+        ],
+        "summary": "The hat has found that recoverable sewage and industrial heat are each of the same order as or larger than today's roughly 10 TWh of heat network supply, and that Scottish proximity data shows demand often within 500 m, with a quarter of sites already near a scheme. It has also found plausible planning, screening and load-spreading benefits, while costs against gas, data centre savings, Tube scale and heat pump gains remain unworked.",
+        "loss": 10,
+        "baseline": 7
+      },
+      "stopReason": "share spent ($0.67 of $0.40)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.6,
+      "spentUsd": 0.43186243999999996,
+      "state": "done",
+      "rounds": 2,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 5,
+          "newItems": 13
+        },
+        {
+          "round": 2,
+          "loss": 4,
+          "newItems": 11
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008344,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Temperature: much waste heat is too cool for direct use, so a heat pump is needed to lift it, adding electricity cost and possibly erasing the saving against gas."
+            },
+            {
+              "id": "L2",
+              "text": "Distance and pipes: heat travels badly, GB has few heat networks, and sources may not sit near enough to demand to be piped there."
+            },
+            {
+              "id": "L3",
+              "text": "Timing: heat demand peaks on winter evenings while sources such as data centres run steady all year, so supply and demand may not match."
+            },
+            {
+              "id": "L4",
+              "text": "Contracts and risk: unclear who pays if a source closes or moves, which could stop customers or lenders committing."
+            },
+            {
+              "id": "L5",
+              "text": "Rules: heat-network regulation and zoning in England are new, so the regulatory risk is untested."
+            },
+            {
+              "id": "L6",
+              "text": "Every quantity in the note is a named gap (heat demand, recoverable waste heat by source and temperature, share near demand, existing scheme output and price), so any share produced may rest on weak or missing sources."
+            },
+            {
+              "id": "L7",
+              "text": "The gas price rise (7.97p to 10.96p per kWh) is a single quarter's cap and may not persist, so the economic case may be overstated if it reverts."
+            },
+            {
+              "id": "L8",
+              "text": "Sources that pay to dump heat today may have no incentive or capacity to supply heat reliably, and the sources listed (sewers, Tube, supermarkets, power stations, energy-from-waste) may overlap or shrink as the system decarbonises."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The first risk is adding unlike things. The 18.3 TWh of sewage effluent heat (R3) and 14–23 TWh of industrial heat (R2) are resource estimates, not heat delivered to homes. Much of it needs a heat pump to lift it, so the electricity input muddies any \"share of demand\" figure. Stacking these numbers could badly overstate a defensible share.\n\nSecond, the denominator is weak. \"Roughly 500 TWh or more\" is inferred from a 2020 statement, and the only split is from 2012 (R1). A share computed against it carries that uncertainty straight through.\n\nThird, the headline 391 TWh is mostly power generation (R2). That resource shrinks as thermal plant closes, so a sceptic would strike it from 2030–2040 entirely.\n\nFourth, the Scottish proximity result (R5) sets a low bar. Having 250 MWh of demand within 500 m does not mean the site's output can be absorbed. Scotland may also not transfer to England.\n\nFifth, the binding limit may be pipes, not heat. Networks deliver about 10 TWh today (R1), and the recoverable resource already exceeds that.",
+          "asks": [
+            "What official UK projection exists for heat network supply in 2030–2040, in TWh or share of heat demand?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0305828
+        },
+        {
+          "kind": "research",
+          "label": "R6",
+          "askedBy": "Opus",
+          "question": "What official UK projection exists for heat network supply in 2030–2040, in TWh or share of heat demand?",
+          "line": "The main official projection is that heat networks supply about 20% of UK heat demand by 2050, up from about 3% (DESNZ, Feb 2025); I found no official government 2030 or 2040 figure, and the only intermediate figure (about 35 TWh in 2035) comes from a secondary source (National Wealth Fund/UKIB).",
+          "sources": [
+            "https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025",
+            "https://www.theccc.org.uk/publication/the-seventh-carbon-budget/"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "heat networks share of heat demand 2030 2050 DESNZ projection 20% heat network zoning TWh"
+            },
+            {
+              "step": "results",
+              "what": "https://milton-keynes.moderngov.co.uk/documents/s23932/Heat+Networks+-+Pathway+To+Net+Zero_Annex+A_Programme+Plan.pdf | https://www.savills.co.uk/landing-pages/rural-knowledge-portal/rrbn--heat-networks-october-2026.pdf | https://assets.publishing.service.gov.uk/media/679b672f6bb4c44f0805e7c1/heat-network-zone-opportunity-report-newcastle.pdf | https://www.walkermorris.co.uk/comment-opinion/heat-networks-whats-next-for-developers-and-heat-users/ | https://www.localgovernmentlawyer.co.uk/projects-and-regeneration/317-projects-features/60535-heat-networks-what-s-next"
+            },
+            {
+              "step": "search",
+              "what": "Heat networks: overview gov.uk heat networks could provide 20% of heat by 2050 2% currently"
+            },
+            {
+              "step": "results",
+              "what": "https://post.parliament.uk/research-briefings/post-pn-0632/ | https://www.energy-uk.org.uk/publications/towards-a-roadmap-for-heat-networks/ | https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025 | https://www.nationalwealthfund.org.uk/media/143eniq5/ukib-strategy-update-heat-networks-e826fcfe6fdb4789950485f9f39afa9d.pdf | https://www.energy-uk.org.uk/publications/heat-networks-driving-local-growth-through-a-new-economic-model/"
+            },
+            {
+              "step": "search",
+              "what": "Heat networks: overview gov.uk heat networks could provide 20% of heat by 2050 2% currently"
+            },
+            {
+              "step": "results",
+              "what": "https://post.parliament.uk/research-briefings/post-pn-0632/ | https://www.energy-uk.org.uk/publications/towards-a-roadmap-for-heat-networks/ | https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025 | https://www.nationalwealthfund.org.uk/media/143eniq5/ukib-strategy-update-heat-networks-e826fcfe6fdb4789950485f9f39afa9d.pdf | https://www.energy-uk.org.uk/publications/heat-networks-driving-local-growth-through-a-new-economic-model/"
+            },
+            {
+              "step": "search",
+              "what": "Climate Change Committee Seventh Carbon Budget heat networks TWh 2040 share of heat demand"
+            },
+            {
+              "step": "results",
+              "what": "https://www.theccc.org.uk/publication/the-seventh-carbon-budget/ | https://www.theccc.org.uk/wp-content/uploads/2025/02/The-Seventh-Carbon-Budget.pdf | https://www.nesta.org.uk/blog/the-seventh-carbon-budget-on-decarbonising-home-heating/ | https://www.pbctoday.co.uk/news/energy-news/climate-change-committee-sets-out-seventh-carbon-budget/149011/ | https://www.theccc.org.uk/wp-content/uploads/2026/07/Local-Authorities-and-the-Seventh-Carbon-Budget.pdf"
+            },
+            {
+              "step": "search",
+              "what": "UK heat networks: market overview gov.uk 2050 vision 20% TWh 2030 2035"
+            },
+            {
+              "step": "results",
+              "what": "https://www.savills.co.uk/landing-pages/rural-knowledge-portal/rrbn--heat-networks-october-2026.pdf | https://www.nationalwealthfund.org.uk/media/143eniq5/ukib-strategy-update-heat-networks-e826fcfe6fdb4789950485f9f39afa9d.pdf | https://hansard.parliament.uk/lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025 | https://post.parliament.uk/research-briefings/post-pn-0632/ | https://static-files.nationalwealthfund.org.uk/s3fs-public/download/UKIB-Strategy-Update-Heat-Networks.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.gov.uk/government/publications/uk-heat-networks-market-overview/uk-heat-networks-market-overview-html"
+            }
+          ],
+          "costUsd": 0.270188,
+          "tokens": 99722,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Need the primary source; search gov.uk.Check the gov.uk market overview.The main official projection I found is about 20% of UK heat demand from heat networks by 2050. I did not find a single official government figure for 2030 or 2040.\n\n- **Government (DESNZ):** In a Lords debate on the Heat Networks (Market Framework) Regulations on 3 Feb 2025, the minister said the Government expect about 20% of the UK's heat demand to be met by heat networks by 2050, up from about 3% now. The Warm Homes Plan repeats this as \"almost 20%\", but I only saw that through an Energy UK page.\n- **2030–2040 trajectory:** The National Wealth Fund's UKIB strategy update gives a path of 14 TWh in 2020, 35 TWh in 2035 and 80 TWh in 2050. That is a secondary source, and I did not trace it back to the underlying government document. Treat it as indicative.\n- **Climate Change Committee (CCC), Seventh Carbon Budget (Feb 2025):** The CCC is the statutory adviser, not the government. In its Balanced Pathway, heat networks deliver 22% of heat demand in non-residential buildings by 2040. It also has low-carbon heat networks as 9% of low-carbon heating systems installed by 2040. Those are shares of a building type and of installed systems, not shares of total heat demand.\n- **Not found:** The gov.uk \"UK heat networks: market overview\" page did not yield a TWh or 2030/2035 figure in the text I fetched. One council document quotes a \"17% by 2030\" government target, which I could not verify and which looks wrong. I did not use it."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on Opus's pipes point, the next risk is that the 2050 target quietly becomes the ceiling for this note. DESNZ's 20% of heat demand by 2050 covers all heat network supply, not waste heat alone (R6). Even if every network used only waste heat, a 2040 share would sit well below that. Waste heat will also compete with gas boilers, biomass, heat pumps in the network and energy-from-waste, so claiming all of the growth for it is unsafe.\n\nNext, the only 2035 figure, about 35 TWh, comes from a secondary source (R6). A sceptical Treasury would not rely on it, and a rating officer would ask who bears the risk of a number nobody official owns.\n\nThird, the price comparison in the note is fragile. A cap of 10.96p per kWh for gas is a retail unit rate, not the cost of delivered network heat. A heat pump lifting low-grade sewer or data-centre heat uses electricity, which costs more per kWh than gas. The note's own opening could therefore flatter the case. The price evidence is still unchecked, so the cost argument rests on nothing.\n\nFourth, those who could lose are customers. If a source closes, the contract risk falls on households who cannot switch supplier. Scotland's 25% near an existing scheme (R5) also says nothing about whether that scheme has spare capacity or accepts a new, variable source.\n\nFifth, the data centre figure of 1.85 TWh (R2) is for London only. It is under 0.4% of the demand base, so data centres cannot be a major contributor, and they may cost grid capacity locally.",
+          "asks": [
+            "What is the typical delivered price per kWh of heat from UK heat networks, and how does it compare with a gas boiler or air-source heat pump?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0129394
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The strongest risk is who pays if a source fails. If a sewer or data-centre heat supply stops, the pipes built for it become stranded cost, and that cost usually lands on connected households through standing charges. Those households cannot switch supplier, so they carry the risk without choosing it. The note has no figure for this.\n\nThe sewer estimate also hides a conflict. Taking heat from wastewater cools it, which a water company and its regulator would weigh against treatment performance. The 18.3 TWh in R3 treats all of that heat as available. A conventional regulator would ask whether abstraction limits cut that figure first.\n\nThe Scottish proximity result (R5) shows that 25% of sites sit near an existing scheme, but it does not show whether those schemes have spare capacity or burn gas. If a waste heat source joins a gas-fired network, it may displace little or nothing, so the saving exists only on paper.\n\nFinally, ownership decides availability as much as location. A Tube operator or data-centre owner may want its own heat for cooling or for its buildings. Whether the heat is theirs to sell matters more than whether it exists.",
+          "asks": [
+            "Do UK water companies or regulators set limits on heat extraction from sewage effluent, and do any published UK schemes take heat from a sewer, a Tube line or a data centre, with delivered TWh and customer price?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0011671700000000001
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 5,
+          "newItems": 13,
+          "model": "Sonnet",
+          "costUsd": 0.022084,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "Resource estimates (18.3 TWh sewage effluent heat, 14-23 TWh industrial heat) are not heat delivered to homes, and the heat-pump electricity needed to lift low-grade heat muddies any share-of-demand figure, so stacking them overstates a defensible share.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B2",
+              "text": "The demand denominator (roughly 500 TWh or more) is inferred from a 2020 statement with a 2012 split, so any share computed carries that uncertainty.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B3",
+              "text": "The 391 TWh headline is mostly power generation heat, which shrinks as thermal plant closes, so a sceptic would strike it from 2030-2040.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B4",
+              "text": "The Scottish proximity result (250 MWh demand within 500 m) sets a low bar: nearby demand does not mean the site's output can be absorbed, and Scotland may not transfer to England.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B5",
+              "text": "The binding limit may be pipes rather than heat, since networks deliver about 10 TWh today and the recoverable resource already exceeds that.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B6",
+              "text": "The DESNZ 20% by 2050 figure covers all heat network supply, not waste heat alone, and waste heat competes with gas, biomass, network heat pumps and energy-from-waste, so claiming all growth for it is unsafe.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B7",
+              "text": "The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB) that no official body owns, so it cannot carry the case.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B8",
+              "text": "The 10.96p gas cap is a retail unit rate, not delivered network heat cost, and heat-pump electricity costs more per kWh than gas, so the note's opening price comparison may flatter the case.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B9",
+              "text": "If a source closes, stranded pipe costs fall on connected households, who cannot switch supplier and carry the risk unchosen, and the note has no figure for it.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B10",
+              "text": "The data centre figure (1.85 TWh, London only) is under 0.4% of the demand base, so data centres cannot be a major contributor and may cost local grid capacity.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B11",
+              "text": "Taking heat from wastewater cools it, which a water company and regulator would weigh against treatment performance, so abstraction limits may cut the 18.3 TWh first.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B12",
+              "text": "Waste heat joining an existing gas-fired network, or one without spare capacity, may displace little gas, so the saving exists only on paper.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B13",
+              "text": "Ownership decides availability: a Tube operator or data-centre owner may want the heat for its own cooling or buildings, so whether the heat is theirs to sell matters more than whether it exists.",
+              "by": "Black·Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L3",
+              "text": "Timing: heat demand peaks on winter evenings while sources such as data centres run steady all year, so supply and demand may not match."
+            },
+            {
+              "id": "L5",
+              "text": "Rules: heat-network regulation and zoning in England are new, so the regulatory risk is untested."
+            },
+            {
+              "id": "L7",
+              "text": "The gas price rise (7.97p to 10.96p) is a single quarter's cap and may not persist, so the economic case may be overstated if it reverts."
+            },
+            {
+              "id": "L8",
+              "text": "Sources such as supermarkets, power stations and energy-from-waste may overlap with each other or shrink as the system decarbonises, and sources that pay to dump heat may lack incentive to supply reliably."
+            },
+            {
+              "id": "L9",
+              "text": "Temperature lift: the heat-pump electricity cost and its effect on the saving against gas has been raised but not quantified for each source."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on Haiku's point about gas-fired schemes, the next risk is timing. A steady source makes as much heat in July as in January, but demand peaks on winter evenings. The network still needs backup plant sized for the peak, so waste heat cuts fuel use without cutting capital cost. Summer output beyond hot-water demand is simply thrown away again. Yellow's load-spreading benefit therefore holds only up to the summer base load, and an annual resource figure overstates usable heat.\n\nSecond, the sewage figure mixes geographies. The 18.3 TWh comes from England data (R3) but is quoted as 3.6% of UK demand. A sceptic would refuse to scale it to Great Britain without Scottish and Welsh data, and the Scottish study (R5) does not single out sewage.\n\nThird, many existing networks run hot, so low-grade heat may not plug into the 25% of sites near a scheme (R5) without costly upgrades.\n\nFourth, every lifted unit adds winter electricity demand just when local grids are tightest, so the cost lands on distribution networks.",
+          "asks": [
+            "What share of UK heat network output currently comes from gas, and at what supply temperatures do existing UK networks typically run?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0376868
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Black · round 2 · Sonnet]\nBuilding on Opus's winter electricity point, the next risk is that the heat pump needed to lift low-grade heat is paid for twice. The network operator pays for the pump and the connection, and the grid operator may need reinforcement. A sceptical economist would ask whether those households would do better with their own air-source heat pumps, with no pipe at all. The note has no cost figure to answer that, and the gas price in the opening is a retail rate, not that comparison.\n\nSecond, the demand side is not fixed. Homes near sources may be insulated or electrified before a network arrives, so the 500 m demand in R5 shrinks over the decade. Connection takes years; a scheme sized for today's demand could be oversized by 2040.\n\nThird, the long lead time hits the window. R6 gives no official 2030 or 2040 figure, so nobody is accountable for a delivery trajectory. A Treasury view would see an unowned target as unfunded.\n\nFourth, the sewage 18.3 TWh (R3) and industrial 14–23 TWh (R2) overlap with heat that industry may already reuse on site. Counting heat that plants would use themselves, or that closes with the plant, double counts against the baseline.",
+          "asks": [],
+          "readerQuestions": 0,
+          "costUsd": 0.0137994
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on Sonnet's double-counting point, the sharper risk is in choosing the binding obstacle. The run will tend to name whichever constraint is easiest to measure, and the heat-pump, contract and ownership questions have no numbers yet. Ownership matters most. A water company, a Tube operator and a data-centre owner each control a different share of the heat, so the \"available\" figure depends on who agrees to sell it, and that agreement is not in the note.\n\nSecond, the sewer case is untested for proximity. The Scottish study (R5) covers industrial and other sites, not sewers. Nothing here shows that GB sewage outfalls sit within reach of dense housing. A works on the edge of a town could pass the 500 m test, while most of the 18.3 TWh in R3 may sit far from demand, so the figure could be largely stranded before any pipe is laid.\n\nThird, the household that bears the under-delivery is the one promised a lower price. If a source closes, stranded pipe cost reaches standing charges, and the note has no figure showing that the promised saving survives that outcome.",
+          "asks": [
+            "What share of GB sewage treatment works lie within 500 m of heat demand above 250 MWh, and at what discharge temperatures?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0011808699999999999
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 4,
+          "newItems": 11,
+          "model": "Sonnet",
+          "costUsd": 0.03389,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "Resource estimates (18.3 TWh sewage effluent heat, 14-23 TWh industrial heat) are not heat delivered to homes, and the heat-pump electricity needed to lift low-grade heat muddies any share-of-demand figure, so stacking them overstates a defensible share.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B2",
+              "text": "The demand denominator (roughly 500 TWh or more) is inferred from a 2020 statement with a 2012 split, so any share computed carries that uncertainty.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B3",
+              "text": "The 391 TWh headline is mostly power generation heat, which shrinks as thermal plant closes, so a sceptic would strike it from 2030-2040.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B4",
+              "text": "The Scottish proximity result (250 MWh demand within 500 m) sets a low bar: nearby demand does not mean the site's output can be absorbed, and Scotland may not transfer to England.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B5",
+              "text": "The binding limit may be pipes rather than heat, since networks deliver about 10 TWh today and the recoverable resource already exceeds that.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B6",
+              "text": "The DESNZ 20% by 2050 figure covers all heat network supply, not waste heat alone, and waste heat competes with gas, biomass, network heat pumps and energy-from-waste, so claiming all growth for it is unsafe.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B7",
+              "text": "The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB) that no official body owns, so it cannot carry the case.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B8",
+              "text": "The 10.96p gas cap is a retail unit rate, not delivered network heat cost, and heat-pump electricity costs more per kWh than gas, so the note's opening price comparison may flatter the case.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B9",
+              "text": "If a source closes, stranded pipe costs fall on connected households, who cannot switch supplier and carry the risk unchosen, and the note has no figure for it.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B10",
+              "text": "The data centre figure (1.85 TWh, London only) is under 0.4% of the demand base, so data centres cannot be a major contributor and may cost local grid capacity.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B11",
+              "text": "Taking heat from wastewater cools it, which a water company and regulator would weigh against treatment performance, so abstraction limits may cut the 18.3 TWh first.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B12",
+              "text": "Waste heat joining an existing gas-fired network, or one without spare capacity, may displace little gas, so the saving exists only on paper.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B13",
+              "text": "Ownership decides availability: a Tube operator or data-centre owner may want the heat for its own cooling or buildings, so whether the heat is theirs to sell matters more than whether it exists.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B14",
+              "text": "Timing mismatch: steady sources produce as much in summer as winter while demand peaks on winter evenings, so backup plant is still sized for peak, summer surplus is wasted, and an annual resource figure overstates usable heat.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B15",
+              "text": "The 18.3 TWh sewage figure is England-only data but quoted as 3.6% of UK demand, so it cannot be scaled to Great Britain without Scottish and Welsh data.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B16",
+              "text": "Many existing networks run hot, so low-grade heat may not connect to the 25% of sites near a scheme without costly upgrades.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B17",
+              "text": "Lifting heat adds winter electricity demand when local grids are tightest, pushing reinforcement cost onto distribution networks.",
+              "by": "Black·Opus"
+            },
+            {
+              "id": "B18",
+              "text": "Heat-pump and connection costs are paid twice (network and grid), and households might do better with their own air-source heat pumps and no pipe, a comparison the note cannot answer.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B19",
+              "text": "Demand near sources may shrink through insulation or electrification before connection, so schemes sized on today's demand could be oversized by 2040.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B20",
+              "text": "With no official 2030 or 2040 figure, no body is accountable for a delivery trajectory, so the target looks unfunded to a Treasury view.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B21",
+              "text": "Sewage and industrial resource figures overlap with heat plants already reuse on site or that vanishes if the plant closes, double counting against the baseline.",
+              "by": "Black·Sonnet"
+            },
+            {
+              "id": "B22",
+              "text": "The run may name the easiest-to-measure constraint as binding, while ownership, contract and heat-pump questions have no numbers, and who agrees to sell sets the available figure.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B23",
+              "text": "Sewer proximity is untested: the Scottish study does not cover sewers, and most of the 18.3 TWh may sit at works far from dense housing, leaving it stranded.",
+              "by": "Black·Haiku"
+            },
+            {
+              "id": "B24",
+              "text": "The household promised a lower price bears any source failure through standing charges, and no figure shows the saving survives that outcome.",
+              "by": "Black·Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L5",
+              "text": "Rules: heat-network regulation and zoning in England are new, so the regulatory risk is untested."
+            },
+            {
+              "id": "L7",
+              "text": "The gas price rise (7.97p to 10.96p) is a single quarter's cap and may not persist, so the economic case may be overstated if it reverts."
+            },
+            {
+              "id": "L8",
+              "text": "Sources such as supermarkets, power stations and energy-from-waste may overlap with each other or shrink as the system decarbonises, and sources that pay to dump heat may lack incentive to supply reliably."
+            },
+            {
+              "id": "L9",
+              "text": "Temperature lift: the heat-pump electricity cost and its effect on the saving against gas has been raised but not quantified for each source."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "Resource estimates (18.3 TWh sewage effluent heat, 14-23 TWh industrial heat) are not heat delivered to homes, and the heat-pump electricity needed to lift low-grade heat muddies any share-of-demand figure, so stacking them overstates a defensible share.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B2",
+            "text": "The demand denominator (roughly 500 TWh or more) is inferred from a 2020 statement with a 2012 split, so any share computed carries that uncertainty.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B3",
+            "text": "The 391 TWh headline is mostly power generation heat, which shrinks as thermal plant closes, so a sceptic would strike it from 2030-2040.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B4",
+            "text": "The Scottish proximity result (250 MWh demand within 500 m) sets a low bar: nearby demand does not mean the site's output can be absorbed, and Scotland may not transfer to England.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B5",
+            "text": "The binding limit may be pipes rather than heat, since networks deliver about 10 TWh today and the recoverable resource already exceeds that.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B6",
+            "text": "The DESNZ 20% by 2050 figure covers all heat network supply, not waste heat alone, and waste heat competes with gas, biomass, network heat pumps and energy-from-waste, so claiming all growth for it is unsafe.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB) that no official body owns, so it cannot carry the case.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B8",
+            "text": "The 10.96p gas cap is a retail unit rate, not delivered network heat cost, and heat-pump electricity costs more per kWh than gas, so the note's opening price comparison may flatter the case.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B9",
+            "text": "If a source closes, stranded pipe costs fall on connected households, who cannot switch supplier and carry the risk unchosen, and the note has no figure for it.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B10",
+            "text": "The data centre figure (1.85 TWh, London only) is under 0.4% of the demand base, so data centres cannot be a major contributor and may cost local grid capacity.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B11",
+            "text": "Taking heat from wastewater cools it, which a water company and regulator would weigh against treatment performance, so abstraction limits may cut the 18.3 TWh first.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B12",
+            "text": "Waste heat joining an existing gas-fired network, or one without spare capacity, may displace little gas, so the saving exists only on paper.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B13",
+            "text": "Ownership decides availability: a Tube operator or data-centre owner may want the heat for its own cooling or buildings, so whether the heat is theirs to sell matters more than whether it exists.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B14",
+            "text": "Timing mismatch: steady sources produce as much in summer as winter while demand peaks on winter evenings, so backup plant is still sized for peak, summer surplus is wasted, and an annual resource figure overstates usable heat.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B15",
+            "text": "The 18.3 TWh sewage figure is England-only data but quoted as 3.6% of UK demand, so it cannot be scaled to Great Britain without Scottish and Welsh data.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B16",
+            "text": "Many existing networks run hot, so low-grade heat may not connect to the 25% of sites near a scheme without costly upgrades.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B17",
+            "text": "Lifting heat adds winter electricity demand when local grids are tightest, pushing reinforcement cost onto distribution networks.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B18",
+            "text": "Heat-pump and connection costs are paid twice (network and grid), and households might do better with their own air-source heat pumps and no pipe, a comparison the note cannot answer.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B19",
+            "text": "Demand near sources may shrink through insulation or electrification before connection, so schemes sized on today's demand could be oversized by 2040.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B20",
+            "text": "With no official 2030 or 2040 figure, no body is accountable for a delivery trajectory, so the target looks unfunded to a Treasury view.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B21",
+            "text": "Sewage and industrial resource figures overlap with heat plants already reuse on site or that vanishes if the plant closes, double counting against the baseline.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B22",
+            "text": "The run may name the easiest-to-measure constraint as binding, while ownership, contract and heat-pump questions have no numbers, and who agrees to sell sets the available figure.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B23",
+            "text": "Sewer proximity is untested: the Scottish study does not cover sewers, and most of the 18.3 TWh may sit at works far from dense housing, leaving it stranded.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B24",
+            "text": "The household promised a lower price bears any source failure through standing charges, and no figure shows the saving survives that outcome.",
+            "by": "Black·Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L5",
+            "text": "Rules: heat-network regulation and zoning in England are new, so the regulatory risk is untested."
+          },
+          {
+            "id": "L7",
+            "text": "The gas price rise (7.97p to 10.96p) is a single quarter's cap and may not persist, so the economic case may be overstated if it reverts."
+          },
+          {
+            "id": "L8",
+            "text": "Sources such as supermarkets, power stations and energy-from-waste may overlap with each other or shrink as the system decarbonises, and sources that pay to dump heat may lack incentive to supply reliably."
+          },
+          {
+            "id": "L9",
+            "text": "Temperature lift: the heat-pump electricity cost and its effect on the saving against gas has been raised but not quantified for each source."
+          }
+        ],
+        "summary": "The hat has found 22 distinct risks so far, centred on resource estimates being stacked and mismatched with demand, a weak denominator and unowned targets, pipe and grid limits, timing mismatch, and who owns the heat and who bears the cost if a source fails. Four leads remain unworked: regulation and zoning, gas price persistence, the other sources' reliability and overlap, and per-source temperature-lift cost."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "Resource estimates (18.3 TWh sewage effluent heat, 14-23 TWh industrial heat) are not heat delivered to homes, and the heat-pump electricity needed to lift low-grade heat muddies any share-of-demand figure, so stacking them overstates a defensible share.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B2",
+            "text": "The demand denominator (roughly 500 TWh or more) is inferred from a 2020 statement with a 2012 split, so any share computed carries that uncertainty.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B3",
+            "text": "The 391 TWh headline is mostly power generation heat, which shrinks as thermal plant closes, so a sceptic would strike it from 2030-2040.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B4",
+            "text": "The Scottish proximity result (250 MWh demand within 500 m) sets a low bar: nearby demand does not mean the site's output can be absorbed, and Scotland may not transfer to England.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B5",
+            "text": "The binding limit may be pipes rather than heat, since networks deliver about 10 TWh today and the recoverable resource already exceeds that.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B6",
+            "text": "The DESNZ 20% by 2050 figure covers all heat network supply, not waste heat alone, and waste heat competes with gas, biomass, network heat pumps and energy-from-waste, so claiming all growth for it is unsafe.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB) that no official body owns, so it cannot carry the case.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B8",
+            "text": "The 10.96p gas cap is a retail unit rate, not delivered network heat cost, and heat-pump electricity costs more per kWh than gas, so the note's opening price comparison may flatter the case.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B9",
+            "text": "If a source closes, stranded pipe costs fall on connected households, who cannot switch supplier and carry the risk unchosen, and the note has no figure for it.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B10",
+            "text": "The data centre figure (1.85 TWh, London only) is under 0.4% of the demand base, so data centres cannot be a major contributor and may cost local grid capacity.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B11",
+            "text": "Taking heat from wastewater cools it, which a water company and regulator would weigh against treatment performance, so abstraction limits may cut the 18.3 TWh first.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B12",
+            "text": "Waste heat joining an existing gas-fired network, or one without spare capacity, may displace little gas, so the saving exists only on paper.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B13",
+            "text": "Ownership decides availability: a Tube operator or data-centre owner may want the heat for its own cooling or buildings, so whether the heat is theirs to sell matters more than whether it exists.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B14",
+            "text": "Timing mismatch: steady sources produce as much in summer as winter while demand peaks on winter evenings, so backup plant is still sized for peak, summer surplus is wasted, and an annual resource figure overstates usable heat.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B15",
+            "text": "The 18.3 TWh sewage figure is England-only data but quoted as 3.6% of UK demand, so it cannot be scaled to Great Britain without Scottish and Welsh data.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B16",
+            "text": "Many existing networks run hot, so low-grade heat may not connect to the 25% of sites near a scheme without costly upgrades.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B17",
+            "text": "Lifting heat adds winter electricity demand when local grids are tightest, pushing reinforcement cost onto distribution networks.",
+            "by": "Black·Opus"
+          },
+          {
+            "id": "B18",
+            "text": "Heat-pump and connection costs are paid twice (network and grid), and households might do better with their own air-source heat pumps and no pipe, a comparison the note cannot answer.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B19",
+            "text": "Demand near sources may shrink through insulation or electrification before connection, so schemes sized on today's demand could be oversized by 2040.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B20",
+            "text": "With no official 2030 or 2040 figure, no body is accountable for a delivery trajectory, so the target looks unfunded to a Treasury view.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B21",
+            "text": "Sewage and industrial resource figures overlap with heat plants already reuse on site or that vanishes if the plant closes, double counting against the baseline.",
+            "by": "Black·Sonnet"
+          },
+          {
+            "id": "B22",
+            "text": "The run may name the easiest-to-measure constraint as binding, while ownership, contract and heat-pump questions have no numbers, and who agrees to sell sets the available figure.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B23",
+            "text": "Sewer proximity is untested: the Scottish study does not cover sewers, and most of the 18.3 TWh may sit at works far from dense housing, leaving it stranded.",
+            "by": "Black·Haiku"
+          },
+          {
+            "id": "B24",
+            "text": "The household promised a lower price bears any source failure through standing charges, and no figure shows the saving survives that outcome.",
+            "by": "Black·Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L5",
+            "text": "Rules: heat-network regulation and zoning in England are new, so the regulatory risk is untested."
+          },
+          {
+            "id": "L7",
+            "text": "The gas price rise (7.97p to 10.96p) is a single quarter's cap and may not persist, so the economic case may be overstated if it reverts."
+          },
+          {
+            "id": "L8",
+            "text": "Sources such as supermarkets, power stations and energy-from-waste may overlap with each other or shrink as the system decarbonises, and sources that pay to dump heat may lack incentive to supply reliably."
+          },
+          {
+            "id": "L9",
+            "text": "Temperature lift: the heat-pump electricity cost and its effect on the saving against gas has been raised but not quantified for each source."
+          }
+        ],
+        "summary": "The hat has found 22 distinct risks so far, centred on resource estimates being stacked and mismatched with demand, a weak denominator and unowned targets, pipe and grid limits, timing mismatch, and who owns the heat and who bears the cost if a source fails. Four leads remain unworked: regulation and zoning, gas price persistence, the other sources' reliability and overlap, and per-source temperature-lift cost.",
+        "loss": 4,
+        "baseline": 8
+      },
+      "stopReason": "share spent ($0.43 of $0.60)"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.35,
+      "spentUsd": 0.14967404,
+      "state": "done",
+      "rounds": 2,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 0,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 5,
+          "newItems": 3
+        },
+        {
+          "round": 2,
+          "loss": 5,
+          "newItems": 3
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 0,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.003788,
+          "parseFailed": false,
+          "items": [],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Here is one design: the **swappable-source network**. It answers Black's point that the household carries the risk if a source closes, and Yellow's point that existing schemes sit close to sources. Every source connects through a standard \"heat port\": a network-side heat pump whose intake can take sewage effluent, data-centre water or industrial cooling water. Each port has a fallback intake from air or ground. If the data centre moves or the plant shuts, the pump switches intake and keeps running. Its efficiency drops, but no pipe is stranded.\n\nThat changes what is being sold. The source owner sells heat on a short contract with no penalty for leaving. The network owns the pumps and the customers. Finance rests on the pipe and the customers, not on any one source staying open.\n\nTwo further moves fit with it. First, ports could feed an existing hot network's return pipe as a preheat, rather than needing the network rebuilt to run cooler. Second, the run could count gas actually displaced, not resource tapped, which answers Black's \"saving only on paper\".",
+          "asks": [
+            "Does DESNZ's heat network zoning methodology for England treat waste-heat sources such as sewage works or data centres as factors when identifying zones?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0347348
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "[Green · round 1 · second agent]\n\nBuilding on the swappable-source port, here is one way to make it work properly: a **shared ambient loop** in place of a single hot pipe.\n\nInstead of lifting heat at each source and sending hot water down a long main, run a cool, low-temperature loop (near ground temperature) past the sources. Sewage works, data centres and Tube vents each drop their heat into the loop. Each building or small cluster then has its own small heat pump taking from the loop. This is the \"fifth-generation\" idea.\n\nWhy it answers the risks already raised:\n\n- Temperature: nothing needs to be hot at source, so cool waste heat is usable as it is.\n- Source failure: the loop is a heat store and a shared resource. If one contributor leaves, the loop leans on the others, the ground, or a borehole bank. The household is not tied to one source, which builds on the swappable port.\n- Timing: summer surplus from steady sources can be pushed into boreholes under the loop and drawn back in winter evenings. That turns Black's \"summer surplus wasted\" into stored supply.\n- Cooling is a second product: buildings that need cooling can dump heat into the same loop, so the loop earns from both directions.\n- Pipes: plastic pipes without insulation are cheaper than hot mains, which eases the distance problem.\n\nThe cost to face honestly is that heat-pump electricity moves into each building, which loads the local grid. So pair it with a rule that a loop's source owner may also provide flexible electricity demand, running pumps when the grid is slack and drawing on the store in tight hours.\n\nScreening tweak: use the 500 m test to find sources that sit near a loop's natural spine, such as a street with a sewer, a data centre and a big cooling user.",
+          "asks": [],
+          "readerQuestions": 0,
+          "costUsd": 0.0151834
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the shared loop, I would make it a common carrier, not a supplier. Each source meters its heat where it enters the loop and is paid per kilowatt-hour delivered, whatever it does with the rest. A Tube operator keeps the heat its stations need and sells the surplus. A data centre that wants its cooling back can draw from the loop too. Ownership then sits at a metered boundary rather than in a supply contract, which answers Black's \"whose heat is it?\" risk without forcing anyone to sell.\n\nStranded cost follows the same logic. The network owner holds the loop's capital, and a source leaving only reduces metered input. Households pay for delivered heat, not for a named source, so no single closure becomes a fixed charge on them.\n\nThe move that could make the loop balance is pairing steady sources with cooling loads. Data centres and commercial cooling peak in summer, when sewer heat is least needed, so a loop carrying both could put more of the steady output to use. That is a hypothesis to test, not a figure.",
+          "asks": [
+            "What share of UK data centre and commercial cooling demand, especially in London and Greater Manchester, falls within 500 m of a sewer trunk or Tube line, and does any UK district loop already run on a metered common-carrier basis?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0012363699999999999
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 5,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.012656,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Swappable-source network: every source connects through a network-owned 'heat port' heat pump with a fallback air or ground intake, so a source closing reduces efficiency but strands no pipe, and the source owner sells on short contracts with no exit penalty.",
+              "by": "Green Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Shared ambient loop (fifth-generation network): a cool near-ground-temperature plastic loop collects heat from sewage works, data centres and Tube vents, each building has its own small heat pump, and borehole stores carry summer surplus into winter evenings.",
+              "by": "Green Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Common-carrier metering model: sources are paid per kWh metered into the loop and keep what they need, the network owner holds the capital, and households pay for delivered heat so no single source closure becomes a fixed charge on them.",
+              "by": "Green Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Preheat feed: ports supply an existing hot network's return pipe as a preheat, avoiding a rebuild to lower-temperature running; named but not worked through.",
+              "by": "Green Opus"
+            },
+            {
+              "id": "L2",
+              "text": "Count gas actually displaced rather than resource tapped as the run's measure; named but not worked through."
+            },
+            {
+              "id": "L3",
+              "text": "Flexible electricity demand: loop pumps run when the grid is slack and draw on the store in tight hours, to offset local grid load from building-level heat pumps; named but not worked through."
+            },
+            {
+              "id": "L4",
+              "text": "Pairing steady summer-peaking cooling loads (data centres, commercial cooling) with sewer heat on one loop to balance it; stated as a hypothesis to test, not worked."
+            },
+            {
+              "id": "L5",
+              "text": "Using the 500 m screening test to find sources near a loop's natural spine, such as a street with a sewer, a data centre and a large cooling user; named but not worked through."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "Building on the metered entry point, I would use the same meter as the run's counting method, not just the business model. Black's main worry is that stacking resource estimates overstates the share. A common carrier gives a different number: heat metered into loops that actually replaced gas at the customer end.\n\nThe run could build its answer bottom-up, loop by loop, instead of top-down from 18.3 TWh and 14 to 23 TWh. Screen sources with the 500 m test. For each likely loop spine, take the smaller of two things: heat the sources can give, and winter heat the nearby buildings can absorb. Subtract heat already reused on site, and anything sited at plants likely to close before 2040. Then add up the loops. That sum is a defensible share because each part has a source, a customer and a season attached. It will also show which obstacle binds, since every loop stops at one limit first: absorbable demand, source permission, grid headroom or pipe cost. Counting which limit stops most loops answers Blue's second question directly.",
+          "asks": [
+            "Does the 2020 Scottish waste heat proximity study report site counts or MWh by source type, such as sewage, industry and data centres?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0425748
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the loop-by-loop count, I would make it a staged build with a cheap first pass, so the run does not wait for national data that does not exist.\n\nTake one worked archetype: a sewage works with a district heating scheme within 500 m, the quarter of sites Yellow found. Treat it as loop zero. The smaller-of-two test is applied to that site: heat the effluent can give, against winter heat the existing scheme's customers absorb. Add a preheat port on the scheme's return pipe, as Opus suggested, so the hot network need not be rebuilt.\n\nThen the frame-breaker: score each archetype by the limit that stops it first, and publish the tally as the answer to Blue's second question. Archetypes could be sewage works near an existing scheme, sewage works near dense housing with no scheme, industrial plant near an existing scheme, data centre beside a cooling user, and Tube vent on a street with a spine. Five archetypes, each with a stopping limit, give a share range with its reasoning visible. The range would be built from sampled sites scaled up, not from stacked national resource figures, and it can be labelled as a sample-based estimate.\n\nWhere the sample is thin, say so, and let the range widen. A wide honest range is better than a single figure Black would strike.\n\nOne safeguard from the shared loop: where a loop pairs a steady source with a cooling load, count the summer use only if a borehole store or cooling customer is actually present.",
+          "asks": [
+            "Does any UK or Scottish study give, by source type (sewage works, industry, data centres), how many sites sit within 500 m of an existing heat network or dense heat demand?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0173354
+        },
+        {
+          "kind": "turn",
+          "round": 2,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Sonnet's five archetypes give a tally of stopping limits, but that answers only half of Blue's question. I would add a second count: for each limit, how many archetypes it would unlock if removed. A limit that stops many archetypes but unlocks few on its own is a symptom. A limit that blocks only a handful but sits on the path of every near-scheme site may bind hardest in practice.\n\nA frame-breaker on the sampling: rather than drawing sites at random, draw from the customer side. Start with winter-evening demand clusters that already have a network, or a planned one, and ask which warm sink lies within reach. This puts absorbable demand at the centre, which is where Black's ceiling sits.\n\nA cheap design move follows. A preheat port on a return pipe only works if the return temperature stays low enough. Before any engineering, the run could ask whether scheme operators publish return temperatures and annual heat sold. That data would test loop zero against real pipes, not against the 500 m proximity result alone.\n\nEvery share should carry its sample size, and be reported as a range that widens where the sample is thin.",
+          "asks": [
+            "What return temperatures and annual heat sales do existing UK district heating schemes publish, and which are close enough to a sewage works or industrial plant to take a preheat?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00129127
+        },
+        {
+          "kind": "ledger",
+          "round": 2,
+          "loss": 5,
+          "newItems": 3,
+          "model": "Sonnet",
+          "costUsd": 0.020874,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "G1",
+              "text": "Swappable-source network: every source connects through a network-owned 'heat port' heat pump with a fallback air or ground intake, so a source closing reduces efficiency but strands no pipe, and the source owner sells on short contracts with no exit penalty.",
+              "by": "Green Opus"
+            },
+            {
+              "id": "G2",
+              "text": "Shared ambient loop (fifth-generation network): a cool near-ground-temperature plastic loop collects heat from sewage works, data centres and Tube vents, each building has its own small heat pump, and borehole stores carry summer surplus into winter evenings.",
+              "by": "Green Sonnet"
+            },
+            {
+              "id": "G3",
+              "text": "Common-carrier metering model: sources are paid per kWh metered into the loop and keep what they need, the network owner holds the capital, and households pay for delivered heat so no single source closure becomes a fixed charge on them.",
+              "by": "Green Haiku"
+            },
+            {
+              "id": "G4",
+              "text": "Bottom-up loop-by-loop count: for each likely loop spine take the smaller of source heat and winter heat nearby buildings can absorb, subtract on-site reuse and sources at plants likely to close before 2040, sum the loops, and tally which limit (absorbable demand, source permission, grid headroom, pipe cost) stops most loops first.",
+              "by": "Green Opus"
+            },
+            {
+              "id": "G5",
+              "text": "Archetype sampling: score five archetypes (sewage works near an existing scheme, sewage works near dense housing with no scheme, industrial plant near a scheme, data centre beside a cooling user, Tube vent on a spine) by first stopping limit, starting from loop zero (sewage works with a scheme within 500 m), and publish a sample-based share range that widens where the sample is thin.",
+              "by": "Green Sonnet"
+            },
+            {
+              "id": "G6",
+              "text": "Unlock count and customer-side sampling: for each limit also count how many archetypes removing it would unlock, to separate symptoms from the binding obstacle, and draw sites from winter-evening demand clusters with a network (existing or planned) then look for warm sinks within reach, reporting sample size with every share.",
+              "by": "Green Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Preheat feed: ports supply an existing hot network's return pipe as a preheat, avoiding a rebuild to lower-temperature running; included in loop zero but depends on return temperatures, not yet tested against data."
+            },
+            {
+              "id": "L2",
+              "text": "Count gas actually displaced rather than resource tapped as the run's measure; used in the metered counting method but not separately worked through."
+            },
+            {
+              "id": "L3",
+              "text": "Flexible electricity demand: loop pumps run when the grid is slack and draw on the store in tight hours, to offset local grid load from building-level heat pumps; named but not worked through."
+            },
+            {
+              "id": "L4",
+              "text": "Pairing steady summer-peaking cooling loads (data centres, commercial cooling) with sewer heat on one loop to balance it; hypothesis with a safeguard (count summer use only where a borehole store or cooling customer exists), not worked."
+            },
+            {
+              "id": "L5",
+              "text": "Check whether heat scheme operators publish return temperatures and annual heat sold, to test loop zero against real pipes; named, not done."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Swappable-source network: every source connects through a network-owned 'heat port' heat pump with a fallback air or ground intake, so a source closing reduces efficiency but strands no pipe, and the source owner sells on short contracts with no exit penalty.",
+            "by": "Green Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Shared ambient loop (fifth-generation network): a cool near-ground-temperature plastic loop collects heat from sewage works, data centres and Tube vents, each building has its own small heat pump, and borehole stores carry summer surplus into winter evenings.",
+            "by": "Green Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Common-carrier metering model: sources are paid per kWh metered into the loop and keep what they need, the network owner holds the capital, and households pay for delivered heat so no single source closure becomes a fixed charge on them.",
+            "by": "Green Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "Bottom-up loop-by-loop count: for each likely loop spine take the smaller of source heat and winter heat nearby buildings can absorb, subtract on-site reuse and sources at plants likely to close before 2040, sum the loops, and tally which limit (absorbable demand, source permission, grid headroom, pipe cost) stops most loops first.",
+            "by": "Green Opus"
+          },
+          {
+            "id": "G5",
+            "text": "Archetype sampling: score five archetypes (sewage works near an existing scheme, sewage works near dense housing with no scheme, industrial plant near a scheme, data centre beside a cooling user, Tube vent on a spine) by first stopping limit, starting from loop zero (sewage works with a scheme within 500 m), and publish a sample-based share range that widens where the sample is thin.",
+            "by": "Green Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "Unlock count and customer-side sampling: for each limit also count how many archetypes removing it would unlock, to separate symptoms from the binding obstacle, and draw sites from winter-evening demand clusters with a network (existing or planned) then look for warm sinks within reach, reporting sample size with every share.",
+            "by": "Green Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Preheat feed: ports supply an existing hot network's return pipe as a preheat, avoiding a rebuild to lower-temperature running; included in loop zero but depends on return temperatures, not yet tested against data."
+          },
+          {
+            "id": "L2",
+            "text": "Count gas actually displaced rather than resource tapped as the run's measure; used in the metered counting method but not separately worked through."
+          },
+          {
+            "id": "L3",
+            "text": "Flexible electricity demand: loop pumps run when the grid is slack and draw on the store in tight hours, to offset local grid load from building-level heat pumps; named but not worked through."
+          },
+          {
+            "id": "L4",
+            "text": "Pairing steady summer-peaking cooling loads (data centres, commercial cooling) with sewer heat on one loop to balance it; hypothesis with a safeguard (count summer use only where a borehole store or cooling customer exists), not worked."
+          },
+          {
+            "id": "L5",
+            "text": "Check whether heat scheme operators publish return temperatures and annual heat sold, to test loop zero against real pipes; named, not done."
+          }
+        ],
+        "summary": "Green has found three network designs (swappable ports, shared ambient loop, common-carrier metering) and three counting methods (bottom-up loop count, five-archetype sampling, unlock count with customer-side sampling) that make the share defensible and identify the binding obstacle. Remaining leads are grid flexibility, summer cooling pairing, preheat feed testing, and the data on scheme return temperatures."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "G1",
+            "text": "Swappable-source network: every source connects through a network-owned 'heat port' heat pump with a fallback air or ground intake, so a source closing reduces efficiency but strands no pipe, and the source owner sells on short contracts with no exit penalty.",
+            "by": "Green Opus"
+          },
+          {
+            "id": "G2",
+            "text": "Shared ambient loop (fifth-generation network): a cool near-ground-temperature plastic loop collects heat from sewage works, data centres and Tube vents, each building has its own small heat pump, and borehole stores carry summer surplus into winter evenings.",
+            "by": "Green Sonnet"
+          },
+          {
+            "id": "G3",
+            "text": "Common-carrier metering model: sources are paid per kWh metered into the loop and keep what they need, the network owner holds the capital, and households pay for delivered heat so no single source closure becomes a fixed charge on them.",
+            "by": "Green Haiku"
+          },
+          {
+            "id": "G4",
+            "text": "Bottom-up loop-by-loop count: for each likely loop spine take the smaller of source heat and winter heat nearby buildings can absorb, subtract on-site reuse and sources at plants likely to close before 2040, sum the loops, and tally which limit (absorbable demand, source permission, grid headroom, pipe cost) stops most loops first.",
+            "by": "Green Opus"
+          },
+          {
+            "id": "G5",
+            "text": "Archetype sampling: score five archetypes (sewage works near an existing scheme, sewage works near dense housing with no scheme, industrial plant near a scheme, data centre beside a cooling user, Tube vent on a spine) by first stopping limit, starting from loop zero (sewage works with a scheme within 500 m), and publish a sample-based share range that widens where the sample is thin.",
+            "by": "Green Sonnet"
+          },
+          {
+            "id": "G6",
+            "text": "Unlock count and customer-side sampling: for each limit also count how many archetypes removing it would unlock, to separate symptoms from the binding obstacle, and draw sites from winter-evening demand clusters with a network (existing or planned) then look for warm sinks within reach, reporting sample size with every share.",
+            "by": "Green Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Preheat feed: ports supply an existing hot network's return pipe as a preheat, avoiding a rebuild to lower-temperature running; included in loop zero but depends on return temperatures, not yet tested against data."
+          },
+          {
+            "id": "L2",
+            "text": "Count gas actually displaced rather than resource tapped as the run's measure; used in the metered counting method but not separately worked through."
+          },
+          {
+            "id": "L3",
+            "text": "Flexible electricity demand: loop pumps run when the grid is slack and draw on the store in tight hours, to offset local grid load from building-level heat pumps; named but not worked through."
+          },
+          {
+            "id": "L4",
+            "text": "Pairing steady summer-peaking cooling loads (data centres, commercial cooling) with sewer heat on one loop to balance it; hypothesis with a safeguard (count summer use only where a borehole store or cooling customer exists), not worked."
+          },
+          {
+            "id": "L5",
+            "text": "Check whether heat scheme operators publish return temperatures and annual heat sold, to test loop zero against real pipes; named, not done."
+          }
+        ],
+        "summary": "Green has found three network designs (swappable ports, shared ambient loop, common-carrier metering) and three counting methods (bottom-up loop count, five-archetype sampling, unlock count with customer-side sampling) that make the share defensible and identify the binding obstacle. Remaining leads are grid flexibility, summer cooling pairing, preheat feed testing, and the data on scheme return temperatures.",
+        "loss": 5,
+        "baseline": 0
+      },
+      "stopReason": "the run budget left for hats is spent; the close reserve is untouched"
+    }
+  ],
+  "researchCount": 6,
+  "researchBase": 0,
+  "verdict": {
+    "text": "A defensible share of GB heat demand from these four sources in 2030-2040 is low: roughly 1-3% of about 500 TWh (5-15 TWh delivered), with an upper bound near 5% only if sewage and industrial heat are both largely captured. The evidence does not support more. The resource figures (sewage 18.3 TWh in England only, industry 14-23 TWh, London data centres 1.85 TWh) are gross, unstacked, uncorrected for overlap, closures, on-site reuse and heat-pump electricity, and no Tube figure exists. The denominator is inferred from 2020 and 2012 data. The binding obstacle is probably not the heat itself but the ability to connect it to winter demand: pipes and networks, or the willingness and ownership of sources to sell. Neither is measured, so this is a judgement, not a finding.\n\nThe run changed the design toward swappable-source ports, a shared ambient loop and per-kWh metering, so that no single source closure strands households. It also changed the method to a loop-by-loop count with archetype sampling.\n\nStill open: GB demand split, sewer and Tube proximity, return temperatures, regulation and zoning, gas price persistence.\n\nNext check: apply the 500 m proximity test to sewage works against English heat demand, since sewage is the largest source and is untested.",
+    "recommend": "Replace the single share with a sampled 1-3% range, name connection (pipes plus source willingness) as the provisional binding obstacle, and state clearly that the denominator and Tube figures are unverified."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sagredo",
+        "text": "Tell me plainly. Between 2030 and 2040, how much of Britain's heat could come from waste heat from data centres, industry, sewers and the Underground? And what stands most in the way?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The verdict is modest. A defensible share is roughly 1 to 3 percent of about 500 TWh, which means 5 to 15 TWh actually delivered. It reaches near 5 percent only if sewage and industrial heat are both largely captured. The evidence supports no more than that."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Where does the 500 TWh come from?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "From inference. The only official figure we found is from BEIS in 2020: heat networks supply about 10 TWh, which it called just under 2 percent of UK heat demand. That implies 500 TWh or more. The split into homes, other buildings and industry comes from a non-government source for 2012 (R1)."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "So the denominator rests on a 2020 remark and a 2012 split. Every percentage you quote carries that uncertainty, and no current official source gives a GB breakdown."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Granted. And the heat itself?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "We have separate estimates, never combined into one study. UK industry loses about 46 TWh a year, of which 14 to 23 TWh may be recoverable. London's data centres offer about 1.85 TWh (R2). Final sewage effluent holds about 18.3 TWh a year (R3). No national figure exists for the Underground. The Yellow hat's point is that sewage alone exceeds what all of today's networks deliver."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Those figures describe a resource, not heat delivered to homes. Most of it is too cool to use, so it must be lifted with heat pumps that draw electricity, and that muddies any share-of-demand figure. Stack the estimates and you overstate the share.\n\nThe sewage figure uses England data only, yet it is quoted as 3.6 percent of UK demand. The 391 TWh headline is mostly heat from power stations, which shrinks as thermal plant closes (R2), so strike it from 2030 to 2040.\n\nThe industrial and sewage figures also overlap with heat that plants already reuse on site, and with heat that vanishes if a plant shuts. London's data centres come to under 0.4 percent of demand and may cost local grid capacity. And a water company will weigh any cooling of its wastewater against treatment performance. Abstraction limits may cut the 18.3 TWh first."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then why is the answer not nearly zero?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Because of proximity. In Scotland, 86 percent of 932 waste-heat sites have more than 250 MWh of heat demand within 500 metres. Some 237 of them, a quarter, already have a district heating scheme within that distance, covering about 8.7 percent of the roughly 1,677 GWh potential (R5). Those sites could connect to existing pipes and customers as a cheap first step."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "That is a low bar. Demand nearby does not mean a site's whole output can be absorbed, and Scotland may not transfer to England. The study does not cover sewers at all, and most of the 18.3 TWh may sit at works far from dense housing.\n\nMany existing networks also run hot, so low-grade heat may not connect without costly upgrades. Feed waste heat into a gas-fired network, or one with no spare capacity, and the gas saving exists only on paper."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "What, then, binds hardest?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Probably not the heat itself. It is the ability to connect it to winter demand. That means pipes and networks, which deliver only about 10 TWh today, or the willingness of source owners to sell. Neither has been measured, so this is a judgement, not a finding."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then consider timing and ownership. Steady sources produce as much in summer as in winter, while demand peaks on winter evenings. Backup plant must still be sized for the peak, and an annual figure overstates the heat you can use.\n\nA Tube operator or data-centre owner may want the heat for its own buildings, so whether the heat is theirs to sell matters more than whether it exists. Lifting the heat adds electricity demand in winter, just when local grids are tightest. I suspect you have named the easiest constraint to measure as the binding one."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "And if a source closes?"
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then the cost of stranded pipe falls on connected households. They cannot switch supplier, and they pay through standing charges. The run gives no figure showing that their promised saving survives this."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "That is why the design changed. First, every source connects through a network-owned heat-port heat pump with a fallback air or ground intake. A closure then lowers efficiency but strands no pipe. Second, a shared ambient loop runs cool, with a small heat pump in each building and borehole stores carrying summer surplus into winter evenings. Third, a common-carrier model pays sources per kWh metered into the loop, while households pay only for heat delivered."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Those designs leave other objections untouched. Heat-pump and connection costs are paid twice, once for the network and once for grid reinforcement, and households might do better with their own air-source heat pumps and no pipe at all. The note cannot answer that comparison.\n\nDemand near the sources may shrink through insulation before any connection is made. No official 2030 or 2040 figure exists. The only 2035 figure, about 35 TWh, comes from a secondary source that no official body owns (R6). The DESNZ projection of 20 percent by 2050 covers all heat networks, against which waste heat must compete with biomass, network heat pumps and energy-from-waste.\n\nFinally, the gas price cap the note opens with, still unchecked, is a retail unit rate, not the delivered cost of network heat."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "I have no answers to those objections. What the run offers is method. Count loop by loop, taking the smaller of the source's heat and the winter demand nearby can absorb. Sample five archetypes of site, and tally which limit stops each loop first. The next check is to apply the 500-metre test to English sewage works, since sewage is the largest source and the least tested."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I land on a small share, perhaps 1 to 3 percent, with connection rather than heat likely to bind, though I hold even that loosely until the sewer test and the cost comparisons are done."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.089016
+  },
+  "checkpoint": {
+    "text": "# Heat already thrown away — how much GB heat demand could waste heat meet, and what stands in the way\n\n_Published live (2026-12-06), at `forming`. Piece 5 of the [UK energy series](/open/NOTES-uk-energy-series), medium term (2030 to 2040). The question: how much of Great Britain's heat demand could be met from heat that is already being thrown away — from data centres, industry, sewers, the Underground — and what stands in the way? This note is the starting point for its six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-007): the run gives a provisional share of roughly 1–3% of GB heat demand, names connecting sources to winter demand as the likely binding obstacle, and proposes a network design and counting method that could make the share defensible._\n\n---\n\n## Why it matters here\n\nHeat is most of the energy GB households use, and gas is how most of it is made: Ofgem's cap for January to March 2027 puts gas at **10.96p per kWh**, up from 7.97p ([Ofgem](https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges), read 6 December 2026). Meanwhile some activities pay to get rid of heat: a data centre spends electricity on cooling; an industrial plant runs cooling towers; sewers and Tube tunnels sit warmer than the air above them in winter.\n\nThe run did not recheck the gas figure. It is also a retail unit rate, not the cost of heat delivered by a network. Heat-pump electricity, which is needed to lift low-grade heat, costs more per kWh than gas. Comparing waste heat against this rate may therefore flatter the case. Whether gas prices stay at this level is also unexamined.\n\n## The sources in question\n\n- **Data centres** — low-grade heat, steady, all year. The only figure found is for London, at about 1.85 TWh a year ([doi:10.3390/app9163332](https://doi.org/10.3390/app9163332)). That is under 0.4% of the demand base, so data centres look like a minor contributor, and lifting their heat may use scarce local grid capacity.\n- **Industry** — a wide range of temperatures, some high enough to use directly. UK industry loses about 46 TWh a year, of which 14–23 TWh may be recoverable ([Royal Society](https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf)). Some of this is already reused on site, and some will vanish if plants close before 2040.\n- **Sewers and wastewater** — warm, close to homes, low temperature. A peer-reviewed 2021 paper estimates about 18.3 TWh a year recoverable from final sewage effluent ([RSC, 2021](https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e)). That paper uses England data only, so the figure cannot be scaled to Great Britain without Scottish and Welsh data. Taking heat out cools the effluent, and a water company or regulator may limit abstraction to protect treatment performance.\n- **The London Underground** — tunnels warmed by trains and brakes. No government or peer-reviewed TWh-a-year estimate was found.\n- **Others** — supermarkets' refrigeration, power stations, energy-from-waste plants. A total UK waste-heat resource of about 391 TWh a year has been estimated, but it is mostly from power generation ([doi:10.3390/app9163332](https://doi.org/10.3390/app9163332)). That heat shrinks as thermal plant closes, so it should not count towards 2030–2040. The reliability and overlap of the other sources were not worked.\n\n## A provisional share\n\nA defensible share of GB heat demand from these sources in 2030–2040 looks low: roughly **1–3% of about 500 TWh, or 5–15 TWh delivered**. There is an upper bound near 5%, but only if sewage and industrial heat are both largely captured. This is a judgement, not a measured result, for three reasons.\n\n- **The resource figures are rough.** They are gross and come from different studies. They have not been corrected for overlap, closures, on-site reuse or heat-pump electricity, so they should not be stacked into one total.\n- **There is no Tube figure.**\n- **The demand figure is uncertain** (see below).\n\n## What is not known yet (every figure here is a named gap)\n\n- **GB heat demand split.** GB heat demand in TWh a year, split into homes, other buildings and industry, from an official source. Still not found.\n  - The only official figure is BEIS (2020). It says heat networks' roughly 10 TWh is \"just under 2%\" of UK heat demand, which implies about 500 TWh or more in total ([BEIS](https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf)).\n  - The only split is dated and non-government. For 2012 it gives about 62% domestic, 21% non-domestic and 17% industry ([UKERC](https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf)).\n  - Any share computed against this denominator carries that uncertainty.\n- **Recoverable heat by source.** An official or peer-reviewed estimate of recoverable waste heat by source, and at what temperature. No single study gives this. The separate estimates are given under each source above. Temperatures, and the return temperatures existing schemes run at, remain unknown.\n- **Distance to demand.** How much of it sits near enough to heat demand to be piped there. No UK-wide figure was found.\n  - **Scotland:** a proximity study found 86% of 932 waste-heat sites have over 250 MWh of heat demand within 500 m. It also found 237 sites (25%, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) already have a district heating scheme within 500 m, while no paper and pulp site does ([ClimateXChange, Nov 2020](https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/)).\n  - **Limits of that study:** a 250 MWh bar is low, nearby demand does not mean a site's output can be absorbed, and Scotland may not transfer to England. The study does not cover sewers, so sewage works may sit far from dense housing.\n  - **Industry elsewhere:** a separate paper on industrial sites near district heating areas (Manz et al., 2021) was not read for a UK share.\n- **Existing schemes.** What existing schemes deliver — for example, any UK heat network already taking heat from a sewer, a Tube line or a data centre — and at what price to the customer. Not established in this run.\n- **Network growth.** How far heat networks will grow. DESNZ projects heat networks supplying about 20% of UK heat demand by 2050, up from about 3% ([Hansard, Feb 2025](https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025)).\n  - That 20% covers all network heat. Waste heat competes with gas, biomass, network heat pumps and energy-from-waste for it.\n  - There is no official 2030 or 2040 figure, so no body is accountable for a trajectory. The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB).\n\n## What might stand in the way (to be checked)\n\n- **Temperature.** Much waste heat is too cool to use without a heat pump to lift it. The run did not check this. Many existing networks run hot, so low-grade heat may not connect even to schemes nearby without costly upgrades. Lifting heat also adds winter electricity demand when local grids are tightest. The cost of the lift for each source type is unworked.\n- **Distance and pipes.** Heat travels badly; it needs a heat network, and GB has few. Networks deliver only about 10 TWh today, which is less than the sewage or industrial resource alone. Pipes, not heat, may therefore be the limit. Waste heat joining a gas-fired network, or one without spare capacity, may displace little gas.\n- **Timing.** Heat is wanted most in winter evenings; some sources are steady all year. Backup plant is still sized for the peak, and summer surplus is wasted unless it is stored. Steady sources do, however, spread fixed pipe costs over more hours.\n- **Contracts and risk.** Who pays if the source closes or moves. A Tube operator or data-centre owner may want the heat for its own use, so whether the heat is theirs to sell matters as much as whether it exists. If a source fails, households tied to a network carry stranded costs through standing charges, and no figure shows a saving survives that.\n- **Rules.** Heat-network regulation and zoning in England are new. The run did not check this.\n- **Falling demand.** Demand near sources may shrink through insulation or electrification before connection, leaving schemes oversized by 2040.\n- **The alternative.** Households might do better with their own air-source heat pumps and no pipe. The note cannot yet answer that comparison.\n\n**Provisional binding obstacle: connection.** That means getting heat to winter demand: pipes and networks, plus whether source owners are willing and able to sell. Neither is measured. There is a risk of naming the easiest-to-measure limit as binding.\n\n## Design that limits the risk\n\nThe run suggests three features that keep a single source closure from stranding households:\n\n- **Swappable heat ports.** Each source connects through a network-owned heat-pump \"heat port\" that has a fallback air or ground intake. Source owners sell on short contracts with no exit penalty.\n- **A shared ambient loop.** This is a fifth-generation network: a cool loop with a small heat pump in each building and borehole storage to move summer surplus into winter evenings.\n- **Common-carrier metering.** Sources are paid per kWh metered into the loop, the network owner holds the capital, and households pay only for heat delivered.\n\n## Method for a defensible share\n\n- **Count loop by loop.** For each likely loop spine, take the smaller of the source heat and the winter heat nearby buildings can absorb. Subtract on-site reuse and plants likely to close before 2040, then sum the loops. Record which limit stops each loop first: absorbable demand, source permission, grid headroom or pipe cost.\n- **Sample five archetypes:**\n  - sewage works near an existing scheme\n  - sewage works near dense housing with no scheme\n  - industrial plant near a scheme\n  - data centre beside a cooling user\n  - Tube vent on a loop spine\n- **Publish a range.** Report a sample-based share range with its sample size, wider where the sample is thin.\n- **Test what each limit unlocks.** For each limit, count how many archetypes removing it would unlock. This separates symptoms from the binding obstacle.\n- **Next check.** Apply the 500 m proximity test to sewage works against English heat demand. Sewage is the largest source, and its proximity is untested.\n\nThe run's job is a defensible share of heat demand that waste heat could meet, and the one obstacle that binds hardest.\n\n## Sources\n\n- Ofgem price cap unit rates: https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges\n- BEIS (2020), heat networks market framework consultation: https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf\n- UKERC, uncertainties in UK heat infrastructure: https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf\n- Royal Society, thermal energy efficiency in industry: https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf\n- Waste-heat resource paper (London data centres; 391 TWh total): https://doi.org/10.3390/app9163332\n- RSC (2021), heat from final sewage effluent: https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e\n- ClimateXChange (2020), waste heat sources for heat networks in Scotland: https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ and https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y\n- Hansard (Feb 2025), Heat Networks (Market Framework) (Great Britain) Regulations 2025: https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025\n- Climate Change Committee, Seventh Carbon Budget: https://www.theccc.org.uk/publication/the-seventh-carbon-budget/\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 5 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-007): the run gives a provisional share of roughly 1–3% of GB heat demand, names connecting sources to winter demand as the likely binding obstacle, and proposes a network design and counting method that could make the share defensible._+}\n\n@@ -10,0 +13,2 @@ Heat is most of the energy GB households use, and gas is how most of it is made:\n{+The run did not recheck the gas figure. It is also a retail unit rate, not the cost of heat delivered by a network. Heat-pump electricity, which is needed to lift low-grade heat, costs more per kWh than gas. Comparing waste heat against this rate may therefore flatter the case. Whether gas prices stay at this level is also unexamined.+}\n\n@@ -13,5 +17,13 @@ Heat is most of the energy GB households use, and gas is how most of it is made:\n- **Data centres** — low-grade heat, steady, all year. {+The only figure found is for London, at about 1.85 TWh a year ([doi:10.3390/app9163332](https://doi.org/10.3390/app9163332)). That is under 0.4% of the demand base, so data centres look like a minor contributor, and lifting their heat may use scarce local grid capacity.+}\n- **Industry** — a wide range of temperatures, some high enough to use directly. {+UK industry loses about 46 TWh a year, of which 14–23 TWh may be recoverable ([Royal Society](https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf)). Some of this is already reused on site, and some will vanish if plants close before 2040.+}\n- **Sewers and wastewater** — warm, close to homes, low temperature. {+A peer-reviewed 2021 paper estimates about 18.3 TWh a year recoverable from final sewage effluent ([RSC, 2021](https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e)). That paper uses England data only, so the figure cannot be scaled to Great Britain without Scottish and Welsh data. Taking heat out cools the effluent, and a water company or regulator may limit abstraction to protect treatment performance.+}\n- **The London Underground** — tunnels warmed by trains and brakes. {+No government or peer-reviewed TWh-a-year estimate was found.+}\n- **Others** — supermarkets' refrigeration, power stations, energy-from-waste plants. {+A total UK waste-heat resource of about 391 TWh a year has been estimated, but it is mostly from power generation ([doi:10.3390/app9163332](https://doi.org/10.3390/app9163332)). That heat shrinks as thermal plant closes, so it should not count towards 2030–2040. The reliability and overlap of the other sources were not worked.+}\n\n{+## A provisional share+}\n\n{+A defensible share of GB heat demand from these sources in 2030–2040 looks low: roughly **1–3% of about 500 TWh, or 5–15 TWh delivered**. There is an upper bound near 5%, but only if sewage and industrial heat are both largely captured. This is a judgement, not a measured result, for three reasons.+}\n\n{+- **The resource figures are rough.** They are gross and come from different studies. They have not been corrected for overlap, closures, on-site reuse or heat-pump electricity, so they should not be stacked into one total.+}\n{+- **There is no Tube figure.**+}\n{+- **The demand figure is uncertain** (see below).+}\n@@ -21,4 +33,13 @@ Heat is most of the energy GB households use, and gas is how most of it is made:\n- {+**GB heat demand split.**+} GB heat demand in TWh a year, split into homes, other buildings and industry, from an official source. {+Still not found.+}\n  - {+The only official figure is BEIS (2020). It says heat networks' roughly 10 TWh is \"just under 2%\" of UK heat demand, which implies about 500 TWh or more in total ([BEIS](https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf)).+}\n{+  - The only split is dated and non-government. For 2012 it gives about 62% domestic, 21% non-domestic and 17% industry ([UKERC](https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf)).+}\n{+  - Any share computed against this denominator carries that uncertainty.+}\n{+- **Recoverable heat by source.**+} An official or peer-reviewed estimate of recoverable waste heat by source, and at what temperature. {+No single study gives this. The separate estimates are given under each source above. Temperatures, and the return temperatures existing schemes run at, remain unknown.+}\n- {+**Distance to demand.**+} How much of it sits near enough to heat demand to be piped there. {+No UK-wide figure was found.+}\n{+  - **Scotland:** a proximity study found 86% of 932 waste-heat sites have over 250 MWh of heat demand within 500 m. It also found 237 sites (25%, 146,554 MWh, about 8.7% of the roughly 1,677 GWh potential) already have a district heating scheme within 500 m, while no paper and pulp site does ([ClimateXChange, Nov 2020](https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/)).+}\n{+  - **Limits of that study:** a 250 MWh bar is low, nearby demand does not mean a site's output can be absorbed, and Scotland may not transfer to England. The study does not cover sewers, so sewage works may sit far from dense housing.+}\n  - {+**Industry elsewhere:** a separate paper on industrial sites near district heating areas (Manz et al., 2021) was not read for a UK share.+}\n{+- **Existing schemes.**+} What existing schemes deliver — for example, any UK heat network already taking heat from a sewer, a Tube line or a data centre — and at what price to the customer. {+Not established in this run.+}\n{+- **Network growth.** How far heat networks will grow. DESNZ projects heat networks supplying about 20% of UK heat demand by 2050, up from about 3% ([Hansard, Feb 2025](https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025)).+}\n{+  - That 20% covers all network heat. Waste heat competes with gas, biomass, network heat pumps and energy-from-waste for it.+}\n{+  - There is no official 2030 or 2040 figure, so no body is accountable for a trajectory. The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB).+}\n@@ -28,5 +49,30 @@ Heat is most of the energy GB households use, and gas is how most of it is made:\n- **Temperature.** Much waste heat is too cool to use without a heat pump to lift it. {+The run did not check this. Many existing networks run hot, so low-grade heat may not connect even to schemes nearby without costly upgrades. Lifting heat also adds winter electricity demand when local grids are tightest. The cost of the lift for each source type is unworked.+}\n- **Distance and pipes.** Heat travels badly; it needs a heat network, and GB has few. {+Networks deliver only about 10 TWh today, which is less than the sewage or industrial resource alone. Pipes, not heat, may therefore be the limit. Waste heat joining a gas-fired network, or one without spare capacity, may displace little gas.+}\n- **Timing.** Heat is wanted most in winter evenings; some sources are steady all year. {+Backup plant is still sized for the peak, and summer surplus is wasted unless it is stored. Steady sources do, however, spread fixed pipe costs over more hours.+}\n- **Contracts and risk.** Who pays if the source closes or moves. {+A Tube operator or data-centre owner may want the heat for its own use, so whether the heat is theirs to sell matters as much as whether it exists. If a source fails, households tied to a network carry stranded costs through standing charges, and no figure shows a saving survives that.+}\n- **Rules.** Heat-network regulation and zoning in England are new. {+The run did not check this.+}\n{+- **Falling demand.** Demand near sources may shrink through insulation or electrification before connection, leaving schemes oversized by 2040.+}\n{+- **The alternative.** Households might do better with their own air-source heat pumps and no pipe. The note cannot yet answer that comparison.+}\n\n{+**Provisional binding obstacle: connection.** That means getting heat to winter demand: pipes and networks, plus whether source owners are willing and able to sell. Neither is measured. There is a risk of naming the easiest-to-measure limit as binding.+}\n\n{+## Design that limits the risk+}\n\n{+The run suggests three features that keep a single source closure from stranding households:+}\n\n{+- **Swappable heat ports.** Each source connects through a network-owned heat-pump \"heat port\" that has a fallback air or ground intake. Source owners sell on short contracts with no exit penalty.+}\n{+- **A shared ambient loop.** This is a fifth-generation network: a cool loop with a small heat pump in each building and borehole storage to move summer surplus into winter evenings.+}\n{+- **Common-carrier metering.** Sources are paid per kWh metered into the loop, the network owner holds the capital, and households pay only for heat delivered.+}\n\n{+## Method for a defensible share+}\n\n{+- **Count loop by loop.** For each likely loop spine, take the smaller of the source heat and the winter heat nearby buildings can absorb. Subtract on-site reuse and plants likely to close before 2040, then sum the loops. Record which limit stops each loop first: absorbable demand, source permission, grid headroom or pipe cost.+}\n{+- **Sample five archetypes:**+}\n{+  - sewage works near an existing scheme+}\n{+  - sewage works near dense housing with no scheme+}\n{+  - industrial plant near a scheme+}\n{+  - data centre beside a cooling user+}\n{+  - Tube vent on a loop spine+}\n{+- **Publish a range.** Report a sample-based share range with its sample size, wider where the sample is thin.+}\n{+- **Test what each limit unlocks.** For each limit, count how many archetypes removing it would unlock. This separates symptoms from the binding obstacle.+}\n{+- **Next check.** Apply the 500 m proximity test to sewage works against English heat demand. Sewage is the largest source, and its proximity is untested.+}\n@@ -34,0 +81,12 @@ The run's job is a defensible share of heat demand that waste heat could meet, a\n\n{+## Sources+}\n\n{+- Ofgem price cap unit rates: https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges+}\n{+- BEIS (2020), heat networks market framework consultation: https://assets.publishing.service.gov.uk/media/5e875aba86650c18c6afea87/heat-networks-building-market-framework-condoc.pdf+}\n{+- UKERC, uncertainties in UK heat infrastructure: https://ukerc.rl.ac.uk/publications/working_paper/Uncertainties_in_UK_Heat_Infrastructure_Development.pdf+}\n{+- Royal Society, thermal energy efficiency in industry: https://royalsociety.org/-/media/policy/projects/thermal-energy-efficiency/thermal-energy-efficiency-in-industry_policy-report.pdf+}\n{+- Waste-heat resource paper (London data centres; 391 TWh total): https://doi.org/10.3390/app9163332+}\n{+- RSC (2021), heat from final sewage effluent: https://pubs.rsc.org/en/content/articlehtml/2021/ew/d1ew00411e+}\n{+- ClimateXChange (2020), waste heat sources for heat networks in Scotland: https://www.climatexchange.org.uk/projects/potential-sources-of-waste-heat-for-heat-networks-in-scotland/ and https://era.ed.ac.uk/bitstream/handle/1842/37445/Waste%20Heat%20Sources%20for%20Heat%20Networks%20Scotland%20FINAL%20Nov%2020.pdf?sequence=3&isAllowed=y+}\n{+- Hansard (Feb 2025), Heat Networks (Market Framework) (Great Britain) Regulations 2025: https://hansard.parliament.uk/Lords/2025-02-03/debates/3F4E6C88-013C-43D3-83EA-12569DC74A97/HeatNetworks(MarketFramework)(GreatBritain)Regulations2025+}\n{+- Climate Change Committee, Seventh Carbon Budget: https://www.theccc.org.uk/publication/the-seventh-carbon-budget/+}",
+    "changed": true,
+    "costUsd": 0.1303668,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": true,
+    "score": 7,
+    "better": [
+      "Every original gap now has either a sourced figure or an explicit 'not found' — BEIS ~500 TWh denominator, UKERC split, Royal Society industrial 14–23 TWh, RSC sewage 18.3 TWh (England only, flagged), ClimateXChange Scotland proximity data, Hansard 20%-by-2050 network projection.",
+      "The provisional 1–3% share is labelled a judgement with three stated reasons, and the arithmetic (1.85/500 <0.4%; 5–15 TWh of ~500) checks.",
+      "New obstacles (falling demand, the air-source-heat-pump alternative, ownership of the heat, standing-charge stranding) are real and were absent before; the note also flags the risk of naming the easiest-measured limit as binding.",
+      "Turns the gas-price comparison from a tacit motivation into a flagged possible bias.",
+      "Method section is concrete and falsifiable: loop-by-loop min(source, absorbable winter demand), five archetypes, limit-removal test, a named next check.",
+      "No original caveat or gap is removed; all are carried forward and annotated."
+    ],
+    "worse": [
+      "Tension: says the resource figures 'should not be stacked into one total', then derives a ~5% upper bound by stacking sewage and industry (≈32–41 TWh/500 ≈ 6–8%, so even the stated bound is loose).",
+      "Gas-vs-heat-pump cost remark ignores COP; per-kWh electricity costing more than gas does not mean heat-pump heat does.",
+      "Design section (heat ports, 5G ambient loop, common-carrier metering) is prescriptive engineering dropped into a note still at 'forming', with no cost or precedent cited.",
+      "CCC Seventh Carbon Budget appears in Sources but is never used in the text."
+    ],
+    "unsupported": [
+      "'The only 2035 figure (about 35 TWh) comes from a secondary source (National Wealth Fund/UKIB)' — no link or citation given.",
+      "'Many existing networks run hot' — hedged but unsourced.",
+      "'Heat-pump electricity … costs more per kWh than gas' — unsourced and COP-blind.",
+      "Data-centre heat lifting 'may use scarce local grid capacity' — speculation, hedged only by 'may'.",
+      "Attribution of both the London 1.85 TWh and the UK 391 TWh figures to the same MDPI paper is not verifiable from the page."
+    ],
+    "verdict": "The revision converts a scaffold of named gaps into a sourced, honestly hedged provisional answer without dropping any caveat or narrowing any party's options, so it passes. It loses points for the stacking inconsistency, a COP-blind cost claim, an uncited 35 TWh figure, and a design section that outruns the evidence.",
+    "model": "Fable",
+    "costUsd": 0.17937
+  },
+  "published": true
+}
