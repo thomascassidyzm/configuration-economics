@@ -3,10 +3,15 @@
 // Text-first, calm, invitational
 
 import { PROPOSITIONS, getLinkedPropositions, type EpistemicStatus } from '../content/propositions';
-import { VERSION, BUILD } from '../lib/version';
+import { getStatusHistory } from '../content/status-history';
+import Sheet from '../layouts/Sheet.astro';
 import GuidePanel from '../components/GuidePanel.astro';
-import StatusRibbon from '../components/StatusRibbon.astro';
-import PhoneNav from '../components/PhoneNav.astro';
+
+// The rung colours, for the revision tables and hand-lettered rungs.
+const RUNG_VAR: Record<string, string> = {
+  forming: '--forming', established: '--established', derived: '--derived',
+  contested: '--contested', open: '--open',
+};
 
 // Read optional status filter from URL (?status=contested etc.)
 const VALID_STATUSES: EpistemicStatus[] = ['forming', 'established', 'derived', 'contested', 'open'];
@@ -27,30 +32,18 @@ const counts = {
 };
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Propositions — Configuration Economics</title>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/essay" class="nav-link">Essay</a>
-        <a href="/motion" class="nav-link" title="Watch the canon migrate along the settledness spine">Motion</a>
-        <a href="/open" class="nav-link" title="The work in the open — applications, evaluations, method, register">Work</a>
-        <a href="/changelog" class="nav-version" title="View changelog">{VERSION}</a>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="Propositions"
+  description="Each node is self-contained and meaningful in isolation."
+  section="read the argument"
+  refLabel="sheet R-03 · propositions"
+  statusLabel="the roster, live"
+  guide
+>
 
-    <main>
       <header class="page-header">
         <h1>Propositions</h1>
-        <p class="subtitle">Each node is self-contained and meaningful in isolation.</p>
+        <p class="lede">Each node is self-contained and meaningful in isolation.</p>
         <p class="note">Logic is present but not foregrounded. Expand to see the underlying structure.</p>
         <p class="note">Each proposition carries an epistemic status: <span class="status status-forming inline">forming</span> <span class="status status-established inline">established</span> <span class="status status-derived inline">derived</span> <span class="status status-contested inline">contested</span> <span class="status status-open inline">open</span>. <span class="status status-forming inline">forming</span> is the entry rung — published and live, not yet load-bearing. There is no backstage: a node enters here and climbs in public.</p>
         <p class="note">Open a proposition's logic and you can <strong>attack any single premise</strong> — the guide will steelman the attack, respond, concede, and trace what the premise touches. See worked examples on <a href="/attack" class="inline-link">/attack</a>.</p>
@@ -67,12 +60,14 @@ const counts = {
       </div>
 
       <div class="propositions" data-filter={initialFilter}>
-        {PROPOSITIONS.map(prop => {
+        {PROPOSITIONS.map((prop, pi) => {
           const linked = getLinkedPropositions(prop.id);
+          const sheetRef = `P-${String(pi + 1).padStart(2, '0')}`;
+          const history = getStatusHistory(prop);
           return (
             <article class="proposition" id={prop.id} data-status={prop.epistemicStatus}>
               <div class="proposition-header">
-                <h2>{prop.title}</h2>
+                <h2><span class="prop-ref">{sheetRef}</span>{prop.title}</h2>
                 <div class="proposition-tags">
                   <span class={`status status-${prop.epistemicStatus}`}>{prop.epistemicStatus}</span>
                   {prop.revisedAt && (
@@ -81,7 +76,22 @@ const counts = {
                 </div>
               </div>
 
-              <StatusRibbon prop={prop} />
+              <details class="rev-fold">
+                <summary>Revisions — how this claim got to its rung</summary>
+                <div class="rev" style={`--rung: var(${RUNG_VAR[prop.epistemicStatus] ?? '--accent'})`}>
+                  <table>
+                    <tbody>
+                      {history.map(step => (
+                        <tr>
+                          <th>{step.version}</th>
+                          <td><span class="rung">{step.status}</span></td>
+                          <td>{step.note ?? ''}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
 
               <div class="surface">
                 {prop.surface.split('\n\n').map(para => (
@@ -142,116 +152,14 @@ const counts = {
           );
         })}
       </div>
-    </main>
 
-    <GuidePanel currentSection="Explore" epistemicStatus="contested" />
+  <GuidePanel currentSection="Explore" epistemicStatus="contested" />
 
     <style>
       
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
-
-      .top-nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 0 2rem;
-        z-index: 100;
-      }
-
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-      }
-
-      .nav-link {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        text-decoration: none;
-      }
-
-      .nav-link:hover {
-        color: var(--accent);
-      }
-
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-left: auto;
-      }
-
-      .nav-version {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-        text-decoration: none;
-        border-bottom: 1px dotted rgba(var(--accent-rgb), 0.3);
-        padding-bottom: 1px;
-      }
-
-      .nav-version:hover {
-        border-bottom-style: solid;
-      }
-
-      .nav-build {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        opacity: 0.7;
-      }
-
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 100px 2rem 6rem;
-      }
-
-      /* Reserve room for the GuidePanel on desktop. */
-      @media (min-width: 1101px) {
-        main {
-          margin-right: 460px;
-        }
-      }
-
-      .page-header {
-        margin-bottom: 4rem;
-      }
-
-      .page-header h1 {
-        font-family: var(--font-display);
-        font-size: 2.25rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-      }
-
-      .subtitle {
-        color: var(--text-secondary);
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-      }
+      .page-header { margin-bottom: 3.5rem; }
+      .page-header .lede { margin-top: 0.75rem; margin-bottom: 0.75rem; }
 
       .note {
         color: var(--text-muted);
@@ -292,15 +200,33 @@ const counts = {
         flex-wrap: wrap;
       }
 
+      /* A rung, hand-lettered in its colour — the set's inline status mark. */
       .status {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 0.25rem 0.5rem;
-        border-radius: 3px;
-        border: 1px solid;
+        font-family: var(--font-hand);
+        font-size: 0.85rem;
         white-space: nowrap;
+      }
+
+      .prop-ref {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-right: 0.8rem;
+        vertical-align: 0.35em;
+      }
+
+      .rev-fold { margin-bottom: 1.5rem; }
+      .rev-fold summary {
+        font-family: var(--font-hand);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+      }
+      .rev-fold .rev { margin-top: 0.6rem; }
+
+      .proposition {
+        border-top: 1.5px solid rgba(var(--ink-rgb), 0.45);
+        padding-top: 1.5rem;
       }
 
       .revised {
@@ -319,35 +245,15 @@ const counts = {
         margin: 0 0.25rem;
       }
 
-      .status-forming {
-        color: var(--c-teal);
-        border-color: rgba(var(--c-teal-rgb), 0.3);
-        background: rgba(var(--c-teal-rgb), 0.05);
-      }
+      .status-forming { color: var(--c-teal); }
 
-      .status-established {
-        color: var(--accent);
-        border-color: rgba(var(--accent-rgb), 0.3);
-        background: rgba(var(--accent-rgb), 0.05);
-      }
+      .status-established { color: var(--accent); }
 
-      .status-derived {
-        color: var(--c-green);
-        border-color: rgba(var(--c-green-rgb), 0.3);
-        background: rgba(var(--c-green-rgb), 0.05);
-      }
+      .status-derived { color: var(--c-green); }
 
-      .status-contested {
-        color: var(--c-amber);
-        border-color: rgba(var(--c-amber-rgb), 0.3);
-        background: rgba(var(--c-amber-rgb), 0.05);
-      }
+      .status-contested { color: var(--c-amber); }
 
-      .status-open {
-        color: var(--c-purple);
-        border-color: rgba(var(--c-purple-rgb), 0.3);
-        background: rgba(var(--c-purple-rgb), 0.05);
-      }
+      .status-open { color: var(--c-purple); }
 
       /* Filter chips */
       .status-filter {
@@ -696,5 +602,4 @@ const counts = {
         });
       });
     </script>
-  </body>
-</html>
+</Sheet>
