@@ -4,9 +4,8 @@
 // copies a self-contained brief (the Seed + the opening as the problem). The
 // store and its rules live in src/lib/board.ts; adding a run is one file in
 // src/content/board/.
-import PhoneNav from '../../components/PhoneNav.astro';
 import { marked } from 'marked';
-import { VERSION, BUILD } from '../../lib/version';
+import Sheet from '../../layouts/Sheet.astro';
 import { loadBoard, seedPasteText, pickUpBrief } from '../../lib/board';
 import seedRaw from '../../content/seed.md?raw';
 
@@ -28,72 +27,17 @@ const titleOf = (id: string) => runs.find(r => r.id === id)?.title ?? id;
 const ISSUE = 'https://github.com/thomascassidyzm/configuration-economics/issues/new';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Open Board — Configuration Economics</title>
-    <link rel="alternate" type="application/json" href="/board.json" />
-    <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      a { color:var(--accent); text-decoration:none; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:820px; margin:0 auto; padding:100px 2rem 6rem; }
-      h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; margin:0 0 0.5rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; margin:0 0 2rem; }
-      .lede strong { color:var(--text-primary); font-weight:400; }
-      .how { color:var(--text-secondary); font-size:0.9rem; margin:0 0 3rem; }
-      .how ol { margin:0.5rem 0 0 1.5rem; }
-      .how li { margin-bottom:0.35rem; }
-      .card { border:1px solid rgba(var(--ink-rgb), 0.08); border-radius:6px; padding:1.4rem 1.5rem; margin-bottom:1.25rem; }
-      .card-kind { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--status-open); }
-      .card-title { font-family:var(--font-display); font-size:1.45rem; margin:0.2rem 0 0.6rem; line-height:1.3; }
-      .card-title a { color:var(--text-primary); }
-      .opening { color:var(--text-primary); font-size:0.93rem; border-left:2px solid rgba(var(--accent-rgb), 0.35); padding-left:1rem; margin:0 0 1rem; }
-      .opening p { margin-bottom:0.7rem; }
-      .opening ul,.opening ol { margin:0 0 0.7rem 1.4rem; }
-      .opening strong { font-weight:500; }
-      .waits { color:var(--text-secondary); font-size:0.85rem; border-left:2px solid rgba(var(--ink-rgb), 0.12); padding-left:1rem; margin:0 0 1rem; }
-      .waits-label { display:block; font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.3rem; }
-      .waits p { margin-bottom:0.5rem; }
-      .waits ul,.waits ol { margin:0 0 0.5rem 1.2rem; }
-      .waits strong { font-weight:500; }
-      .revised { color:var(--text-muted); font-size:0.78rem; margin:0 0 1rem; }
-      .problem { color:var(--text-muted); font-size:0.82rem; margin:0 0 1rem; }
-      .actions { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; font-size:0.875rem; }
-      .copy-btn { font-family:var(--font-body); font-size:0.875rem; background:var(--accent); color:var(--on-accent); border:0; border-radius:6px; padding:0.5rem 1rem; cursor:pointer; }
-      .copy-note { color:var(--text-muted); font-size:0.8rem; }
-      .carried { color:var(--text-secondary); font-size:0.85rem; margin-top:0.9rem; }
-      .section-label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin:3.5rem 0 1.25rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); }
-      .foot { color:var(--text-secondary); font-size:0.9rem; }
-      .foot p { margin-bottom:0.9rem; }
-      .foot code { font-family:var(--font-mono); font-size:0.8rem; background:rgba(var(--ink-rgb), 0.06); padding:0.1em 0.35em; border-radius:3px; }
-    </style>
-    <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/seed" class="nav-link">Seed</a>
-        <a href="/board" class="nav-link">Board</a>
-        <a href="/open" class="nav-link">Work</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
-    <main>
+<Sheet
+  pageTitle="The Open Board"
+  description="Unfinished possibilities, left on purpose."
+  section="use it"
+  refLabel="sheet U-02 · the open board"
+  statusLabel="live"
+>
+  <link slot="head" rel="alternate" type="application/json" href="/board.json" />
+
       <h1>The Open Board</h1>
-      <p class="lede">Unfinished possibilities, left on purpose. <strong>Every answer to <a href="/seed">the Seed</a> ends by handing the next person one precise unfinished piece, opening with a step anyone with an AI can take now. They are gathered here, and any person or any AI may pick one up.</strong> No account, no permission, no gatekeeper. What a run says it needs from a real person is shown beside its opening as <em>waits on a person</em>, parked until someone is actually known.</p>
+      <p class="lede-note">Unfinished possibilities, left on purpose. <strong>Every answer to <a href="/seed">the Seed</a> ends by handing the next person one precise unfinished piece, opening with a step anyone with an AI can take now. They are gathered here, and any person or any AI may pick one up.</strong> No account, no permission, no gatekeeper. What a run says it needs from a real person is shown beside its opening as <em>waits on a person</em>, parked until someone is actually known.</p>
       <div class="how">
         To pick one up:
         <ol>
@@ -135,7 +79,39 @@ const ISSUE = 'https://github.com/thomascassidyzm/configuration-economics/issues
         <p>The whole board as data, each opening with its ready-made brief: <a href="/board.json"><code>/board.json</code></a>.</p>
         <p>The first three openings came from the Seed's cold trials: one real problem each, pasted into fresh sessions from three model families with no files, no web search and no knowledge of this work. Their part 4 was re-split on 2026-11-02 under the cold-first rule of Seed v1.1: each now opens with a step anyone with an AI can take now, and the asks of real people each run originally made are kept, in its own words, under waits on a person.</p>
       </div>
-    </main>
+
+  <style>
+    .lede-note { color: var(--text-secondary); border-left: 2px solid rgba(var(--c-teal-rgb), 0.4); padding-left: 1.2rem; margin: 1.25rem 0 2rem; max-width: var(--measure); }
+    .lede-note :global(strong) { color: var(--text-primary); font-weight: 400; }
+    .how { color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 3rem; }
+    .how ol { margin: 0.5rem 0 0 1.5rem; }
+    .how li { margin-bottom: 0.35rem; }
+    /* Each opening is a pinned card on the board: a drawn border, its kind
+       hand-lettered, and one gold action — the brief you can pick up today. */
+    .card { border: 1.5px solid rgba(var(--ink-rgb), 0.45); padding: 1.4rem 1.5rem; margin-bottom: 1.25rem; }
+    .card-kind { font-family: var(--font-hand); font-size: 0.8rem; color: var(--c-teal); }
+    .card-title { font-family: var(--font-display); font-size: 1.45rem; margin: 0.2rem 0 0.6rem; line-height: 1.3; }
+    .card-title :global(a) { color: var(--text-primary); }
+    .opening { color: var(--text-primary); font-size: 0.93rem; border-left: 2px solid rgba(var(--accent-rgb), 0.35); padding-left: 1rem; margin: 0 0 1rem; }
+    .opening :global(p) { margin-bottom: 0.7rem; }
+    .opening :global(ul), .opening :global(ol) { margin: 0 0 0.7rem 1.4rem; }
+    .opening :global(strong) { font-weight: 500; }
+    .waits { color: var(--text-secondary); font-size: 0.85rem; border-left: 2px solid rgba(var(--ink-rgb), 0.12); padding-left: 1rem; margin: 0 0 1rem; }
+    .waits-label { display: block; font-family: var(--font-hand); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .waits :global(p) { margin-bottom: 0.5rem; }
+    .waits :global(ul), .waits :global(ol) { margin: 0 0 0.5rem 1.2rem; }
+    .revised { color: var(--text-muted); font-size: 0.78rem; margin: 0 0 1rem; }
+    .problem { color: var(--text-muted); font-size: 0.82rem; margin: 0 0 1rem; }
+    .actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: 0.875rem; }
+    .copy-btn { font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; background: var(--c-sun); color: var(--void); border: 0; border-radius: 6px; padding: 0.5rem 1rem; cursor: pointer; }
+    .copy-note { color: var(--text-muted); font-size: 0.8rem; }
+    .carried { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.9rem; }
+    .section-label { font-family: var(--font-hand); font-size: 0.9rem; color: var(--text-secondary); margin: 3.5rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); }
+    .foot { color: var(--text-secondary); font-size: 0.9rem; }
+    .foot p, .foot:is(p) { margin-bottom: 0.9rem; }
+    .foot code { font-family: var(--font-mono); font-size: 0.8rem; background: rgba(var(--ink-rgb), 0.06); padding: 0.1em 0.35em; border-radius: 3px; }
+  </style>
+
     <script>
       document.querySelectorAll<HTMLButtonElement>('button[data-brief]').forEach(btn => {
         const id = btn.dataset.brief!;
@@ -147,5 +123,4 @@ const ISSUE = 'https://github.com/thomascassidyzm/configuration-economics/issues
         });
       });
     </script>
-  </body>
-</html>
+</Sheet>
