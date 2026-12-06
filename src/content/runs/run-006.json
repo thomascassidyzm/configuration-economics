@@ -1,0 +1,1548 @@
+{
+  "engine": "hats",
+  "id": "run-006",
+  "title": "UK energy 4: Transmission, north to south — six hats",
+  "question": "Transmission: are the planned north–south links enough, and what changes if generation is built nearer demand instead?",
+  "note": "src/content/open/NOTES-uk-energy-4-transmission.md",
+  "noteSlug": "NOTES-uk-energy-4-transmission",
+  "noteSha": "0ea399b",
+  "agents": [
+    "Opus",
+    "Sonnet",
+    "Haiku"
+  ],
+  "blueModel": "Sonnet",
+  "clerkModel": "Sonnet",
+  "researcher": "Sonnet",
+  "writerModel": "Opus",
+  "criticModel": "Fable",
+  "budget": {
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series"
+  },
+  "state": "stopped",
+  "stopReason": "the hat sequence ran to its close; critic passed the checkpoint",
+  "startedAt": "2026-12-06T10:53:14.370Z",
+  "updatedAt": "2026-12-06T11:04:28.645Z",
+  "endedAt": "2026-12-06T11:04:28.645Z",
+  "spentUsd": 2.8183,
+  "spentTokens": 986235,
+  "blueSpentUsd": 0.0193,
+  "opening": {
+    "question": "Do the planned north–south transmission links, at their realistic delivery dates, close the constraint gap through 2040 at lower consumer cost than building more generation, storage and flexible demand nearer southern demand?",
+    "text": "The note's biggest gaps are facts: which links are planned, their GW and dates, past slippage, what they cost, and what southern build could deliver. We spend most on White to pin these down first, since the other hats depend on them. Black then tests slippage and cost risks. Green compares the mix of wires and nearer-demand generation. Yellow gets the least, because the value case is the best-evidenced part. Unspent money returns to the pool."
+  },
+  "split": {
+    "white": {
+      "usd": 1,
+      "reason": "Link list, GW, dates, slippage history, cost pass-through and southern build potential are all unchecked; the verdict rests on them."
+    },
+    "yellow": {
+      "usd": 0.35,
+      "reason": "Value of the links (constraint savings, £6.8–7.7bn peak) is partly sourced already, so little is left to find."
+    },
+    "black": {
+      "usd": 0.6,
+      "reason": "Delay, cost overrun, and whether NESO's projection assumes on-time delivery are the main risks to the verdict."
+    },
+    "green": {
+      "usd": 0.6,
+      "reason": "Needs a real test of the mix: southern solar, storage, flexible demand, offshore landing further south, versus wires."
+    }
+  },
+  "pool": 0.789,
+  "poolMoves": [
+    {
+      "kind": "return",
+      "hat": "black",
+      "usd": 0.19,
+      "reason": "the run budget left for hats is spent; the close reserve is untouched",
+      "at": "2026-12-06T11:02:36.971Z"
+    },
+    {
+      "kind": "return",
+      "hat": "green",
+      "usd": 0.6,
+      "reason": "the run budget left for hats is spent; the close reserve is untouched",
+      "at": "2026-12-06T11:02:43.352Z"
+    }
+  ],
+  "currentHat": null,
+  "hats": [
+    {
+      "hat": "white",
+      "name": "White",
+      "lossName": "unchecked facts",
+      "shareUsd": 1,
+      "spentUsd": 1.5368357250000002,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 8,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 6,
+          "newItems": 2
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 8,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008664,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 the B6 boundary averaged 55-71% of transfer capability month by month, B4/5 47-67%, and EC5 69-100%.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "In 2025/26 thermal constraints cost £2.0bn across 15.4 TWh of actions.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects constraint costs to peak at £6.8bn-£7.7bn in 2030 across three net-zero pathways, falling as planned reinforcements arrive.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "A typical household pays £284 a year in network costs, against £206 for wholesale energy and £41 for balancing.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F5",
+              "text": "NESO's test for options is lower consumer costs, not simply lower constraint costs.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The planned north-south links, their GW capacities, expected dates and past slippage are not yet established.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F7",
+              "text": "Whether NESO's 2030 projection assumes the link dates are met, and the peak if they slip, is not yet established.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F8",
+              "text": "The cost of the links, how it reaches bills, and the practical scale and cost of generation built nearer southern demand are not yet established.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The note rests on three cited facts, all from NESO and none yet checked in this run. First, the 2025/26 outturn: B6 at 55–71% of transfer capability month by month, B4/5 at 47–67%, EC5 at 69–100%, and £2.0bn of thermal constraint actions over 15.4 TWh. That £2.0bn covers thermal constraints only, so it is not the whole balancing cost. Second, the projected thermal constraint peak of £6.8bn–£7.7bn in 2030 across three net-zero pathways. Third, the household split of £284 network, £206 wholesale and £41 balancing.\n\nThe note does not give the following. It does not say which bill year the household split refers to. It does not say whether £284 is transmission alone or includes distribution, which matters because only transmission bears on this question. It does not say which reinforcements, at which dates, sit behind the projected fall after 2030. We have no figures on link capacities, link costs, past slippage, or the cost of building generation in the south. Nothing after 2030 is quantified, although the question runs to 2040.",
+          "asks": [
+            "Which north–south reinforcements does the NESO 2026 Thermal Constraints Update assume, with what capacities and dates, and does it give a delayed-delivery sensitivity?",
+            "Does NESO's £284 household network figure cover transmission only or transmission plus distribution, and for which year?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.025945
+        },
+        {
+          "kind": "research",
+          "label": "R1",
+          "askedBy": "Opus",
+          "question": "Which north–south reinforcements does the NESO 2026 Thermal Constraints Update assume, with what capacities and dates, and does it give a delayed-delivery sensitivity?",
+          "line": "The 2026 Thermal Constraints Update (NESO, 2026) names no individual north–south projects, capacities or dates; it defers to the TCSNP2 Refresh / \"Beyond 2030\" recommendations, assumes major ASTI reinforcements land in the early 2030s, and gives no delayed-delivery case, only a qualitative warning on delays plus a 10% transfer-capability sensitivity that moves 2027–30 costs by about 8–20%.",
+          "sources": [
+            "https://www.neso.energy/document/390091/download",
+            "https://www.neso.energy/document/390091/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO 2026 Thermal Constraints Update north-south reinforcements boundary capacity delayed delivery sensitivity"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/390091/download | https://www.neso.energy/document/385581/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-Reformed-National-Pricing-Measures-on-GB-Grid-Constraint-Costs-March-2026.pdf | https://www.neso.energy/document/388826/download | https://www.neso.energy/publications/electricity-ten-year-statement-etys/electricity-transmission-network-requirements/north-england-boundaries"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/390091/download"
+            }
+          ],
+          "costUsd": 0.29181,
+          "tokens": 129797,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "r is a string apparently.Base64 PDF; decode.Now the network assumptions table (probably in the Technical Annex, maybe in this doc).The 2026 Thermal Constraints Update does not list individual north–south reinforcements, with capacities or dates, and it has no delayed-delivery sensitivity case. I read the full 37-page PDF, including the Technical Annex. I searched it for project names (Eastern Green Link, Western Link, Harker, Torness), \"HVDC\", \"link\", \"GW\" and \"delay\". None of the projects appear.\n\n**What it assumes about the network**\n- The \"Network Assumptions\" section says the network build is based on recommendations from NESO's Beyond 2030 Electricity Transmission Update (or TCSNP2 Refresh). That document is where the project list, capacities and dates would sit, and I did not open it.\n- The same reinforcement assumptions apply to all four pathways. The results are conditional on the assumed network being delivered to the timescales modelled.\n- ASTI is named as the key programme, but without a project list. The report says major transmission reinforcements are assumed to be delivered in the early 2030s.\n- Outage profiles to 2030 come from the transmission owners' plans. After 2030 the model uses generic derating factors, because many of the works are not yet defined or scheduled.\n\n**Delay sensitivity**\n- The report says delays could materially increase projected constraint costs and earlier delivery could reduce them. This is a qualitative statement only, with no modelled delayed-delivery case.\n- The only quantified network sensitivity is for transfer capability across key England and Wales boundaries. A 10% variation in transfer capability changes annual projected costs by about 8–20% between 2027 and 2030. The report calls this a conservative view, because it excludes measures such as dynamic line ratings.\n- The report also says NESO is working with Ofgem on further analysis of expected generation connections and transmission delivery, due in early 2027.\n\n**Figures relevant to your note**\n- Projected thermal constraint costs peak at £6.8bn–£7.7bn in 2030 across the three net zero pathways. They then fall to about £1.8bn–£3.4bn in 2032 (Holistic Transition and Electric Engagement, Fig. 1 data, £ real 2025).\n- Under the Holistic Transition pathway, costs rise again to £3.4bn–£3.6bn by 2036–37. The model assumes continued national pricing, where generation and demand do not necessarily locate in ways that minimise congestion.\n- The projections exclude the Strategic Spatial Energy Plan (SSEP), the Centralised Strategic Network Plan (CSNP) and Reformed National Pricing (RNP), which are the siting-signal reforms relevant to building nearer demand. The report says these could materially change the results.\n- The report also says in Scotland, total installed capacity is expected to increase by 5-14GW between 2027 and 2030 (the cite is to the search extract of the same PDF; I read this passage in the PDF itself)."
+        },
+        {
+          "kind": "research",
+          "label": "R2",
+          "askedBy": "Opus",
+          "question": "Does NESO's £284 household network figure cover transmission only or transmission plus distribution, and for which year?",
+          "line": "Not found: I could not locate NESO's £284 household figure, so its scope (transmission only or transmission plus distribution) and year are unverified; the NAO gives £44 per household for transmission in 2025-26, citing NESO's 2025 Annual Balancing Costs Report.",
+          "sources": [
+            "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO £284 household network costs bill transmission distribution"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.energylivenews.com/2026/10/16/neso-raises-electricity-network-cost-forecast-by-400m/ | https://www.neso.energy/document/301206/download | https://www.neso.energy/document/352996/download | https://www.neso.energy/energy-101/electricity-explained/how-electricity-priced/understanding-your-electricity-bill"
+            },
+            {
+              "step": "search",
+              "what": "NESO £284 per household network costs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2026/10/16/neso-raises-electricity-network-cost-forecast-by-400m/ | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.neso.energy/energy-101/electricity-explained/how-electricity-priced/understanding-your-electricity-bill | https://electricityinfo.org/news/energy-costs-1030/ | https://wattsupwiththat.com/2026/11/08/panic-buying-at-neso/"
+            },
+            {
+              "step": "search",
+              "what": "NESO Great Britain network cost £284 household annual bill 2030s Clean Power 2030"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.neso.energy/document/346651/download | https://committees.parliament.uk/writtenevidence/139001/html/ | https://www.neso.energy/document/346806/download | https://www.powersystemsuk.co.uk/content/uploads/2024/11/NESO_Clean_Power_2030_Report_Final-1_compressed.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 / Clean Power 2030 household network costs £284 transmission and distribution"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network-summary.pdf | https://www.neso.energy/document/346796/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.neso.energy/document/346651/download | https://www.neso.energy/document/346806/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO £284 household"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2026/10/16/neso-raises-electricity-network-cost-forecast-by-400m/ | https://wattsupwiththat.com/2026/11/08/panic-buying-at-neso/ | https://www.aol.co.uk/articles/boss-britains-energy-grid-quits-130100000.html | https://suaragarut.id/en/uk-grid-electricity-emergency-notices | https://wattsupwiththat.com/2026/12/04/labour-mp-gaslights-about-the-cost-of-gas/"
+            },
+            {
+              "step": "search",
+              "what": "NESO household network costs per year transmission distribution typical household bill NESO analysis £284"
+            },
+            {
+              "step": "results",
+              "what": "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://committees.parliament.uk/publications/55404/standard/pdf/ | https://researchbriefings.files.parliament.uk/documents/CBP-10505/CBP-10505.pdf | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network-summary.pdf | https://www.neso.energy/news/balancing-act"
+            },
+            {
+              "step": "search",
+              "what": "NESO \"£284\" electricity network"
+            },
+            {
+              "step": "results",
+              "what": "https://en.wikipedia.org/wiki/National_Energy_System_Operator | https://wattsupwiththat.com/2026/11/08/panic-buying-at-neso/ | https://www.ofgem.gov.uk/energy-regulation/electricity/electricity-transmission/neso | https://apps.apple.com/app/id1469935379 | https://www.ofgem.gov.uk/sites/default/files/2024-10/NESO_Handbook_Consultation_Response.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO £284 household network costs"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2026/10/16/neso-raises-electricity-network-cost-forecast-by-400m/ | https://www.neso.energy/news/balancing-act | https://www.neso.energy/energy-101/electricity-explained/how-electricity-priced/understanding-your-electricity-bill | https://wattsupwiththat.com/2026/11/14/grid-balancing-costs-forecast-to-hit-10-billion-by-2030/ | https://notalotofpeopleknowthat.wordpress.com/2026/11/13/grid-balancing-costs-forecast-to-hit-10-billion-by-2030/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/publications/clean-power-2030"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/news/neso-sets-out-cost-savings-consumers"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            }
+          ],
+          "costUsd": 0.34734000000000004,
+          "tokens": 124138,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Results are dicts in a list; the earlier error was odd. Search more.Results seem to be a string.I couldn't find the £284 figure in any NESO source, so I can't say whether it covers transmission only or transmission plus distribution, or which year it refers to.\n\n**What I did:** I ran several web searches for \"NESO £284 household network costs\" and close variants. The first search returned results, but none of them contained \"284\". My later searches hit the tool's usage limit. I then tried to open two NESO pages directly (the Clean Power 2030 publication page and a NESO news page), but both fetches errored and returned nothing readable. I did not open a NESO document that states £284.\n\n**What I did find (not the figure you asked about):** The National Audit Office report \"Upgrading the electricity transmission network\" gives much smaller transmission-only numbers. Consumers pay for all the costs of maintaining and upgrading the grid through their energy bills, at £44 for a typical household in 2025-26. It also reports that in the past five years, a typical household has paid between £35 and £83 a year for the electricity transmission grid, and a further £27 to £41 a year for balancing costs. The NAO takes those figures from NESO's 2025 Annual Balancing Costs Report (p.19).\n\nA figure as large as £284 would not be transmission alone at today's levels. It is more likely a forward-looking or combined network figure, but that is my inference and is not confirmed. I did not read the NAO PDF in full, because the fetch returned an encoded document.\n\nTo settle it, find the NESO document that states £284 (possibly a Clean Power 2030, Beyond 2030 or Future Energy Scenarios publication). Then check its definition of \"network costs\", its stated year and whether it is in real or nominal terms."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the previous turn, two research results now change what we can say.\n\nFrom R1: the NESO 2026 Thermal Constraints Update names no individual north–south projects, capacities or dates. It says major ASTI reinforcements land in the early 2030s and defers detail to the TCSNP2 Refresh / \"Beyond 2030\". It gives no delayed-delivery case. Its only sensitivity is a 10% change in transfer capability, which moves 2027–30 costs by roughly 8–20%. So the £6.8bn–£7.7bn peak in 2030 is known to assume early-2030s delivery, but the cost if links slip is not quantified. The 10% sensitivity is not a delay case and should not be read as one.\n\nFrom R2: the £284 household network figure could not be found, so its scope and year remain unverified. The NAO figure of £44 per household for transmission in 2025-26 (citing NESO's 2025 Annual Balancing Costs Report) is a different measure. We cannot say whether the two conflict, because we do not know what £284 covers. The note's household split should be treated as unverified until sourced.\n\nStill unchecked from the note: the 2025/26 boundary percentages and the £2.0bn over 15.4 TWh. R1 did not examine those, and the 2030 peak range itself was not re-read in R1.\n\nStill absent entirely: link capacities in GW, link costs, past slippage, southern generation costs, and anything after 2030.",
+          "asks": [
+            "What are the capacities (GW), costs and expected delivery dates of the ASTI north–south reinforcements, and how far have comparable past transmission projects slipped?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0111305
+        },
+        {
+          "kind": "research",
+          "label": "R3",
+          "askedBy": "Sonnet",
+          "question": "What are the capacities (GW), costs and expected delivery dates of the ASTI north–south reinforcements, and how far have comparable past transmission projects slipped?",
+          "line": "Ofgem's Dec 2025 decision sets EGL3 and EGL4 (2 GW each) for August 2034 and the Lincolnshire GWNC link for December 2033, with the redesign adding about 10 GW across the B9 boundary (about 5 GW more than before), while the Western HVDC Link, a £1.2bn project, ran about two years late (March 2017 to June 2019); I could not retrieve a full per-project cost and date table for all 26 ASTI projects.",
+          "sources": [
+            "https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways",
+            "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf",
+            "https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "Ofgem ASTI accelerated strategic transmission investment projects cost delivery dates decision"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-03/(draft)%20ASTI%20Guidance%20and%20Submissions%20Requirements%20Document%20(2).pdf | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-05/Proposed%20ASTI%20special%20licence%20conditions%20-%20SHET.pdf | https://www.osborneclarke.com/insights/ofgem-accelerates-gb-transmission-network-upgrades-deliver-net-zero-targets | https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem ASTI accelerated strategic transmission investment projects cost delivery dates decision"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-03/(draft)%20ASTI%20Guidance%20and%20Submissions%20Requirements%20Document%20(2).pdf | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-05/Proposed%20ASTI%20special%20licence%20conditions%20-%20SHET.pdf | https://www.osborneclarke.com/insights/ofgem-accelerates-gb-transmission-network-upgrades-deliver-net-zero-targets | https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem ASTI accelerated strategic transmission investment projects cost delivery dates decision"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-03/(draft)%20ASTI%20Guidance%20and%20Submissions%20Requirements%20Document%20(2).pdf | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-05/Proposed%20ASTI%20special%20licence%20conditions%20-%20SHET.pdf | https://www.osborneclarke.com/insights/ofgem-accelerates-gb-transmission-network-upgrades-deliver-net-zero-targets | https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 report cost £58 billion boundary capacity GW"
+            },
+            {
+              "step": "results",
+              "what": "https://cairngorms.co.uk/uploads/documents/Local-Development-Plan-Evidence-Report/External-documents/CNPA114-ESO_Beyond2030_Report_2024.pdf | https://www.neso.energy/news/eso-publishes-beyond-2030-ps58bn-investment-plan-future-britains-energy-system | https://www.neso.energy/document/385581/download | https://insights.lcp.com/rs/032-PAO-331/images/LCP-Delta-SSE-Impacts-of-Beyond-2030-network-plans-on-zonal-pricing-October-2024.pdf | https://www.electricalreview.co.uk/posts/national-grid-eso-outlines-58-billion-overhaul-to-uk-electrical-grid"
+            },
+            {
+              "step": "search",
+              "what": "Eastern Green Link 1 2 cost capacity 2 GW delivery date Ofgem final determination"
+            },
+            {
+              "step": "results",
+              "what": "https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.nationalgrid.com/media-centre/press-releases/go-ahead-uks-biggest-subsea-connection-project | https://transformer-magazine.com/news/green-light-for-uks-2-gw-subsea-connection/ | https://www.nsenergybusiness.com/projects/eastern-green-link-2/ | https://www.solarpowerportal.co.uk/solar-finance/electricity-superhighway-receives-provisional-funding-package-of-3-4-billion"
+            },
+            {
+              "step": "search",
+              "what": "Western Link HVDC delay original completion date 2016 2018 cost overrun"
+            },
+            {
+              "step": "results",
+              "what": "https://en.wikipedia.org/wiki/Western_HVDC_Link | https://www.ofgem.gov.uk/sites/default/files/docs/2011/11/skm_stage2_public_0.pdf | https://www.spenergynetworks.co.uk/userfiles/file/2.6_Wider_Works.pdf | https://en.wikipedia.org/wiki/FAB_Link | https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem ASTI decision 2023 17 projects list £ cost earliest in service date boundary capacity uplift GW table"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2023-03/(draft)%20ASTI%20Guidance%20and%20Submissions%20Requirements%20Document%20(2).pdf | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.ofgem.gov.uk/sites/default/files/2025-04/RIIO-2%20Electricity%20Transmission%20Annual%20Report%202023%20to%202024%20-%20appendix.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-08/Accelerated%20Strategic%20Transmission%20Investment%20Guidance%20And%20Submission%20Requirements%20Document.pdf | https://www.ofgem.gov.uk/sites/default/files/2023-05/North%20London%20consultation%20FINAL.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Eastern Green Link 3 4 Ofgem 2025 forecast cost £ billion each 2GW target delivery"
+            },
+            {
+              "step": "results",
+              "what": "https://www.osborneclarke.com/insights/energy-transition-ofgem-completes-gb-grid-connections-overhaul-2035 | https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/energy-regulation/electricity/electricity-transmission"
+            }
+          ],
+          "costUsd": 0.8333539999999999,
+          "tokens": 354973,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Try one more search to see if the limit has reset.I only partly answered this. I could not get a project-by-project table of the 26 ASTI projects with GW, cost and date. My search quota ran out partway through. The pieces I did verify are below.\n\n**ASTI projects (Ofgem, 9 Dec 2025 decision, and Ofgem's consultation document, read directly)**\n- **Eastern Green Link 3 and 4 (EGL3, EGL4):** each is a 2 GW subsea link between Scotland and England. Ofgem set a new target delivery date of August 2034 for both.\n- **GWNC (Grimsby–Walpole, Lincolnshire):** a new 400 kV onshore link. Its new target date is December 2033.\n- **Dates in the consultation:** the transmission owners' own schedule analysis gave central (P50) dates of Oct–Dec 2034 for the three projects. They had asked for 31 Dec 2034 as the target date.\n- **Capacity of the redesign:** it adds about 10 GW across the B9 boundary, which the consultation describes as about 5 GW more than before. It also lifts customer connection capacity to about 18 GW, from 4.6 GW.\n- **Cost:** I found no forecast £ cost for these three in the text I read. NESO's analysis puts the redesign at £3–6bn better for consumers than the original design. It also puts the regret cost of not building at £14–21bn.\n- **Slippage within ASTI:** Ofgem says the pre-redesign plan risked delivery \"until the late 2030s\". The consultation says the original Lincolnshire design (LRN4) would probably not have been delivered until 2037, against a modelled in-service date of 2034.\n- **EGL2 (Peterhead–Drax, 2 GW):** Ofgem approved the costs finally in August 2024, per National Grid. The target is 2029. Secondary sources give £3.4bn as the provisional Ofgem funding and about £4.3bn as the total cost. I did not check either against Ofgem's own document.\n- **Programme level:** a law-firm summary (not primary) describes ASTI as about 26 projects costing about £20bn by 2030. NESO's \"Beyond 2030\" report recommends a further £58bn of network investment to 2035.\n\n**Past slippage (from search snippets, not opened in full)**\n- **Western HVDC Link (Scotland–Wales, 2.25 GW):** it cost about £1.2bn. Energy Voice reports it ran about two years late, from an expected March 2017 to June 2019. National Grid and Scottish Power Transmission paid a £158m redress package after an Ofgem investigation. Scottish Power's own cost schedule shows 2016/17 planned against 2018/19 actual.\n\n**Not found:** per-project GW, cost and date for the other ASTI projects, such as Sea Link, the Norwich–Tilbury reinforcement and the Scottish onshore upgrades. I also did not find a systematic comparison of slippage across past UK transmission projects."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on the last two turns, here is what the research confirms and what remains open.\n\n**Confirmed in this run:** The 2026 Thermal Constraints Update assumes major reinforcements land in the early 2030s and gives no delayed-delivery case (R1). Ofgem's December 2025 decision sets the Lincolnshire GWNC link for December 2033 and EGL3 and EGL4 at 2 GW each for August 2034. The B9 redesign adds about 10 GW, roughly 5 GW more than before (R3). The latest named date, August 2034, falls after the 2030 constraint peak the note cites.\n\n**Partly checked:** The Western HVDC Link cost £1.2bn and ran about two years late, from March 2017 to June 2019 (R3). That delay figure comes from an EnergyVoice article about a fine, a secondary source, so it is reported rather than primary.\n\n**Unchecked:** The £6.8bn–£7.7bn 2030 peak itself, the 2025/26 boundary percentages and the £2.0bn constraint cost. The note also quotes NESO's test, \"lower consumer costs, not simply lower constraint costs\", with no source given.\n\n**Not found:** NESO's £284 household network figure (R2), and a cost and date table for all 26 ASTI projects (R3).",
+          "asks": [
+            "Does the NESO 2026 Thermal Constraints Update state the £6.8bn–£7.7bn 2030 peak, and under which pathways and reinforcement dates?",
+            "In which NESO document does the phrase \"lower consumer costs, not simply lower constraint costs\" appear?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.001408225
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 6,
+          "newItems": 2,
+          "model": "Sonnet",
+          "costUsd": 0.017184,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "F1",
+              "text": "In 2025/26 the B6 boundary averaged 55-71% of transfer capability month by month, B4/5 47-67%, and EC5 69-100%.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F2",
+              "text": "In 2025/26 thermal constraints cost £2.0bn across 15.4 TWh of actions.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F3",
+              "text": "NESO projects constraint costs to peak at £6.8bn-£7.7bn in 2030 across three net-zero pathways, falling as planned reinforcements arrive.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F4",
+              "text": "A typical household pays £284 a year in network costs, against £206 for wholesale energy and £41 for balancing.",
+              "status": "unchecked",
+              "by": "R2 could not locate the £284 figure; its scope and year are unverified, and the NAO's £44 per household for transmission in 2025-26 is a different measure."
+            },
+            {
+              "id": "F5",
+              "text": "NESO's test for options is lower consumer costs, not simply lower constraint costs.",
+              "status": "unchecked",
+              "by": ""
+            },
+            {
+              "id": "F6",
+              "text": "The planned north-south links include EGL3 and EGL4 (2 GW each, August 2034) and the Lincolnshire GWNC link (December 2033), with the redesign adding about 10 GW across B9; the full 26-project capacity, cost and date table is not found, and past slippage is evidenced only by the Western HVDC Link running about two years late.",
+              "status": "checked",
+              "by": "R3 (Ofgem Dec 2025 decision; slippage figure from a secondary EnergyVoice source)"
+            },
+            {
+              "id": "F7",
+              "text": "NESO's 2026 update assumes major ASTI reinforcements land in the early 2030s and gives no delayed-delivery case; its only sensitivity is a 10% transfer-capability change moving 2027-30 costs by about 8-20%, so the peak if links slip is not quantified.",
+              "status": "checked",
+              "by": "R1 (NESO 2026 Thermal Constraints Update)"
+            },
+            {
+              "id": "F8",
+              "text": "The cost of the links, how it reaches bills, and the practical scale and cost of generation built nearer southern demand are not yet established.",
+              "status": "unchecked",
+              "by": ""
+            }
+          ],
+          "leads": []
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 the B6 boundary averaged 55-71% of transfer capability month by month, B4/5 47-67%, and EC5 69-100%.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "In 2025/26 thermal constraints cost £2.0bn across 15.4 TWh of actions.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects constraint costs to peak at £6.8bn-£7.7bn in 2030 across three net-zero pathways, falling as planned reinforcements arrive.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F4",
+            "text": "A typical household pays £284 a year in network costs, against £206 for wholesale energy and £41 for balancing.",
+            "status": "unchecked",
+            "by": "R2 could not locate the £284 figure; its scope and year are unverified, and the NAO's £44 per household for transmission in 2025-26 is a different measure."
+          },
+          {
+            "id": "F5",
+            "text": "NESO's test for options is lower consumer costs, not simply lower constraint costs.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The planned north-south links include EGL3 and EGL4 (2 GW each, August 2034) and the Lincolnshire GWNC link (December 2033), with the redesign adding about 10 GW across B9; the full 26-project capacity, cost and date table is not found, and past slippage is evidenced only by the Western HVDC Link running about two years late.",
+            "status": "checked",
+            "by": "R3 (Ofgem Dec 2025 decision; slippage figure from a secondary EnergyVoice source)"
+          },
+          {
+            "id": "F7",
+            "text": "NESO's 2026 update assumes major ASTI reinforcements land in the early 2030s and gives no delayed-delivery case; its only sensitivity is a 10% transfer-capability change moving 2027-30 costs by about 8-20%, so the peak if links slip is not quantified.",
+            "status": "checked",
+            "by": "R1 (NESO 2026 Thermal Constraints Update)"
+          },
+          {
+            "id": "F8",
+            "text": "The cost of the links, how it reaches bills, and the practical scale and cost of generation built nearer southern demand are not yet established.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "summary": "Now known: NESO's 2030 projection assumes early-2030s delivery with no delay case, and Ofgem dates for named links (GWNC December 2033, EGL3 and EGL4 August 2034, about 10 GW added across B9) fall after the 2030 peak; one past project slipped about two years. Still unverified or absent: the 2025/26 boundary and £2.0bn figures, the 2030 peak range itself, the £284 household figure and its scope, the NESO test quote, link costs and bill pass-through, southern generation costs, and anything after 2030.",
+        "leads": []
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "F1",
+            "text": "In 2025/26 the B6 boundary averaged 55-71% of transfer capability month by month, B4/5 47-67%, and EC5 69-100%.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F2",
+            "text": "In 2025/26 thermal constraints cost £2.0bn across 15.4 TWh of actions.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F3",
+            "text": "NESO projects constraint costs to peak at £6.8bn-£7.7bn in 2030 across three net-zero pathways, falling as planned reinforcements arrive.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F4",
+            "text": "A typical household pays £284 a year in network costs, against £206 for wholesale energy and £41 for balancing.",
+            "status": "unchecked",
+            "by": "R2 could not locate the £284 figure; its scope and year are unverified, and the NAO's £44 per household for transmission in 2025-26 is a different measure."
+          },
+          {
+            "id": "F5",
+            "text": "NESO's test for options is lower consumer costs, not simply lower constraint costs.",
+            "status": "unchecked",
+            "by": ""
+          },
+          {
+            "id": "F6",
+            "text": "The planned north-south links include EGL3 and EGL4 (2 GW each, August 2034) and the Lincolnshire GWNC link (December 2033), with the redesign adding about 10 GW across B9; the full 26-project capacity, cost and date table is not found, and past slippage is evidenced only by the Western HVDC Link running about two years late.",
+            "status": "checked",
+            "by": "R3 (Ofgem Dec 2025 decision; slippage figure from a secondary EnergyVoice source)"
+          },
+          {
+            "id": "F7",
+            "text": "NESO's 2026 update assumes major ASTI reinforcements land in the early 2030s and gives no delayed-delivery case; its only sensitivity is a 10% transfer-capability change moving 2027-30 costs by about 8-20%, so the peak if links slip is not quantified.",
+            "status": "checked",
+            "by": "R1 (NESO 2026 Thermal Constraints Update)"
+          },
+          {
+            "id": "F8",
+            "text": "The cost of the links, how it reaches bills, and the practical scale and cost of generation built nearer southern demand are not yet established.",
+            "status": "unchecked",
+            "by": ""
+          }
+        ],
+        "leads": [],
+        "summary": "Now known: NESO's 2030 projection assumes early-2030s delivery with no delay case, and Ofgem dates for named links (GWNC December 2033, EGL3 and EGL4 August 2034, about 10 GW added across B9) fall after the 2030 peak; one past project slipped about two years. Still unverified or absent: the 2025/26 boundary and £2.0bn figures, the 2030 peak range itself, the £284 household figure and its scope, the NESO test quote, link costs and bill pass-through, southern generation costs, and anything after 2030.",
+        "loss": 6,
+        "baseline": 8
+      },
+      "stopReason": "share spent ($1.54 of $1.00)"
+    },
+    {
+      "hat": "yellow",
+      "name": "Yellow",
+      "lossName": "value not yet found",
+      "shareUsd": 0.35,
+      "spentUsd": 0.53027933,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 6,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 8,
+          "newItems": 4
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 6,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.007088,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Planned reinforcements cut constraint costs from the £6.8bn–£7.7bn peak in 2030, so the links' value is the avoided constraint spend, which has not yet been set against their cost."
+            },
+            {
+              "id": "L2",
+              "text": "Generation built nearer southern demand would cross fewer boundaries, which could reduce constraint payments and the wire needed, if its cost is not higher than northern wind plus wires."
+            },
+            {
+              "id": "L3",
+              "text": "Network costs are already £284 a year per household against £206 for wholesale energy, so any option that lowers network spend could lower bills noticeably."
+            },
+            {
+              "id": "L4",
+              "text": "Boundaries such as B6, B4/5 and EC5 run at 47–100% of capability, so there is some headroom now, and the value of that headroom for near-term flows has not been worked."
+            },
+            {
+              "id": "L5",
+              "text": "Storage and flexible demand near load could absorb surplus wind and so cut thermal constraint actions (15.4 TWh in 2025/26) without new long links."
+            },
+            {
+              "id": "L6",
+              "text": "A mixed path of wires plus some southern generation could be cheaper for consumers than either pure shape, in line with NESO's test of lower consumer costs rather than lower constraint costs."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The two shapes are complements, not rivals, and the value sits in the timing between them.\n\nThe wires create durable value. Ofgem's redesign raises capacity across B9 to about 10 GW, roughly 5 GW more than before (R3). The planners have already pushed capacity upward once, and every added GW lets northern wind reach bills instead of being paid to switch off. Over the decades these links run, that benefit lands with consumers.\n\nGeneration nearer demand creates value in the gap. The named links arrive in December 2033 and August 2034 (R3), after the 2030 peak, so anything that eases boundary flows before then is used at exactly the costliest moment. R1 suggests strong leverage. A 10% change in transfer capability moves 2027–30 costs by about 8–20%. Southern storage and flexible demand behave like extra transfer capability without new wire.\n\nIt also works as insurance. If a link slips as the Western HVDC Link did (R3), southern flexibility keeps earning, and when the wires arrive, southern storage helps soak up the extra flow.",
+          "asks": [
+            "Does NESO or Ofgem state the constraint-cost saving per year of earlier delivery for EGL3, EGL4 or GWNC?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.032637
+        },
+        {
+          "kind": "research",
+          "label": "R4",
+          "askedBy": "Opus",
+          "question": "Does NESO or Ofgem state the constraint-cost saving per year of earlier delivery for EGL3, EGL4 or GWNC?",
+          "line": "Not found — Ofgem's December 2025 decision and September 2025 consultation give only an aggregate £3–6bn consumer benefit from NESO's cost-benefit analysis (with details withheld as confidential), and no per-year constraint-cost saving for earlier delivery of EGL3, EGL4 or GWNC.",
+          "sources": [
+            "https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf",
+            "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "Ofgem decision EGL3 EGL4 Great Western Link North Connection constraint cost saving per year earlier delivery"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.newcivilengineer.com/latest/trio-of-gb-electricity-superhighways-move-forward-with-revised-timetables-and-early-funding-10-12-2025/ | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem decision EGL3 EGL4 Great Western Link North Connection constraint cost saving per year earlier delivery"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.newcivilengineer.com/latest/trio-of-gb-electricity-superhighways-move-forward-with-revised-timetables-and-early-funding-10-12-2025/ | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem decision EGL3 EGL4 Great Western Link North Connection constraint cost saving per year earlier delivery"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.newcivilengineer.com/latest/trio-of-gb-electricity-superhighways-move-forward-with-revised-timetables-and-early-funding-10-12-2025/ | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 Eastern Green Link 3 4 constraint costs saving accelerated delivery £ per year"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/318666/download | https://www.neso.energy/document/362561/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://theenergyst.com/improving-network-operation-and-capacity-are-both-essential-to-maximising-the-benefits-of-renewable-power-and-reducing-wasted-wind-across-britain/ | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem Accelerated Strategic Transmission Investment ASTI EGL3 EGL4 GWNC final needs case constraint cost savings"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2022-12/ASTI%20decision%20doc%20-%20Final_Published.pdf | https://www.nationalgrid.com/document/151426/download | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://thelab.brookesbell.com/about/news/ofgem-approves-early-investment-for-major-clean-power-transmission-projects-159665/ | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem decision EGL3 EGL4 Great Western Link North Connection constraint cost saving per year earlier delivery"
+            },
+            {
+              "step": "results",
+              "what": "https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.newcivilengineer.com/latest/trio-of-gb-electricity-superhighways-move-forward-with-revised-timetables-and-early-funding-10-12-2025/ | https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://en.wikipedia.org/wiki/Eastern_Green_Links | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf"
+            },
+            {
+              "step": "search",
+              "what": "Ofgem decision material scope change early construction funding GWNC EGL3 EGL4 December 2025 constraint cost of delay per year"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://thelab.brookesbell.com/about/news/ofgem-approves-early-investment-for-major-clean-power-transmission-projects-159665/ | https://www.renews.biz/other-news/grid/ofgem-agrees-early-funds-for-grid-links/ | https://www.doloop.energy/item/939513cb896d424e | https://www.ofgem.gov.uk/sites/default/files/2025-11/EDEU-consultation.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO cost benefit analysis EGL3 EGL4 GWNC redesign earlier delivery £3bn £6bn net benefit constraint costs per year of delay"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.newcivilengineer.com/latest/trio-of-gb-electricity-superhighways-move-forward-with-revised-timetables-and-early-funding-10-12-2025/ | https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways | https://www.osborneclarke.com/insights/energy-transition-ofgem-completes-gb-grid-connections-overhaul-2035"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf"
+            }
+          ],
+          "costUsd": 0.45958,
+          "tokens": 173918,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Let me read the Ofgem consultation for per-year figures.Fetch the full document and the decision.Decode the PDF and open the December decision.Neither NESO nor Ofgem gives a per-year constraint-cost saving from earlier delivery of EGL3, EGL4 or GWNC in the documents I checked. I can't rule out a figure in other NESO material I didn't open.\n\n**What I searched.** I ran web searches on EGL3, EGL4 and GWNC combined with constraint cost, per year, earlier delivery and net benefit. I then read the full text of two Ofgem documents:\n- the September 2025 consultation on material scope change and early construction funding for the three projects;\n- the December 2025 decision on the same.\n\n**What the Ofgem documents say.**\n- **No per-year figure.** Neither document gives a £-per-year constraint-cost saving, or a cost of delay per year, for any of the three projects.\n- **Aggregate benefit only.** The only quantified benefit is NESO's cost-benefit analysis. Ofgem cites it as showing the revised design benefits consumers by £3–6 billion compared with the original design, on the transmission owners' central-case assumptions. This is a total, not an annual figure.\n- **Confidential analysis.** Ofgem says it has not published details of NESO's cost-benefit analysis, for confidentiality and commercial sensitivity.\n- **Delivery dates.** The cost-benefit analysis considered 2033 as the earliest date. It shows delivery by that date gives the greatest consumer benefit. Ofgem set target dates of December 2033 for GWNC and August 2034 for EGL3 and EGL4.\n- **Qualitative language only.** Ofgem says consumers are exposed to \"significant\" constraint costs from the delay beyond 2030.\n\n**A related NESO method document.** NESO document 357916 sets out how it values bringing a scheme forward by one year, by comparing constraint costs. The search extract was a method description and I did not open the full document. I did not confirm that it gives figures for these three projects.\n\n**Other sources.**\n- NESO's 2025 Annual Balancing Costs Report says accelerated network delivery should save \"millions of pounds each year\". That is a generic statement and not specific to these projects.\n- The National Audit Office report gives a roughly £8bn avoided constraint cost for a package of accelerated projects. That is not NESO or Ofgem, and it is not per project."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the point that the two shapes pay off at different times, there is further value the note has not named.\n\nFirst, the Ofgem aggregate of £3–6bn consumer benefit (R4) shows that earlier, larger links are already judged worth paying for. Even with the detail withheld, that is a documented floor of value for the wires shape, and it gives the run a benchmark to set southern options against.\n\nSecond, constraint cost is paid for energy that is never used. The note's £2.0bn across 15.4 TWh of actions is unchecked, but if it holds, the value of any fix is not only money saved. It is clean northern wind reaching homes instead of being wasted. That helps consumers, wind developers and anyone counting carbon.\n\nThird, southern generation and flexibility can make the system more resilient. Supply nearer demand gives local suppliers, councils and businesses a stake. It could widen who earns from the transition, with new work and investment in the south-east and East Anglia, where EC5 already runs close to its limit.\n\nFourth, the choice itself has option value. Because NESO gives no delayed-delivery case (R1), a modest southern build is a cheap hedge. If the links slip, it pays off. If they arrive on time, storage still helps absorb the extra flow.",
+          "asks": [
+            "Does any NESO or Ofgem source give the GW of southern storage or flexible demand that would substitute for a given GW of north–south transfer capability?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0126505
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "The note has not yet counted the value of getting the wires' timing right. R2 gives the NAO's figure of £44 per household for transmission in 2025-26, against the unverified £284 network headline. If that scope holds, transmission is a small share of household bills, so a link that cuts constraint payments can be cheap for consumers even at high capital cost. That makes the wires case stronger than the headline suggests.\n\nSouthern storage also gains value from its location. Storage near load can earn from balancing and local services as well as from relieving boundary flows, so its income does not depend only on the links arriving on time. That revenue can help fund it before 2034, and it gives developers a reason to build in the south-east and East Anglia even if the wires are delayed.\n\nFinally, the mix has a learning value. Building some southern capacity now tests the costs and grid-connection timescales of nearer-demand options against the Ofgem and NESO benchmarks, so the run can judge the two shapes on evidence rather than on assumption.",
+          "asks": [
+            "What is the NESO £284 household network figure's scope and year, and does it include distribution costs?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.00065983
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 8,
+          "newItems": 4,
+          "model": "Sonnet",
+          "costUsd": 0.017664,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "Y1",
+              "text": "Generation, storage and flexible demand near load can ease boundary flows before the named links arrive (December 2033 and August 2034, after the 2030 cost peak), and R1's sensitivity (a 10% change in transfer capability moves 2027–30 costs by about 8–20%) shows that early relief has high leverage.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y2",
+              "text": "A modest southern build works as insurance against link slippage, as with the Western HVDC Link, and keeps its use once the wires arrive by absorbing the extra flow; NESO gives no delayed-delivery case (R1), so the hedge is cheap relative to an unmodelled risk.",
+              "by": "Opus"
+            },
+            {
+              "id": "Y3",
+              "text": "Ofgem's aggregate £3–6bn consumer benefit from the earlier, larger links (R4) is a documented floor of value for the wires shape and a benchmark against which southern options can be set, though the detail is withheld as confidential.",
+              "by": "Sonnet"
+            },
+            {
+              "id": "Y4",
+              "text": "Storage near load can earn from balancing and local services as well as boundary relief, so its income does not depend wholly on the links' timing and can fund it before 2034.",
+              "by": "Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Planned reinforcements cut constraint costs from the £6.8bn–£7.7bn peak in 2030, so the links' value is the avoided constraint spend, which has not yet been set against their cost."
+            },
+            {
+              "id": "L2",
+              "text": "Generation built nearer southern demand would cross fewer boundaries, which could reduce constraint payments and the wire needed, if its cost is not higher than northern wind plus wires."
+            },
+            {
+              "id": "L3",
+              "text": "Network costs are £284 a year per household against £206 for wholesale energy, but R2's NAO figure of £44 per household for transmission suggests transmission is a small share, so the scope of the £284 headline and what share the links add are unresolved."
+            },
+            {
+              "id": "L4",
+              "text": "Boundaries such as B6, B4/5 and EC5 run at 47–100% of capability, so there is some headroom now, and the value of that headroom for near-term flows has not been worked."
+            },
+            {
+              "id": "L5",
+              "text": "Avoided curtailment of the 15.4 TWh of constraint actions is a value beyond money: clean northern wind reaching homes, with carbon and developer benefits not yet quantified."
+            },
+            {
+              "id": "L6",
+              "text": "A mixed path of wires plus some southern generation could be cheaper for consumers than either pure shape, in line with NESO's test of lower consumer costs rather than lower constraint costs."
+            },
+            {
+              "id": "L7",
+              "text": "Local ownership and investment in the south-east and East Anglia, where EC5 runs near its limit, could widen who earns from the transition and add resilience, but this has not been sized."
+            },
+            {
+              "id": "L8",
+              "text": "Building some southern capacity now would reveal real costs and grid-connection timescales of nearer-demand options, letting the run judge on evidence; the learning value is not yet worked."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Generation, storage and flexible demand near load can ease boundary flows before the named links arrive (December 2033 and August 2034, after the 2030 cost peak), and R1's sensitivity (a 10% change in transfer capability moves 2027–30 costs by about 8–20%) shows that early relief has high leverage.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "A modest southern build works as insurance against link slippage, as with the Western HVDC Link, and keeps its use once the wires arrive by absorbing the extra flow; NESO gives no delayed-delivery case (R1), so the hedge is cheap relative to an unmodelled risk.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Ofgem's aggregate £3–6bn consumer benefit from the earlier, larger links (R4) is a documented floor of value for the wires shape and a benchmark against which southern options can be set, though the detail is withheld as confidential.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Storage near load can earn from balancing and local services as well as boundary relief, so its income does not depend wholly on the links' timing and can fund it before 2034.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Planned reinforcements cut constraint costs from the £6.8bn–£7.7bn peak in 2030, so the links' value is the avoided constraint spend, which has not yet been set against their cost."
+          },
+          {
+            "id": "L2",
+            "text": "Generation built nearer southern demand would cross fewer boundaries, which could reduce constraint payments and the wire needed, if its cost is not higher than northern wind plus wires."
+          },
+          {
+            "id": "L3",
+            "text": "Network costs are £284 a year per household against £206 for wholesale energy, but R2's NAO figure of £44 per household for transmission suggests transmission is a small share, so the scope of the £284 headline and what share the links add are unresolved."
+          },
+          {
+            "id": "L4",
+            "text": "Boundaries such as B6, B4/5 and EC5 run at 47–100% of capability, so there is some headroom now, and the value of that headroom for near-term flows has not been worked."
+          },
+          {
+            "id": "L5",
+            "text": "Avoided curtailment of the 15.4 TWh of constraint actions is a value beyond money: clean northern wind reaching homes, with carbon and developer benefits not yet quantified."
+          },
+          {
+            "id": "L6",
+            "text": "A mixed path of wires plus some southern generation could be cheaper for consumers than either pure shape, in line with NESO's test of lower consumer costs rather than lower constraint costs."
+          },
+          {
+            "id": "L7",
+            "text": "Local ownership and investment in the south-east and East Anglia, where EC5 runs near its limit, could widen who earns from the transition and add resilience, but this has not been sized."
+          },
+          {
+            "id": "L8",
+            "text": "Building some southern capacity now would reveal real costs and grid-connection timescales of nearer-demand options, letting the run judge on evidence; the learning value is not yet worked."
+          }
+        ],
+        "summary": "The hat has found that southern generation, storage and flexibility are most valuable in the gap before the 2033–34 links, as relief at the 2030 peak and as insurance against slippage, while the wires give durable value with an Ofgem £3–6bn benefit floor. Storage revenue from local services also lowers its dependence on link timing, but there is still no per-year saving for earlier delivery, no link-versus-constraint cost comparison, and no sizing of southern capacity."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "Y1",
+            "text": "Generation, storage and flexible demand near load can ease boundary flows before the named links arrive (December 2033 and August 2034, after the 2030 cost peak), and R1's sensitivity (a 10% change in transfer capability moves 2027–30 costs by about 8–20%) shows that early relief has high leverage.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y2",
+            "text": "A modest southern build works as insurance against link slippage, as with the Western HVDC Link, and keeps its use once the wires arrive by absorbing the extra flow; NESO gives no delayed-delivery case (R1), so the hedge is cheap relative to an unmodelled risk.",
+            "by": "Opus"
+          },
+          {
+            "id": "Y3",
+            "text": "Ofgem's aggregate £3–6bn consumer benefit from the earlier, larger links (R4) is a documented floor of value for the wires shape and a benchmark against which southern options can be set, though the detail is withheld as confidential.",
+            "by": "Sonnet"
+          },
+          {
+            "id": "Y4",
+            "text": "Storage near load can earn from balancing and local services as well as boundary relief, so its income does not depend wholly on the links' timing and can fund it before 2034.",
+            "by": "Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Planned reinforcements cut constraint costs from the £6.8bn–£7.7bn peak in 2030, so the links' value is the avoided constraint spend, which has not yet been set against their cost."
+          },
+          {
+            "id": "L2",
+            "text": "Generation built nearer southern demand would cross fewer boundaries, which could reduce constraint payments and the wire needed, if its cost is not higher than northern wind plus wires."
+          },
+          {
+            "id": "L3",
+            "text": "Network costs are £284 a year per household against £206 for wholesale energy, but R2's NAO figure of £44 per household for transmission suggests transmission is a small share, so the scope of the £284 headline and what share the links add are unresolved."
+          },
+          {
+            "id": "L4",
+            "text": "Boundaries such as B6, B4/5 and EC5 run at 47–100% of capability, so there is some headroom now, and the value of that headroom for near-term flows has not been worked."
+          },
+          {
+            "id": "L5",
+            "text": "Avoided curtailment of the 15.4 TWh of constraint actions is a value beyond money: clean northern wind reaching homes, with carbon and developer benefits not yet quantified."
+          },
+          {
+            "id": "L6",
+            "text": "A mixed path of wires plus some southern generation could be cheaper for consumers than either pure shape, in line with NESO's test of lower consumer costs rather than lower constraint costs."
+          },
+          {
+            "id": "L7",
+            "text": "Local ownership and investment in the south-east and East Anglia, where EC5 runs near its limit, could widen who earns from the transition and add resilience, but this has not been sized."
+          },
+          {
+            "id": "L8",
+            "text": "Building some southern capacity now would reveal real costs and grid-connection timescales of nearer-demand options, letting the run judge on evidence; the learning value is not yet worked."
+          }
+        ],
+        "summary": "The hat has found that southern generation, storage and flexibility are most valuable in the gap before the 2033–34 links, as relief at the 2030 peak and as insurance against slippage, while the wires give durable value with an Ofgem £3–6bn benefit floor. Storage revenue from local services also lowers its dependence on link timing, but there is still no per-year saving for earlier delivery, no link-versus-constraint cost comparison, and no sizing of southern capacity.",
+        "loss": 8,
+        "baseline": 6
+      },
+      "stopReason": "share spent ($0.53 of $0.35)"
+    },
+    {
+      "hat": "black",
+      "name": "Black",
+      "lossName": "risks not yet found",
+      "shareUsd": 0.6,
+      "spentUsd": 0.4062194300000001,
+      "state": "done",
+      "rounds": 1,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 7,
+          "newItems": 0
+        },
+        {
+          "round": 1,
+          "loss": 4,
+          "newItems": 7
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 7,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.008116,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "The planned north-south links may slip past their expected dates, as earlier reinforcements have, and the 2030 constraint-cost peak of £6.8bn-£7.7bn could then be higher or last longer."
+            },
+            {
+              "id": "L2",
+              "text": "NESO's projection may assume the planned reinforcements arrive on time, so its falling-cost path could be optimistic; the note does not say."
+            },
+            {
+              "id": "L3",
+              "text": "The cost of the links and how it reaches bills (network costs are already £284 a year per household) may exceed the constraint cost they avoid, which the note has not compared."
+            },
+            {
+              "id": "L4",
+              "text": "Generation built nearer southern demand (solar, onshore wind, storage, southern offshore wind) may be costlier or less productive than northern wind plus wires, and the note has no cost comparison."
+            },
+            {
+              "id": "L5",
+              "text": "The note's test of lower consumer costs, not just lower constraint costs, may be hard to apply if the cost of the links and of southern generation are counted on different bases."
+            },
+            {
+              "id": "L6",
+              "text": "The 2025/26 boundary figures (B6 55-71%, B4/5 47-67%, EC5 69-100%) are monthly averages, so they may hide peak-hour congestion; EC5 already reaches 100% in East Anglia."
+            },
+            {
+              "id": "L7",
+              "text": "The planned links' capacities in GW are unknown, so whether they close the gap cannot be judged against the growth in northern generation."
+            }
+          ]
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Opus",
+          "model": "Opus",
+          "text": "The sharpest risk is timing. The named links land in December 2033 and August 2034 (R3), after the 2030 peak, and NESO's projection has no delayed-delivery case (R1). The only slippage precedent, the Western HVDC Link, ran about two years late (R3). If that repeats, the gap years stretch towards the mid-2030s, and consumers pay constraint costs and link costs at the same time for longer than any published figure shows.\n\nSecond, the main evidence for the wires is not open to testing. Ofgem's £3–6bn benefit rests on a NESO analysis with its details withheld as confidential (R4). A sceptical economist would ask whether it assumes on-time delivery, and nobody here can check.\n\nThird, \"nearer demand\" is not automatically unconstrained. EC5 in East Anglia ran at 69–100% of capability, the most heavily used boundary in the note. Offshore wind landing further south could simply move the bottleneck rather than remove it.\n\nFourth, the note's bill framing may mislead. The £284 figure is unverified, and the NAO gives £44 per household for transmission (R2). Readers could overstate what the wires add to bills.",
+          "asks": [
+            "Does NESO's TCSNP2 Refresh or \"Beyond 2030\" give constraint costs for a case where EGL3, EGL4 and GWNC are delayed?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0314452
+        },
+        {
+          "kind": "research",
+          "label": "R5",
+          "askedBy": "Opus",
+          "question": "Does NESO's TCSNP2 Refresh or \"Beyond 2030\" give constraint costs for a case where EGL3, EGL4 and GWNC are delayed?",
+          "line": "Not confirmed. I could not open the TCSNP2 Refresh or \"Beyond 2030\" reports, and the only delay-cost figure I found is the transmission owners' £3–6bn, quoted in Ofgem's September 2025 consultation, not from NESO's reports.",
+          "sources": [
+            "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf",
+            "https://www.neso.energy/document/349201/download"
+          ],
+          "loop": [
+            {
+              "step": "search",
+              "what": "NESO TCSNP2 refresh constraint costs delay EGL3 EGL4 GWNC"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.neso.energy/document/349201/download | https://www.neso.energy/document/387546/download | https://www.neso.energy/document/357916/download | https://www.ofgem.gov.uk/sites/default/files/2024-12/tCSNP2_decision.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO TCSNP2 refresh constraint costs delay EGL3 EGL4 GWNC"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.neso.energy/document/349201/download | https://www.neso.energy/document/387546/download | https://www.neso.energy/document/357916/download | https://www.ofgem.gov.uk/sites/default/files/2024-12/tCSNP2_decision.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 report constraint costs delayed Eastern Green Link 3 4 Grid West Northern Connection"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/318666/download | https://www.neso.energy/document/362561/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.energyvoice.com/renewables-energy-transition/592372/network-charges-spike-neso-forecast/ | https://www.neso.energy/document/385581/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 report constraint costs delayed Eastern Green Link 3 4 Grid West Northern Connection"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/318666/download | https://www.neso.energy/document/362561/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.energyvoice.com/renewables-energy-transition/592372/network-charges-spike-neso-forecast/ | https://www.neso.energy/document/385581/download"
+            },
+            {
+              "step": "search",
+              "what": "TCSNP2 Transmission Constraint Sensitivity Network Planning refresh delivery delay constraint cost"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-12/RIIO-3-Final-Determinations-ET.pdf | https://www.neso.energy/document/349171/download | https://www.ofgem.gov.uk/sites/default/files/2024-07/Consultation_on_the_proposed_regulatory_funding_and_approval_framework_for_onshore_transitional_Centralised_Strategic_Network_Plan_2_projects.pdf | https://www.neso.energy/document/390091/download | https://www.ofgem.gov.uk/sites/default/files/2024-12/tCSNP2_decision.pdf"
+            },
+            {
+              "step": "search",
+              "what": "NESO TCSNP2 refresh published constraint cost sensitivity"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/349201/download | https://www.neso.energy/document/349166/download | https://www.neso.energy/document/349171/download | https://www.neso.energy/document/357916/download | https://www.neso.energy/document/390091/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 report constraint costs delayed Eastern Green Link 3 4 Grid West Northern Connection"
+            },
+            {
+              "step": "results",
+              "what": "https://www.neso.energy/document/318666/download | https://www.neso.energy/document/362561/download | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf | https://www.energyvoice.com/renewables-energy-transition/592372/network-charges-spike-neso-forecast/ | https://www.neso.energy/document/385581/download"
+            },
+            {
+              "step": "search",
+              "what": "NESO Beyond 2030 constraint costs delayed EGL3 EGL4 GWNC"
+            },
+            {
+              "step": "results",
+              "what": "https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf | https://www.energylivenews.com/2025/12/09/three-giant-grid-projects-get-ofgem-approval/ | https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network-summary.pdf | https://www.neso.energy/document/387546/download | https://www.neso.energy/document/385581/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/document/349201/download"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/publications/transmission-network-planning/tcsnp2-refresh"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            },
+            {
+              "step": "fetch",
+              "what": "https://www.neso.energy/publications/beyond-2030"
+            },
+            {
+              "step": "fetch failed",
+              "what": "url_not_in_prior_context"
+            }
+          ],
+          "costUsd": 0.336886,
+          "tokens": 115887,
+          "model": "Sonnet",
+          "state": "done",
+          "full": "Probably an error dict as list or string; inspect.I could not confirm this from NESO's own TCSNP2 Refresh or \"Beyond 2030\" documents, so I can't say whether either one gives constraint costs for an EGL3, EGL4 and GWNC delay case.\n\n- **Searches:** I ran several searches on NESO TCSNP2 Refresh, \"Beyond 2030\", constraint costs, delay, and EGL3, EGL4 and GWNC. The search tool then hit its usage limit.\n- **Fetches:** I couldn't open the NESO TCSNP2 Refresh or \"Beyond 2030\" landing pages. The fetch tool refused them because they hadn't appeared in earlier results.\n- **What I did read:**\n  - The draft TCSNP2 Refresh methodology annex (Annex 5) describes the method only. It says constraint costs for sensitivity cases come from a market model that uses boundary capabilities. It also describes a one-year-earlier advancement test. It contains no EGL3, EGL4 or GWNC delay figures.\n  - Ofgem's September 2025 consultation on early construction funding for GWNC, EGL3 and EGL4 says NESO requires these three projects to be delivered \"as close to 2030 as possible\". It says the revised regional network design (original design in the Holistic Network Design) \"mitigates potential constraint costs of £3-6bn associated with delays under the original network design\". That £3–6bn is a figure from the transmission owners, quoted by Ofgem.\n  - The same Ofgem document refers to a \"forecast constraint cost of delay calculated by NESO in 2022\", which it says was used to set a funding figure at 30% of that forecast. It does not give a TCSNP2 Refresh or \"Beyond 2030\" number for it.\n\nSo the only delay-cost figure I found is the transmission owners' £3–6bn, as quoted by Ofgem. It isn't a NESO TCSNP2 Refresh or \"Beyond 2030\" result. Someone should check the published TCSNP2 Refresh report and \"Beyond 2030\" directly before the note relies on any figure."
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Sonnet",
+          "model": "Sonnet",
+          "text": "Building on the timing and opacity risks, the next one is who pays if both shapes are pursued at once. A southern build as \"insurance\" is only cheap if someone else holds the stranded risk. If the links arrive on time, southern generation and storage may have little boundary value left, and consumers or investors are left carrying assets sized for a gap that closed. Equally, if the links slip, the insurance may be too small, because nobody has sized it (Yellow found no sizing).\n\nSecond, R5 corrects a point in earlier turns: the £3–6bn figure is the transmission owners' number quoted by Ofgem, not clearly NESO's. A regulator would discount a benefit figure supplied by the parties who build the wires. So the floor is weaker than \"documented\" implies.\n\nThird, the 10% transfer-capability sensitivity cuts both ways (R1). If 10% moves 2027–30 costs by 8–20%, then a modest outage or delay slip pushes the £6.8–7.7bn peak materially higher, and the note's own peak range is itself unverified.\n\nFourth, the household figures do not reconcile: £284 is unverified, while the NAO's £44 is transmission-only (R2). Any bill comparison between the shapes is therefore built on an unknown scope, and a Treasury reader would not accept it.",
+          "asks": [
+            "Does Ofgem's December 2025 decision state what assumptions about delivery dates underlie the £3–6bn consumer benefit?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0116086
+        },
+        {
+          "kind": "turn",
+          "round": 1,
+          "agent": "Haiku",
+          "model": "Haiku",
+          "text": "Building on Sonnet's point about the household figures: the risk is that the two shapes are costed on different ledgers. Wires show up in network charges. Southern generation and storage would be paid through balancing services and capacity arrangements, which the note does not cost. A shift from wires to nearer-demand assets could therefore lower the transmission line while raising the balancing line, and a reader comparing only the £284 would see a saving that is not real. Yellow's claim that storage income \"does not depend on link timing\" carries the same flaw. Local-services revenue is still paid by consumers through balancing, so the timing independence reduces the risk to the storage owner, not to the bill payer.\n\nWho loses: households on fixed tariffs, if the wires arrive late and balancing payments rise in the gap. The conventional view, from Ofgem and a Treasury reader, would be that only a whole-system comparison counts. Nothing in the run yet supplies one, and NESO's \"lower consumer costs\" test cannot be applied without it.\n\nThe risk is not that either shape is wrong, but that the note's comparison could be won on an accounting boundary rather than on cost.",
+          "asks": [
+            "Does NESO's 2026 update or its balancing-cost report show how much of the constraint and balancing cost is paid to southern storage or flexibility, so the wires and nearer-demand shapes can be compared on one bill-level ledger?"
+          ],
+          "readerQuestions": 0,
+          "costUsd": 0.0008256300000000002
+        },
+        {
+          "kind": "ledger",
+          "round": 1,
+          "loss": 4,
+          "newItems": 7,
+          "model": "Sonnet",
+          "costUsd": 0.017338,
+          "parseFailed": false,
+          "items": [
+            {
+              "id": "B1",
+              "text": "The named links land in December 2033 and August 2034, after the 2030 peak, NESO's projection has no delayed-delivery case, and the only slippage precedent (Western HVDC Link) ran about two years late, so consumers could pay constraint and link costs together for longer than any published figure shows.",
+              "by": "Black Opus"
+            },
+            {
+              "id": "B2",
+              "text": "The main evidence for the wires, Ofgem's £3-6bn benefit, rests on analysis whose details are confidential, and R5 shows it is the transmission owners' figure quoted by Ofgem rather than clearly NESO's, so a regulator would discount it and nobody can check whether it assumes on-time delivery.",
+              "by": "Black Opus"
+            },
+            {
+              "id": "B3",
+              "text": "Building generation nearer demand is not automatically unconstrained: EC5 in East Anglia already ran at 69-100% of capability, so southern-landing offshore wind could move the bottleneck rather than remove it.",
+              "by": "Black Opus"
+            },
+            {
+              "id": "B4",
+              "text": "Southern generation as insurance carries stranded-asset risk: if the links arrive on time the assets have little boundary value left and consumers or investors hold the cost, while if the links slip the unsized insurance may be too small.",
+              "by": "Black Sonnet"
+            },
+            {
+              "id": "B5",
+              "text": "The 10% transfer-capability sensitivity (8-20% movement in 2027-30 costs) means a modest outage or delay could push the £6.8-7.7bn peak materially higher, so the note's own peak range is fragile.",
+              "by": "Black Sonnet"
+            },
+            {
+              "id": "B6",
+              "text": "The household bill figures do not reconcile: £284 network cost is unverified while the NAO's £44 is transmission-only, so any bill comparison between the shapes rests on an unknown scope and readers could overstate what wires add.",
+              "by": "Black Sonnet"
+            },
+            {
+              "id": "B7",
+              "text": "The two shapes are costed on different ledgers: wires appear in network charges while southern generation and storage are paid through balancing and capacity arrangements the note does not cost, so the comparison could be won on an accounting boundary rather than on cost, with fixed-tariff households exposed if wires arrive late.",
+              "by": "Black Haiku"
+            }
+          ],
+          "leads": [
+            {
+              "id": "L3",
+              "text": "The cost of the links and how it reaches bills may exceed the constraint cost they avoid, which the note has not compared."
+            },
+            {
+              "id": "L4",
+              "text": "Generation built nearer southern demand may be costlier or less productive than northern wind plus wires, and the note has no cost comparison."
+            },
+            {
+              "id": "L6",
+              "text": "The 2025/26 boundary figures are monthly averages, so they may hide peak-hour congestion."
+            },
+            {
+              "id": "L7",
+              "text": "The planned links' capacities in GW are unknown, so whether they close the gap cannot be judged against growth in northern generation."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The named links land in December 2033 and August 2034, after the 2030 peak, NESO's projection has no delayed-delivery case, and the only slippage precedent (Western HVDC Link) ran about two years late, so consumers could pay constraint and link costs together for longer than any published figure shows.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B2",
+            "text": "The main evidence for the wires, Ofgem's £3-6bn benefit, rests on analysis whose details are confidential, and R5 shows it is the transmission owners' figure quoted by Ofgem rather than clearly NESO's, so a regulator would discount it and nobody can check whether it assumes on-time delivery.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B3",
+            "text": "Building generation nearer demand is not automatically unconstrained: EC5 in East Anglia already ran at 69-100% of capability, so southern-landing offshore wind could move the bottleneck rather than remove it.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B4",
+            "text": "Southern generation as insurance carries stranded-asset risk: if the links arrive on time the assets have little boundary value left and consumers or investors hold the cost, while if the links slip the unsized insurance may be too small.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B5",
+            "text": "The 10% transfer-capability sensitivity (8-20% movement in 2027-30 costs) means a modest outage or delay could push the £6.8-7.7bn peak materially higher, so the note's own peak range is fragile.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B6",
+            "text": "The household bill figures do not reconcile: £284 network cost is unverified while the NAO's £44 is transmission-only, so any bill comparison between the shapes rests on an unknown scope and readers could overstate what wires add.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "The two shapes are costed on different ledgers: wires appear in network charges while southern generation and storage are paid through balancing and capacity arrangements the note does not cost, so the comparison could be won on an accounting boundary rather than on cost, with fixed-tariff households exposed if wires arrive late.",
+            "by": "Black Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L3",
+            "text": "The cost of the links and how it reaches bills may exceed the constraint cost they avoid, which the note has not compared."
+          },
+          {
+            "id": "L4",
+            "text": "Generation built nearer southern demand may be costlier or less productive than northern wind plus wires, and the note has no cost comparison."
+          },
+          {
+            "id": "L6",
+            "text": "The 2025/26 boundary figures are monthly averages, so they may hide peak-hour congestion."
+          },
+          {
+            "id": "L7",
+            "text": "The planned links' capacities in GW are unknown, so whether they close the gap cannot be judged against growth in northern generation."
+          }
+        ],
+        "summary": "Black has found seven risks: link timing with no delayed-delivery case, a weak and unverifiable benefit figure, southern bottlenecks such as EC5, stranded insurance assets, a fragile peak range, irreconcilable household figures, and mismatched cost ledgers between the two shapes. Still unworked are the link-cost versus avoided-constraint comparison, southern generation cost, monthly-average masking of peaks, and link capacities in GW."
+      },
+      "checkpoint": {
+        "items": [
+          {
+            "id": "B1",
+            "text": "The named links land in December 2033 and August 2034, after the 2030 peak, NESO's projection has no delayed-delivery case, and the only slippage precedent (Western HVDC Link) ran about two years late, so consumers could pay constraint and link costs together for longer than any published figure shows.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B2",
+            "text": "The main evidence for the wires, Ofgem's £3-6bn benefit, rests on analysis whose details are confidential, and R5 shows it is the transmission owners' figure quoted by Ofgem rather than clearly NESO's, so a regulator would discount it and nobody can check whether it assumes on-time delivery.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B3",
+            "text": "Building generation nearer demand is not automatically unconstrained: EC5 in East Anglia already ran at 69-100% of capability, so southern-landing offshore wind could move the bottleneck rather than remove it.",
+            "by": "Black Opus"
+          },
+          {
+            "id": "B4",
+            "text": "Southern generation as insurance carries stranded-asset risk: if the links arrive on time the assets have little boundary value left and consumers or investors hold the cost, while if the links slip the unsized insurance may be too small.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B5",
+            "text": "The 10% transfer-capability sensitivity (8-20% movement in 2027-30 costs) means a modest outage or delay could push the £6.8-7.7bn peak materially higher, so the note's own peak range is fragile.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B6",
+            "text": "The household bill figures do not reconcile: £284 network cost is unverified while the NAO's £44 is transmission-only, so any bill comparison between the shapes rests on an unknown scope and readers could overstate what wires add.",
+            "by": "Black Sonnet"
+          },
+          {
+            "id": "B7",
+            "text": "The two shapes are costed on different ledgers: wires appear in network charges while southern generation and storage are paid through balancing and capacity arrangements the note does not cost, so the comparison could be won on an accounting boundary rather than on cost, with fixed-tariff households exposed if wires arrive late.",
+            "by": "Black Haiku"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L3",
+            "text": "The cost of the links and how it reaches bills may exceed the constraint cost they avoid, which the note has not compared."
+          },
+          {
+            "id": "L4",
+            "text": "Generation built nearer southern demand may be costlier or less productive than northern wind plus wires, and the note has no cost comparison."
+          },
+          {
+            "id": "L6",
+            "text": "The 2025/26 boundary figures are monthly averages, so they may hide peak-hour congestion."
+          },
+          {
+            "id": "L7",
+            "text": "The planned links' capacities in GW are unknown, so whether they close the gap cannot be judged against growth in northern generation."
+          }
+        ],
+        "summary": "Black has found seven risks: link timing with no delayed-delivery case, a weak and unverifiable benefit figure, southern bottlenecks such as EC5, stranded insurance assets, a fragile peak range, irreconcilable household figures, and mismatched cost ledgers between the two shapes. Still unworked are the link-cost versus avoided-constraint comparison, southern generation cost, monthly-average masking of peaks, and link capacities in GW.",
+        "loss": 4,
+        "baseline": 7
+      },
+      "stopReason": "the run budget left for hats is spent; the close reserve is untouched"
+    },
+    {
+      "hat": "green",
+      "name": "Green",
+      "lossName": "alternatives not yet tried",
+      "shareUsd": 0.6,
+      "spentUsd": 0.00481,
+      "state": "done",
+      "rounds": 0,
+      "loss": [
+        {
+          "round": 0,
+          "loss": 3,
+          "newItems": 0
+        }
+      ],
+      "items": [
+        {
+          "kind": "ledger",
+          "round": 0,
+          "loss": 3,
+          "newItems": 0,
+          "model": "Sonnet",
+          "costUsd": 0.00481,
+          "parseFailed": false,
+          "items": [],
+          "leads": [
+            {
+              "id": "L1",
+              "text": "Build more solar, onshore wind and storage in southern England near demand, so less power has to cross the B6, B4/5 and EC5 boundaries."
+            },
+            {
+              "id": "L2",
+              "text": "Land offshore wind further south instead of in the north, as the note's 'offshore wind landing further south' option."
+            },
+            {
+              "id": "L3",
+              "text": "Use flexible demand near generation or near constrained boundaries, to cut constraint actions without new wires."
+            }
+          ]
+        }
+      ],
+      "ledger": {
+        "items": [],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Build more solar, onshore wind and storage in southern England near demand, so less power has to cross the B6, B4/5 and EC5 boundaries."
+          },
+          {
+            "id": "L2",
+            "text": "Land offshore wind further south instead of in the north, as the note's 'offshore wind landing further south' option."
+          },
+          {
+            "id": "L3",
+            "text": "Use flexible demand near generation or near constrained boundaries, to cut constraint actions without new wires."
+          }
+        ],
+        "summary": "The thread is at its baseline, so no alternative has been found and worked yet. The note itself names the 'nearer demand' shape and its components (southern solar, onshore wind, storage, southern-landing offshore wind, flexible demand), which stand as unworked leads."
+      },
+      "checkpoint": {
+        "items": [],
+        "leads": [
+          {
+            "id": "L1",
+            "text": "Build more solar, onshore wind and storage in southern England near demand, so less power has to cross the B6, B4/5 and EC5 boundaries."
+          },
+          {
+            "id": "L2",
+            "text": "Land offshore wind further south instead of in the north, as the note's 'offshore wind landing further south' option."
+          },
+          {
+            "id": "L3",
+            "text": "Use flexible demand near generation or near constrained boundaries, to cut constraint actions without new wires."
+          }
+        ],
+        "summary": "The thread is at its baseline, so no alternative has been found and worked yet. The note itself names the 'nearer demand' shape and its components (southern solar, onshore wind, storage, southern-landing offshore wind, flexible demand), which stand as unworked leads.",
+        "loss": 3,
+        "baseline": 3
+      },
+      "stopReason": "the run budget left for hats is spent; the close reserve is untouched"
+    }
+  ],
+  "researchCount": 5,
+  "researchBase": 0,
+  "verdict": {
+    "text": "The question cannot be answered as posed, and the run does not support a claim that the links close the gap at lower consumer cost than southern build. The named links (GWNC December 2033, EGL3 and EGL4 August 2034, roughly 10 GW across B9) land after NESO's 2030 cost peak of £6.8–7.7bn. NESO models no delayed-delivery case, and the only slippage precedent ran about two years late. The only evidence favouring the wires is a £3–6bn benefit that is confidential and appears to be the transmission owners' figure, not NESO's. No link cost, bill pass-through, southern generation cost, or sizing exists, so no cost comparison was possible.\n\nThe run changed the design from a link-versus-southern contest to a sequencing question. Southern generation, storage and flexibility look most useful before 2034 and as a hedge against slippage. The wires look durable afterward. Black's cautions stand: EC5 shows southern build can move the bottleneck, insurance assets may be stranded, and the two options sit on different cost ledgers.\n\nStill open: the £284 household figure (the NAO's £44 is transmission-only), 2025/26 figures, anything after 2030, and monthly averages masking peaks.\n\nNext check: obtain the TCSNP2 Refresh or \"Beyond 2030\" cost-benefit with link costs and delay sensitivities.",
+    "recommend": "Reframe the note from \"links versus southern build\" to \"what southern capacity is worth as a bridge and hedge before 2034,\" state the missing cost evidence plainly, and drop unverified figures."
+  },
+  "red": "Red is Tom’s gut, and it is left to him. No agent wears it.",
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sagredo",
+        "text": "Put the matter plainly. Will the planned north–south links, arriving when they really arrive, close the constraint gap through 2040 more cheaply for consumers than building generation, storage and flexible demand nearer the southern load?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "The run's honest answer is that the question cannot yet be answered as posed. I will tell you what we found. Ofgem's December 2025 decision sets the Lincolnshire GWNC link for December 2033 and EGL3 and EGL4, at 2 GW each, for August 2034. The redesign adds about 10 GW across the B9 boundary (R3). NESO's 2026 update assumes the major reinforcements land in the early 2030s and offers no delayed-delivery case (R1). NESO projects the constraint-cost peak in 2030 at £6.8bn to £7.7bn, though that range itself remains unchecked."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "So the wires arrive three or four years after the costliest year?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "They do. That is where the hopeful reading begins. NESO's only sensitivity shows that a 10% change in transfer capability moves 2027–30 costs by about 8–20% (R1). Relief delivered early therefore has great leverage. Southern generation, storage and flexibility can ease boundary flows in the gap before 2033–34. A modest southern build also works as insurance against slippage, and it stays useful afterwards by absorbing the extra flow. Storage near load earns from balancing and local services as well, so its income does not hang wholly on the links' timing. The wires, for their part, offer durable value. Ofgem cites an aggregate £3–6bn consumer benefit from the earlier, larger links (R4)."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Durable for whom, and when? Those links land after the peak. NESO gives no case in which they are late. The only precedent we have, the £1.2bn Western HVDC Link, ran about two years late, from March 2017 to June 2019 (R3). If these slip likewise, consumers pay constraint costs and link costs together for longer than any published figure shows."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Does anyone answer him on that?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "No one can, from what we have. The delay case is simply not modelled (R1). I would only add that his point is the very reason the hopeful reading favours a hedge."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Then consider what supports the wires at all. That £3–6bn comes from a cost-benefit analysis whose details Ofgem withholds as confidential (R4). The one delay-cost figure the run could find is the transmission owners' £3–6bn, quoted by Ofgem, and not plainly NESO's own (R5). A regulator would discount a figure from the parties who build the assets. Nobody can check whether it assumes on-time delivery."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "I concede it. We could not open the TCSNP2 Refresh or the \"Beyond 2030\" reports (R5)."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Nor is building nearer demand a free escape. In 2025/26 the EC5 boundary in East Anglia ran at 69–100% of its capability. Offshore wind landing in the south could move the bottleneck rather than remove it. And your insurance carries its own danger. If the links arrive on time, those assets keep little boundary value, and consumers or investors are left holding the cost. If the links slip, insurance that nobody has sized may prove too small."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Has anyone sized it?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "No. The run produced no sizing of southern capacity and no cost for southern generation. I should also say that the EC5 figures, like all the 2025/26 boundary figures, are unchecked."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "Unchecked or not, they warn us. Look too at the peak range itself. If a 10% change in transfer capability moves costs by up to a fifth (R1), then a modest outage or delay could push that £6.8–7.7bn materially higher, so the range is fragile. The household figures will not reconcile either. The £284 network cost could not be located, and its scope is unknown. The NAO gives £44 per household, and that is for transmission only (R2). Any bill comparison resting on these could overstate what the wires add. Worst of all, the two choices sit on different ledgers. Wires appear in network charges. Southern generation and storage are paid through balancing and capacity arrangements that nobody here has costed. A comparison could be won on an accounting boundary rather than on true cost, and households on fixed tariffs would be exposed if the wires arrive late."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "Then who wins on cost?"
+      },
+      {
+        "speaker": "Salviati",
+        "text": "Nobody, yet, because no comparison was possible. We have no link cost, no account of how that cost passes into bills, no southern generation cost, no sizing, and nothing after 2030. What the run did achieve was to recast the design. It is no longer a contest between links and southern build. It is a question of sequence: southern capacity is most useful before 2034 and as a hedge against slippage, and the wires are durable afterwards. I must also confess that the alternatives themselves were never worked. Southern solar, onshore wind, storage, southern-landing offshore wind and flexible demand remain named leads only."
+      },
+      {
+        "speaker": "Simplicio",
+        "text": "And the 2025/26 boundary figures are monthly averages. They may hide the peaks that actually drive the cost."
+      },
+      {
+        "speaker": "Salviati",
+        "text": "That too stands open. The next check is to obtain the TCSNP2 Refresh or the \"Beyond 2030\" cost-benefit analysis, with the link costs and the delay sensitivities."
+      },
+      {
+        "speaker": "Sagredo",
+        "text": "I land here: nothing yet shows that the links beat southern build on cost, the case for some southern relief before 2034 looks sound in principle but unsized, and until someone costs both on one ledger with a delay case, Simplicio's warnings stand."
+      }
+    ],
+    "model": "Opus",
+    "costUsd": 0.06996
+  },
+  "checkpoint": {
+    "text": "# Transmission — are the planned north–south links enough, and what changes if generation is built nearer demand instead\n\n_Published live (2026-12-06), at `forming`. Piece 4 of the [UK energy series](/open/NOTES-uk-energy-series), medium term (2030 to 2040). The question: are the planned north–south transmission links enough, and what changes if more generation is built nearer demand instead? This note is the starting point for its six-hat run; it moves only if the run's critic passes a revision._\n\n_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-006): the named links were found to land after NESO's 2030 cost peak with no delayed-delivery case modelled, so the note now asks what southern capacity is worth as a bridge and hedge before 2034, and it states the missing cost evidence plainly._\n\n---\n\n## What is known (read first-hand)\n\n- In 2025/26 the Scotland–England boundary **B6** averaged 55–71% of its transfer capability month by month; **B4/5** inside Scotland 47–67%; **EC5** in East Anglia 69–100%. Thermal constraints cost £2.0bn across 15.4 TWh of actions ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). Monthly averages may hide peak-hour congestion.\n- NESO projects constraint costs to **peak at £6.8bn–£7.7bn in 2030** across three net-zero pathways, falling as planned reinforcements arrive ([NESO 2026 Thermal Constraints Update, pdf](https://www.neso.energy/document/390091/download)). The projection assumes major ASTI reinforcements land in the early 2030s and gives no delayed-delivery case. It names no individual projects and defers to the TCSNP2 Refresh / \"Beyond 2030\" recommendations. Its only sensitivity is a 10% change in transfer capability, which moves 2027–30 costs by about 8–20%. The peak range is therefore fragile, and the peak if links slip is not quantified.\n- The named links come from Ofgem's December 2025 decision. **EGL3** and **EGL4** are 2 GW each, due August 2034. The **Lincolnshire GWNC** link is due December 2033. The redesign adds about 10 GW across the **B9** boundary, about 5 GW more than before ([Ofgem press release](https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways); [Ofgem consultation, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf)). All three land after the 2030 peak. The one slippage precedent found is the Western HVDC Link, a £1.2bn project that ran about two years late, from March 2017 to June 2019 ([Energy Voice](https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/)).\n- The same NESO update was read as putting network costs to a typical household at **£284 a year**, against £206 for wholesale energy and £41 for balancing. A later search could not locate the £284 figure, so its scope and year are unverified. The NAO gives £44 per household for transmission alone in 2025-26, citing NESO's 2025 Annual Balancing Costs Report ([NAO, pdf](https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf)). No bill comparison between the shapes should rest on either figure until the scope is known.\n\n## What is not known yet\n\n- Capacities, costs and dates for the full set of 26 ASTI projects beyond the three named above, and any wider slippage record.\n- What the constraint cost looks like if the links slip, and anything after 2030.\n- What the links cost and how that cost reaches bills, against the constraint cost they avoid. The only benefit figure found is an aggregate **£3–6bn** consumer benefit, cited by Ofgem with details withheld as confidential ([Ofgem decision, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf)). It appears in Ofgem's September 2025 consultation as the transmission owners' figure, not clearly NESO's own. Nobody can check whether it assumes on-time delivery. No per-year saving for earlier delivery was found, and the TCSNP2 Refresh / \"Beyond 2030\" reports could not be opened ([NESO, pdf](https://www.neso.energy/document/349201/download)).\n- How much generation could practically be built nearer southern demand instead — solar, onshore wind, storage, offshore wind landing further south — and its cost against northern wind plus wires. None of it has been sized or costed.\n\n## Two shapes to compare\n\n1. **Wires.** Keep building most generation where wind is strongest and carry it south. More capacity, more transmission, some constraint cost in the gap years.\n2. **Nearer demand.** Build more generation, storage and flexible demand near where power is used, so less has to cross the boundaries. Less wire, possibly more expensive or less productive generation.\n\nMost real answers are a mix. NESO's own test is \"lower consumer costs, not simply lower constraint costs\". The question cannot yet be answered as first posed. Nothing found shows that the planned links close the gap at lower consumer cost than southern build, and no cost comparison is possible on the evidence above.\n\nBecause the links land in 2033–34, the choice looks more like a question of sequencing than a contest between the two shapes. Southern generation, storage and flexibility appear most useful before 2034, both as relief at the 2030 peak and as a hedge against slippage. The 10% sensitivity suggests early relief has high leverage. Storage near load can also earn from balancing and local services, so its income does not depend wholly on link timing. The wires look like the durable answer afterwards. The run's job is now to say what southern capacity is worth as a bridge and hedge before 2034.\n\nRisks that bear on any recommendation:\n\n- **Paying twice.** Consumers could pay constraint costs and link costs together for longer than any published figure shows if the links slip.\n- **Moving the bottleneck.** Building nearer demand is not automatically unconstrained. EC5 already runs at up to 100% of capability, so southern-landing offshore wind could move the bottleneck rather than remove it.\n- **Stranded insurance.** If the links arrive on time, southern insurance assets may have little boundary value left, and consumers or investors hold the cost. If the links slip, unsized insurance may be too small.\n- **Different ledgers.** Wires appear in network charges. Southern generation and storage are paid through balancing and capacity arrangements this note does not cost. A comparison could therefore be won on an accounting boundary rather than on cost, with fixed-tariff households exposed if the wires arrive late.\n\nNext check: the TCSNP2 Refresh or \"Beyond 2030\" cost-benefit analysis, with link costs and delay sensitivities.\n\n## Sources\n\n- NESO outturn: https://www.neso.energy/document/390086/download\n- NESO 2026 Thermal Constraints Update: https://www.neso.energy/document/390091/download\n- NESO TCSNP2 / \"Beyond 2030\" (not opened): https://www.neso.energy/document/349201/download\n- Ofgem press release, December 2025: https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways\n- Ofgem decision, December 2025: https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf\n- Ofgem consultation, September 2025: https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf\n- NAO, Upgrading the electricity transmission network: https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf\n- Energy Voice on the Western Link delay: https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/\n",
+    "diff": "@@ -4,0 +5,2 @@ _Published live (2026-12-06), at `forming`. Piece 4 of the [UK energy series](/o\n{+_Moved on 2026-12-06 by a [six-hat run](/world-computer?run=run-006): the named links were found to land after NESO's 2030 cost peak with no delayed-delivery case modelled, so the note now asks what southern capacity is worth as a bridge and hedge before 2034, and it states the missing cost evidence plainly._+}\n\n@@ -9,3 +11,4 @@ _Published live (2026-12-06), at `forming`. Piece 4 of the [UK energy series](/o\n- In 2025/26 the Scotland–England boundary **B6** averaged 55–71% of its transfer capability month by month; **B4/5** inside Scotland 47–67%; **EC5** in East Anglia 69–100%. Thermal constraints cost £2.0bn across 15.4 TWh of actions ([NESO outturn, pdf](https://www.neso.energy/document/390086/download)). {+Monthly averages may hide peak-hour congestion.+}\n- NESO projects constraint costs to **peak at £6.8bn–£7.7bn in 2030** across three net-zero pathways, falling as planned reinforcements arrive ([NESO 2026 Thermal Constraints Update, pdf](https://www.neso.energy/document/390091/download)). {+The projection assumes major ASTI reinforcements land in the early 2030s and gives no delayed-delivery case. It names no individual projects and defers to the TCSNP2 Refresh / \"Beyond 2030\" recommendations. Its only sensitivity is a 10% change in transfer capability, which moves 2027–30 costs by about 8–20%. The peak range is therefore fragile, and the peak if links slip is not quantified.+}\n{+- The named links come from Ofgem's December 2025 decision. **EGL3** and **EGL4** are 2 GW each, due August 2034. The **Lincolnshire GWNC** link is due December 2033. The redesign adds about 10 GW across the **B9** boundary, about 5 GW more than before ([Ofgem press release](https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways); [Ofgem consultation, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf)). All three land after the 2030 peak. The one slippage precedent found is the Western HVDC Link, a £1.2bn project that ran about two years late, from March 2017 to June 2019 ([Energy Voice](https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/)).+}\n- [-Network-]{+The same NESO update was read as putting network+} costs [-already reach-]{+to+} a typical household [-as-]{+at+} **£284 a year**, against £206 for wholesale energy and £41 for [-balancing (same NESO update).-]{+balancing. A later search could not locate the £284 figure, so its scope and year are unverified. The NAO gives £44 per household for transmission alone in 2025-26, citing NESO's 2025 Annual Balancing Costs Report ([NAO, pdf](https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf)). No bill comparison between the shapes should rest on either figure until the scope is known.+}\n@@ -15,4 +18,4 @@ _Published live (2026-12-06), at `forming`. Piece 4 of the [UK energy series](/o\n- [-Which north–south links are planned, their capacities in GW,-]{+Capacities, costs+} and[-their expected-] dates [-—-]{+for the full set of 26 ASTI projects beyond the three named above,+} and [-how far they have slipped before.-]{+any wider slippage record.+}\n- [-Whether NESO's projection assumes those dates are met, and what-]{+What+} the [-peak-]{+constraint cost+} looks like if [-they slip.-]{+the links slip, and anything after 2030.+}\n- What the links cost and how that cost reaches bills, against the constraint cost they avoid. {+The only benefit figure found is an aggregate **£3–6bn** consumer benefit, cited by Ofgem with details withheld as confidential ([Ofgem decision, pdf](https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf)). It appears in Ofgem's September 2025 consultation as the transmission owners' figure, not clearly NESO's own. Nobody can check whether it assumes on-time delivery. No per-year saving for earlier delivery was found, and the TCSNP2 Refresh / \"Beyond 2030\" reports could not be opened ([NESO, pdf](https://www.neso.energy/document/349201/download)).+}\n- How much generation could practically be built nearer southern demand instead — solar, onshore wind, storage, offshore wind landing further south — and its cost against northern wind plus wires. {+None of it has been sized or costed.+}\n@@ -25 +28,23 @@ _Published live (2026-12-06), at `forming`. Piece 4 of the [UK energy series](/o\nMost real answers are a mix.[-The run's job is to say whether the planned links close the gap, and whether shifting some generation south would be cheaper for consumers overall —-] NESO's own test is \"lower consumer costs, not simply lower constraint costs\". {+The question cannot yet be answered as first posed. Nothing found shows that the planned links close the gap at lower consumer cost than southern build, and no cost comparison is possible on the evidence above.+}\n\n{+Because the links land in 2033–34, the choice looks more like a question of sequencing than a contest between the two shapes. Southern generation, storage and flexibility appear most useful before 2034, both as relief at the 2030 peak and as a hedge against slippage. The 10% sensitivity suggests early relief has high leverage. Storage near load can also earn from balancing and local services, so its income does not depend wholly on link timing. The wires look like the durable answer afterwards. The run's job is now to say what southern capacity is worth as a bridge and hedge before 2034.+}\n\n{+Risks that bear on any recommendation:+}\n\n{+- **Paying twice.** Consumers could pay constraint costs and link costs together for longer than any published figure shows if the links slip.+}\n{+- **Moving the bottleneck.** Building nearer demand is not automatically unconstrained. EC5 already runs at up to 100% of capability, so southern-landing offshore wind could move the bottleneck rather than remove it.+}\n{+- **Stranded insurance.** If the links arrive on time, southern insurance assets may have little boundary value left, and consumers or investors hold the cost. If the links slip, unsized insurance may be too small.+}\n{+- **Different ledgers.** Wires appear in network charges. Southern generation and storage are paid through balancing and capacity arrangements this note does not cost. A comparison could therefore be won on an accounting boundary rather than on cost, with fixed-tariff households exposed if the wires arrive late.+}\n\n{+Next check: the TCSNP2 Refresh or \"Beyond 2030\" cost-benefit analysis, with link costs and delay sensitivities.+}\n\n{+## Sources+}\n\n{+- NESO outturn: https://www.neso.energy/document/390086/download+}\n{+- NESO 2026 Thermal Constraints Update: https://www.neso.energy/document/390091/download+}\n{+- NESO TCSNP2 / \"Beyond 2030\" (not opened): https://www.neso.energy/document/349201/download+}\n{+- Ofgem press release, December 2025: https://www.ofgem.gov.uk/press-release/ofgem-agrees-early-investment-and-updated-dates-proposed-electricity-superhighways+}\n{+- Ofgem decision, December 2025: https://www.ofgem.gov.uk/sites/default/files/2025-12/material-scope-change-decision.pdf+}\n{+- Ofgem consultation, September 2025: https://www.ofgem.gov.uk/sites/default/files/2025-09/Material_Scope_Change_And_Early_Construction_Funding_GWNC_EGL3_and_EGL4.pdf+}\n{+- NAO, Upgrading the electricity transmission network: https://www.nao.org.uk/wp-content/uploads/2026/09/Upgrading-the-electricity-transmission-network.pdf+}\n{+- Energy Voice on the Western Link delay: https://www.energyvoice.com/renewables-energy-transition/368721/national-grid-scottish-power-pay-158m-fine-for-western-link-delay/+}",
+    "changed": true,
+    "costUsd": 0.1113852,
+    "model": "Opus"
+  },
+  "critic": {
+    "pass": true,
+    "score": 7,
+    "better": [
+      "Names the actual links (EGL3, EGL4, Lincolnshire GWNC) with capacities and dates, sourced to Ofgem, and draws the load-bearing inference that all land after NESO's 2030 peak.",
+      "Honestly downgrades the £284/household figure to unverified rather than silently dropping or keeping it, and adds a sourced NAO alternative with a warning not to compare on either.",
+      "States what the NESO projection does and does not contain (no delayed-delivery case, no named projects, single 10% sensitivity), turning a vague 'is the peak robust' unknown into a specific fragility.",
+      "Adds a sourced slippage precedent (Western Link) and marks the unopened TCSNP2/Beyond 2030 source as unopened rather than citing it as read.",
+      "Adds a risks list (paying twice, moved bottleneck, stranded insurance, different ledgers) that preserves the wires-first case against the note's own sequencing lean.",
+      "Carries every original unknown forward; none are dropped, two are partially resolved with the remainder retained."
+    ],
+    "worse": [
+      "'The 10% sensitivity suggests early relief has high leverage' overreads a roughly proportional 8–20% response as high leverage.",
+      "'The wires look like the durable answer afterwards' is a lean with no cost evidence behind it, stated in the same breath as 'no cost comparison is possible'.",
+      "Header retains 'moves only if the run's critic passes a revision' alongside a 'Moved on' line, a small internal inconsistency.",
+      "The Western Link line ('ran about two years late, from March 2017 to June 2019') is phrased so the dates read as the delay window rather than the planned-vs-actual dates; the source's framing should be checked."
+    ],
+    "unsupported": [
+      "'26 ASTI projects' — count given without a source.",
+      "'Storage near load can also earn from balancing and local services, so its income does not depend wholly on link timing' — general assertion, uncited.",
+      "'about 10 GW across the B9 boundary, about 5 GW more than before' — attributed to the press release; acceptable but the 'before' baseline is not pinned to a document."
+    ],
+    "verdict": "The revision replaces vague unknowns with sourced specifics, flags its own weak figure, and keeps both shapes and all original caveats while adding risks that cut against its sequencing lean. It passes, with minor interpretive overreach on 'high leverage' and 'durable answer' that a next pass should soften or source.",
+    "model": "Fable",
+    "costUsd": 0.13949
+  },
+  "published": true
+}
