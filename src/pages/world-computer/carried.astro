@@ -157,10 +157,10 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
 
 
     <style is:global>
-      :root { --void:#0a0a0c; --text-primary:#e8e8f0; --text-secondary:#a0a0b8; --text-muted:#606080; --accent:#4a9eff; --status-open:#3fb8c4; --font-display:'Cormorant Garamond',serif; --font-body:'Sora',sans-serif; --font-mono:'JetBrains Mono',monospace; }
+      
       * { margin:0; padding:0; box-sizing:border-box; }
       body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -171,19 +171,19 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
 
       .page-header { margin-bottom:2.5rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
-      .status-badge { font-family:var(--font-mono); font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(63,184,196,0.4); background:rgba(63,184,196,0.08); }
+      .status-badge { font-family:var(--font-mono); font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
       .live { font-family:var(--font-mono); font-size:0.6875rem; letter-spacing:0.08em; color:var(--text-muted); }
       h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; line-height:1.2; margin-bottom:0.75rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(63,184,196,0.4); padding-left:1.2rem; }
+      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; }
 
       .rules { margin-bottom:3rem; }
       .rules h2, .session-head h2 { font-family:var(--font-display); font-weight:500; color:var(--text-primary); }
-      .rules h2 { font-size:1.4rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+      .rules h2 { font-size:1.4rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); }
       .rules ul { list-style:none; }
-      .rules li { color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.85rem; padding-left:1rem; border-left:1px solid rgba(255,255,255,0.08); }
+      .rules li { color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.85rem; padding-left:1rem; border-left:1px solid rgba(var(--ink-rgb), 0.08); }
       .rules strong { color:var(--text-primary); font-weight:500; }
       .side { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-secondary); }
-      .rules .naming, .rules .null, .rules .failure, .rules .correction { margin-top:1.25rem; padding:0.9rem 1.1rem; font-size:0.875rem; color:var(--text-secondary); background:rgba(74,158,255,0.04); border:1px solid rgba(74,158,255,0.18); border-radius:4px; }
+      .rules .naming, .rules .null, .rules .failure, .rules .correction { margin-top:1.25rem; padding:0.9rem 1.1rem; font-size:0.875rem; color:var(--text-secondary); background:rgba(var(--accent-rgb), 0.04); border:1px solid rgba(var(--accent-rgb), 0.18); border-radius:4px; }
 
 
       .session { margin-bottom:4rem; }
@@ -202,27 +202,27 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
       .turn-new { animation:arrive 1.2s ease-out; }
       @keyframes arrive { from { opacity:0; } to { opacity:1; } }
 
-      .stance-open, .stance-close { position:relative; margin:2rem 0 1.5rem; padding:0.85rem 1rem 0.85rem 1.1rem; border:1px dashed rgba(74,158,255,0.35); border-radius:4px; background:rgba(74,158,255,0.04); }
-      .stance-close { border-style:solid; border-color:rgba(255,255,255,0.10); background:none; }
+      .stance-open, .stance-close { position:relative; margin:2rem 0 1.5rem; padding:0.85rem 1rem 0.85rem 1.1rem; border:1px dashed rgba(var(--accent-rgb), 0.35); border-radius:4px; background:rgba(var(--accent-rgb), 0.04); }
+      .stance-close { border-style:solid; border-color:rgba(var(--ink-rgb), 0.10); background:none; }
       .stance-kicker { font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
       .stance-name { font-family:var(--font-display); font-size:1.25rem; color:var(--accent); margin-left:0.5rem; }
       .stance-called { font-family:var(--font-mono); font-size:0.66rem; color:var(--text-muted); margin-left:0.6rem; }
       .stance-open p, .stance-close p { color:var(--text-secondary); font-size:0.875rem; margin-top:0.5rem; }
-      .stance-nil { color:var(--text-muted); font-style:italic; }
-      .turn-in-stance { border-left:2px solid rgba(74,158,255,0.35); padding-left:1.1rem; margin-left:0.1rem; }
+      .stance-nil { color:var(--text-muted); font-style: normal; }
+      .turn-in-stance { border-left:2px solid rgba(var(--accent-rgb), 0.35); padding-left:1.1rem; margin-left:0.1rem; }
       .turn-stance { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); opacity:0.75; }
 
       .carried { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-muted); }
       .control-intro { color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem; }
       .control-intro a { color:var(--accent); text-decoration:none; }
 
-      .move { margin-top:2.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(63,184,196,0.3); border-left:2px solid var(--status-open); border-radius:4px; background:rgba(63,184,196,0.04); }
+      .move { margin-top:2.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(var(--c-teal-rgb), 0.3); border-left:2px solid var(--status-open); border-radius:4px; background:rgba(var(--c-teal-rgb), 0.04); }
       .move-kicker { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--status-open); }
       .move p { color:var(--text-secondary); font-size:0.9375rem; margin-top:0.7rem; }
-      .move-none { border-color:rgba(255,255,255,0.12); border-left-color:var(--text-muted); background:rgba(255,255,255,0.02); }
+      .move-none { border-color:rgba(var(--ink-rgb), 0.12); border-left-color:var(--text-muted); background:rgba(var(--ink-rgb), 0.02); }
       .move-none .move-kicker { color:var(--text-muted); }
 
-      .page-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.06); color:var(--text-muted); font-size:0.875rem; }
+      .page-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
       .page-footer a { color:var(--accent); text-decoration:none; }
       @media (max-width:600px){ main{padding:80px 1.25rem 4rem;} h1{font-size:2rem;} .session-head h2{font-size:1.5rem;} }
     </style>

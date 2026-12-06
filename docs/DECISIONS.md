@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-06 — One palette, light warm paper by default, dark as lamp-lit charcoal (job #9, Tom's brief)
+
+- **Brief (Tom):** readability was weak and the dark mode "a bit foreboding". Light is now the default and dark follows the device; one small "◐" switch on every page remembers the choice ('ce-theme', old 'format-theme' migrated) with no flash, generalising format.astro's mechanism.
+- **What changed:** `src/styles/theme.css` is the only palette (light set, dark set, and a `prefers-color-scheme` fallback); `src/components/Theme.astro` holds the pre-paint script and the switch, mounted through `PhoneNav` so every page carries it. Every per-page `:root` copy is gone; hard-coded hex and rgba values became tokens, with `*-rgb` triples so washes follow the theme and shadows scale by `--shade-k`. Sheets get a soft warm frame on light; the sheets themselves are unchanged.
+- **Readability:** body 17px on phones, 18px from 768px (root scaling), weight 400 (no Sora 300), long-form text at 1rem / 1.7 with a 68ch measure on notes, canon, essay and explore; small-text italics made upright, Cormorant italics kept for display lines and `em`.
+- **Contrast (WCAG, against the page ground):** light (#f6f1e7) primary 14.85, secondary 8.78, muted 5.75 (4.89 on the deepest panel), accent 5.44. Dark (#1a1815) primary 14.14, secondary 9.13, muted 6.08 (5.09 on the deepest panel), accent 7.87. The old dark muted text was 3.28 and failed AA.
+- **Better × simpler × cheaper:** one place to change a colour instead of thirty-odd; both modes pass AA; no new dependency and no runtime cost beyond one tiny inline script. Dark stays near-black (#1a1815) so OLED still saves power.
+- **Left as is:** Guide.astro's `.light-mode` block is dead code (the class is never set); inline SVG figures inside notes keep their own dark ground (they are content) and get a soft frame on light.
+
 ## 2026-11-09 — The world computer's engine is the six hats; the dialogue is publication (job #434, Tom's reshape)
 
 - **Ruling (Tom):** the six hats stay the ENGINE. Three agents on three different models (Opus, Sonnet, Haiku) wear the same hat together and take turns in one direction, building on each other, never antagonistic. Each hat is one bounded run with its own loss (White unchecked facts, Yellow value not yet found, Black risks not yet found, Green alternatives not yet tried), counted by a clerk after each round; it stops early when it stops adding, and ends in a checkpoint of its findings. Blue opens with the question and closes with the verdict; Red is Tom's gut and no agent wears it. The Galileo dialogue (Salviati presents, Sagredo asks, Simplicio voices Black at full strength) is a PUBLICATION layer rendered from the findings after the sequence; it never feeds back.
