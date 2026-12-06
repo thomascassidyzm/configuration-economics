@@ -86,7 +86,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     bottom: 24px;
     right: 24px;
     z-index: 1000;
-    font-family: 'Sora', system-ui, sans-serif;
+    font-family: var(--font-body);
   }
 
   /* Trigger Button */
@@ -94,26 +94,26 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
-    background: var(--guide-bg, #12121a);
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
+    background: var(--guide-bg, var(--depth-1));
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 20px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k)));
   }
 
   .guide-trigger:hover {
     transform: scale(1.05);
-    border-color: var(--guide-accent, #4a9eff);
+    border-color: var(--guide-accent, var(--accent));
   }
 
   .guide-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     animation: pulse 2s ease-in-out infinite;
   }
 
@@ -134,12 +134,12 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     right: 0;
     width: 380px;
     max-height: 70vh;
-    background: var(--guide-bg, #12121a);
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    background: var(--guide-bg, var(--depth-1));
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
     border-radius: 12px;
     display: none;
     flex-direction: column;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 40px rgba(var(--shade-rgb), calc(0.4 * var(--shade-k)));
     overflow: visible; /* Allow scroll indicator to show */
   }
 
@@ -156,7 +156,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   /* Header */
   .guide-header {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    border-bottom: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -171,7 +171,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   .guide-title {
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -179,7 +179,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   .guide-close {
     background: none;
     border: none;
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
     font-size: 1.25rem;
     cursor: pointer;
     padding: 4px 8px;
@@ -188,14 +188,14 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .guide-close:hover {
-    background: var(--guide-border, rgba(255,255,255,0.1));
-    color: var(--guide-text, #e8e8f0);
+    background: var(--guide-border, rgba(var(--ink-rgb), 0.1));
+    color: var(--guide-text, var(--text-primary));
   }
 
   /* Context */
   .guide-context {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--guide-border, rgba(255,255,255,0.05));
+    border-bottom: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.05));
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -208,21 +208,21 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .context-label {
-    font-size: 0.625rem;
-    color: var(--guide-muted, #606080);
+    font-size: 0.7rem;
+    color: var(--guide-muted, var(--text-muted));
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
 
   .context-value {
     font-size: 0.8125rem;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
   }
 
-  .status-established { color: #4a9eff; }
-  .status-derived { color: #4affb8; }
-  .status-contested { color: #ff9f4a; }
-  .status-open { color: #9f4aff; }
+  .status-established { color: var(--accent); }
+  .status-derived { color: var(--c-mint); }
+  .status-contested { color: var(--c-orange); }
+  .status-open { color: var(--c-purple); }
 
   /* Messages */
   .guide-messages {
@@ -238,7 +238,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
 
   .guide-welcome {
     font-size: 0.875rem;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
     line-height: 1.6;
   }
 
@@ -260,15 +260,15 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .message.user {
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     color: white;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
   }
 
   .message.assistant {
-    background: var(--guide-border, rgba(255,255,255,0.08));
-    color: var(--guide-text, #e8e8f0);
+    background: var(--guide-border, rgba(var(--ink-rgb), 0.08));
+    color: var(--guide-text, var(--text-primary));
     align-self: flex-start;
     border-bottom-left-radius: 4px;
   }
@@ -283,7 +283,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .message.assistant :global(strong) {
-    color: var(--guide-text, #e8e8f0);
+    color: var(--guide-text, var(--text-primary));
     font-weight: 600;
   }
 
@@ -303,15 +303,15 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .message.assistant :global(code) {
-    background: rgba(255,255,255,0.1);
+    background: rgba(var(--ink-rgb), 0.1);
     padding: 0.15em 0.4em;
     border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.85em;
   }
 
   .message.assistant :global(blockquote) {
-    border-left: 3px solid var(--guide-accent, #4a9eff);
+    border-left: 3px solid var(--guide-accent, var(--accent));
     margin: 0.5em 0;
     padding-left: 1em;
     opacity: 0.85;
@@ -324,25 +324,25 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     gap: 6px;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    border-top: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
   }
 
   .message.assistant :global(.follow-up-btn) {
     font-size: 0.7rem;
     padding: 5px 10px;
     border-radius: 12px;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.15));
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.15));
     background: transparent;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
   }
 
   .message.assistant :global(.follow-up-btn:hover) {
-    border-color: var(--guide-accent, #4a9eff);
-    color: var(--guide-text, #e8e8f0);
-    background: var(--guide-accent-soft, rgba(74, 158, 255, 0.1));
+    border-color: var(--guide-accent, var(--accent));
+    color: var(--guide-text, var(--text-primary));
+    background: var(--guide-accent-soft, rgba(var(--accent-rgb), 0.1));
   }
 
   /* Typing indicator */
@@ -355,7 +355,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   .typing-indicator span {
     width: 8px;
     height: 8px;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     border-radius: 50%;
     animation: typing-bounce 1.4s infinite ease-in-out;
     opacity: 0.5;
@@ -371,8 +371,8 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .message.error {
-    background: rgba(255, 100, 100, 0.1);
-    color: #ff6b6b;
+    background: rgba(var(--c-red-rgb), 0.1);
+    color: var(--c-red);
   }
 
   /* Scroll indicator */
@@ -384,14 +384,14 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     border: none;
     color: white;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 10px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k)));
     transition: all 0.2s ease;
     z-index: 10;
     animation: bounce-hint 2s ease-in-out infinite;
@@ -412,23 +412,23 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    border-top: 1px solid var(--guide-border, rgba(255,255,255,0.05));
+    border-top: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.05));
   }
 
   .suggestion {
     font-size: 0.75rem;
     padding: 6px 12px;
     border-radius: 16px;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
     background: transparent;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .suggestion:hover {
-    border-color: var(--guide-accent, #4a9eff);
-    color: var(--guide-text, #e8e8f0);
+    border-color: var(--guide-accent, var(--accent));
+    color: var(--guide-text, var(--text-primary));
   }
 
   .guide-suggestions.hidden {
@@ -438,7 +438,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   /* Input */
   .guide-input-form {
     padding: 12px 16px;
-    border-top: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    border-top: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
     display: flex;
     gap: 8px;
   }
@@ -447,9 +447,9 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
     flex: 1;
     padding: 10px 14px;
     border-radius: 8px;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
-    background: var(--guide-input-bg, rgba(255,255,255,0.05));
-    color: var(--guide-text, #e8e8f0);
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
+    background: var(--guide-input-bg, rgba(var(--ink-rgb), 0.05));
+    color: var(--guide-text, var(--text-primary));
     font-size: 0.875rem;
     font-family: inherit;
     outline: none;
@@ -457,18 +457,18 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   .guide-input::placeholder {
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
   }
 
   .guide-input:focus {
-    border-color: var(--guide-accent, #4a9eff);
+    border-color: var(--guide-accent, var(--accent));
   }
 
   .guide-submit {
     padding: 10px 12px;
     border-radius: 8px;
     border: none;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     color: white;
     cursor: pointer;
     display: flex;
@@ -490,12 +490,12 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   /* Light mode overrides */
   :global(.light-mode) .guide-container {
     --guide-bg: #fffefa;
-    --guide-border: rgba(0,0,0,0.08);
+    --guide-border: rgba(var(--shade-rgb), calc(0.08 * var(--shade-k)));
     --guide-text: #1a1816;
     --guide-text-secondary: #3d3835;
     --guide-muted: #6b6460;
     --guide-accent: #2563a8;
-    --guide-input-bg: rgba(0,0,0,0.03);
+    --guide-input-bg: rgba(var(--shade-rgb), calc(0.03 * var(--shade-k)));
   }
 
   :global(.light-mode) .message.assistant :global(strong) {
@@ -503,7 +503,7 @@ const { currentSection = 'Configuration Economics', epistemicStatus = 'Overview'
   }
 
   :global(.light-mode) .message.assistant :global(code) {
-    background: rgba(0,0,0,0.06);
+    background: rgba(var(--shade-rgb), calc(0.06 * var(--shade-k)));
   }
 
   /* Responsive */

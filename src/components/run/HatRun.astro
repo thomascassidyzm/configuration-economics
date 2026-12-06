@@ -196,12 +196,12 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
 )}
 
 <style is:global>
-  .hat-white { --hat:#d8d8e4; --wash:rgba(216,216,228,0.035); }
-  .hat-yellow { --hat:#e2c35a; --wash:rgba(226,195,90,0.04); }
-  .hat-black { --hat:#9a9ab4; --wash:rgba(0,0,0,0.45); }
-  .hat-green { --hat:#5fbf8f; --wash:rgba(95,191,143,0.04); }
-  .hat-blue { --hat:#4a9eff; --wash:rgba(74,158,255,0.04); }
-  .hat-red { --hat:#d0604a; --wash:rgba(208,96,74,0.04); }
+  .hat-white { --hat:var(--text-primary); --wash:rgba(var(--ink-rgb), 0.035); }
+  .hat-yellow { --hat:var(--c-gold); --wash:rgba(var(--c-gold-rgb), 0.04); }
+  .hat-black { --hat:var(--text-secondary); --wash:rgba(var(--shade-rgb), calc(0.45 * var(--shade-k))); }
+  .hat-green { --hat:var(--c-mint); --wash:rgba(var(--c-mint-rgb), 0.04); }
+  .hat-blue { --hat:var(--accent); --wash:rgba(var(--accent-rgb), 0.04); }
+  .hat-red { --hat:var(--c-rust); --wash:rgba(var(--c-rust-rgb), 0.04); }
   .hat-chapter { border-left:3px solid var(--hat); background:var(--wash); padding:0.9rem 1rem; margin:0 0 1.2rem; border-radius:0 6px 6px 0; }
   .hat-chapter.pending { opacity:0.45; }
   .hat-k { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--hat); margin-bottom:0.4rem; }
@@ -214,18 +214,18 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
   .small { font-size:0.78rem !important; color:var(--text-muted) !important; }
   .opening-q { font-family:var(--font-display); font-size:1.3rem; line-height:1.3; margin-bottom:0.5rem; }
   .agents { font-size:0.74rem; color:var(--text-muted); margin-top:0.5rem; }
-  .hat-chapter .turn { border-left:1px solid rgba(255,255,255,0.12); padding-left:0.8rem; margin:0 0 1.1rem; }
+  .hat-chapter .turn { border-left:1px solid rgba(var(--ink-rgb), 0.12); padding-left:0.8rem; margin:0 0 1.1rem; }
   .hat-chapter .who { font-family:var(--font-mono); font-size:0.78rem; color:var(--hat); }
   .hat-chapter .research { margin-left:0; }
-  .tally { font-family:var(--font-mono); font-size:0.66rem; color:var(--text-muted); margin:0 0 1rem; padding:0.25rem 0; border-top:1px dashed rgba(255,255,255,0.08); }
+  .tally { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin:0 0 1rem; padding:0.25rem 0; border-top:1px dashed rgba(var(--ink-rgb), 0.08); }
   .tally strong { color:var(--text-primary); }
   .hat-checkpoint { border:1px solid var(--hat); border-radius:5px; padding:0.6rem 0.75rem; margin-top:0.6rem; }
   .hat-checkpoint summary { cursor:pointer; font-size:0.78rem; color:var(--text-primary); }
   .ck-sum { font-size:0.84rem; color:var(--text-secondary); margin:0.5rem 0; }
   .findings { list-style:none; }
   .findings li { font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.35rem; }
-  .findings li span { font-family:var(--font-mono); font-size:0.58rem; text-transform:uppercase; margin-right:0.4rem; padding:0.05rem 0.3rem; border-radius:2px; background:rgba(255,255,255,0.06); }
-  .findings li.st-checked span { color:var(--good); } .findings li.st-unchecked span, .findings li.st-contradicted span { color:#e0864a; }
+  .findings li span { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; margin-right:0.4rem; padding:0.05rem 0.3rem; border-radius:2px; background:rgba(var(--ink-rgb), 0.06); }
+  .findings li.st-checked span { color:var(--good); } .findings li.st-unchecked span, .findings li.st-contradicted span { color:var(--c-orange); }
   .findings.leads li { color:var(--text-muted); }
   .findings em { color:var(--text-muted); }
   .split { list-style:none; padding:0 !important; }
@@ -247,6 +247,6 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
   .dialogue .salviati .spk { color:var(--salviati); } .dialogue .sagredo .spk { color:var(--sagredo); } .dialogue .simplicio .spk { color:var(--simplicio); }
   .wdiff { margin-top:0.5rem; max-height:70vh; overflow:auto; font-size:0.78rem; color:var(--text-muted); }
   .wdiff p { margin-bottom:0.6rem; }
-  .wdiff del { color:#e0864a; background:rgba(224,134,74,0.08); }
-  .wdiff ins { color:var(--good); background:rgba(95,191,143,0.08); text-decoration:none; }
+  .wdiff del { color:var(--c-orange); background:rgba(var(--c-orange-rgb), 0.08); }
+  .wdiff ins { color:var(--good); background:rgba(var(--c-mint-rgb), 0.08); text-decoration:none; }
 </style>

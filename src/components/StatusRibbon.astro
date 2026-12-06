@@ -40,18 +40,18 @@ const climbed = new Set(steps.map(s => s.status)).size > 1;
     flex-wrap: wrap;
     margin-top: 0.5rem;
     font-family: var(--font-mono, monospace);
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .ribbon-label {
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--text-muted));
     opacity: 0.7;
   }
 
   .has-climbed .ribbon-label {
-    color: #3fb8c4;
+    color: var(--c-teal);
     opacity: 0.9;
   }
 
@@ -76,13 +76,13 @@ const climbed = new Set(steps.map(s => s.status)).size > 1;
   }
 
   .ribbon-arrow {
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--text-muted));
     margin-right: 0.15rem;
     opacity: 0.6;
   }
 
   .ribbon-version {
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--text-muted));
   }
 
   .ribbon-rung {
@@ -91,14 +91,14 @@ const climbed = new Set(steps.map(s => s.status)).size > 1;
   }
 
   /* Rung colours mirror the status badges. */
-  .ribbon-step.status-forming .ribbon-rung { color: #3fb8c4; }
-  .ribbon-step.status-established .ribbon-rung { color: #4a9eff; }
-  .ribbon-step.status-derived .ribbon-rung { color: #6abf4a; }
-  .ribbon-step.status-contested .ribbon-rung { color: #e6a545; }
-  .ribbon-step.status-open .ribbon-rung { color: #a66bd8; }
+  .ribbon-step.status-forming .ribbon-rung { color: var(--c-teal); }
+  .ribbon-step.status-established .ribbon-rung { color: var(--accent); }
+  .ribbon-step.status-derived .ribbon-rung { color: var(--c-green); }
+  .ribbon-step.status-contested .ribbon-rung { color: var(--c-amber); }
+  .ribbon-step.status-open .ribbon-rung { color: var(--c-purple); }
 
   .ribbon-note {
-    color: var(--text-muted, #888);
+    color: var(--text-muted, var(--text-muted));
     cursor: help;
   }
 </style>

@@ -61,9 +61,6 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
     <meta name="viewport" content="width=device-width" />
     <title>The world computer — Configuration Economics</title>
     <meta name="description" content="A room that runs. Named minds working a question in public, append-only, no edit, no delete — including the wrong turns." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
       <PhoneNav />
   </head>
   <body>
@@ -81,7 +78,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
     </nav>
 
     <main>
-      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:2rem;padding:0.7rem 1rem;border:1px solid rgba(74,158,255,0.25);border-radius:4px;">This is the archive of the six-hat sessions of September 2026, kept as they ran. The room has since been rebuilt as three seats and bounded runs: <a href="/world-computer" style="color:var(--accent)">the world computer now</a>.</p>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:2rem;padding:0.7rem 1rem;border:1px solid rgba(var(--accent-rgb), 0.25);border-radius:4px;">This is the archive of the six-hat sessions of September 2026, kept as they ran. The room has since been rebuilt as three seats and bounded runs: <a href="/world-computer" style="color:var(--accent)">the world computer now</a>.</p>
       <header class="page-header">
         <div class="header-meta">
           <span class="status-badge">ROOM · APPEND-ONLY</span>
@@ -362,10 +359,10 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
     </script>
 
     <style is:global>
-      :root { --void:#0a0a0c; --text-primary:#e8e8f0; --text-secondary:#a0a0b8; --text-muted:#606080; --accent:#4a9eff; --status-open:#3fb8c4; --font-display:'Cormorant Garamond',serif; --font-body:'Sora',sans-serif; --font-mono:'JetBrains Mono',monospace; }
+      
       * { margin:0; padding:0; box-sizing:border-box; }
       body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -376,29 +373,29 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 
       .page-header { margin-bottom:2.5rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
-      .status-badge { font-family:var(--font-mono); font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(63,184,196,0.4); background:rgba(63,184,196,0.08); }
-      .live { font-family:var(--font-mono); font-size:0.6875rem; letter-spacing:0.08em; color:var(--text-muted); }
+      .status-badge { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
+      .live { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:var(--text-muted); }
       h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; line-height:1.2; margin-bottom:0.75rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(63,184,196,0.4); padding-left:1.2rem; }
+      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; }
 
       .rules, .seats { margin-bottom:3rem; }
       .rules h2, .seats h2, .session-head h2 { font-family:var(--font-display); font-weight:500; color:var(--text-primary); }
-      .rules h2, .seats h2 { font-size:1.4rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+      .rules h2, .seats h2 { font-size:1.4rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); }
       .rules ul { list-style:none; }
-      .rules li { color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.85rem; padding-left:1rem; border-left:1px solid rgba(255,255,255,0.08); }
+      .rules li { color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.85rem; padding-left:1rem; border-left:1px solid rgba(var(--ink-rgb), 0.08); }
       .rules strong, .seats strong { color:var(--text-primary); font-weight:500; }
-      .rules .null, .rules .failure { margin-top:1.25rem; padding:0.9rem 1.1rem; font-size:0.875rem; color:var(--text-secondary); background:rgba(74,158,255,0.04); border:1px solid rgba(74,158,255,0.18); border-radius:4px; }
+      .rules .null, .rules .failure { margin-top:1.25rem; padding:0.9rem 1.1rem; font-size:0.875rem; color:var(--text-secondary); background:rgba(var(--accent-rgb), 0.04); border:1px solid rgba(var(--accent-rgb), 0.18); border-radius:4px; }
 
-      .seat { padding:0.85rem 0 0.85rem 1rem; border-left:1px solid rgba(255,255,255,0.08); margin-bottom:0.4rem; }
+      .seat { padding:0.85rem 0 0.85rem 1rem; border-left:1px solid rgba(var(--ink-rgb), 0.08); margin-bottom:0.4rem; }
       .seat-name { font-family:var(--font-display); font-size:1.15rem; color:var(--text-primary); margin-right:0.6rem; }
-      .seat-role { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--status-open); }
+      .seat-role { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--status-open); }
       .seat-note { color:var(--text-secondary); font-size:0.875rem; margin-top:0.2rem; }
       .seat-empty { border-left-style:dashed; opacity:0.75; }
       .seat-empty .seat-role { color:var(--text-muted); }
 
       .session { margin-bottom:4rem; }
       .session-head { margin-bottom:2rem; }
-      .session-kicker { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); }
+      .session-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); }
       .session-head h2 { font-size:1.9rem; margin-top:0.3rem; }
 
       .turn { margin-bottom:2.25rem; }
@@ -406,7 +403,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       /* The charter, published so a reader can judge the room against its
          actual grounding. Set quieter than the record: it is the standing text
          the room carries, not something anybody said. */
-      .charter { margin:0 0 3rem; padding:1.4rem 1.6rem; border:1px solid rgba(255,255,255,0.10); border-left:2px solid var(--accent); border-radius:4px; background:rgba(74,158,255,0.03); }
+      .charter { margin:0 0 3rem; padding:1.4rem 1.6rem; border:1px solid rgba(var(--ink-rgb), 0.10); border-left:2px solid var(--accent); border-radius:4px; background:rgba(var(--accent-rgb), 0.03); }
       .charter h2 { font-family:var(--font-display); font-size:1.3rem; margin:0 0 0.9rem; }
       .charter p { color:var(--text-secondary); font-size:0.9rem; margin:0 0 0.85rem; max-width:40rem; }
       .charter em { color:var(--text-muted); }
@@ -414,12 +411,12 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .charter h2:not(:first-child) { font-size:1rem; margin:1.6rem 0 0.7rem; color:var(--accent); }
       .charter ol, .charter ul { color:var(--text-secondary); font-size:0.9rem; padding-left:1.2rem; margin:0 0 0.85rem; max-width:40rem; }
       .charter li { margin-bottom:0.45rem; }
-      .charter hr { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:1.4rem 0; }
+      .charter hr { border:none; border-top:1px solid rgba(var(--ink-rgb), 0.08); margin:1.4rem 0; }
 
-      .conduct { margin:0 0 2rem; padding:0.85rem 1rem; border:1px solid rgba(255,255,255,0.10); border-radius:4px; }
-      .conduct-kicker { font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
+      .conduct { margin:0 0 2rem; padding:0.85rem 1rem; border:1px solid rgba(var(--ink-rgb), 0.10); border-radius:4px; }
+      .conduct-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
       .conduct-line, .conduct-defects { margin:0.5rem 0 0; font-size:0.8rem; color:var(--text-muted); }
-      .conduct-defects { padding-left:1.1rem; color:#e0864a; }
+      .conduct-defects { padding-left:1.1rem; color:var(--c-orange); }
 
       /* THE HAT IS DRAWN, NOT LABELLED.
          The colour of the environment changes as the room moves through hats,
@@ -434,53 +431,53 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .ground::after { bottom:-4.5rem; background:linear-gradient(to top, transparent, var(--wash)); }
       .ground[class*="ground-"] { box-shadow:inset 2px 0 0 var(--edge); }
 
-      .ground-white  { --wash:rgba(214,228,246,0.050); --edge:rgba(214,228,246,0.30); }
-      .ground-yellow { --wash:rgba(255,199,92,0.055);  --edge:rgba(255,199,92,0.34); }
-      .ground-black  { --wash:rgba(2,4,9,0.55);        --edge:rgba(150,166,190,0.26); }
-      .ground-green  { --wash:rgba(94,222,160,0.048);  --edge:rgba(94,222,160,0.30); }
-      .ground-red    { --wash:rgba(255,110,110,0.055); --edge:rgba(255,110,110,0.32); }
-      .ground-blue   { --wash:rgba(74,158,255,0.050);  --edge:rgba(74,158,255,0.32); }
+      .ground-white  { --wash:rgba(var(--ink-rgb), 0.050); --edge:rgba(var(--ink-rgb), 0.30); }
+      .ground-yellow { --wash:rgba(var(--c-amber-rgb), 0.055);  --edge:rgba(var(--c-amber-rgb), 0.34); }
+      .ground-black  { --wash:rgba(var(--ground-rgb), 0.55);        --edge:rgba(var(--ink-rgb), 0.26); }
+      .ground-green  { --wash:rgba(var(--c-mint-rgb), 0.048);  --edge:rgba(var(--c-mint-rgb), 0.30); }
+      .ground-red    { --wash:rgba(var(--c-red-rgb), 0.055); --edge:rgba(var(--c-red-rgb), 0.32); }
+      .ground-blue   { --wash:rgba(var(--accent-rgb), 0.050);  --edge:rgba(var(--accent-rgb), 0.32); }
 
       /* Under a drawn hat the refusal is the only thing that stays — it is
          substance, not a caption — so it reads as the room's own aside. */
       .stance-drawn { border:none; background:none; padding:1.5rem 0 0.5rem; margin:0; }
-      .stance-drawn p { font-size:0.875rem; color:var(--text-muted); font-style:italic; max-width:34rem; }
+      .stance-drawn p { font-size:0.875rem; color:var(--text-muted); font-style: normal; max-width:34rem; }
 
       /* The conductor's interventions appear IN the page, like a strip
          editor's box: a visibly different register, on the record, so a
          redirect can be judged rather than being a hidden hand. */
-      .turn-editor { border:1px solid rgba(74,158,255,0.30); background:rgba(74,158,255,0.045); border-radius:3px; padding:1.1rem 1.25rem 0.4rem; margin:2.5rem 0; }
+      .turn-editor { border:1px solid rgba(var(--accent-rgb), 0.30); background:rgba(var(--accent-rgb), 0.045); border-radius:3px; padding:1.1rem 1.25rem 0.4rem; margin:2.5rem 0; }
       .turn-editor .turn-head { margin-bottom:0.5rem; }
       .turn-editor .speaker { font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.14em; }
       .turn-editor p { font-size:0.9rem; }
 
       .speaker { font-family:var(--font-display); font-size:1.2rem; color:var(--accent); }
-      .stamp { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); }
-      .permalink { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
+      .stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
+      .permalink { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
       .permalink:hover { color:var(--accent); }
       .turn p { color:var(--text-secondary); font-size:0.9375rem; margin-bottom:0.9rem; }
       .turn em { color:var(--text-primary); font-style:italic; }
       .turn-new { animation:arrive 1.2s ease-out; }
       @keyframes arrive { from { opacity:0; } to { opacity:1; } }
 
-      .stance-open, .stance-close { position:relative; margin:2rem 0 1.5rem; padding:0.85rem 1rem 0.85rem 1.1rem; border:1px dashed rgba(74,158,255,0.35); border-radius:4px; background:rgba(74,158,255,0.04); }
-      .stance-close { border-style:solid; border-color:rgba(255,255,255,0.10); background:none; }
-      .stance-kicker { font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
+      .stance-open, .stance-close { position:relative; margin:2rem 0 1.5rem; padding:0.85rem 1rem 0.85rem 1.1rem; border:1px dashed rgba(var(--accent-rgb), 0.35); border-radius:4px; background:rgba(var(--accent-rgb), 0.04); }
+      .stance-close { border-style:solid; border-color:rgba(var(--ink-rgb), 0.10); background:none; }
+      .stance-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
       .stance-name { font-family:var(--font-display); font-size:1.25rem; color:var(--accent); margin-left:0.5rem; }
-      .stance-called { font-family:var(--font-mono); font-size:0.66rem; color:var(--text-muted); margin-left:0.6rem; }
+      .stance-called { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-left:0.6rem; }
       .stance-open p, .stance-close p { color:var(--text-secondary); font-size:0.875rem; margin-top:0.5rem; }
-      .stance-nil { color:var(--text-muted); font-style:italic; }
-      .turn-in-stance { border-left:2px solid rgba(74,158,255,0.35); padding-left:1.1rem; margin-left:0.1rem; }
-      .model { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-secondary); }
-      .turn-stance { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); opacity:0.75; }
+      .stance-nil { color:var(--text-muted); font-style: normal; }
+      .turn-in-stance { border-left:2px solid rgba(var(--accent-rgb), 0.35); padding-left:1.1rem; margin-left:0.1rem; }
+      .model { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-secondary); }
+      .turn-stance { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); opacity:0.75; }
 
-      .move { margin-top:2.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(63,184,196,0.3); border-left:2px solid var(--status-open); border-radius:4px; background:rgba(63,184,196,0.04); }
-      .move-kicker { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--status-open); }
+      .move { margin-top:2.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(var(--c-teal-rgb), 0.3); border-left:2px solid var(--status-open); border-radius:4px; background:rgba(var(--c-teal-rgb), 0.04); }
+      .move-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--status-open); }
       .move p { color:var(--text-secondary); font-size:0.9375rem; margin-top:0.7rem; }
-      .move-none { border-color:rgba(255,255,255,0.12); border-left-color:var(--text-muted); background:rgba(255,255,255,0.02); }
+      .move-none { border-color:rgba(var(--ink-rgb), 0.12); border-left-color:var(--text-muted); background:rgba(var(--ink-rgb), 0.02); }
       .move-none .move-kicker { color:var(--text-muted); }
 
-      .page-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.06); color:var(--text-muted); font-size:0.875rem; }
+      .page-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
       .page-footer a { color:var(--accent); text-decoration:none; }
       /* THE PHONE IS THE FIRST SCREEN, not the narrow case. A session is
          watched from wherever the watcher is, so the strip has to read there

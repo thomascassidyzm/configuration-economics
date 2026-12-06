@@ -99,6 +99,25 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
   { slug: 'BACKLOG', title: 'Things to have a pop at', kind: 'Register',
     blurb: 'The living list: spheres to run the lens on, artefacts to conceive, intellectual lines to close, forming nodes to grow.' },
 ];
+
+// Sections of the index. A section is a set of KINDS, never a list of notes: a
+// note lands in its section by the kind it already carries above, and keeps its
+// place in the order it was published. A kind no section names falls into the
+// last section, so a new kind of note can never go missing from the page.
+const SECTIONS: { id: string; name: string; kinds: string[] }[] = [
+  { id: 'live', name: 'Rooms, sheets and the board', kinds: ['Room', 'Sheets', 'Board'] },
+  { id: 'method', name: 'Method and register', kinds: ['Method', 'Register', 'Canonical node'] },
+  { id: 'proposals', name: 'Proposals, applications and evaluations', kinds: ['Proposal', 'Application', 'Evaluation', 'Run'] },
+  { id: 'treatments', name: 'Treatments', kinds: ['Treatment'] },
+  { id: 'dossiers', name: 'Dossiers, surveys and packs', kinds: ['Dossier', 'Survey', 'Pack'] },
+  { id: 'directions', name: 'Directions', kinds: ['Direction'] },
+  { id: 'conversations', name: 'Conversations, pictures, specimens and measurements', kinds: ['Conversation', 'Picture', 'Specimen', 'Measurement', 'Series'] },
+];
+const named = new Set(SECTIONS.flatMap(x => x.kinds));
+const grouped = SECTIONS.map((sec, i) => ({
+  ...sec,
+  docs: META.filter(d => sec.kinds.includes(d.kind) || (i === SECTIONS.length - 1 && !named.has(d.kind))),
+})).filter(sec => sec.id === 'live' || sec.docs.length > 0);
 ---
 
 <html lang="en">
@@ -107,14 +126,11 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <title>Open — Configuration Economics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style is:global>
-      :root { --void:#0a0a0c; --text-primary:#e8e8f0; --text-secondary:#a0a0b8; --text-muted:#606080; --accent:#4a9eff; --status-open:#3fb8c4; --font-display:'Cormorant Garamond',serif; --font-body:'Sora',sans-serif; --font-mono:'JetBrains Mono',monospace; }
+      
       * { margin:0; padding:0; box-sizing:border-box; }
       body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -124,13 +140,21 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
       main { max-width:820px; margin:0 auto; padding:100px 2rem 6rem; }
       @media (min-width:1101px) { main { margin-right:460px; } }
       h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; margin:0 0 0.5rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(63,184,196,0.4); padding-left:1.2rem; margin:0 0 3rem; }
+      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; margin:0 0 2rem; max-width:var(--measure); }
       .lede strong { color:var(--text-primary); font-weight:400; }
-      .doc { display:block; text-decoration:none; border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:1.25rem 1.4rem; margin-bottom:1rem; transition:border-color 0.15s,background 0.15s; }
-      .doc:hover { border-color:rgba(63,184,196,0.4); background:rgba(63,184,196,0.03); }
-      .doc-kind { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--status-open); }
-      .doc-title { font-family:var(--font-display); font-size:1.4rem; color:var(--text-primary); margin:0.2rem 0 0.4rem; }
-      .doc-blurb { color:var(--text-secondary); font-size:0.9rem; margin:0; }
+      /* The page is long, so it opens with its own contents and is cut into headed sections. */
+      .jump { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1rem; }
+      .jump a { font-size:0.9rem; line-height:1.3; color:var(--text-secondary); text-decoration:none; border:1px solid rgba(var(--ink-rgb), 0.2); border-radius:999px; padding:0.4rem 0.85rem; }
+      .jump a:hover { color:var(--accent); border-color:var(--accent); }
+      .group { margin-top:3.25rem; scroll-margin-top:72px; }
+      .group-name { font-family:var(--font-display); font-weight:500; font-size:1.65rem; line-height:1.2; color:var(--text-primary); padding-top:1.1rem; border-top:2px solid rgba(var(--ink-rgb), 0.55); margin:0 0 0.4rem; }
+      .doc { display:block; text-decoration:none; padding:1.15rem 0 1.2rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.1); }
+      .group .doc:last-child { border-bottom:none; }
+      .doc-kind { font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--status-open); }
+      .doc-title { display:block; text-decoration:none; font-family:var(--font-body); font-weight:600; font-size:1.15rem; line-height:1.3; color:var(--accent); margin:0.25rem 0 0.4rem; }
+      .doc:hover .doc-title, a.doc-title:hover { text-decoration:underline; }
+      .doc-blurb { color:var(--text-secondary); font-size:0.95rem; line-height:1.6; margin:0; max-width:var(--measure); }
+      @media (max-width:640px) { .group { scroll-margin-top:96px; } h1 { font-size:2.2rem; } }
     </style>
       <PhoneNav />
   </head>
@@ -149,27 +173,37 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
     <main>
       <h1>Open</h1>
       <p class="lede">The work in the open. <strong>Applications, evaluations, the method, and the register — published as they happen, not after they settle.</strong> A Living Epistemic Work keeps no backstage: the propositions climb in public on <a href="/motion" style="color:var(--accent)">/motion</a>, and the working that produces them lives here, uncertainty on its face.</p>
-      <a class="doc" href="/world-computer">
-        <span class="doc-kind">Room</span>
-        <div class="doc-title">The world computer — a room that runs</div>
-        <p class="doc-blurb">Not a document: the room itself, live on this site. Three agents on three different models think one note from this register through the six hats together, each hat a bounded run with its own loss, early stop and checkpoint, inside one budget Blue splits in public. The findings are then told as a Galileo dialogue, with Simplicio voicing the Black hat at full strength. A note here moves only when a run changed it and a held-out critic passed it. The <a href="/world-computer/hats" style="color:var(--accent)">six-hat sessions</a> of September are kept as they ran.</p>
-      </a>
-      <a class="doc" href="/blueprint">
-        <span class="doc-kind">Sheets</span>
-        <div class="doc-title">The blueprint — one idea, one sheet</div>
-        <p class="doc-blurb">Hand-drawn sheets in plain words: drawings a person could redraw to explain an idea to someone else. Works in progress, like everything here, and each one says where its picture misleads.</p>
-      </a>
-      <a class="doc" href="/board">
-        <span class="doc-kind">Board</span>
-        <div class="doc-title">The Open Board — openings anyone can pick up</div>
-        <p class="doc-blurb">Every answer to the Seed ends by leaving one precise unfinished piece for the next person. The board gathers them, each with a brief any AI can run cold, and shows which have been carried further.</p>
-      </a>
-      {META.map(d => (
-        <a class="doc" href={`/open/${d.slug}`}>
-          <span class="doc-kind">{d.kind}</span>
-          <div class="doc-title">{d.title}</div>
-          <p class="doc-blurb">{d.blurb}</p>
-        </a>
+      <nav class="jump" aria-label="Sections of this page">
+        {grouped.map(sec => (<a href={`#${sec.id}`}>{sec.name}</a>))}
+      </nav>
+      {grouped.map(sec => (
+        <section class="group" id={sec.id}>
+          <h2 class="group-name">{sec.name}</h2>
+          {sec.id === 'live' && (<>
+          <div class="doc">
+            <span class="doc-kind">Room</span>
+            <a class="doc-title" href="/world-computer">The world computer — a room that runs</a>
+            <p class="doc-blurb">Not a document: the room itself, live on this site. Three agents on three different models think one note from this register through the six hats together, each hat a bounded run with its own loss, early stop and checkpoint, inside one budget Blue splits in public. The findings are then told as a Galileo dialogue, with Simplicio voicing the Black hat at full strength. A note here moves only when a run changed it and a held-out critic passed it. The <a href="/world-computer/hats" style="color:var(--accent)">six-hat sessions</a> of September are kept as they ran.</p>
+          </div>
+          <a class="doc" href="/blueprint">
+            <span class="doc-kind">Sheets</span>
+            <div class="doc-title">The blueprint — one idea, one sheet</div>
+            <p class="doc-blurb">Hand-drawn sheets in plain words: drawings a person could redraw to explain an idea to someone else. Works in progress, like everything here, and each one says where its picture misleads.</p>
+          </a>
+          <a class="doc" href="/board">
+            <span class="doc-kind">Board</span>
+            <div class="doc-title">The Open Board — openings anyone can pick up</div>
+            <p class="doc-blurb">Every answer to the Seed ends by leaving one precise unfinished piece for the next person. The board gathers them, each with a brief any AI can run cold, and shows which have been carried further.</p>
+          </a>
+          </>)}
+          {sec.docs.map(d => (
+            <a class="doc" href={`/open/${d.slug}`}>
+              <span class="doc-kind">{d.kind}</span>
+              <div class="doc-title">{d.title}</div>
+              <p class="doc-blurb">{d.blurb}</p>
+            </a>
+          ))}
+        </section>
       ))}
     </main>
     <GuidePanel currentSection="Open" />

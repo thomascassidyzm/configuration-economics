@@ -44,9 +44,6 @@ const measure = caseData('option-space-measurability', 2);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <title>Attack a Premise — Configuration Economics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <script is:inline>
       window.currentMode = 'attack';
       window.currentSection = 'Attack a Premise';
@@ -257,20 +254,7 @@ const measure = caseData('option-space-measurability', 2);
     <GuidePanel currentSection="Attack a Premise" epistemicStatus="contested" />
 
     <style>
-      :root {
-        --void: #0a0a0c;
-        --depth-1: #12121a;
-        --depth-2: #1a1a24;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-        --steelman-red: #c97070;
-        --amber: #e6a545;
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -286,9 +270,9 @@ const measure = caseData('option-space-measurability', 2);
         position: fixed;
         top: 0; left: 0; right: 0;
         height: 56px;
-        background: rgba(10, 10, 12, 0.95);
+        background: rgba(var(--ground-rgb), 0.95);
         backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
         display: flex;
         align-items: center;
         gap: 2rem;
@@ -369,7 +353,7 @@ const measure = caseData('option-space-measurability', 2);
       .intent {
         margin-bottom: 3.5rem;
         padding-bottom: 2.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
       }
 
       .intent p {
@@ -384,7 +368,7 @@ const measure = caseData('option-space-measurability', 2);
       .differs {
         margin-top: 1.5rem;
         padding-top: 1.25rem;
-        border-top: 1px solid rgba(255,255,255,0.04);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.04);
       }
 
       .differs strong, .intent strong { color: var(--text-primary); font-weight: 500; }
@@ -393,7 +377,7 @@ const measure = caseData('option-space-measurability', 2);
       .attack-case {
         margin-bottom: 4rem;
         padding-bottom: 3rem;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
       }
 
       .case-head {
@@ -414,7 +398,7 @@ const measure = caseData('option-space-measurability', 2);
 
       .status {
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0.25rem 0.5rem;
@@ -423,10 +407,10 @@ const measure = caseData('option-space-measurability', 2);
         white-space: nowrap;
       }
 
-      .status-established { color: #4a9eff; border-color: rgba(74,158,255,0.3); background: rgba(74,158,255,0.05); }
-      .status-derived { color: #6abf4a; border-color: rgba(106,191,74,0.3); background: rgba(106,191,74,0.05); }
-      .status-contested { color: #e6a545; border-color: rgba(230,165,69,0.3); background: rgba(230,165,69,0.05); }
-      .status-open { color: #a66bd8; border-color: rgba(166,107,216,0.3); background: rgba(166,107,216,0.05); }
+      .status-established { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.05); }
+      .status-derived { color: var(--c-green); border-color: rgba(var(--c-green-rgb), 0.3); background: rgba(var(--c-green-rgb), 0.05); }
+      .status-contested { color: var(--c-amber); border-color: rgba(var(--c-amber-rgb), 0.3); background: rgba(var(--c-amber-rgb), 0.05); }
+      .status-open { color: var(--c-purple); border-color: rgba(var(--c-purple-rgb), 0.3); background: rgba(var(--c-purple-rgb), 0.05); }
 
       .case-claim {
         color: var(--text-secondary);
@@ -436,8 +420,8 @@ const measure = caseData('option-space-measurability', 2);
 
       .premise-under-attack {
         padding: 1rem 1.25rem;
-        background: rgba(230, 165, 69, 0.05);
-        border: 1px solid rgba(230, 165, 69, 0.2);
+        background: rgba(var(--c-amber-rgb), 0.05);
+        border: 1px solid rgba(var(--c-amber-rgb), 0.2);
         border-radius: 4px;
         margin-bottom: 2rem;
       }
@@ -445,7 +429,7 @@ const measure = caseData('option-space-measurability', 2);
       .pua-label {
         display: block;
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         color: var(--amber);
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -461,7 +445,7 @@ const measure = caseData('option-space-measurability', 2);
       .block-label {
         display: block;
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: 0.5rem;
@@ -471,7 +455,7 @@ const measure = caseData('option-space-measurability', 2);
         margin: 0 0 1.5rem;
         padding: 1.25rem 1.5rem;
         border-left: 3px solid var(--steelman-red);
-        background: rgba(201, 112, 112, 0.05);
+        background: rgba(var(--c-red-rgb), 0.05);
         border-radius: 0 4px 4px 0;
       }
 
@@ -479,7 +463,7 @@ const measure = caseData('option-space-measurability', 2);
 
       .steelman p {
         color: var(--text-primary);
-        font-style: italic;
+        font-style: normal;
         font-size: 0.9375rem;
         line-height: 1.7;
       }
@@ -496,8 +480,8 @@ const measure = caseData('option-space-measurability', 2);
 
       .concession {
         padding: 1rem 1.25rem;
-        background: rgba(74, 158, 255, 0.04);
-        border: 1px solid rgba(74, 158, 255, 0.15);
+        background: rgba(var(--accent-rgb), 0.04);
+        border: 1px solid rgba(var(--accent-rgb), 0.15);
         border-left: 2px solid var(--accent);
         border-radius: 4px;
         margin-bottom: 1.5rem;
@@ -535,7 +519,7 @@ const measure = caseData('option-space-measurability', 2);
         font-size: 0.8125rem;
         color: var(--text-secondary);
         padding: 0.3rem 0.6rem;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(var(--ink-rgb), 0.1);
         border-left-width: 2px;
         border-radius: 4px;
         transition: all 0.15s ease;
@@ -543,23 +527,23 @@ const measure = caseData('option-space-measurability', 2);
 
       .neighbour:hover {
         color: var(--text-primary);
-        border-color: rgba(255,255,255,0.25);
+        border-color: rgba(var(--ink-rgb), 0.25);
         text-decoration: none;
       }
 
-      .status-border-established { border-left-color: #4a9eff; }
-      .status-border-derived { border-left-color: #6abf4a; }
-      .status-border-contested { border-left-color: #e6a545; }
-      .status-border-open { border-left-color: #a66bd8; }
+      .status-border-established { border-left-color: var(--accent); }
+      .status-border-derived { border-left-color: var(--c-green); }
+      .status-border-contested { border-left-color: var(--c-amber); }
+      .status-border-open { border-left-color: var(--c-purple); }
 
       .status-dot {
         width: 7px; height: 7px; border-radius: 50%;
         display: inline-block;
       }
-      .status-dot-established { background: #4a9eff; }
-      .status-dot-derived { background: #6abf4a; }
-      .status-dot-contested { background: #e6a545; }
-      .status-dot-open { background: #a66bd8; }
+      .status-dot-established { background: var(--accent); }
+      .status-dot-derived { background: var(--c-green); }
+      .status-dot-contested { background: var(--c-amber); }
+      .status-dot-open { background: var(--c-purple); }
 
       .attack-cta {
         font-family: var(--font-mono);
@@ -568,7 +552,7 @@ const measure = caseData('option-space-measurability', 2);
         letter-spacing: 0.06em;
         padding: 0.5rem 1rem;
         border-radius: 4px;
-        border: 1px solid rgba(230, 165, 69, 0.4);
+        border: 1px solid rgba(var(--c-amber-rgb), 0.4);
         background: transparent;
         color: var(--amber);
         cursor: pointer;
@@ -576,9 +560,9 @@ const measure = caseData('option-space-measurability', 2);
       }
 
       .attack-cta:hover {
-        background: rgba(230, 165, 69, 0.1);
+        background: rgba(var(--c-amber-rgb), 0.1);
         border-color: var(--amber);
-        color: #fff;
+        color: var(--on-accent);
       }
 
       /* Bring your own */
@@ -605,11 +589,11 @@ const measure = caseData('option-space-measurability', 2);
 
       .inline-attack {
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--amber);
-        border: 1px solid rgba(230, 165, 69, 0.3);
+        border: 1px solid rgba(var(--c-amber-rgb), 0.3);
         border-radius: 3px;
         padding: 0.05em 0.4em;
         white-space: nowrap;
@@ -619,7 +603,7 @@ const measure = caseData('option-space-measurability', 2);
         font-family: var(--font-mono);
         font-size: 0.85em;
         color: var(--accent);
-        background: rgba(74, 158, 255, 0.06);
+        background: rgba(var(--accent-rgb), 0.06);
         padding: 0.05em 0.35em;
         border-radius: 3px;
       }
@@ -627,7 +611,7 @@ const measure = caseData('option-space-measurability', 2);
       .page-footer {
         margin-top: 2rem;
         padding-top: 2rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         color: var(--text-muted);
         font-size: 0.875rem;
       }

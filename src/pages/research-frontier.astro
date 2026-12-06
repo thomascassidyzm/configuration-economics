@@ -24,9 +24,6 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <title>Research Frontier — Configuration Economics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
       <PhoneNav />
   </head>
   <body>
@@ -140,18 +137,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
     <GuidePanel currentSection="Research Frontier" epistemicStatus="open" />
 
     <style>
-      :root {
-        --void: #0a0a0c;
-        --depth-1: #12121a;
-        --depth-2: #1a1a24;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -167,9 +153,9 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
         position: fixed;
         top: 0; left: 0; right: 0;
         height: 56px;
-        background: rgba(10, 10, 12, 0.95);
+        background: rgba(var(--ground-rgb), 0.95);
         backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
         display: flex;
         align-items: center;
         gap: 2rem;
@@ -250,7 +236,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       .frontier-block {
         margin-bottom: 4rem;
         padding-bottom: 2.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
       }
 
       .frontier-block:last-of-type {
@@ -271,8 +257,8 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
         line-height: 1;
       }
 
-      .block-marker.status-open { color: #a66bd8; }
-      .block-marker.status-contested { color: #e6a545; }
+      .block-marker.status-open { color: var(--c-purple); }
+      .block-marker.status-contested { color: var(--c-amber); }
 
       .block-title {
         font-family: var(--font-display);
@@ -285,7 +271,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
         font-family: var(--font-body);
         font-size: 0.8125rem;
         color: var(--text-muted);
-        font-style: italic;
+        font-style: normal;
       }
 
       .frontier-list {
@@ -298,7 +284,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
 
       .frontier-item {
         padding-left: 1.5rem;
-        border-left: 2px solid rgba(255,255,255,0.08);
+        border-left: 2px solid rgba(var(--ink-rgb), 0.08);
       }
 
       .item-head {
@@ -333,12 +319,12 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
         margin-top: 0.75rem;
         padding: 0.75rem 1rem;
         border-radius: 4px;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.05);
+        background: rgba(var(--ink-rgb), 0.02);
+        border: 1px solid rgba(var(--ink-rgb), 0.05);
       }
 
       .item-open {
-        border-left: 2px solid #a66bd8;
+        border-left: 2px solid var(--c-purple);
       }
 
       .item-predictive {
@@ -349,7 +335,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       .item-predictive .label {
         display: block;
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -364,13 +350,13 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       }
 
       .item-predictive p {
-        font-style: italic;
+        font-style: normal;
       }
 
       /* Status badges */
       .status {
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0.2rem 0.45rem;
@@ -380,36 +366,36 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       }
 
       .status-established {
-        color: #4a9eff;
-        border-color: rgba(74, 158, 255, 0.3);
-        background: rgba(74, 158, 255, 0.05);
+        color: var(--accent);
+        border-color: rgba(var(--accent-rgb), 0.3);
+        background: rgba(var(--accent-rgb), 0.05);
       }
 
       .status-derived {
-        color: #6abf4a;
-        border-color: rgba(106, 191, 74, 0.3);
-        background: rgba(106, 191, 74, 0.05);
+        color: var(--c-green);
+        border-color: rgba(var(--c-green-rgb), 0.3);
+        background: rgba(var(--c-green-rgb), 0.05);
       }
 
       .status-contested {
-        color: #e6a545;
-        border-color: rgba(230, 165, 69, 0.3);
-        background: rgba(230, 165, 69, 0.05);
+        color: var(--c-amber);
+        border-color: rgba(var(--c-amber-rgb), 0.3);
+        background: rgba(var(--c-amber-rgb), 0.05);
       }
 
       .status-open {
-        color: #a66bd8;
-        border-color: rgba(166, 107, 216, 0.3);
-        background: rgba(166, 107, 216, 0.05);
+        color: var(--c-purple);
+        border-color: rgba(var(--c-purple-rgb), 0.3);
+        background: rgba(var(--c-purple-rgb), 0.05);
       }
 
       .candidate {
         margin-top: 2rem;
         padding: 2rem;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.05);
+        background: rgba(var(--ink-rgb), 0.02);
+        border: 1px solid rgba(var(--ink-rgb), 0.05);
         border-radius: 6px;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
       }
 
       .candidate .block-marker {
@@ -430,7 +416,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       .candidate-note code {
         font-family: var(--font-mono);
         font-size: 0.8125rem;
-        background: rgba(255,255,255,0.06);
+        background: rgba(var(--ink-rgb), 0.06);
         padding: 0.15em 0.4em;
         border-radius: 3px;
       }
@@ -438,7 +424,7 @@ function formalDef(prop: typeof PROPOSITIONS[number]): string {
       .page-footer {
         margin-top: 4rem;
         padding-top: 2rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         color: var(--text-muted);
         font-size: 0.875rem;
       }

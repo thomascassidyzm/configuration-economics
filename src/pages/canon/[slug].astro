@@ -39,9 +39,6 @@ const { title, html, slug } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <title>{title} — Canon — Configuration Economics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
       <PhoneNav />
   </head>
   <body>
@@ -68,10 +65,10 @@ const { title, html, slug } = Astro.props;
     </main>
     <GuidePanel currentSection={`Canon · ${title}`} />
     <style is:global>
-      :root { --void:#0a0a0c; --text-primary:#e8e8f0; --text-secondary:#a0a0b8; --text-muted:#606080; --accent:#4a9eff; --status-open:#3fb8c4; --font-display:'Cormorant Garamond',serif; --font-body:'Sora',sans-serif; --font-mono:'JetBrains Mono',monospace; }
+      
       * { margin:0; padding:0; box-sizing:border-box; }
       body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -82,32 +79,37 @@ const { title, html, slug } = Astro.props;
       @media (min-width:1101px) { main { margin-right:460px; } }
       .page-header { margin-bottom:2rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
-      .status-badge { font-family:var(--font-mono); font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--accent); border:1px solid rgba(74,158,255,0.4); background:rgba(74,158,255,0.08); }
+      .status-badge { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--accent); border:1px solid rgba(var(--accent-rgb), 0.4); background:rgba(var(--accent-rgb), 0.08); }
       .filename { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); }
       .page-header h1 { font-family:var(--font-display); font-size:2.25rem; font-weight:400; line-height:1.25; }
-      .open-banner { margin-bottom:3rem; padding:1rem 1.25rem; background:rgba(74,158,255,0.05); border:1px solid rgba(74,158,255,0.2); border-left:2px solid var(--accent); border-radius:4px; }
-      .open-banner p { color:var(--text-secondary); font-size:0.875rem; line-height:1.65; }
+      .open-banner { margin-bottom:3rem; padding:1rem 1.25rem; background:rgba(var(--accent-rgb), 0.05); border:1px solid rgba(var(--accent-rgb), 0.2); border-left:2px solid var(--accent); border-radius:4px; }
+      .open-banner p { color:var(--text-secondary); font-size:0.9375rem; line-height:1.65; }
       .open-banner strong { color:var(--text-primary); font-weight:500; }
       .open-banner a, .page-footer a { color:var(--accent); text-decoration:none; }
-      .open-content { color:var(--text-secondary); font-size:0.9375rem; line-height:1.75; }
+      .open-content { color:var(--text-secondary); font-size:1rem; line-height:1.7; }
+      .open-content p, .open-content ul, .open-content ol, .open-content blockquote { max-width:var(--measure); }
       .open-content h1,.open-content h2,.open-content h3,.open-content h4 { font-family:var(--font-display); font-weight:500; color:var(--text-primary); line-height:1.3; }
-      .open-content h2 { font-size:1.625rem; margin:3rem 0 1.25rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.06); }
-      .open-content h3 { font-size:1.25rem; margin:2.25rem 0 1rem; }
-      .open-content h4 { font-size:1.0625rem; margin:1.75rem 0 0.75rem; }
+      /* Three clearly different levels: a section opens with a rule and space ABOVE it
+         (so the heading belongs to what follows), a sub-section is the body face in bold,
+         a minor heading is a small label. */
+      .open-content h2 { font-size:1.75rem; font-weight:500; line-height:1.2; margin:3.5rem 0 1.1rem; padding-top:1.5rem; border-top:1px solid rgba(var(--ink-rgb), 0.16); }
+      .open-content > h2:first-child { margin-top:0; padding-top:0; border-top:none; }
+      .open-content h3 { font-family:var(--font-body); font-size:1.15rem; font-weight:600; margin:2.25rem 0 0.75rem; }
+      .open-content h4 { font-family:var(--font-mono); font-size:0.78rem; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-secondary); margin:1.75rem 0 0.6rem; }
       .open-content p { margin-bottom:1.125rem; }
       .open-content em { color:var(--text-primary); font-style:italic; }
-      .open-content strong { color:var(--text-primary); font-weight:500; }
+      .open-content strong { color:var(--text-primary); font-weight:600; }
       .open-content a { color:var(--accent); text-decoration:none; }
       .open-content ul,.open-content ol { margin:0 0 1.25rem 1.5rem; padding-left:0.5rem; }
       .open-content li { margin-bottom:0.5rem; }
-      .open-content blockquote { margin:1.5rem 0; padding:0.75rem 1.25rem; background:rgba(255,255,255,0.02); border-left:2px solid var(--accent); color:var(--text-secondary); font-style:italic; }
-      .open-content code { font-family:var(--font-mono); font-size:0.8125rem; background:rgba(255,255,255,0.06); padding:0.15em 0.4em; border-radius:3px; color:var(--text-primary); }
-      .open-content hr { margin:3rem 0; border:none; border-top:1px solid rgba(255,255,255,0.08); }
+      .open-content blockquote { margin:1.5rem 0; padding:0.75rem 1.25rem; background:rgba(var(--ink-rgb), 0.02); border-left:2px solid var(--accent); color:var(--text-secondary); font-style: normal; }
+      .open-content code { font-family:var(--font-mono); font-size:0.8125rem; background:rgba(var(--ink-rgb), 0.06); padding:0.15em 0.4em; border-radius:3px; color:var(--text-primary); }
+      .open-content hr { margin:3rem 0; border:none; border-top:1px solid rgba(var(--ink-rgb), 0.08); }
       .open-content table { margin:1.5rem 0; width:100%; border-collapse:collapse; font-size:0.875rem; }
-      .open-content th,.open-content td { padding:0.6rem 0.85rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.06); vertical-align:top; }
+      .open-content th,.open-content td { padding:0.6rem 0.85rem; text-align:left; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); vertical-align:top; }
       .open-content th { font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:500; }
-      .page-footer { margin-top:5rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.06); color:var(--text-muted); font-size:0.875rem; }
-      @media (max-width:600px){ main{padding:80px 1.25rem 4rem;} .page-header h1{font-size:1.75rem;} .open-content h2{font-size:1.375rem;} }
+      .page-footer { margin-top:5rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
+      @media (max-width:600px){ main{padding:80px 1.25rem 4rem;} .page-header h1{font-size:1.75rem;} .open-content h2{font-size:1.5rem;} }
     </style>
   </body>
 </html>

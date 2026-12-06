@@ -33,9 +33,6 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <title>Overview — Configuration Economics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
       <PhoneNav />
   </head>
   <body>
@@ -124,18 +121,7 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
     <GuidePanel currentSection="Overview" epistemicStatus="established" />
 
     <style>
-      :root {
-        --void: #0a0a0c;
-        --depth-1: #12121a;
-        --depth-2: #1a1a24;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      
 
       * {
         margin: 0;
@@ -157,9 +143,9 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
         left: 0;
         right: 0;
         height: 56px;
-        background: rgba(10, 10, 12, 0.95);
+        background: rgba(var(--ground-rgb), 0.95);
         backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
         display: flex;
         align-items: center;
         gap: 2rem;
@@ -265,8 +251,8 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
       }
 
       .section-block {
-        padding-bottom: 2.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 2.75rem;
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
       }
 
       .section-block:last-child {
@@ -290,7 +276,8 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
 
       .section-title {
         font-family: var(--font-display);
-        font-size: 1.375rem;
+        font-size: 1.6rem;
+        line-height: 1.25;
         font-weight: 500;
         color: var(--text-primary);
         flex: 1;
@@ -301,12 +288,12 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
         font-family: var(--font-body);
         font-size: 0.8125rem;
         color: var(--text-muted);
-        font-style: italic;
+        font-style: normal;
       }
 
       .cross-cutting {
         margin-top: 2rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         padding-top: 2.5rem;
       }
 
@@ -317,7 +304,7 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
         flex-direction: column;
         gap: 1.25rem;
         margin-left: 1.25rem;
-        border-left: 1px solid rgba(255,255,255,0.06);
+        border-left: 1px solid rgba(var(--ink-rgb), 0.06);
         padding-left: 1.5rem;
       }
 
@@ -336,8 +323,8 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
 
       .prop-title {
         font-family: var(--font-body);
-        font-size: 0.9375rem;
-        font-weight: 500;
+        font-size: 1rem;
+        font-weight: 600;
         color: var(--accent);
         text-decoration: none;
       }
@@ -355,14 +342,14 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
       .no-props {
         color: var(--text-muted);
         font-size: 0.875rem;
-        font-style: italic;
+        font-style: normal;
         margin-left: 1.25rem;
       }
 
       /* Status badges (matches explore.astro) */
       .status {
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0.2rem 0.45rem;
@@ -372,33 +359,33 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
       }
 
       .status-established {
-        color: #4a9eff;
-        border-color: rgba(74, 158, 255, 0.3);
-        background: rgba(74, 158, 255, 0.05);
+        color: var(--accent);
+        border-color: rgba(var(--accent-rgb), 0.3);
+        background: rgba(var(--accent-rgb), 0.05);
       }
 
       .status-derived {
-        color: #6abf4a;
-        border-color: rgba(106, 191, 74, 0.3);
-        background: rgba(106, 191, 74, 0.05);
+        color: var(--c-green);
+        border-color: rgba(var(--c-green-rgb), 0.3);
+        background: rgba(var(--c-green-rgb), 0.05);
       }
 
       .status-contested {
-        color: #e6a545;
-        border-color: rgba(230, 165, 69, 0.3);
-        background: rgba(230, 165, 69, 0.05);
+        color: var(--c-amber);
+        border-color: rgba(var(--c-amber-rgb), 0.3);
+        background: rgba(var(--c-amber-rgb), 0.05);
       }
 
       .status-open {
-        color: #a66bd8;
-        border-color: rgba(166, 107, 216, 0.3);
-        background: rgba(166, 107, 216, 0.05);
+        color: var(--c-purple);
+        border-color: rgba(var(--c-purple-rgb), 0.3);
+        background: rgba(var(--c-purple-rgb), 0.05);
       }
 
       .page-footer {
         margin-top: 4rem;
         padding-top: 2rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         color: var(--text-muted);
         font-size: 0.875rem;
       }
@@ -422,7 +409,8 @@ const crossCutting = PROPOSITIONS.filter(p => !mappedIds.has(p.id));
         }
 
         .section-title {
-          font-size: 1.125rem;
+          font-size: 1.4rem;
+          flex-basis: 70%;
         }
 
         .prop-list {
