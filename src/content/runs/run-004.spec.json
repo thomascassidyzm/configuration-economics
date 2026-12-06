@@ -1,0 +1,27 @@
+{
+  "id": "run-004",
+  "title": "UK energy 2: Demand that can move in time — six hats",
+  "question": "Demand that can move in time: which GB loads can shift by hours (EV charging, heat pumps with storage, industrial processes), how much, and what would make it pay?",
+  "note": "src/content/open/NOTES-uk-energy-2-demand-in-time.md",
+  "researchContext": "Context: the room is working on a note about Great Britain's electricity and heat system (the transmission system operated by NESO, regulated by Ofgem; prices under the Ofgem cap). The note asks: Demand that can move in time: which GB loads can shift by hours (EV charging, heat pumps with storage, industrial processes), how much, and what would make it pay?",
+  "agents": [
+    "opus",
+    "sonnet",
+    "haiku"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series",
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "tokenShareForHats": 0.85,
+    "roundCostEstimate": 0.2,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}

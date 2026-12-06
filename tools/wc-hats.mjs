@@ -227,7 +227,9 @@ async function research(h, question, askedBy) {
 Finish with exactly two lines:
 ONE LINE: <the answer in one sentence, with the figure or finding and its date if it has one>
 SOURCES: <url> | <url>`;
-  const messages = [{ role: 'user', content: `Context: the room is working on a note about what a community energy "ratchet cell" in Bethesda (Dyffryn Ogwen, Gwynedd, North Wales; distribution network SP Energy Networks, SP Manweb licence area) takes from each level of government.\n\nQuestion: ${question}` }];
+  // The context comes from the spec; the Bethesda line is kept as the fallback so run-001 and run-002 reproduce.
+  const context = spec.researchContext || 'Context: the room is working on a note about what a community energy "ratchet cell" in Bethesda (Dyffryn Ogwen, Gwynedd, North Wales; distribution network SP Energy Networks, SP Manweb licence area) takes from each level of government.';
+  const messages = [{ role: 'user', content: `${context}\n\nQuestion: ${question}` }];
   const tools = [
     { type: 'web_search_20260209', name: 'web_search', max_uses: 8 },
     { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 3, max_content_tokens: 6000 },

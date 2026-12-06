@@ -1,0 +1,27 @@
+{
+  "id": "run-007",
+  "title": "UK energy 5: Heat already thrown away — six hats",
+  "question": "Heat already thrown away: how much GB heat demand could be met from waste heat (data centres, industry, sewers, the Underground), and what stands in the way?",
+  "note": "src/content/open/NOTES-uk-energy-5-waste-heat.md",
+  "researchContext": "Context: the room is working on a note about Great Britain's electricity and heat system (the transmission system operated by NESO, regulated by Ofgem; prices under the Ofgem cap). The note asks: Heat already thrown away: how much GB heat demand could be met from waste heat (data centres, industry, sewers, the Underground), and what stands in the way?",
+  "agents": [
+    "opus",
+    "sonnet",
+    "haiku"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series",
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "tokenShareForHats": 0.85,
+    "roundCostEstimate": 0.2,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}

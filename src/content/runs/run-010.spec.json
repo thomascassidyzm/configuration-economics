@@ -1,0 +1,27 @@
+{
+  "id": "run-010",
+  "title": "UK energy 8: Siting by default — six hats",
+  "question": "Siting by default: should new energy-hungry activity go where energy is, as a rule, and what would that rule cost and spare?",
+  "note": "src/content/open/NOTES-uk-energy-8-siting-by-default.md",
+  "researchContext": "Context: the room is working on a note about Great Britain's electricity and heat system (the transmission system operated by NESO, regulated by Ofgem; prices under the Ofgem cap). The note asks: Siting by default: should new energy-hungry activity go where energy is, as a rule, and what would that rule cost and spare?",
+  "agents": [
+    "opus",
+    "sonnet",
+    "haiku"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series",
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "tokenShareForHats": 0.85,
+    "roundCostEstimate": 0.2,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}

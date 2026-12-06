@@ -1,0 +1,27 @@
+{
+  "id": "run-003",
+  "title": "UK energy 1: Turning wind off and gas on — six hats",
+  "question": "Turning wind off and gas on: what did it cost GB in the last full year, where, and which single change would cut it most?",
+  "note": "src/content/open/NOTES-uk-energy-1-wind-off-gas-on.md",
+  "researchContext": "Context: the room is working on a note about Great Britain's electricity and heat system (the transmission system operated by NESO, regulated by Ofgem; prices under the Ofgem cap). The note asks: Turning wind off and gas on: what did it cost GB in the last full year, where, and which single change would cut it most?",
+  "agents": [
+    "opus",
+    "sonnet",
+    "haiku"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "run-002's settled shape, kept unchanged for the UK energy series",
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "tokenShareForHats": 0.85,
+    "roundCostEstimate": 0.2,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}
