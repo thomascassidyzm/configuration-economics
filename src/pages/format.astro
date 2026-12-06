@@ -1,5 +1,6 @@
 ---
 import Guide from '../components/Guide.astro';
+import Theme from '../components/Theme.astro';
 ---
 
 <!DOCTYPE html>
@@ -9,17 +10,8 @@ import Guide from '../components/Guide.astro';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Configuration Economics — Format Exploration</title>
 
-  <!-- Apply stored theme before first paint to avoid flash of wrong theme. -->
-  <script is:inline>
-    (function () {
-      try {
-        var stored = localStorage.getItem('format-theme');
-        if (stored === 'dark') {
-          document.documentElement.classList.add('dark-mode');
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <!-- The one palette and the light/dark switch, applied before first paint. -->
+  <Theme />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,32 +20,18 @@ import Guide from '../components/Guide.astro';
 
   <style>
     :root {
-      /* Warm cream palette - matches deep blue depth with warmth */
-      --cream-deep: #f8f5f0;
-      --cream-warm: #faf8f4;
-      --cream-light: #fcfbf8;
-      --cream-paper: #fffefa;
+      /* /format's own names, pointing at the one palette (src/styles/theme.css). */
+      --cream-deep: var(--void);
+      --cream-warm: var(--void);
+      --cream-light: var(--depth-1);
+      --cream-paper: var(--raised);
 
-      --ink-primary: #1a1816;
-      --ink-secondary: #3d3835;
-      --ink-muted: #6b6460;
-      --ink-faint: #9a948e;
+      --ink-primary: var(--text-primary);
+      --ink-secondary: var(--text-secondary);
+      --ink-muted: var(--text-muted);
+      --ink-faint: var(--text-muted);
 
-      /* Semantic colors - muted to work on cream */
-      --established: #2563a8;      /* Deep blue */
-      --contested: #b85c1a;        /* Warm amber */
-      --open: #6b4c9a;             /* Muted purple */
-      --derived: #1a7a5c;          /* Forest green */
-      --forming: #1a7a8a;          /* Teal — the entry rung */
-
-      /* Accent */
-      --accent: #2563a8;
-      --accent-soft: rgba(37, 99, 168, 0.08);
-
-      /* Typography */
-      --font-display: 'Cormorant Garamond', serif;
-      --font-body: 'Sora', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --accent-soft: rgba(var(--accent-rgb), 0.08);
 
       /* Spacing */
       --space-unit: 8px;
@@ -115,9 +93,9 @@ import Guide from '../components/Guide.astro';
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 30% 40%, rgba(37, 99, 168, 0.04) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 60%, rgba(107, 76, 154, 0.03) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 80%, rgba(26, 122, 92, 0.02) 0%, transparent 30%);
+        radial-gradient(ellipse at 30% 40%, rgba(var(--accent-rgb), 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(var(--c-purple-rgb), 0.03) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 80%, rgba(var(--c-green-rgb), 0.02) 0%, transparent 30%);
       animation: breathe 8s ease-in-out infinite;
     }
 
@@ -208,7 +186,7 @@ import Guide from '../components/Guide.astro';
       font-size: 0.75rem;
       color: var(--ink-faint);
       padding: calc(var(--space-unit) * 0.5) calc(var(--space-unit) * 1.5);
-      border: 1px solid rgba(0,0,0,0.1);
+      border: 1px solid rgba(var(--ink-rgb), 0.1);
       border-radius: 4px;
       margin-bottom: calc(var(--space-unit) * 8);
       background: var(--cream-light);
@@ -236,7 +214,7 @@ import Guide from '../components/Guide.astro';
       font-weight: 400;
       color: var(--ink-secondary);
       background: var(--cream-light);
-      border: 1px solid rgba(0,0,0,0.08);
+      border: 1px solid rgba(var(--ink-rgb), 0.08);
       padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 3);
       border-radius: 6px;
       cursor: pointer;
@@ -249,7 +227,7 @@ import Guide from '../components/Guide.astro';
       border-color: var(--accent);
       color: var(--ink-primary);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 12px rgba(var(--shade-rgb), calc(0.06 * var(--shade-k)));
     }
 
     .intent-option span {
@@ -292,7 +270,7 @@ import Guide from '../components/Guide.astro';
       margin-top: calc(var(--space-unit) * 2);
       font-size: 0.9375rem;
       color: var(--ink-muted);
-      font-style: italic;
+      font-style: normal;
     }
 
     .mode-cards {
@@ -303,7 +281,7 @@ import Guide from '../components/Guide.astro';
 
     .mode-card {
       background: var(--cream-paper);
-      border: 1px solid rgba(0,0,0,0.06);
+      border: 1px solid rgba(var(--ink-rgb), 0.06);
       border-radius: 12px;
       padding: calc(var(--space-unit) * 4);
       cursor: pointer;
@@ -327,7 +305,7 @@ import Guide from '../components/Guide.astro';
     .mode-card:hover {
       border-color: var(--card-accent, var(--accent));
       transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 20px 40px rgba(var(--shade-rgb), calc(0.08 * var(--shade-k)));
     }
 
     .mode-card:hover::before {
@@ -384,7 +362,7 @@ import Guide from '../components/Guide.astro';
       border-radius: 8px;
       background: var(--cream-paper);
       border-left: 3px solid var(--item-color);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(var(--shade-rgb), calc(0.04 * var(--shade-k)));
     }
 
     .epistemic-item[data-status="forming"] { --item-color: var(--forming); }
@@ -454,10 +432,10 @@ import Guide from '../components/Guide.astro';
 
     .content-pane {
       background: var(--cream-paper);
-      border: 1px solid rgba(0,0,0,0.06);
+      border: 1px solid rgba(var(--ink-rgb), 0.06);
       border-radius: 12px;
       padding: calc(var(--space-unit) * 5);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 16px rgba(var(--shade-rgb), calc(0.04 * var(--shade-k)));
     }
 
     .content-pane h3 {
@@ -483,7 +461,7 @@ import Guide from '../components/Guide.astro';
 
     .guide-pane {
       background: var(--cream-deep);
-      border: 1px solid rgba(0,0,0,0.06);
+      border: 1px solid rgba(var(--ink-rgb), 0.06);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
@@ -492,8 +470,8 @@ import Guide from '../components/Guide.astro';
 
     .guide-header {
       padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
-      background: rgba(0,0,0,0.02);
-      border-bottom: 1px solid rgba(0,0,0,0.04);
+      background: rgba(var(--ink-rgb), 0.02);
+      border-bottom: 1px solid rgba(var(--ink-rgb), 0.04);
       display: flex;
       align-items: center;
       gap: calc(var(--space-unit) * 1.5);
@@ -542,7 +520,7 @@ import Guide from '../components/Guide.astro';
 
     .guide-suggestions {
       padding: calc(var(--space-unit) * 3);
-      border-top: 1px solid rgba(0,0,0,0.04);
+      border-top: 1px solid rgba(var(--ink-rgb), 0.04);
     }
 
     .suggestion {
@@ -556,7 +534,7 @@ import Guide from '../components/Guide.astro';
     }
 
     .suggestion:hover {
-      background: rgba(0,0,0,0.03);
+      background: rgba(var(--ink-rgb), 0.03);
       color: var(--ink-secondary);
     }
 
@@ -582,14 +560,14 @@ import Guide from '../components/Guide.astro';
 
     .depth-layer {
       background: var(--cream-paper);
-      border: 1px solid rgba(0,0,0,0.06);
+      border: 1px solid rgba(var(--ink-rgb), 0.06);
       border-radius: 8px;
       padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 4);
       margin-bottom: calc(var(--space-unit) * 2);
       position: relative;
       transition: all 0.4s ease;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(var(--shade-rgb), calc(0.03 * var(--shade-k)));
     }
 
     .depth-layer::before {
@@ -662,7 +640,7 @@ import Guide from '../components/Guide.astro';
       transform: translateX(-50%);
       width: 1px;
       height: 80px;
-      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.1));
+      background: linear-gradient(180deg, transparent, rgba(var(--ink-rgb), 0.1));
     }
 
     .cta-text {
@@ -691,7 +669,7 @@ import Guide from '../components/Guide.astro';
       font-size: 0.75rem;
       color: var(--ink-faint);
       background: var(--cream-paper);
-      border: 1px solid rgba(0,0,0,0.08);
+      border: 1px solid rgba(var(--ink-rgb), 0.08);
       padding: calc(var(--space-unit) * 1) calc(var(--space-unit) * 2);
       border-radius: 6px;
       cursor: pointer;
@@ -729,26 +707,6 @@ import Guide from '../components/Guide.astro';
        Toggles via html.dark-mode class. All structural CSS above
        uses var() so only the variables flip.
        ================================ */
-
-    html.dark-mode {
-      --cream-deep: #0a0a0c;
-      --cream-warm: #0a0a0c;
-      --cream-light: #12121a;
-      --cream-paper: #0f0f15;
-
-      --ink-primary: #e8e8f0;
-      --ink-secondary: #c0c0d0;
-      --ink-muted: #a0a0b8;
-      --ink-faint: #606080;
-
-      --established: #4a9eff;
-      --contested: #e6a545;
-      --open: #a66bd8;
-      --derived: #6abf4a;
-
-      --accent: #4a9eff;
-      --accent-soft: rgba(74, 158, 255, 0.1);
-    }
 
     /* Surfaces that used semi-opaque whites need adjustment in dark mode. */
     html.dark-mode .arrival::before {
@@ -1043,24 +1001,20 @@ import Guide from '../components/Guide.astro';
     wireRoute('.intent-option');
     wireRoute('.mode-card');
 
-    // Theme toggle: flip html.dark-mode class, persist in localStorage,
-    // and keep the toggle button label in sync with current state.
+    // Theme toggle: the shared switch (Theme.astro) does the work and keeps
+    // this button's label in step; this page keeps its own button in the corner.
     const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
 
     function applyThemeLabel() {
       if (!themeToggle) return;
-      const isDark = document.documentElement.classList.contains('dark-mode');
-      const label = isDark
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark
         ? themeToggle.dataset.darkLabel ?? '◐ Light Mode'
         : themeToggle.dataset.lightLabel ?? '◐ Dark Mode';
-      themeToggle.textContent = label;
     }
 
     themeToggle?.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      try {
-        localStorage.setItem('format-theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
+      (window as any).ceTheme?.toggle();
       applyThemeLabel();
     });
 

@@ -1,0 +1,172 @@
+/*
+ * The one palette. Every page takes its colours from here (via PhoneNav, which
+ * every page carries in <head>). Light is the default; dark follows the phone
+ * (prefers-color-scheme) unless the reader has chosen with the ◐ switch, which
+ * is remembered in localStorage 'ce-theme' and applied before first paint as
+ * html[data-theme]. Values and contrast ratios are recorded in docs/DECISIONS.md.
+ *
+ * Light: warm paper and warm near-black ink, like a printed blueprint book.
+ * Dark: a lamp-lit room, warm charcoal (still dark enough for OLED to save
+ * power), off-white ink with warmth, a softer blue.
+ *
+ * *-rgb triples exist so translucent washes and hairlines can follow the theme:
+ * rgba(var(--ink-rgb), 0.06) is a faint line in either mode.
+ */
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+
+  --void: #f6f1e7;            /* the page: warm paper */
+  --depth-1: #efe8da;         /* a card on the page */
+  --depth-2: #e7dfcf;         /* a card in a card */
+  --raised: #fcf9f3;          /* a sheet lifted off the page */
+  --text-primary: #221d17;    /* ink */
+  --text-secondary: #4a4237;
+  --text-muted: #665d4f;
+  --accent: #2563a8;
+  --on-accent: #fffdf8;       /* text set on an accent fill */
+
+  --ground-rgb: 246, 241, 231;
+  --ink-rgb: 34, 29, 23;
+  --accent-rgb: 37, 99, 168;
+  --shade-rgb: 70, 52, 28;    /* shadows on paper are warm and light */
+  --shade-k: 0.35;
+
+  /* Named hues (rungs, verdicts, voices). Darkened on paper to stay legible. */
+  --c-teal: #0e737e;   --c-teal-rgb: 14, 115, 126;
+  --c-purple: #7446a8; --c-purple-rgb: 116, 70, 168;
+  --c-amber: #875a0e;  --c-amber-rgb: 135, 90, 14;
+  --c-gold: #7d6418;   --c-gold-rgb: 125, 100, 24;
+  --c-green: #386f20;  --c-green-rgb: 56, 111, 32;
+  --c-mint: #2a7553;   --c-mint-rgb: 42, 117, 83;
+  --c-orange: #a3501a; --c-orange-rgb: 163, 80, 26;
+  --c-red: #a84444;    --c-red-rgb: 168, 68, 68;
+  --c-rust: #a2482f;   --c-rust-rgb: 162, 72, 47;
+  --c-sun: #a8731a;    /* the drawn sun in the helix mark */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --void: #1a1815;
+  --depth-1: #221f1b;
+  --depth-2: #2b2722;
+  --raised: #221f1b;
+  --text-primary: #ece5d8;
+  --text-secondary: #c3b9a8;
+  --text-muted: #a09686;
+  --accent: #7cb1ea;
+  --on-accent: #12161c;
+
+  --ground-rgb: 26, 24, 21;
+  --ink-rgb: 236, 229, 216;
+  --accent-rgb: 124, 177, 234;
+  --shade-rgb: 0, 0, 0;
+  --shade-k: 1;
+
+  --c-teal: #4fbac4;   --c-teal-rgb: 79, 186, 196;
+  --c-purple: #b48ae0; --c-purple-rgb: 180, 138, 224;
+  --c-amber: #e6a545;  --c-amber-rgb: 230, 165, 69;
+  --c-gold: #d9b45e;   --c-gold-rgb: 217, 180, 94;
+  --c-green: #7cc45e;  --c-green-rgb: 124, 196, 94;
+  --c-mint: #6cc497;   --c-mint-rgb: 108, 196, 151;
+  --c-orange: #e0864a; --c-orange-rgb: 224, 134, 74;
+  --c-red: #d48080;    --c-red-rgb: 212, 128, 128;
+  --c-rust: #d6806a;   --c-rust-rgb: 214, 128, 106;
+  --c-sun: #ffd97a;
+}
+
+/* No script yet (or none at all): follow the phone. Same values as above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --void: #1a1815; --depth-1: #221f1b; --depth-2: #2b2722; --raised: #221f1b;
+    --text-primary: #ece5d8; --text-secondary: #c3b9a8; --text-muted: #a09686; --accent: #7cb1ea; --on-accent: #12161c;
+    --ground-rgb: 26, 24, 21; --ink-rgb: 236, 229, 216; --accent-rgb: 124, 177, 234; --shade-rgb: 0, 0, 0; --shade-k: 1;
+    --c-teal: #4fbac4; --c-teal-rgb: 79, 186, 196; --c-purple: #b48ae0; --c-purple-rgb: 180, 138, 224;
+    --c-amber: #e6a545; --c-amber-rgb: 230, 165, 69; --c-gold: #d9b45e; --c-gold-rgb: 217, 180, 94;
+    --c-green: #7cc45e; --c-green-rgb: 124, 196, 94; --c-mint: #6cc497; --c-mint-rgb: 108, 196, 151;
+    --c-orange: #e0864a; --c-orange-rgb: 224, 134, 74; --c-red: #d48080; --c-red-rgb: 212, 128, 128;
+    --c-rust: #d6806a; --c-rust-rgb: 214, 128, 106; --c-sun: #ffd97a;
+  }
+}
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Sora', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Page-level names, all pointing at the one palette. */
+  --status-open: var(--c-teal);
+  --status-frontier: var(--c-purple);
+  --open-purple: var(--c-purple);
+  --steelman-red: var(--c-red);
+  --amber: var(--c-amber);
+  --danger: var(--c-red);
+  --good: var(--c-mint);
+  --salviati: var(--accent);
+  --sagredo: var(--c-gold);
+  --simplicio: var(--c-rust);
+  --established: var(--accent);
+  --derived: var(--c-green);
+  --contested: var(--c-amber);
+  --open: var(--c-purple);
+  --forming: var(--c-teal);
+  --verdict-degrading: var(--c-red);
+  --verdict-preserving: var(--c-teal);
+  --verdict-expanding: var(--c-gold);
+  --verdict-ambiguous: var(--text-muted);
+
+  /* The Guide reads these. */
+  --guide-bg: var(--depth-1);
+  --guide-border: rgba(var(--ink-rgb), 0.1);
+  --guide-accent: var(--accent);
+  --guide-text: var(--text-primary);
+  --guide-text-secondary: var(--text-secondary);
+  --guide-muted: var(--text-muted);
+
+  /* Reading measure for long-form text. */
+  --measure: 68ch;
+}
+
+/* Readability floor: 1rem is 17px on phones and 18px from tablet up, so every
+   rem-sized line on every page grows with it; long-form text is set at 1rem.
+   Sora at 400 throughout (300 is too thin to read). */
+html { font-size: 106.25%; }
+@media (min-width: 768px) { html { font-size: 112.5%; } }
+body { font-weight: 400; -webkit-font-smoothing: antialiased; }
+
+/* Blueprint sheets: blue drawings with white ink. On paper they sit as a
+   mounted print, with a soft warm shadow and a hairline frame; on the dark
+   ground they need neither. */
+img[src*="/sheets/"] { border-radius: 6px; }
+:root[data-theme="light"] img[src*="/sheets/"],
+:root:not([data-theme]) img[src*="/sheets/"] {
+  box-shadow: 0 1px 2px rgba(70, 52, 28, 0.12), 0 8px 28px rgba(70, 52, 28, 0.16);
+  outline: 1px solid rgba(70, 52, 28, 0.12);
+  outline-offset: 0;
+}
+
+/* The one switch. PhoneNav puts it at the end of every page's top bar. */
+.ce-theme-switch {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.ce-theme-switch:hover { color: var(--accent); border-color: var(--accent); }
+.ce-theme-switch.floating { position: fixed; left: 1rem; bottom: 1rem; z-index: 200; background: var(--void); }
+
+/* Figures drawn on their own dark ground (inline SVG in notes) sit framed on light paper */
+:root[data-theme="light"] .open-content svg,
+:root[data-theme="light"] .open-content img {
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(var(--shade-rgb), 0.12), 0 6px 22px rgba(var(--shade-rgb), 0.14);
+}

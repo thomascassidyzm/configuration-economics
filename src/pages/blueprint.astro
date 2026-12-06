@@ -47,10 +47,10 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style is:global>
-      :root { --void:#0a0a0c; --text-primary:#e8e8f0; --text-secondary:#a0a0b8; --text-muted:#606080; --accent:#4a9eff; --font-display:'Cormorant Garamond',serif; --font-body:'Sora',sans-serif; --font-mono:'JetBrains Mono',monospace; }
+      
       * { margin:0; padding:0; box-sizing:border-box; }
       body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -62,11 +62,11 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
       .lede { color:var(--text-secondary); max-width:640px; margin:0 0 2.5rem; }
       .grid { display:grid; grid-template-columns:minmax(0,1fr); gap:2.5rem 2rem; }
       @media (min-width:700px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-      .sheet a.pic { display:block; border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.45); }
+      .sheet a.pic { display:block; border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(var(--shade-rgb), calc(0.45 * var(--shade-k))); }
       .sheet img { display:block; width:100%; height:auto; }
       .sheet-n { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-top:0.9rem; }
       .sheet-title { font-family:var(--font-display); font-size:1.35rem; line-height:1.25; color:var(--text-primary); margin:0.1rem 0 0.35rem; }
-      .sheet-title span { color:var(--text-secondary); font-style:italic; }
+      .sheet-title span { color:var(--text-secondary); font-style: normal; }
       .sheet p { color:var(--text-secondary); font-size:0.85rem; line-height:1.6; margin:0 0 0.35rem; }
       .sheet p strong { color:var(--text-primary); font-weight:400; }
       .sheet p a { color:var(--accent); text-decoration:none; }

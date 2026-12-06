@@ -1,0 +1,55 @@
+---
+// The one palette and the one light/dark switch. Carried by PhoneNav (which
+// every page has in <head>), and by /format directly.
+//  - Light by default; dark when the phone/OS asks for it; a choice made with
+//    the switch wins and is remembered ('ce-theme'; the old 'format-theme' is
+//    read once so a reader who chose dark on /format keeps it).
+//  - Applied before first paint as html[data-theme], so no flash.
+//  - html.dark-mode is kept in step for /format's own styles.
+import '../styles/theme.css';
+---
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function stored() {
+      try {
+        var v = localStorage.getItem('ce-theme') || localStorage.getItem('format-theme');
+        return v === 'dark' || v === 'light' ? v : null;
+      } catch (e) { return null; }
+    }
+    function current() { return stored() || (mq && mq.matches ? 'dark' : 'light'); }
+    function apply(t) {
+      d.setAttribute('data-theme', t);
+      d.classList.toggle('dark-mode', t === 'dark');
+      var bs = document.querySelectorAll('.ce-theme-switch');
+      for (var i = 0; i < bs.length; i++) label(bs[i], t);
+    }
+    function label(b, t) {
+      var next = t === 'dark' ? 'light' : 'dark';
+      b.textContent = '◐ ' + next;
+      b.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+      b.setAttribute('title', 'Switch to ' + next + ' mode');
+    }
+    function toggle() {
+      var t = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ce-theme', t); localStorage.removeItem('format-theme'); } catch (e) {}
+      apply(t);
+    }
+    apply(current());
+    if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!stored()) apply(current()); });
+    window.ceTheme = { toggle: toggle, current: function () { return d.getAttribute('data-theme'); } };
+
+    function mount() {
+      if (document.querySelector('.ce-theme-switch, .theme-toggle')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ce-theme-switch';
+      b.addEventListener('click', toggle);
+      var nav = document.querySelector('.top-nav');
+      if (nav) nav.appendChild(b); else { b.classList.add('floating'); document.body.appendChild(b); }
+      label(b, d.getAttribute('data-theme'));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  })();
+</script>

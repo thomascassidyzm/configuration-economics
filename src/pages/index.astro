@@ -22,20 +22,11 @@ import ScopeMap from '../components/ScopeMap.astro';
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <PhoneNav />
     <style>
-      :root {
-        --void: #0a0a0c;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { font-family: var(--font-body); background: var(--void); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
 
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(10,10,12,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
+      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
       .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
       .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
       .nav-link:hover { color:var(--accent); }
@@ -46,7 +37,7 @@ import ScopeMap from '../components/ScopeMap.astro';
       main { max-width: 1080px; margin: 0 auto; padding: 120px 2rem 5rem; }
       .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
       .hero-head, .hero-body { max-width: 640px; }
-      .hero-sheet { display: block; max-width: 520px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+      .hero-sheet { display: block; max-width: 520px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 40px rgba(var(--shade-rgb), calc(0.45 * var(--shade-k))); }
       .hero-sheet img { display: block; width: 100%; height: auto; }
       @media (min-width: 900px) {
         .hero { grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: auto 1fr; column-gap: 3.5rem; row-gap: 0.5rem; align-items: start; }
@@ -65,7 +56,7 @@ import ScopeMap from '../components/ScopeMap.astro';
       .note + .note { margin-top: 0.75rem; }
       .note { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
 
-      .side-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: 560px; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+      .side-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: 560px; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.06); }
 
       @media (max-width: 640px) {
         main { padding-left: 1.25rem; padding-right: 1.25rem; padding-bottom: 3.5rem; }

@@ -164,24 +164,7 @@ function parseMarkdown(text: string): string {
     <GuidePanel currentSection="Essay 1" epistemicStatus="Overview" />
 
     <style>
-      :root {
-        --void: #0a0a0c;
-        --depth-1: #12121a;
-        --depth-2: #1a1a24;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-
-        --established: #4a9eff;
-        --derived: #50c878;
-        --contested: #ffa500;
-        --open: #a855f7;
-
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      
 
       * {
         margin: 0;
@@ -204,9 +187,9 @@ function parseMarkdown(text: string): string {
         left: 0;
         right: 0;
         height: 56px;
-        background: rgba(10, 10, 12, 0.95);
+        background: rgba(var(--ground-rgb), 0.95);
         backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -236,7 +219,7 @@ function parseMarkdown(text: string): string {
       .version-link {
         color: var(--accent);
         text-decoration: none;
-        border-bottom: 1px dotted rgba(74, 158, 255, 0.3);
+        border-bottom: 1px dotted rgba(var(--accent-rgb), 0.3);
         padding-bottom: 1px;
       }
 
@@ -306,7 +289,7 @@ function parseMarkdown(text: string): string {
       .meta-status {
         color: var(--contested);
         padding: 0.2rem 0.5rem;
-        background: rgba(255, 165, 0, 0.1);
+        background: rgba(var(--c-amber-rgb), 0.1);
         border-radius: 3px;
       }
 
@@ -325,7 +308,7 @@ function parseMarkdown(text: string): string {
         font-size: 0.875rem;
         padding: 0.5rem 1rem;
         background: transparent;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(var(--ink-rgb), 0.1);
         color: var(--text-secondary);
         border-radius: 4px;
         cursor: pointer;
@@ -333,12 +316,12 @@ function parseMarkdown(text: string): string {
       }
 
       .mode-btn:hover {
-        border-color: rgba(255,255,255,0.2);
+        border-color: rgba(var(--ink-rgb), 0.2);
         color: var(--text-primary);
       }
 
       .mode-btn.active {
-        background: rgba(74, 158, 255, 0.1);
+        background: rgba(var(--accent-rgb), 0.1);
         border-color: var(--accent);
         color: var(--accent);
       }
@@ -352,8 +335,8 @@ function parseMarkdown(text: string): string {
         width: 260px;
         padding: 2rem 1rem;
         overflow-y: auto;
-        border-right: 1px solid rgba(255,255,255,0.06);
-        background: rgba(10, 10, 12, 0.5);
+        border-right: 1px solid rgba(var(--ink-rgb), 0.06);
+        background: rgba(var(--ground-rgb), 0.5);
       }
 
       .nav-label {
@@ -379,12 +362,12 @@ function parseMarkdown(text: string): string {
       }
 
       .section-link:hover {
-        background: rgba(255,255,255,0.05);
+        background: rgba(var(--ink-rgb), 0.05);
         color: var(--text-primary);
       }
 
       .section-link.active {
-        background: rgba(74, 158, 255, 0.1);
+        background: rgba(var(--accent-rgb), 0.1);
         color: var(--text-primary);
       }
 
@@ -415,7 +398,7 @@ function parseMarkdown(text: string): string {
       .status-legend {
         margin-top: 2rem;
         padding-top: 1rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
       }
 
       .legend-item {
@@ -480,7 +463,7 @@ function parseMarkdown(text: string): string {
         text-transform: uppercase;
         padding: 0.25rem 0.5rem;
         border-radius: 3px;
-        background: rgba(255,255,255,0.05);
+        background: rgba(var(--ink-rgb), 0.05);
       }
 
       .epistemic-badge.established { color: var(--established); border: 1px solid var(--established); }
@@ -494,14 +477,15 @@ function parseMarkdown(text: string): string {
         letter-spacing: 0.04em;
         padding: 0.25rem 0.5rem;
         border-radius: 3px;
-        border: 1px dashed rgba(255, 255, 255, 0.15);
-        color: var(--text-muted, rgba(255,255,255,0.4));
+        border: 1px dashed rgba(var(--ink-rgb), 0.15);
+        color: var(--text-muted, rgba(var(--ink-rgb), 0.4));
         white-space: nowrap;
         cursor: help;
       }
 
       .section-body {
-        font-size: 1.0625rem;
+        font-size: 1rem;
+        line-height: 1.7;
         color: var(--text-secondary);
       }
 
@@ -539,7 +523,7 @@ function parseMarkdown(text: string): string {
         padding-left: 1.5rem;
         position: relative;
         color: var(--text-secondary);
-        border-bottom: 1px solid rgba(255,255,255,0.04);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.04);
       }
 
       .key-points li:before {
@@ -554,7 +538,7 @@ function parseMarkdown(text: string): string {
         text-align: center;
         margin-bottom: 4rem;
         padding-bottom: 2rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
       }
 
       .academic-header h1 {
@@ -567,7 +551,7 @@ function parseMarkdown(text: string): string {
       .academic-subtitle {
         font-size: 1.125rem;
         color: var(--text-secondary);
-        font-style: italic;
+        font-style: normal;
         margin-bottom: 0.5rem;
       }
 
@@ -578,7 +562,7 @@ function parseMarkdown(text: string): string {
       }
 
       .abstract {
-        background: rgba(255,255,255,0.02);
+        background: rgba(var(--ink-rgb), 0.02);
         border-left: 3px solid var(--accent);
         padding: 1.5rem;
         margin-bottom: 3rem;
@@ -594,9 +578,9 @@ function parseMarkdown(text: string): string {
       }
 
       .abstract p {
-        font-size: 0.9375rem;
+        font-size: 1rem;
         color: var(--text-secondary);
-        line-height: 1.8;
+        line-height: 1.7;
       }
 
       .section-academic h2 {

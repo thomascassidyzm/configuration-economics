@@ -85,8 +85,8 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     right: 0;
     bottom: 0;
     width: 440px;
-    background: var(--guide-bg, #0d0d12);
-    border-left: 1px solid var(--guide-border, rgba(255,255,255,0.06));
+    background: var(--guide-bg, var(--void));
+    border-left: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.06));
     display: flex;
     flex-direction: column;
     font-family: 'Sora', system-ui, sans-serif;
@@ -95,7 +95,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 
   .guide-header {
     padding: 20px 24px;
-    border-bottom: 1px solid var(--guide-border, rgba(255,255,255,0.06));
+    border-bottom: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.06));
   }
 
   .guide-presence {
@@ -108,7 +108,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     animation: pulse 2s ease-in-out infinite;
   }
 
@@ -120,7 +120,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   .guide-title {
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -128,11 +128,11 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   /* Context */
   .guide-context {
     padding: 20px 24px;
-    border-bottom: 1px solid var(--guide-border, rgba(255,255,255,0.04));
+    border-bottom: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.04));
     display: flex;
     flex-direction: column;
     gap: 14px;
-    background: rgba(0,0,0,0.2);
+    background: rgba(var(--shade-rgb), calc(0.2 * var(--shade-k)));
   }
 
   .context-item {
@@ -143,21 +143,21 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 
   .context-label {
     font-size: 0.625rem;
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
 
   .context-value {
     font-size: 1rem;
-    color: var(--guide-text, #e8e8f0);
+    color: var(--guide-text, var(--text-primary));
     font-weight: 500;
   }
 
-  .status-established { color: #4a9eff; }
-  .status-derived { color: #50c878; }
-  .status-contested { color: #ffa500; }
-  .status-open { color: #a855f7; }
+  .status-established { color: var(--accent); }
+  .status-derived { color: var(--c-green); }
+  .status-contested { color: var(--c-amber); }
+  .status-open { color: var(--c-purple); }
 
   /* Messages */
   .guide-messages {
@@ -171,7 +171,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 
   .guide-welcome {
     font-size: 0.9375rem;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
     line-height: 1.7;
   }
 
@@ -193,21 +193,21 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   }
 
   .message.user {
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     color: white;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
   }
 
   .message.assistant {
-    background: rgba(255,255,255,0.04);
-    color: var(--guide-text-secondary, #a0a0b8);
+    background: rgba(var(--ink-rgb), 0.04);
+    color: var(--guide-text-secondary, var(--text-secondary));
     align-self: flex-start;
     border-bottom-left-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.05);
-    /* Alexander reads as a separate voice: serif italic, lighter than body */
+    border: 1px solid rgba(var(--ink-rgb), 0.05);
+    /* Alexander reads as a separate voice: the serif, upright for legibility */
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -219,12 +219,12 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
      .message.assistant doesn't carry Astro's scoped data attribute. */
   :global(.message.assistant p) { margin: 0 0 0.75em 0; }
   :global(.message.assistant p:last-child) { margin-bottom: 0; }
-  :global(.message.assistant strong) { color: #e8e8f0; font-weight: 600; font-style: normal; }
-  :global(.message.assistant em) { font-style: normal; opacity: 0.95; }
+  :global(.message.assistant strong) { color: var(--text-primary); font-weight: 600; font-style: normal; }
+  :global(.message.assistant em) { font-style: italic; opacity: 0.95; }
   :global(.message.assistant ul), :global(.message.assistant ol) { margin: 0.5em 0; padding-left: 1.5em; }
   :global(.message.assistant li) { margin-bottom: 0.25em; }
   :global(.message.assistant code) {
-    background: rgba(255,255,255,0.08);
+    background: rgba(var(--ink-rgb), 0.08);
     padding: 0.15em 0.4em;
     border-radius: 3px;
     font-family: 'JetBrains Mono', monospace;
@@ -235,7 +235,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   /* KaTeX-rendered math: not italic, sized to match the prose around it */
   :global(.message.assistant .katex) {
     font-style: normal;
-    color: #e8e8f0;
+    color: var(--text-primary);
     font-size: 1em;
   }
 
@@ -256,7 +256,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     gap: 8px;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(var(--ink-rgb), 0.08);
     font-style: normal;
   }
 
@@ -267,17 +267,17 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     letter-spacing: 0.03em;
     padding: 6px 12px;
     border-radius: 4px;
-    border: 1px solid #4a9eff;
+    border: 1px solid var(--accent);
     background: transparent;
-    color: #4a9eff;
+    color: var(--accent);
     cursor: pointer;
     transition: all 0.2s ease;
     text-transform: uppercase;
   }
 
   :global(.message.assistant .follow-up-btn:hover) {
-    background: rgba(74, 158, 255, 0.15);
-    color: #fff;
+    background: rgba(var(--accent-rgb), 0.15);
+    color: var(--on-accent);
   }
 
   /* Deeper-tier escalation buttons — distinct from follow-ups: re-answer
@@ -287,13 +287,13 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     gap: 8px;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px dashed rgba(255,255,255,0.06);
+    border-top: 1px dashed rgba(var(--ink-rgb), 0.06);
   }
 
   :global(.message.assistant .deeper-btn) {
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #a0a0b8;
+    border: 1px solid rgba(var(--ink-rgb), 0.1);
+    color: var(--text-secondary);
     font-family: 'JetBrains Mono', monospace;
     font-style: normal;
     font-size: 0.6875rem;
@@ -306,8 +306,8 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   }
 
   :global(.message.assistant .deeper-btn:hover) {
-    border-color: #4a9eff;
-    color: #e8e8f0;
+    border-color: var(--accent);
+    color: var(--text-primary);
   }
 
   /* Tier divider — appears between two assistant messages when the user
@@ -319,7 +319,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #606080;
+    color: var(--text-muted);
     padding: 6px 0 2px;
     opacity: 0.7;
   }
@@ -336,7 +336,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   :global(.typing-indicator span) {
     width: 6px;
     height: 6px;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     border-radius: 50%;
     animation: typing-pulse 1.2s infinite ease-in-out;
   }
@@ -357,8 +357,8 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   }
 
   .message.error {
-    background: rgba(255, 100, 100, 0.1);
-    color: #ff6b6b;
+    background: rgba(var(--c-red-rgb), 0.1);
+    color: var(--c-red);
   }
 
   /* Scroll indicator */
@@ -370,14 +370,14 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     border: none;
     color: white;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 10px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k)));
     transition: all 0.2s ease;
     z-index: 10;
     animation: bounce-hint 2s ease-in-out infinite;
@@ -394,25 +394,25 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    border-top: 1px solid var(--guide-border, rgba(255,255,255,0.04));
-    background: rgba(0,0,0,0.15);
+    border-top: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.04));
+    background: rgba(var(--shade-rgb), calc(0.15 * var(--shade-k)));
   }
 
   .suggestion {
     font-size: 0.8125rem;
     padding: 8px 14px;
     border-radius: 18px;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
     background: transparent;
-    color: var(--guide-text-secondary, #a0a0b8);
+    color: var(--guide-text-secondary, var(--text-secondary));
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
   }
 
   .suggestion:hover {
-    border-color: var(--guide-accent, #4a9eff);
-    color: var(--guide-text, #e8e8f0);
+    border-color: var(--guide-accent, var(--accent));
+    color: var(--guide-text, var(--text-primary));
   }
 
   .guide-suggestions.hidden {
@@ -422,19 +422,19 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   /* Input */
   .guide-input-form {
     padding: 20px 24px;
-    border-top: 1px solid var(--guide-border, rgba(255,255,255,0.06));
+    border-top: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.06));
     display: flex;
     gap: 10px;
-    background: rgba(0,0,0,0.2);
+    background: rgba(var(--shade-rgb), calc(0.2 * var(--shade-k)));
   }
 
   .guide-input {
     flex: 1;
     padding: 14px 18px;
     border-radius: 10px;
-    border: 1px solid var(--guide-border, rgba(255,255,255,0.1));
-    background: rgba(255,255,255,0.03);
-    color: var(--guide-text, #e8e8f0);
+    border: 1px solid var(--guide-border, rgba(var(--ink-rgb), 0.1));
+    background: rgba(var(--ink-rgb), 0.03);
+    color: var(--guide-text, var(--text-primary));
     font-size: 0.9375rem;
     font-family: inherit;
     outline: none;
@@ -442,18 +442,18 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   }
 
   .guide-input::placeholder {
-    color: var(--guide-muted, #606080);
+    color: var(--guide-muted, var(--text-muted));
   }
 
   .guide-input:focus {
-    border-color: var(--guide-accent, #4a9eff);
+    border-color: var(--guide-accent, var(--accent));
   }
 
   .guide-submit {
     padding: 12px 14px;
     border-radius: 8px;
     border: none;
-    background: var(--guide-accent, #4a9eff);
+    background: var(--guide-accent, var(--accent));
     color: white;
     cursor: pointer;
     display: flex;
@@ -480,13 +480,13 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: #12121a;
+    border: 1px solid rgba(var(--ink-rgb), 0.1);
+    background: var(--depth-1);
     cursor: pointer;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 20px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k)));
   }
 
   /* Mobile: Show trigger, hide panel */
@@ -500,9 +500,9 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       max-width: 380px;
       max-height: 70vh;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(var(--ink-rgb), 0.1);
       display: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 40px rgba(var(--shade-rgb), calc(0.4 * var(--shade-k)));
     }
 
     .guide-panel.mobile-open {

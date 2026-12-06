@@ -767,29 +767,7 @@ import PhoneNav from '../components/PhoneNav.astro';
     </script>
 
     <style>
-      :root {
-        --void: #0a0a0c;
-        --depth-1: #12121a;
-        --depth-2: #1a1a24;
-        --text-primary: #e8e8f0;
-        --text-secondary: #a0a0b8;
-        --text-muted: #606080;
-        --accent: #4a9eff;
-
-        --verdict-degrading: #c97070;
-        --verdict-preserving: #5fa8b2;
-        --verdict-expanding: #b39148;
-        --verdict-ambiguous: #8a8a99;
-
-        --cell-lit: #4f9e6a;       /* reachable — alive */
-        --cell-lit-glow: rgba(79, 158, 106, 0.55);
-        --cell-dark: #1c1c26;      /* foreclosed */
-        --danger: #c97070;
-
-        --font-display: 'Cormorant Garamond', serif;
-        --font-body: 'Sora', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-      }
+      :root { --cell-lit: var(--c-green); --cell-lit-glow: rgba(var(--c-green-rgb), 0.55); --cell-dark: var(--depth-2); }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -806,9 +784,9 @@ import PhoneNav from '../components/PhoneNav.astro';
         position: fixed;
         top: 0; left: 0; right: 0;
         height: 56px;
-        background: rgba(10, 10, 12, 0.95);
+        background: rgba(var(--ground-rgb), 0.95);
         backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
         display: flex;
         align-items: center;
         gap: 2rem;
@@ -865,7 +843,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         gap: 0.3rem;
         padding: 1.1rem 1.25rem;
         border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.07);
+        border: 1px solid rgba(var(--ink-rgb), 0.07);
         background: var(--depth-1);
         max-width: 30rem;
       }
@@ -903,7 +881,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       .turn-sep { opacity: 0.4; }
       .poly-readout { color: var(--text-secondary); }
       .poly-readout.readout-alarm { color: var(--danger); }
-      .game-state { font-family: var(--font-body); font-style: italic; }
+      .game-state { font-family: var(--font-body); font-style: normal; }
       .state-open { color: var(--cell-lit); }
       .state-warn { color: var(--verdict-expanding); }
       .state-closed { color: var(--danger); }
@@ -917,13 +895,13 @@ import PhoneNav from '../components/PhoneNav.astro';
       }
       .board {
         background: var(--depth-1);
-        border: 1px solid rgba(255,255,255,0.06);
+        border: 1px solid rgba(var(--ink-rgb), 0.06);
         border-radius: 10px;
         padding: 1rem 1.1rem 1.1rem;
         transition: opacity 0.5s ease, border-color 0.5s ease;
       }
       .board-closed {
-        border-color: rgba(201, 112, 112, 0.4);
+        border-color: rgba(var(--c-red-rgb), 0.4);
         opacity: 0.82;
       }
       .board-head { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; min-height: 2.6rem; }
@@ -948,7 +926,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--verdict-degrading);
-        border: 1px solid rgba(201,112,112,0.4);
+        border: 1px solid rgba(var(--c-red-rgb), 0.4);
         border-radius: 3px;
         padding: 0.1rem 0.3rem;
       }
@@ -975,14 +953,14 @@ import PhoneNav from '../components/PhoneNav.astro';
       }
       .cell.ghost-close {
         background: var(--verdict-degrading);
-        box-shadow: 0 0 6px rgba(201,112,112,0.6);
+        box-shadow: 0 0 6px rgba(var(--c-red-rgb), 0.6);
         transform: scale(0.86);
       }
       .cell.ghost-open {
-        background: rgba(79,158,106,0.45);
-        box-shadow: 0 0 6px rgba(79,158,106,0.4);
+        background: rgba(var(--c-green-rgb), 0.45);
+        box-shadow: 0 0 6px rgba(var(--c-green-rgb), 0.4);
         transform: scale(0.86);
-        outline: 1px dashed rgba(79,158,106,0.7);
+        outline: 1px dashed rgba(var(--c-green-rgb), 0.7);
       }
 
       /* meter */
@@ -991,7 +969,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         position: relative;
         height: 5px;
         border-radius: 3px;
-        background: rgba(255,255,255,0.07);
+        background: rgba(var(--ink-rgb), 0.07);
         overflow: visible;
       }
       .meter-fill {
@@ -1006,7 +984,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         position: absolute;
         top: -2px; bottom: -2px;
         width: 1px;
-        background: rgba(201,112,112,0.7);
+        background: rgba(var(--c-red-rgb), 0.7);
       }
       .meter-readout {
         display: flex;
@@ -1023,7 +1001,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       /* ---------- preview ---------- */
       .preview {
         background: var(--depth-2);
-        border: 1px solid rgba(74,158,255,0.18);
+        border: 1px solid rgba(var(--accent-rgb), 0.18);
         border-radius: 8px;
         padding: 0.9rem 1.1rem;
         margin-bottom: 1.5rem;
@@ -1045,8 +1023,8 @@ import PhoneNav from '../components/PhoneNav.astro';
       .preview-up .preview-dir { color: var(--cell-lit); }
       .preview-down .preview-dir { color: var(--verdict-degrading); }
       .preview-flat .preview-dir { color: var(--verdict-ambiguous); }
-      .preview-onclosed .preview-dir { color: var(--text-muted); font-style: italic; }
-      .preview-note { display: block; margin-top: 0.65rem; font-size: 0.74rem; color: var(--text-muted); font-style: italic; }
+      .preview-onclosed .preview-dir { color: var(--text-muted); font-style: normal; }
+      .preview-note { display: block; margin-top: 0.65rem; font-size: 0.74rem; color: var(--text-muted); font-style: normal; }
 
       /* ---------- deck ---------- */
       .deck-section { margin-bottom: 2.5rem; }
@@ -1063,7 +1041,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         letter-spacing: 0.06em;
         color: var(--text-secondary);
         background: transparent;
-        border: 1px solid rgba(255,255,255,0.15);
+        border: 1px solid rgba(var(--ink-rgb), 0.15);
         border-radius: 4px;
         padding: 0.4rem 0.8rem;
         cursor: pointer;
@@ -1087,7 +1065,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         gap: 0.4rem;
         padding: 0.85rem 0.95rem 0.9rem;
         background: var(--depth-1);
-        border: 1px solid rgba(255,255,255,0.07);
+        border: 1px solid rgba(var(--ink-rgb), 0.07);
         border-left: 3px solid var(--verdict-ambiguous);
         border-radius: 8px;
         cursor: pointer;
@@ -1129,7 +1107,7 @@ import PhoneNav from '../components/PhoneNav.astro';
         gap: 0.15rem;
         padding: 0.1rem 0.3rem;
         border-radius: 3px;
-        background: rgba(255,255,255,0.04);
+        background: rgba(var(--ink-rgb), 0.04);
       }
       .mini-board { opacity: 0.65; font-size: 0.62rem; }
       .mini-up { color: var(--cell-lit); }
@@ -1140,7 +1118,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       .log-section { margin-bottom: 3rem; }
       .log-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; margin-bottom: 1rem; }
       .log { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-      .log-empty { color: var(--text-muted); font-size: 0.875rem; font-style: italic; }
+      .log-empty { color: var(--text-muted); font-size: 0.875rem; font-style: normal; }
       .log-item {
         display: flex;
         align-items: center;
@@ -1165,7 +1143,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       /* ---------- reflection ---------- */
       .reflection {
         background: var(--depth-1);
-        border: 1px solid rgba(74,158,255,0.2);
+        border: 1px solid rgba(var(--accent-rgb), 0.2);
         border-radius: 10px;
         padding: 2rem;
         margin-bottom: 3rem;
@@ -1193,7 +1171,7 @@ import PhoneNav from '../components/PhoneNav.astro';
 
       /* ---------- disclaimer ---------- */
       .disclaimer {
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         padding-top: 2rem;
         margin-bottom: 3rem;
       }
@@ -1208,11 +1186,11 @@ import PhoneNav from '../components/PhoneNav.astro';
       .disclaimer em { color: var(--text-secondary); font-style: italic; }
       .disclaimer a { color: var(--accent); text-decoration: none; }
       .disclaimer a:hover { text-decoration: underline; }
-      .disclaimer-foot { font-style: italic; }
+      .disclaimer-foot { font-style: normal; }
 
       /* ---------- the infinite game (destination of the bridge) ---------- */
       .infinite {
-        border-top: 1px solid rgba(74,158,255,0.18);
+        border-top: 1px solid rgba(var(--accent-rgb), 0.18);
         padding-top: 2.5rem;
         margin-bottom: 3rem;
       }
@@ -1247,7 +1225,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       .infinite-foot {
         font-size: 0.875rem;
         color: var(--text-muted);
-        font-style: italic;
+        font-style: normal;
         margin-top: 1.5rem;
       }
       .infinite-foot a { color: var(--accent); font-style: normal; }
@@ -1256,7 +1234,7 @@ import PhoneNav from '../components/PhoneNav.astro';
       .page-footer {
         margin-top: 2rem;
         padding-top: 2rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
+        border-top: 1px solid rgba(var(--ink-rgb), 0.06);
         color: var(--text-muted);
         font-size: 0.875rem;
       }
