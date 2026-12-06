@@ -4,9 +4,8 @@
 // and the copy button hands over the same bytes, so what a reader sees is
 // exactly what their AI is told. There is no second copy to drift.
 import { marked } from 'marked';
-import { VERSION, BUILD } from '../lib/version';
 import seedRaw from '../content/seed.md?raw';
-import PhoneNav from '../components/PhoneNav.astro';
+import Sheet from '../layouts/Sheet.astro';
 import GuidePanel from '../components/GuidePanel.astro';
 import { seedPasteText } from '../lib/board';
 
@@ -15,77 +14,21 @@ const seedHtml = marked.parse(seedRaw, { async: false }) as string;
 const pasteText = seedPasteText(seedRaw);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>The Seed — Configuration Economics</title>
-    <script is:inline>
-      window.currentMode = 'essay';
-      window.currentSection = 'The Seed';
-    </script>
-    <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:820px; margin:0 auto; padding:100px 2rem 6rem; }
-      @media (min-width:1101px) { main { margin-right:460px; } }
-            h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; margin:0 0 0.5rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; margin:0 0 3rem; }
-      .lede strong { color:var(--text-primary); font-weight:400; }
-      .section-label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin:3.5rem 0 1.25rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); }
-      .seed { color:var(--text-secondary); font-size:0.9375rem; line-height:1.75; }
-      .seed h2 { font-family:var(--font-display); font-weight:500; color:var(--text-primary); font-size:1.625rem; margin:2.5rem 0 1.25rem; line-height:1.3; }
-      .seed p { margin-bottom:1.125rem; }
-      .seed em { color:var(--text-primary); font-style:italic; }
-      .seed strong { color:var(--text-primary); font-weight:500; }
-      .seed a { color:var(--accent); text-decoration:none; }
-      .seed ul,.seed ol { margin:0 0 1.25rem 1.5rem; padding-left:0.5rem; }
-      .seed li { margin-bottom:0.5rem; }
-      .seed code { font-family:var(--font-mono); font-size:0.8125rem; background:rgba(var(--ink-rgb), 0.06); padding:0.15em 0.4em; border-radius:3px; color:var(--text-primary); }
-      .doc { display:block; text-decoration:none; border:1px solid rgba(var(--ink-rgb), 0.08); border-radius:6px; padding:1.25rem 1.4rem; margin-bottom:1rem; transition:border-color 0.15s,background 0.15s; }
-      .doc:hover { border-color:rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.03); }
-      .doc-kind { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--status-open); }
-      .doc-title { font-family:var(--font-display); font-size:1.4rem; color:var(--text-primary); margin:0.2rem 0 0.4rem; }
-      .doc-blurb { color:var(--text-secondary); font-size:0.9rem; margin:0; }
-      .page-footer { margin-top:5rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
-      .page-footer a { color:var(--accent); text-decoration:none; }
-      .copy-bar { display:flex; gap:1rem; align-items:center; margin:0 0 2rem; flex-wrap:wrap; }
-      .copy-btn { font-family:var(--font-body); font-size:0.95rem; background:var(--accent); color:var(--on-accent); border:0; border-radius:6px; padding:0.7rem 1.3rem; cursor:pointer; }
-      .copy-note { color:var(--text-muted); font-size:0.85rem; }
-      .seed { border:1px solid rgba(var(--ink-rgb), 0.08); border-radius:8px; padding:2rem 2.2rem; }
-      .seed h1 { font-family:var(--font-display); font-weight:500; font-size:2rem; color:var(--text-primary); margin:0 0 1rem; }
-      .seed hr { border:0; border-top:1px solid rgba(var(--ink-rgb), 0.08); margin:2rem 0; }
-      .trial { color:var(--text-secondary); font-size:0.9375rem; }
-      .trial p { margin-bottom:1rem; }
-      .trial strong { color:var(--text-primary); font-weight:500; }
-      @media (max-width:640px) { main { padding-left:1.25rem; padding-right:1.25rem; } .seed { padding:1.25rem 1.1rem; } }
-    </style>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/seed" class="nav-link">Seed</a>
-        <a href="/board" class="nav-link">Board</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <a href="/open" class="nav-link">Work</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
-    <main>
+<Sheet
+  pageTitle="The Seed"
+  description="One brief you paste into your own AI."
+  section="use it"
+  refLabel="sheet U-01 · the seed"
+  statusLabel="live · seed v1.1"
+  guide
+>
+  <script is:inline>
+    window.currentMode = 'essay';
+    window.currentSection = 'The Seed';
+  </script>
+
       <h1>The Seed</h1>
-      <p class="lede">One brief you paste into your own AI. <strong>It does not ask you to believe anything. It points your AI along a direction: make the move that opens the most, lose nothing for good, and hand the next person an opening.</strong></p>
+      <p class="lede-note">One brief you paste into your own AI. <strong>It does not ask you to believe anything. It points your AI along a direction: make the move that opens the most, lose nothing for good, and hand the next person an opening.</strong></p>
 
       <div class="copy-bar">
         <button class="copy-btn" id="copy-seed" type="button">Copy the Seed</button>
@@ -109,8 +52,34 @@ const pasteText = seedPasteText(seedRaw);
       <div class="trial">
         <p><strong>v1.1, 2026-11-02, Tom Cassidy.</strong> Part 4 now opens with a step anyone with an AI can take now, and what needs a real person goes under a short list headed <em>Waits on a person</em>, with nobody asked until someone is actually known. Why: all three first openings were asks of people who were not in the room, so nobody could pick one up. Their part 4 was re-split on the Board the same day.</p>
       </div>
-    </main>
-    <GuidePanel currentSection="The Seed" epistemicStatus="forming" />
+
+  <GuidePanel currentSection="The Seed" epistemicStatus="forming" />
+
+  <style>
+    .lede-note { color: var(--text-secondary); border-left: 2px solid rgba(var(--c-teal-rgb), 0.4); padding-left: 1.2rem; margin: 1.25rem 0 2.5rem; max-width: var(--measure); }
+    .lede-note strong { color: var(--text-primary); font-weight: 400; }
+    /* Gold: the one live thing on this sheet — the button that hands the Seed over. */
+    .copy-bar { display: flex; gap: 1rem; align-items: center; margin: 0 0 2rem; flex-wrap: wrap; }
+    .copy-btn { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; background: var(--c-sun); color: var(--void); border: 0; border-radius: 6px; padding: 0.7rem 1.3rem; cursor: pointer; }
+    .copy-note { color: var(--text-muted); font-size: 0.85rem; }
+    /* The brief itself, drawn as a call-out on the sheet. */
+    .seed { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.75; border: 1.5px solid rgba(var(--ink-rgb), 0.65); padding: 2rem 2.2rem; }
+    .seed :global(h1) { font-family: var(--font-display); font-weight: 500; font-size: 2rem; color: var(--text-primary); margin: 0 0 1rem; max-width: none; }
+    .seed :global(h2) { font-family: var(--font-display); font-weight: 500; color: var(--text-primary); font-size: 1.625rem; margin: 2.5rem 0 1.25rem; line-height: 1.3; }
+    .seed :global(p) { margin-bottom: 1.125rem; }
+    .seed :global(em) { color: var(--text-primary); }
+    .seed :global(strong) { color: var(--text-primary); font-weight: 500; }
+    .seed :global(ul), .seed :global(ol) { margin: 0 0 1.25rem 1.5rem; padding-left: 0.5rem; }
+    .seed :global(li) { margin-bottom: 0.5rem; }
+    .seed :global(code) { font-family: var(--font-mono); font-size: 0.8125rem; background: rgba(var(--ink-rgb), 0.06); padding: 0.15em 0.4em; border-radius: 3px; color: var(--text-primary); }
+    .seed :global(hr) { border: 0; border-top: 1px solid rgba(var(--ink-rgb), 0.12); margin: 2rem 0; }
+    .section-label { font-family: var(--font-hand); font-size: 0.9rem; color: var(--text-secondary); margin: 3.5rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); }
+    .trial { color: var(--text-secondary); font-size: 0.9375rem; }
+    .trial p { margin-bottom: 1rem; }
+    .trial strong { color: var(--text-primary); font-weight: 500; }
+    @media (max-width: 640px) { .seed { padding: 1.25rem 1.1rem; } }
+  </style>
+
     <script>
       const btn = document.getElementById('copy-seed');
       const note = document.getElementById('copy-note');
@@ -120,5 +89,4 @@ const pasteText = seedPasteText(seedRaw);
         catch { if (note) note.textContent = 'Copy failed: select the text below by hand.'; }
       });
     </script>
-  </body>
-</html>
+</Sheet>
