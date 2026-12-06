@@ -150,5 +150,5 @@ Deployed on Vercel - auto-deploys from main branch.
 
 - Calm, invitational, legible design
 - Dark theme with blue accent (#4a9eff)
-- Fonts: Newsreader (display), Source Sans 3 (body), JetBrains Mono (code), loaded once in `src/components/Theme.astro`; the front page top alone keeps Cormorant Garamond and Sora
+- Fonts: Newsreader (display), Source Sans 3 (body), JetBrains Mono (code), Architects Daughter (hand lettering on sheet furniture only), loaded once in `src/components/Theme.astro`
 - No preaching, no urgency - let the physics speak

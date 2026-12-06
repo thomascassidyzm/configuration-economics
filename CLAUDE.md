@@ -27,8 +27,11 @@ The viable objective is a no-regret criterion over moves (keep R_living open), n
 - Epistemic rungs: `forming`, `established`, `derived`, `contested`, `open`.
 - Never hard-code counts or rosters in prose — read `propositions.ts` or the directory.
 - Alexander (the Guide) prompt: `src/lib/guide-prompt.ts`; endpoint `src/pages/api/guide.ts`.
-- Register: calm, invitational, legible; no preaching, no urgency — let the physics speak. Dark theme, blue accent
-  `#4a9eff`; Newsreader / Source Sans 3 / JetBrains Mono (the front page top keeps Cormorant Garamond / Sora).
+- Register: calm, invitational, legible; no preaching, no urgency — let the physics speak.
+- Design: the site is one bound set of drawings and every page is a sheet (`src/layouts/Sheet.astro`; recipe
+  `docs/design/SHEET-CONVERSION.md`). Light paper by default, dark follows the device. Newsreader / Source Sans 3 /
+  JetBrains Mono, Architects Daughter for hand lettering only. Gold marks only the one live thing a visitor can do
+  on a page; no paragraphs in italics.
 
 ## Working here
 

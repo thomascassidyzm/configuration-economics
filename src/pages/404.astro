@@ -1,0 +1,27 @@
+---
+// 404 — a sheet that is not in the set. The page is drawing furniture only:
+// it names the gap and hands the visitor the register, so every dead link
+// still ends at the whole set.
+import Sheet from '../layouts/Sheet.astro';
+import ScopeMap from '../components/ScopeMap.astro';
+---
+
+<Sheet
+  pageTitle="Sheet not in the set"
+  section="not in the set"
+  refLabel="sheet — · not issued"
+  statusLabel="no such sheet"
+  stampText="NOT IN THE SET"
+  stampVar="--text-muted"
+>
+  <h1>Sheet not in the set</h1>
+  <p class="lede">No sheet is filed at this address. The register below lists every sheet that is.</p>
+  <div class="reg-wrap">
+    <ScopeMap />
+  </div>
+</Sheet>
+
+<style>
+  .lede { margin-top: 1rem; }
+  .reg-wrap { margin-top: 2.6rem; }
+</style>

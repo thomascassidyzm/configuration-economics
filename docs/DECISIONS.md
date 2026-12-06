@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-12-06 — Direction A site-wide: the site is one bound set of drawings (job #200, Tom: "Yes to A with your amends")
+
+- **Ruling (Tom):** of the three directions mocked by job #102, A ("the drawing set") with three amends: gold marks only the one live thing a visitor can do on a page (the Seed and the Open Board on the cover); no paragraphs set in italics; the cover sentence approved as written.
+- **What changed:** `src/layouts/Sheet.astro` is the one page chrome: drawn frame on the drawing grid, top strip, title block (name, strap, sheet ref, how settled), optional angled stamp, and the shared interior conventions (`.rev` revision table, `.callout`, `figure.mounted`, `.standing`). `src/lib/sheet-register.ts` is the one list of sheets, read by the cover's register, the Overview's foot (`ScopeMap`) and the title blocks. `/open` notes are tracing-paper working sheets (dashed frame, WORKING SHEET stamp); canon pages are issued sheets (CANONICAL stamp); a proposition's climb is shown as a revision table read from `statusHistory`. The front page top moved to the new faces, so Cormorant Garamond and Sora are no longer loaded anywhere. A 404 sheet hands a dead link the register.
+- **Standing paragraphs:** provenance lines and [ASSEMBLER] paragraphs are upright, marked by a left rule, smaller size and tint. Inline emphasis inside a sentence stays italic.
+- **Guide:** the desktop panel no longer assumes the old fixed nav and the sheet clears its column; on phones the page carries enough foot that the floating trigger no longer covers text.
+- **Better × simpler × cheaper:** one layout instead of a head, nav and frame copied per page; one register instead of three hand-kept lists; one extra font face, no new dependency.
+- **No claims, statuses or prose changed.** New words are drawing furniture only (sheet refs, title-block fields, stamps, register headings); the recipe for converting a page is `docs/design/SHEET-CONVERSION.md`.
+- **Not on main:** the branch waits for Tom to see the gallery.
+
 ## 2026-12-06 — Newsreader and Source Sans 3; long pages broken into headed parts (job #35, Tom's brief)
 
 - **Brief (Tom):** readability "less good"; fonts, sizes, contrast and section organisation all open. No content cut, no wording changed, no page or function removed; the front page's top stays exactly as it is.
