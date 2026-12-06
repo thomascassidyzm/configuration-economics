@@ -1,6 +1,7 @@
 ---
 // The one palette and the one light/dark switch. Carried by PhoneNav (which
-// every page has in <head>), and by /format directly.
+// every page has in <head>), and by /format directly. It is also the ONE place
+// the web fonts are loaded; the families are named in theme.css (--font-*).
 //  - Light by default; dark when the phone/OS asks for it; a choice made with
 //    the switch wins and is remembered ('ce-theme'; the old 'format-theme' is
 //    read once so a reader who chose dark on /format keeps it).
@@ -8,6 +9,9 @@
 //  - html.dark-mode is kept in step for /format's own styles.
 import '../styles/theme.css';
 ---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <script is:inline>
   (function () {
     var d = document.documentElement;

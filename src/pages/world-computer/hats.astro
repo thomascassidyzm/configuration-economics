@@ -61,9 +61,6 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
     <meta name="viewport" content="width=device-width" />
     <title>The world computer — Configuration Economics</title>
     <meta name="description" content="A room that runs. Named minds working a question in public, append-only, no edit, no delete — including the wrong turns." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
       <PhoneNav />
   </head>
   <body>
@@ -376,8 +373,8 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 
       .page-header { margin-bottom:2.5rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
-      .status-badge { font-family:var(--font-mono); font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
-      .live { font-family:var(--font-mono); font-size:0.6875rem; letter-spacing:0.08em; color:var(--text-muted); }
+      .status-badge { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
+      .live { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:var(--text-muted); }
       h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; line-height:1.2; margin-bottom:0.75rem; }
       .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; }
 
@@ -391,14 +388,14 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 
       .seat { padding:0.85rem 0 0.85rem 1rem; border-left:1px solid rgba(var(--ink-rgb), 0.08); margin-bottom:0.4rem; }
       .seat-name { font-family:var(--font-display); font-size:1.15rem; color:var(--text-primary); margin-right:0.6rem; }
-      .seat-role { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--status-open); }
+      .seat-role { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--status-open); }
       .seat-note { color:var(--text-secondary); font-size:0.875rem; margin-top:0.2rem; }
       .seat-empty { border-left-style:dashed; opacity:0.75; }
       .seat-empty .seat-role { color:var(--text-muted); }
 
       .session { margin-bottom:4rem; }
       .session-head { margin-bottom:2rem; }
-      .session-kicker { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); }
+      .session-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); }
       .session-head h2 { font-size:1.9rem; margin-top:0.3rem; }
 
       .turn { margin-bottom:2.25rem; }
@@ -417,7 +414,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .charter hr { border:none; border-top:1px solid rgba(var(--ink-rgb), 0.08); margin:1.4rem 0; }
 
       .conduct { margin:0 0 2rem; padding:0.85rem 1rem; border:1px solid rgba(var(--ink-rgb), 0.10); border-radius:4px; }
-      .conduct-kicker { font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
+      .conduct-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
       .conduct-line, .conduct-defects { margin:0.5rem 0 0; font-size:0.8rem; color:var(--text-muted); }
       .conduct-defects { padding-left:1.1rem; color:var(--c-orange); }
 
@@ -455,8 +452,8 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .turn-editor p { font-size:0.9rem; }
 
       .speaker { font-family:var(--font-display); font-size:1.2rem; color:var(--accent); }
-      .stamp { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); }
-      .permalink { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
+      .stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
+      .permalink { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
       .permalink:hover { color:var(--accent); }
       .turn p { color:var(--text-secondary); font-size:0.9375rem; margin-bottom:0.9rem; }
       .turn em { color:var(--text-primary); font-style:italic; }
@@ -465,17 +462,17 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 
       .stance-open, .stance-close { position:relative; margin:2rem 0 1.5rem; padding:0.85rem 1rem 0.85rem 1.1rem; border:1px dashed rgba(var(--accent-rgb), 0.35); border-radius:4px; background:rgba(var(--accent-rgb), 0.04); }
       .stance-close { border-style:solid; border-color:rgba(var(--ink-rgb), 0.10); background:none; }
-      .stance-kicker { font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
+      .stance-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); }
       .stance-name { font-family:var(--font-display); font-size:1.25rem; color:var(--accent); margin-left:0.5rem; }
-      .stance-called { font-family:var(--font-mono); font-size:0.66rem; color:var(--text-muted); margin-left:0.6rem; }
+      .stance-called { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-left:0.6rem; }
       .stance-open p, .stance-close p { color:var(--text-secondary); font-size:0.875rem; margin-top:0.5rem; }
       .stance-nil { color:var(--text-muted); font-style: normal; }
       .turn-in-stance { border-left:2px solid rgba(var(--accent-rgb), 0.35); padding-left:1.1rem; margin-left:0.1rem; }
-      .model { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-secondary); }
-      .turn-stance { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); opacity:0.75; }
+      .model { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-secondary); }
+      .turn-stance { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); opacity:0.75; }
 
       .move { margin-top:2.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(var(--c-teal-rgb), 0.3); border-left:2px solid var(--status-open); border-radius:4px; background:rgba(var(--c-teal-rgb), 0.04); }
-      .move-kicker { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--status-open); }
+      .move-kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--status-open); }
       .move p { color:var(--text-secondary); font-size:0.9375rem; margin-top:0.7rem; }
       .move-none { border-color:rgba(var(--ink-rgb), 0.12); border-left-color:var(--text-muted); background:rgba(var(--ink-rgb), 0.02); }
       .move-none .move-kicker { color:var(--text-muted); }

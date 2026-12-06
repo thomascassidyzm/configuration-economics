@@ -28,7 +28,7 @@ The viable objective is a no-regret criterion over moves (keep R_living open), n
 - Never hard-code counts or rosters in prose — read `propositions.ts` or the directory.
 - Alexander (the Guide) prompt: `src/lib/guide-prompt.ts`; endpoint `src/pages/api/guide.ts`.
 - Register: calm, invitational, legible; no preaching, no urgency — let the physics speak. Dark theme, blue accent
-  `#4a9eff`; Cormorant Garamond / Sora / JetBrains Mono.
+  `#4a9eff`; Newsreader / Source Sans 3 / JetBrains Mono (the front page top keeps Cormorant Garamond / Sora).
 
 ## Working here
 

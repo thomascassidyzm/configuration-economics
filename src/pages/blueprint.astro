@@ -43,9 +43,6 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
     <meta name="viewport" content="width=device-width" />
     <title>The blueprint — Configuration Economics</title>
     <meta name="description" content="A living blueprint for a world that works for everybody, one hand-drawn sheet per idea." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style is:global>
       
       * { margin:0; padding:0; box-sizing:border-box; }
@@ -64,7 +61,7 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
       @media (min-width:700px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
       .sheet a.pic { display:block; border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(var(--shade-rgb), calc(0.45 * var(--shade-k))); }
       .sheet img { display:block; width:100%; height:auto; }
-      .sheet-n { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-top:0.9rem; }
+      .sheet-n { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-top:0.9rem; }
       .sheet-title { font-family:var(--font-display); font-size:1.35rem; line-height:1.25; color:var(--text-primary); margin:0.1rem 0 0.35rem; }
       .sheet-title span { color:var(--text-secondary); font-style: normal; }
       .sheet p { color:var(--text-secondary); font-size:0.85rem; line-height:1.6; margin:0 0 0.35rem; }

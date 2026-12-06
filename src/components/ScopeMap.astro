@@ -92,19 +92,21 @@ const ALSO = [
 </div>
 
 <style>
+  /* Each area is a headed block: a rule and a real heading above, then its
+     pages as rows parted by hairlines, so the eye finds the area first and the
+     page second. (Before: a small grey label over an unbroken run of links.) */
   .scope { text-align: left; }
   .scope-area {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text-muted);
-    margin: 0 0 0.9rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid rgba(var(--ink-rgb), 0.55);
   }
-  .use-cards { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .use-cards { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.9rem; }
   @media (min-width: 640px) { .use-cards { grid-template-columns: 1fr 1fr; } }
   .use-card {
     display: block;
@@ -118,41 +120,44 @@ const ALSO = [
   .use-card:hover { background: rgba(var(--accent-rgb), 0.14); transform: translateY(-2px); }
   .use-title {
     display: block;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 500;
     color: var(--text-primary);
     line-height: 1.2;
     margin-bottom: 0.3rem;
   }
-  .use-line { display: block; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+  .use-line { display: block; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
 
-  .scope-areas { display: grid; grid-template-columns: 1fr; gap: 2.25rem; margin-top: 2.75rem; }
-  @media (min-width: 900px) { .scope-areas { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .scope-areas { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3.25rem; }
+  @media (min-width: 900px) { .scope-areas { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
   .scope-group ul { list-style: none; margin: 0; padding: 0; }
-  .scope-group li { margin: 0 0 0.85rem; }
-  .scope-link { display: block; text-decoration: none; }
+  .scope-group li { margin: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+  .scope-group li:last-child { border-bottom: none; }
+  .scope-link { display: block; text-decoration: none; padding: 0.8rem 0; }
   .scope-title {
     display: block;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    color: var(--text-primary);
-    line-height: 1.25;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.3;
     transition: color 0.15s ease;
   }
-  .scope-line { display: block; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.1rem; }
-  .scope-link:hover .scope-title { color: var(--accent); }
-  .here .scope-title, .use-card.here .use-title { color: var(--accent); }
+  .scope-line { display: block; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.15rem; }
+  .scope-link:hover .scope-title { text-decoration: underline; }
+  .here .scope-title, .use-card.here .use-title { color: var(--text-primary); }
 
-  .scope-also { margin-top: 2.25rem; font-size: 0.82rem; color: var(--text-muted); }
+  .scope-also { margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid rgba(var(--ink-rgb), 0.16); font-size: 0.95rem; color: var(--text-muted); }
   .scope-also a { color: var(--text-secondary); text-decoration: none; }
   .scope-also a:hover { color: var(--accent); }
   .scope-also .dot { margin: 0 0.6rem; }
 
   /* Compact: Overview's foot. Same areas, titles only, tighter. */
+  .compact .scope-area { font-size: 1.3rem; }
   .compact .use-card { padding: 0.85rem 1.1rem; }
   .compact .use-title { font-size: 1.3rem; }
-  .compact .scope-areas { margin-top: 2rem; gap: 1.75rem; }
-  .compact .scope-group li { margin-bottom: 0.45rem; }
-  .compact .scope-title { font-size: 1.1rem; }
+  .compact .scope-areas { margin-top: 2.25rem; gap: 2rem; }
+  .compact .scope-link { padding: 0.5rem 0; }
+  .compact .scope-title { font-size: 1.05rem; }
 </style>

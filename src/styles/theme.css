@@ -92,9 +92,13 @@
 }
 
 :root {
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Sora', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* The faces. Loaded once, in src/components/Theme.astro; change both together.
+     Newsreader: a text serif drawn for screens, with optical sizes, so a small
+     heading keeps its strokes. Source Sans 3: a humanist sans, narrower than a
+     geometric one, so a phone line holds more words. */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Page-level names, all pointing at the one palette. */
   --status-open: var(--c-teal);
@@ -129,12 +133,18 @@
   --measure: 68ch;
 }
 
-/* Readability floor: 1rem is 17px on phones and 18px from tablet up, so every
+/* Readability floor: 1rem is 18px on phones and 19px from tablet up, so every
    rem-sized line on every page grows with it; long-form text is set at 1rem.
-   Sora at 400 throughout (300 is too thin to read). */
-html { font-size: 106.25%; }
-@media (min-width: 768px) { html { font-size: 112.5%; } }
+   (Source Sans 3 has a smaller body than Sora at the same size, so the root is
+   one pixel up on the previous link's 17/18.) Body weight 400 throughout. */
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (min-width: 768px) { html { font-size: 118.75%; } }
 body { font-weight: 400; -webkit-font-smoothing: antialiased; }
+
+/* Headings that run to two lines sit tight, whatever leading the page's body
+   text uses. :where() keeps this below any page that sets its own. */
+:where(h1) { line-height: 1.15; }
+:where(h2, h3, h4) { line-height: 1.25; }
 
 /* Blueprint sheets: blue drawings with white ink. On paper they sit as a
    mounted print, with a soft warm shadow and a hairline frame; on the dark
@@ -170,3 +180,9 @@ img[src*="/sheets/"] { border-radius: 6px; }
   border-radius: 6px;
   box-shadow: 0 1px 2px rgba(var(--shade-rgb), 0.12), 0 6px 22px rgba(var(--shade-rgb), 0.14);
 }
+
+/* A long path or identifier in inline code breaks rather than pushing the page
+   wider than a phone (which made the browser shrink the whole page to fit). */
+:where(code) { overflow-wrap: anywhere; }
+/* A preformatted block scrolls sideways inside itself for the same reason. */
+:where(pre) { max-width: 100%; overflow-x: auto; }
