@@ -6,12 +6,11 @@
 // Watchers watch; they cannot contribute, and nothing they do reaches the
 // participants. Turns arrive by commit; the deploy publishes them.
 import { marked } from 'marked';
-import { VERSION, BUILD } from '../../lib/version';
 import charterRaw from '../../content/charter.md?raw';
 import { readLiveRoom } from '../../lib/room-live';
 import { loadRoom, SEATS, hatRotation, rotationDefects, conductorCadence, panelDefects, parseHatStance } from '../../lib/room';
 import type { RoomItem, RoomTurn } from '../../lib/room';
-import PhoneNav from '../../components/PhoneNav.astro';
+import Sheet from '../../layouts/Sheet.astro';
 
 /**
  * The strip, cut into grounds. A run of turns under one hat is ONE ground, so
@@ -54,31 +53,15 @@ const lastIndex = total - 1;
 const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>The world computer — Configuration Economics</title>
-    <meta name="description" content="A room that runs. Named minds working a question in public, append-only, no edit, no delete — including the wrong turns." />
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/world-computer" class="nav-link">The room now</a>
-        <a href="/world-computer/carried" class="nav-link">The carried arm</a>
-        <a href="/open" class="nav-link">Work</a>
-        <a href="/method" class="nav-link">Method</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="The six-hat sessions"
+  description="A room that runs. Named minds working a question in public, append-only, no edit, no delete — including the wrong turns."
+  section="watch it work"
+  refLabel="sheet W-03 · the hats sessions"
+  statusLabel="kept as they ran"
+>
 
-    <main>
-      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:2rem;padding:0.7rem 1rem;border:1px solid rgba(var(--accent-rgb), 0.25);border-radius:4px;">This is the archive of the six-hat sessions of September 2026, kept as they ran. The room has since been rebuilt as three seats and bounded runs: <a href="/world-computer" style="color:var(--accent)">the world computer now</a>.</p>
+      <p class="standing" style="margin-bottom:2rem;">This is the archive of the six-hat sessions of September 2026, kept as they ran. The room has since been rebuilt as three seats and bounded runs: <a href="/world-computer" style="color:var(--accent)">the world computer now</a>.</p>
       <header class="page-header">
         <div class="header-meta">
           <span class="status-badge">ROOM · APPEND-ONLY</span>
@@ -181,7 +164,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
               <article class={`turn${item.turn.stance ? ' turn-in-stance' : ''}${isConductor(item.turn) ? ' turn-editor' : ''}`} id={`t${item.turn.index}`} data-index={item.turn.index}>
                 <div class="turn-head">
                   <span class="speaker">{item.turn.speaker}</span>
-                  <span class="stamp">{item.turn.stamp}</span>
+                  <span class="turn-stamp">{item.turn.stamp}</span>
                   {item.turn.model && <span class="model">{item.turn.model} · as of {item.turn.stamp}</span>}
                   {/* THE HAT IS NEVER NAMED IN WORDS. A chip reading "in
                       white hat, round one" is exactly the caption the drawn
@@ -222,7 +205,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       <footer class="page-footer">
         <p>The other arm of the experiment — hand-carried, not live, no wire into anything, and so far run against Gemini — is <a href="/world-computer/carried">the carried arm</a>, where every turn names the model behind it as of that turn. The room is a surface of <a href="/">Configuration Economics</a>. The working documents live at <a href="/open">/open</a>; the method that produces them is at <a href="/method">/method</a>.</p>
       </footer>
-    </main>
+
 
     <script define:vars={{ lastIndex, lastSession }}>
       // A watcher should not have to reload. This asks a read-only endpoint
@@ -292,7 +275,7 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
         speaker.className = 'speaker';
         speaker.textContent = turn.speaker;
         const stamp = document.createElement('span');
-        stamp.className = 'stamp';
+        stamp.className = 'turn-stamp';
         stamp.textContent = turn.stamp;
         head.append(speaker, stamp);
         if (turn.model) {
@@ -359,23 +342,11 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
     </script>
 
     <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:760px; margin:0 auto; padding:100px 2rem 6rem; }
 
       .page-header { margin-bottom:2.5rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
       .status-badge { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
       .live { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:var(--text-muted); }
-      h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; line-height:1.2; margin-bottom:0.75rem; }
       .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; }
 
       .rules, .seats { margin-bottom:3rem; }
@@ -400,9 +371,6 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
 
       .turn { margin-bottom:2.25rem; }
       .turn-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.6rem; }
-      /* The charter, published so a reader can judge the room against its
-         actual grounding. Set quieter than the record: it is the standing text
-         the room carries, not something anybody said. */
       .charter { margin:0 0 3rem; padding:1.4rem 1.6rem; border:1px solid rgba(var(--ink-rgb), 0.10); border-left:2px solid var(--accent); border-radius:4px; background:rgba(var(--accent-rgb), 0.03); }
       .charter h2 { font-family:var(--font-display); font-size:1.3rem; margin:0 0 0.9rem; }
       .charter p { color:var(--text-secondary); font-size:0.9rem; margin:0 0 0.85rem; max-width:40rem; }
@@ -418,41 +386,29 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .conduct-line, .conduct-defects { margin:0.5rem 0 0; font-size:0.8rem; color:var(--text-muted); }
       .conduct-defects { padding-left:1.1rem; color:var(--c-orange); }
 
-      /* THE HAT IS DRAWN, NOT LABELLED.
-         The colour of the environment changes as the room moves through hats,
-         so a reader scrolling never has to work out which hat is in play. It
-         is the GROUND of a stretch of room, never a badge on a message, and it
-         is deliberately quiet: the transitions are where it reads. If it
-         needed a caption the colour would have failed, so there is no legend
-         and no key anywhere on this page. */
       .ground { --wash:transparent; --edge:transparent; position:relative; padding:0.1rem 1.25rem; margin:0 -1.25rem; background:var(--wash); transition:background 400ms ease; }
       .ground::before, .ground::after { content:''; position:absolute; left:0; right:0; height:4.5rem; pointer-events:none; }
       .ground::before { top:-4.5rem; background:linear-gradient(to bottom, transparent, var(--wash)); }
       .ground::after { bottom:-4.5rem; background:linear-gradient(to top, transparent, var(--wash)); }
       .ground[class*="ground-"] { box-shadow:inset 2px 0 0 var(--edge); }
 
-      .ground-white  { --wash:rgba(var(--ink-rgb), 0.050); --edge:rgba(var(--ink-rgb), 0.30); }
+      .ground-white { --wash:rgba(var(--ink-rgb), 0.050); --edge:rgba(var(--ink-rgb), 0.30); }
       .ground-yellow { --wash:rgba(var(--c-amber-rgb), 0.055);  --edge:rgba(var(--c-amber-rgb), 0.34); }
-      .ground-black  { --wash:rgba(var(--ground-rgb), 0.55);        --edge:rgba(var(--ink-rgb), 0.26); }
-      .ground-green  { --wash:rgba(var(--c-mint-rgb), 0.048);  --edge:rgba(var(--c-mint-rgb), 0.30); }
-      .ground-red    { --wash:rgba(var(--c-red-rgb), 0.055); --edge:rgba(var(--c-red-rgb), 0.32); }
-      .ground-blue   { --wash:rgba(var(--accent-rgb), 0.050);  --edge:rgba(var(--accent-rgb), 0.32); }
+      .ground-black { --wash:rgba(var(--ground-rgb), 0.55);        --edge:rgba(var(--ink-rgb), 0.26); }
+      .ground-green { --wash:rgba(var(--c-mint-rgb), 0.048);  --edge:rgba(var(--c-mint-rgb), 0.30); }
+      .ground-red { --wash:rgba(var(--c-red-rgb), 0.055); --edge:rgba(var(--c-red-rgb), 0.32); }
+      .ground-blue { --wash:rgba(var(--accent-rgb), 0.050);  --edge:rgba(var(--accent-rgb), 0.32); }
 
-      /* Under a drawn hat the refusal is the only thing that stays — it is
-         substance, not a caption — so it reads as the room's own aside. */
       .stance-drawn { border:none; background:none; padding:1.5rem 0 0.5rem; margin:0; }
       .stance-drawn p { font-size:0.875rem; color:var(--text-muted); font-style: normal; max-width:34rem; }
 
-      /* The conductor's interventions appear IN the page, like a strip
-         editor's box: a visibly different register, on the record, so a
-         redirect can be judged rather than being a hidden hand. */
       .turn-editor { border:1px solid rgba(var(--accent-rgb), 0.30); background:rgba(var(--accent-rgb), 0.045); border-radius:3px; padding:1.1rem 1.25rem 0.4rem; margin:2.5rem 0; }
       .turn-editor .turn-head { margin-bottom:0.5rem; }
       .turn-editor .speaker { font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.14em; }
       .turn-editor p { font-size:0.9rem; }
 
       .speaker { font-family:var(--font-display); font-size:1.2rem; color:var(--accent); }
-      .stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
+      .turn-stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
       .permalink { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
       .permalink:hover { color:var(--accent); }
       .turn p { color:var(--text-secondary); font-size:0.9375rem; margin-bottom:0.9rem; }
@@ -485,17 +441,24 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
          is the hat, and cropping it would crop the only signal — while the
          nav stops pretending to be one fixed-height line and simply wraps,
          with the build stamp dropped because it is the least of it. */
-      @media (max-width:600px){
-        main{padding:1.25rem 1.25rem 4rem;} h1{font-size:2rem;} .session-head h2{font-size:1.5rem;}
-        .top-nav{position:static; height:auto; padding:0.6rem 1.25rem; gap:0.75rem; flex-wrap:wrap;}
-        .nav-right{gap:0.75rem; margin-left:0; width:100%;}
-        .nav-build{display:none;}
-        .nav-link{font-size:0.8rem;}
-        .charter{padding:1.1rem 1.15rem;}
-        .turn-head{flex-wrap:wrap; gap:0.4rem 0.6rem;}
-        .permalink{margin-left:0;}
-        .turn-editor{padding:0.9rem 1rem 0.3rem; margin:1.8rem 0;}
+      @media (max-width:600px){ .session-head h2 {font-size:1.5rem;}
+        .charter {padding:1.1rem 1.15rem;}
+        .turn-head {flex-wrap:wrap; gap:0.4rem 0.6rem;}
+        .permalink {margin-left:0;}
+        .turn-editor {padding:0.9rem 1rem 0.3rem; margin:1.8rem 0;}
       }
-    </style>
-  </body>
-</html>
+    
+      /* —— The set's conventions (direction A) —— */
+      .page-header h1 { font-size:2.1rem; font-weight:500; }
+      .status-badge { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; padding:0; border:none; border-radius:0; background:none; }
+      .live, .side, .seat-role, .session-kicker, .conduct-kicker, .stance-kicker, .stance-called, .model, .turn-stance, .carried, .move-kicker, .turn-editor .speaker { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; }
+      .rules .naming, .rules .null, .rules .failure, .rules .correction { background:none; border:none; border-left:2px solid rgba(var(--ink-rgb), 0.5); border-radius:0; padding:0.1rem 0 0.1rem 1rem; font-size:0.93rem; }
+      .charter { border:none; border-top:2px solid rgba(var(--ink-rgb), 0.65); border-bottom:1px solid rgba(var(--ink-rgb), 0.3); border-radius:0; background:none; padding:1.1rem 0 1.2rem; }
+      .conduct { border:none; border-top:1px solid rgba(var(--ink-rgb), 0.3); border-bottom:1px solid rgba(var(--ink-rgb), 0.3); border-radius:0; padding:0.8rem 0; }
+      .turn-editor { border:1px solid rgba(var(--ink-rgb), 0.45); background:none; border-radius:0; }
+      .stance-open, .stance-close { border:none; border-top:1.5px dashed rgba(var(--ink-rgb), 0.5); border-bottom:1.5px dashed rgba(var(--ink-rgb), 0.5); border-radius:0; background:none; padding:0.7rem 0; }
+      .move { border:1px solid rgba(var(--ink-rgb), 0.45); border-radius:0; background:none; }
+      .page-footer { border-top:2px solid rgba(var(--ink-rgb), 0.55); }
+      .sheet-body .lede { border-left:none; padding-left:0; }
+  </style>
+</Sheet>

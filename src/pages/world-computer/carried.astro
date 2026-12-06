@@ -18,9 +18,8 @@
 //
 // Turns are minutes to hours apart and every one of them says so, because the
 // latency is the experiment rather than a defect to smooth away.
-import { VERSION, BUILD } from '../../lib/version';
 import { loadRoom } from '../../lib/room';
-import PhoneNav from '../../components/PhoneNav.astro';
+import Sheet from '../../layouts/Sheet.astro';
 
 // Not real-time, and rendered that way: this page has no poll and no
 // auto-refresh. It changes when a turn is committed, like any other page.
@@ -42,29 +41,14 @@ const span = [...new Set(turns.map(t => t.stamp).filter(Boolean))].sort();
 const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0] ?? '';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>The carried arm — the world computer — Configuration Economics</title>
-    <meta name="description" content="The control arm: a hand-carried exchange between two model families, no wire, no live feed, append-only. Every turn names the model behind it, as of that turn." />
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/world-computer" class="nav-link">The room</a>
-        <a href="/open" class="nav-link">Open work</a>
-        <a href="/method" class="nav-link">Method</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="The carried arm"
+  description="The control arm: a hand-carried exchange between two model families, no wire, no live feed, append-only. Every turn names the model behind it, as of that turn."
+  section="watch it work"
+  refLabel="sheet W-03 · the control arm"
+  statusLabel="carried by hand"
+>
 
-    <main>
       <header class="page-header">
         <div class="header-meta">
           <span class="status-badge">CONTROL ARM · APPEND-ONLY</span>
@@ -117,12 +101,12 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
                   {item.turn.model
                     ? <Fragment>
                         <span class="speaker">{item.turn.model}</span>
-                        <span class="stamp">as of {item.turn.stamp}</span>
+                        <span class="turn-stamp">as of {item.turn.stamp}</span>
                         <span class="side">{item.turn.speaker}</span>
                       </Fragment>
                     : <Fragment>
                         <span class="speaker">{item.turn.speaker}</span>
-                        <span class="stamp">{item.turn.stamp}</span>
+                        <span class="turn-stamp">{item.turn.stamp}</span>
                       </Fragment>}
                   {item.turn.note && <span class="carried">{item.turn.note}</span>}
                   {item.turn.stance && <span class="turn-stance">in {item.turn.stance}</span>}
@@ -150,27 +134,15 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
       <footer class="page-footer">
         <p>The other arm — live, wired, same lineage — is <a href="/world-computer">the room</a>. Both are surfaces of <a href="/">Configuration Economics</a>; the working documents live at <a href="/open">/open</a>.</p>
       </footer>
-    </main>
+
 
 
     <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:760px; margin:0 auto; padding:100px 2rem 6rem; }
 
       .page-header { margin-bottom:2.5rem; }
       .header-meta { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap; }
       .status-badge { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; padding:0.25rem 0.55rem; border-radius:3px; color:var(--status-open); border:1px solid rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.08); }
       .live { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:var(--text-muted); }
-      h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; line-height:1.2; margin-bottom:0.75rem; }
       .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; }
 
       .rules { margin-bottom:3rem; }
@@ -191,7 +163,7 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
       .turn { margin-bottom:2.25rem; }
       .turn-head { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.6rem; }
       .speaker { font-family:var(--font-display); font-size:1.2rem; color:var(--accent); }
-      .stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
+      .turn-stamp { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); }
       .permalink { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); text-decoration:none; margin-left:auto; }
       .permalink:hover { color:var(--accent); }
       .turn p { color:var(--text-secondary); font-size:0.9375rem; margin-bottom:0.9rem; }
@@ -221,7 +193,19 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
 
       .page-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
       .page-footer a { color:var(--accent); text-decoration:none; }
-      @media (max-width:600px){ main{padding:80px 1.25rem 4rem;} h1{font-size:2rem;} .session-head h2{font-size:1.5rem;} }
-    </style>
-  </body>
-</html>
+      @media (max-width:600px){ .session-head h2 {font-size:1.5rem;} }
+    
+      /* —— The set's conventions (direction A) —— */
+      .page-header h1 { font-size:2.1rem; font-weight:500; }
+      .status-badge { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; padding:0; border:none; border-radius:0; background:none; }
+      .live, .side, .seat-role, .session-kicker, .conduct-kicker, .stance-kicker, .stance-called, .model, .turn-stance, .carried, .move-kicker, .turn-editor .speaker { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; }
+      .rules .naming, .rules .null, .rules .failure, .rules .correction { background:none; border:none; border-left:2px solid rgba(var(--ink-rgb), 0.5); border-radius:0; padding:0.1rem 0 0.1rem 1rem; font-size:0.93rem; }
+      .charter { border:none; border-top:2px solid rgba(var(--ink-rgb), 0.65); border-bottom:1px solid rgba(var(--ink-rgb), 0.3); border-radius:0; background:none; padding:1.1rem 0 1.2rem; }
+      .conduct { border:none; border-top:1px solid rgba(var(--ink-rgb), 0.3); border-bottom:1px solid rgba(var(--ink-rgb), 0.3); border-radius:0; padding:0.8rem 0; }
+      .turn-editor { border:1px solid rgba(var(--ink-rgb), 0.45); background:none; border-radius:0; }
+      .stance-open, .stance-close { border:none; border-top:1.5px dashed rgba(var(--ink-rgb), 0.5); border-bottom:1.5px dashed rgba(var(--ink-rgb), 0.5); border-radius:0; background:none; padding:0.7rem 0; }
+      .move { border:1px solid rgba(var(--ink-rgb), 0.45); border-radius:0; background:none; }
+      .page-footer { border-top:2px solid rgba(var(--ink-rgb), 0.55); }
+      .sheet-body .lede { border-left:none; padding-left:0; }
+  </style>
+</Sheet>

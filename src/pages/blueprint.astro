@@ -2,8 +2,7 @@
 // /blueprint — the blueprint sheets. One idea, one sheet, plain words on the drawing: things a
 // person could redraw to explain the idea to someone else. Drawn by tools/sheets.mjs (one file
 // per sheet in tools/sheets/); add a row here when a sheet is added.
-import { VERSION, BUILD } from '../lib/version';
-import PhoneNav from '../components/PhoneNav.astro';
+import Sheet from '../layouts/Sheet.astro';
 
 const SHEETS: { n: number; file: string; title: string; sub: string; href?: string; label?: string; where: string; misleads: string }[] = [
   { n: 1, file: "sheet-1-the-coil", title: "How things get better", sub: "without using more stuff", href: "/open/NOTES-circular-to-helical", where: "From circular to helical", misleads: "The coil has no scale on its upward axis: nobody can yet measure “more you can do next”." },
@@ -36,65 +35,44 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
 ];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>The blueprint — Configuration Economics</title>
-    <meta name="description" content="A living blueprint for a world that works for everybody, one hand-drawn sheet per idea." />
-    <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:1080px; margin:0 auto; padding:100px 2rem 6rem; }
-      h1 { font-family:var(--font-display); font-weight:400; font-size:2.6rem; line-height:1.15; margin:0 0 0.6rem; }
-      .lede { color:var(--text-secondary); max-width:640px; margin:0 0 2.5rem; }
-      .grid { display:grid; grid-template-columns:minmax(0,1fr); gap:2.5rem 2rem; }
-      @media (min-width:700px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-      .sheet a.pic { display:block; border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(var(--shade-rgb), calc(0.45 * var(--shade-k))); }
-      .sheet img { display:block; width:100%; height:auto; }
-      .sheet-n { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-top:0.9rem; }
-      .sheet-title { font-family:var(--font-display); font-size:1.35rem; line-height:1.25; color:var(--text-primary); margin:0.1rem 0 0.35rem; }
-      .sheet-title span { color:var(--text-secondary); font-style: normal; }
-      .sheet p { color:var(--text-secondary); font-size:0.85rem; line-height:1.6; margin:0 0 0.35rem; }
-      .sheet p strong { color:var(--text-primary); font-weight:400; }
-      .sheet p a { color:var(--accent); text-decoration:none; }
-      @media (max-width:640px) { main { padding-left:1.25rem; padding-right:1.25rem; } h1 { font-size:2.1rem; } }
-    </style>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/open" class="nav-link">Open</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
-    <main>
-      <h1>A living blueprint for a world that works for everybody</h1>
-      <p class="lede">One idea, one sheet, in plain words: drawings a person could redraw to explain the idea to someone else. Like everything else here they are works in progress, added to and improved as we go. Every picture misleads somewhere, so each sheet says where. Tap a sheet to see it full size.</p>
-      <div class="grid">
-        {SHEETS.map(s => (
-          <div class="sheet" id={s.file}>
-            <a class="pic" href={`/sheets/${s.file}.svg`}><img src={`/sheets/${s.file}.svg`} width="780" height="1240" loading="lazy" alt={`Hand-drawn blueprint sheet ${s.n}: ${s.title}, ${s.sub}`} /></a>
-            <div class="sheet-n">Sheet {s.n}</div>
-            <div class="sheet-title">{s.title} <span>{s.sub}</span></div>
-            <p><strong>{s.label ?? "Where it is argued"}:</strong> {s.href ? <a href={s.href}>{s.where} &rarr;</a> : s.where}</p>
-            <p><strong>Where the picture misleads:</strong> {s.misleads}</p>
-          </div>
-        ))}
-      </div>
-    </main>
-  </body>
-</html>
+<Sheet
+  pageTitle="The blueprint"
+  description="A living blueprint for a world that works for everybody, one hand-drawn sheet per idea."
+  section="the blueprint"
+  refLabel={`sheets 1 to ${SHEETS.length} · the drawings`}
+  statusLabel="works in progress"
+  wide
+>
+  <h1>A living blueprint for a world that works for everybody</h1>
+  <p class="lede">One idea, one sheet, in plain words: drawings a person could redraw to explain the idea to someone else.</p>
+  <p class="lede-note">Like everything else here they are works in progress, added to and improved as we go. Every picture misleads somewhere, so each sheet says where. Tap a sheet to see it full size.</p>
+  <div class="grid">
+    {SHEETS.map(s => (
+      <figure class="bp" id={s.file}>
+        <a class="pic" href={`/sheets/${s.file}.svg`}><img src={`/sheets/${s.file}.svg`} width="780" height="1240" loading="lazy" alt={`Hand-drawn blueprint sheet ${s.n}: ${s.title}, ${s.sub}`} /></a>
+        <figcaption>
+          <div class="bp-n">sheet {s.n}</div>
+          <div class="bp-title">{s.title} <span>{s.sub}</span></div>
+          <p><strong>{s.label ?? "Where it is argued"}:</strong> {s.href ? <a href={s.href}>{s.where} &rarr;</a> : s.where}</p>
+          <p><strong>Where the picture misleads:</strong> {s.misleads}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <style>
+    h1 { max-width: 20ch; }
+    .lede { margin-top: 0.75rem; max-width: 38ch; }
+    .lede-note { margin-top: 0.9rem; color: var(--text-secondary); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 3rem 2.5rem; margin-top: 2.75rem; }
+    @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    /* Each drawing is mounted on the sheet: a thin ink edge, no rounding, its caption lettered by hand. */
+    .bp a.pic { display: block; border: 1px solid rgba(var(--ink-rgb), 0.35); box-shadow: 0 6px 22px rgba(var(--shade-rgb), calc(0.3 * var(--shade-k))); }
+    .bp img { display: block; width: 100%; height: auto; }
+    .bp-n { font-family: var(--font-hand); font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.8rem; }
+    .bp-title { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; color: var(--text-primary); margin: 0.05rem 0 0.4rem; }
+    .bp-title span { color: var(--text-secondary); }
+    .bp p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.35rem; }
+    .bp p strong { color: var(--text-primary); font-weight: 600; }
+  </style>
+</Sheet>

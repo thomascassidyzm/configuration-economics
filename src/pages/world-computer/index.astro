@@ -12,8 +12,7 @@
 //
 // The thread is read live from the store the runner writes to; nothing here
 // waits for a build. The six-hat sessions it grew out of are at /world-computer/hats.
-import { VERSION, BUILD } from '../../lib/version';
-import PhoneNav from '../../components/PhoneNav.astro';
+import Sheet from '../../layouts/Sheet.astro';
 import { getRun, listRuns } from '../../lib/run-store';
 import type { Run } from '../../lib/run-store';
 import SeatRun from '../../components/run/SeatRun.astro';
@@ -31,29 +30,14 @@ const LIVE_STATES = ['opening', 'running', 'closing', 'checkpointing', 'critic',
 const live = !!run && LIVE_STATES.includes(run.state);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The world computer — Configuration Economics</title>
-    <meta name="description" content="Three agents on three models think one design note through the six hats in public. Each hat is a bounded run with its own loss, one budget split by Blue, and the findings told as a Galileo dialogue." />
-    <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/world-computer/hats" class="nav-link">The six-hat sessions</a>
-        <a href="/open" class="nav-link">Work</a>
-        <a href="/method" class="nav-link">Method</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="The world computer"
+  description="Three agents on three models think one design note through the six hats in public. Each hat is a bounded run with its own loss, one budget split by Blue, and the findings told as a Galileo dialogue."
+  section="watch it work"
+  refLabel="sheet W-03 · the room"
+  statusLabel="bounded runs, live"
+>
 
-    <main>
       <header class="page-header">
         <p class="kicker">The world computer · six hats · bounded runs</p>
         {run ? (
@@ -104,7 +88,7 @@ const live = !!run && LIVE_STATES.includes(run.state);
         {ids.length > 1 && <p>Runs: {ids.map(id => <a href={`/world-computer?run=${id}`} class={id === runId ? 'on' : ''}>{id}</a>)}</p>}
         <p>The room grew out of <a href="/world-computer/hats">the six-hat sessions</a> of September 2026, kept as they ran. Data: <a href={`/api/run.json${run ? `?id=${run.id}` : ''}`}>/api/run.json</a>.</p>
       </section>
-    </main>
+
 
     <script>
       // Follow a live run without a reload: poll the run's stamp and, when it
@@ -148,21 +132,9 @@ const live = !!run && LIVE_STATES.includes(run.state);
     </script>
 
     <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.65; }
       a { color:var(--accent); }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:720px; margin:0 auto; padding:96px 1.25rem 5rem; }
 
       .kicker { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:0.6rem; }
-      h1 { font-family:var(--font-display); font-weight:500; font-size:2.3rem; line-height:1.15; margin-bottom:0.8rem; }
       .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--accent-rgb), 0.45); padding-left:1rem; }
       .subject { font-size:0.82rem; color:var(--text-muted); margin-top:0.7rem; }
       code { font-family:var(--font-mono); font-size:0.8em; }
@@ -267,6 +239,23 @@ const live = !!run && LIVE_STATES.includes(run.state);
       .others p { font-size:0.8rem; color:var(--text-muted); margin-bottom:0.4rem; }
       .others a { margin-right:0.6rem; }
       .others a.on { color:var(--text-primary); }
-    </style>
-  </body>
-</html>
+    
+      /* —— The set's conventions (direction A) —— */
+      .sheet-body .kicker, .h2-note, .caps span, .changes span, .l-k { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; }
+      .sheet-body .lede { border-left:none; padding-left:0; }
+      .page-header h1 { font-size:2.1rem; }
+      .pill { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; padding:0; border:none; border-radius:0; }
+      .panel { border:none; border-top:2px solid rgba(var(--ink-rgb), 0.65); border-radius:0; background:none; padding:0.9rem 0 0.4rem; margin-bottom:1.4rem; }
+      .panel h3, .ledger h3 { font-family:var(--font-hand); font-size:0.86rem; text-transform:none; letter-spacing:0; color:var(--text-secondary); }
+      .panel p, .panel li { font-size:0.93rem; }
+      .bar { height:6px; border-radius:0; background:none; border:1px solid rgba(var(--ink-rgb), 0.45); }
+      .changes li { border:none; border-left:1.5px dashed rgba(var(--ink-rgb), 0.5); border-radius:0; }
+      .research { border-radius:0; background:none; border:none; border-left:2px solid var(--good); }
+      .ledger li span { border-radius:0; background:none; padding:0; font-family:var(--font-hand); text-transform:none; font-size:0.84rem; }
+      .diff { border-radius:0; border:1px solid rgba(var(--ink-rgb), 0.3); }
+      .ask textarea { border-radius:0; background:var(--depth-1); border:1px solid rgba(var(--ink-rgb), 0.5); }
+      /* The one live thing on this sheet when a run is open: gold. */
+      .ask button { border-radius:0; background:var(--c-sun); color:#1a1a1a; font-family:var(--font-hand); font-size:0.95rem; }
+      .how, .others { border-top:1px solid rgba(var(--ink-rgb), 0.3); padding-top:0.9rem; }
+  </style>
+</Sheet>

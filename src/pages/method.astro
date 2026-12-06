@@ -5,9 +5,8 @@
 // itself (NOTES-six-hat-method.md) and then curates every run, treatment, and
 // sibling method that exists in src/content/open/ into one navigable list.
 import { marked } from 'marked';
-import { VERSION, BUILD } from '../lib/version';
 import GuidePanel from '../components/GuidePanel.astro';
-import PhoneNav from '../components/PhoneNav.astro';
+import Sheet from '../layouts/Sheet.astro';
 
 const modules = import.meta.glob('../content/open/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const bySlug: Record<string, string> = {};
@@ -42,77 +41,58 @@ const RUNS: { slug: string; title: string; kind: string; blurb: string }[] = [
 ];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Method — Configuration Economics</title>
-    <style is:global>
-      
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:var(--font-body); background:var(--void); color:var(--text-primary); min-height:100vh; line-height:1.7; }
-      .top-nav { position:fixed; top:0; left:0; right:0; height:56px; background:rgba(var(--ground-rgb), 0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(var(--ink-rgb), 0.06); display:flex; align-items:center; gap:2rem; padding:0 2rem; z-index:100; }
-      .nav-home { font-family:var(--font-display); font-size:1.125rem; color:var(--text-primary); text-decoration:none; }
-      .nav-link { font-size:0.875rem; color:var(--text-secondary); text-decoration:none; }
-      .nav-link:hover { color:var(--accent); }
-      .nav-right { display:flex; align-items:center; gap:1rem; margin-left:auto; flex-wrap:wrap; }
-      .nav-version { font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); }
-      .nav-build { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); opacity:0.7; }
-      main { max-width:820px; margin:0 auto; padding:100px 2rem 6rem; }
-      @media (min-width:1101px) { main { margin-right:460px; } }
-      h1 { font-family:var(--font-display); font-weight:500; font-size:2.6rem; margin:0 0 0.5rem; }
-      .lede { color:var(--text-secondary); border-left:2px solid rgba(var(--c-teal-rgb), 0.4); padding-left:1.2rem; margin:0 0 3rem; }
-      .lede strong { color:var(--text-primary); font-weight:400; }
-      .section-label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin:3.5rem 0 1.25rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(var(--ink-rgb), 0.06); }
-      .method-content { color:var(--text-secondary); font-size:0.9375rem; line-height:1.75; }
-      .method-content h2 { font-family:var(--font-display); font-weight:500; color:var(--text-primary); font-size:1.625rem; margin:2.5rem 0 1.25rem; line-height:1.3; }
-      .method-content p { margin-bottom:1.125rem; }
-      .method-content em { color:var(--text-primary); font-style:italic; }
-      .method-content strong { color:var(--text-primary); font-weight:500; }
-      .method-content a { color:var(--accent); text-decoration:none; }
-      .method-content ul,.method-content ol { margin:0 0 1.25rem 1.5rem; padding-left:0.5rem; }
-      .method-content li { margin-bottom:0.5rem; }
-      .method-content code { font-family:var(--font-mono); font-size:0.8125rem; background:rgba(var(--ink-rgb), 0.06); padding:0.15em 0.4em; border-radius:3px; color:var(--text-primary); }
-      .doc { display:block; text-decoration:none; border:1px solid rgba(var(--ink-rgb), 0.08); border-radius:6px; padding:1.25rem 1.4rem; margin-bottom:1rem; transition:border-color 0.15s,background 0.15s; }
-      .doc:hover { border-color:rgba(var(--c-teal-rgb), 0.4); background:rgba(var(--c-teal-rgb), 0.03); }
-      .doc-kind { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--status-open); }
-      .doc-title { font-family:var(--font-display); font-size:1.4rem; color:var(--text-primary); margin:0.2rem 0 0.4rem; }
-      .doc-blurb { color:var(--text-secondary); font-size:0.9rem; margin:0; }
-      .page-footer { margin-top:5rem; padding-top:2rem; border-top:1px solid rgba(var(--ink-rgb), 0.06); color:var(--text-muted); font-size:0.875rem; }
-      .page-footer a { color:var(--accent); text-decoration:none; }
-    </style>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/method" class="nav-link">Method</a>
-        <a href="/explore" class="nav-link">Propositions</a>
-        <a href="/motion" class="nav-link">Motion</a>
-        <a href="/open" class="nav-link">Work</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
-    <main>
-      <h1>Method</h1>
-      <p class="lede">How proposals and artefacts are conceived and tested here. <strong>The de Bono hat sequence, run by an agent swarm, gated by a fitness function, with two seats kept irreducibly human — the Red gut check and the final Blue verdict.</strong> The apparatus is as transparent as the claims it evaluates.</p>
+<Sheet
+  pageTitle="Method"
+  description="How proposals and artefacts are conceived and tested here."
+  section="watch it move"
+  refLabel="sheet W-04 · method"
+  statusLabel="the method, in use"
+  guide
+>
+  <h1>Method</h1>
+  <p class="lede">How proposals and artefacts are conceived and tested here.</p>
+  <p class="lede-note"><strong>The de Bono hat sequence, run by an agent swarm, gated by a fitness function, with two seats kept irreducibly human — the Red gut check and the final Blue verdict.</strong> The apparatus is as transparent as the claims it evaluates.</p>
 
-      <article class="method-content" set:html={methodHtml} />
+  <article class="method-content" set:html={methodHtml} />
 
-      <div class="section-label">Every run and treatment</div>
-      {RUNS.map(d => (
-        <a class="doc" href={`/open/${d.slug}`}>
-          <span class="doc-kind">{d.kind}</span>
-          <div class="doc-title">{d.title}</div>
-          <p class="doc-blurb">{d.blurb}</p>
-        </a>
-      ))}
+  <h2 class="part-head">Every run and treatment</h2>
+  <ul class="docs">
+    {RUNS.map(d => (
+      <li class="doc">
+        <span class="doc-kind">{d.kind}</span>
+        <a class="doc-title" href={`/open/${d.slug}`}>{d.title}</a>
+        <p class="doc-blurb">{d.blurb}</p>
+      </li>
+    ))}
+  </ul>
 
-      <footer class="page-footer"><p>See the full working register at <a href="/open">/open</a>, or the propositions themselves at <a href="/explore">/explore</a>.</p></footer>
-    </main>
-    <GuidePanel currentSection="Method" />
-  </body>
-</html>
+  <footer class="page-footer"><p>See the full working register at <a href="/open">/open</a>, or the propositions themselves at <a href="/explore">/explore</a>.</p></footer>
+
+  <GuidePanel slot="after-sheet" currentSection="Method" />
+
+  <style is:global>
+    .lede { margin-top: 0.75rem; }
+    .lede-note { margin-top: 1rem; color: var(--text-secondary); }
+    .lede-note strong { color: var(--text-primary); font-weight: 600; }
+    .method-content { margin-top: 2.5rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
+    .method-content h2 { color: var(--text-primary); font-size: 1.55rem; margin: 2.75rem 0 1rem; padding-top: 1rem; border-top: 1px solid rgba(var(--ink-rgb), 0.18); }
+    .method-content h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; color: var(--text-primary); margin: 1.75rem 0 0.6rem; }
+    .method-content p { margin-bottom: 1.1rem; }
+    .method-content strong { color: var(--text-primary); font-weight: 600; }
+    .method-content ul, .method-content ol { margin: 0 0 1.25rem 1.4rem; max-width: var(--measure); }
+    .method-content li { margin-bottom: 0.5rem; }
+    .method-content code { font-family: var(--font-mono); font-size: 0.82rem; background: rgba(var(--ink-rgb), 0.06); padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+    /* A standing paragraph in the note (a whole paragraph of emphasis): upright, ruled. */
+    .method-content p:has(> em:only-child) { font-size: 0.92rem; color: var(--text-muted); border-left: 2px solid rgba(var(--ink-rgb), 0.25); padding-left: 0.9rem; }
+    .method-content p:has(> em:only-child) > em { font-style: normal; }
+
+    .part-head { font-size: 1.5rem; margin-top: 3.5rem; padding-top: 0.9rem; border-top: 2px solid rgba(var(--ink-rgb), 0.65); }
+    .docs { list-style: none; margin-top: 0.6rem; }
+    .doc { padding: 1rem 0 1.05rem; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+    .doc:last-child { border-bottom: none; }
+    .doc-kind { display: block; font-family: var(--font-hand); font-size: 0.8rem; color: var(--c-teal); }
+    .doc-title { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: 0.1rem 0 0.35rem; }
+    .doc-blurb { color: var(--text-secondary); font-size: 0.92rem; }
+    .page-footer { margin-top: 3.5rem; padding-top: 1.1rem; border-top: 2px solid rgba(var(--ink-rgb), 0.55); color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</Sheet>

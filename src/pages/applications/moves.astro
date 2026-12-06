@@ -7,9 +7,8 @@
 // the analysis shows why — the rule's edges are as informative as its clean
 // verdicts.
 
-import { VERSION, BUILD } from '../../lib/version';
 import GuidePanel from '../../components/GuidePanel.astro';
-import PhoneNav from '../../components/PhoneNav.astro';
+import Sheet from '../../layouts/Sheet.astro';
 
 type Verdict = 'degrading' | 'preserving' | 'expanding' | 'ambiguous';
 
@@ -116,41 +115,18 @@ const verdictLabel: Record<Verdict, string> = {
 };
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Moves — Configuration Economics</title>
-    <script is:inline>
-      // Wire Alexander into move-evaluator mode on this page. The mode
-      // is also inferred from the URL path, but setting it explicitly
-      // here makes the contract visible. currentSectionId triggers the
-      // proposition injection for SECTION_PROPOSITIONS['applications'].
-      window.currentMode = 'applications';
-      window.currentSectionId = 'applications';
-      window.currentSection = 'Applications · Moves';
-    </script>
-      <PhoneNav />
-  </head>
-  <body>
-    <nav class="top-nav">
-      <a href="/" class="nav-home">Configuration Economics</a>
-      <div class="nav-right">
-        <a href="/overview" class="nav-link">Overview</a>
-        <a href="/essay" class="nav-link">Essay</a>
-        <a href="/explore" class="nav-link">Explore</a>
-        <a href="/research-frontier" class="nav-link">Frontier</a>
-        <a href="/polychess" class="nav-link">Polychess</a>
-        <span class="nav-version">{VERSION}</span>
-        <span class="nav-build">build {BUILD}</span>
-      </div>
-    </nav>
+<Sheet
+  pageTitle="Moves"
+  description="The framework, in operation."
+  section="test it"
+  refLabel="sheet T-04 · moves"
+  statusLabel="worked examples"
+  guide
+>
 
-    <main>
       <header class="page-header">
         <h1>Moves</h1>
-        <p class="subtitle">The framework, in operation.</p>
+        <p class="lede">The framework, in operation.</p>
         <p class="note">Worked examples of the local Δω rule on R_living. The page demonstrates the decision procedure; the page is not a policy programme.</p>
       </header>
 
@@ -260,86 +236,11 @@ const verdictLabel: Record<Verdict, string> = {
           Or <a href="/polychess">play the rule as polychess</a> — feel option space open and close, move by move.
         </p>
       </footer>
-    </main>
+
 
     <GuidePanel currentSection="Applications · Moves" epistemicStatus="contested" />
 
     <style>
-      
-
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-
-      body {
-        font-family: var(--font-body);
-        background: var(--void);
-        color: var(--text-primary);
-        min-height: 100vh;
-        line-height: 1.7;
-      }
-
-      .top-nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        height: 56px;
-        background: rgba(var(--ground-rgb), 0.95);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(var(--ink-rgb), 0.06);
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 0 2rem;
-        z-index: 100;
-      }
-
-      .nav-home {
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        color: var(--text-primary);
-        text-decoration: none;
-      }
-
-      .nav-link {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        text-decoration: none;
-      }
-
-      .nav-link:hover { color: var(--accent); }
-
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-left: auto;
-      }
-
-      .nav-version {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-      }
-
-      .nav-build {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        opacity: 0.7;
-      }
-
-      main {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 100px 2rem 6rem;
-      }
-
-      /* Reserve room for the GuidePanel on desktop. Panel is 440px wide and
-         fixed to the right edge of the viewport; below 1100px the panel
-         collapses to a mobile trigger and main can use the full width. */
-      @media (min-width: 1101px) {
-        main {
-          margin-right: 460px;
-        }
-      }
 
       .page-header {
         margin-bottom: 3rem;
@@ -515,7 +416,6 @@ const verdictLabel: Record<Verdict, string> = {
         line-height: 1.7;
       }
 
-      /* Verdict badges — distinct from status badges; same shape, different palette. */
       .verdict {
         font-family: var(--font-mono);
         font-size: 0.7rem;
@@ -620,9 +520,6 @@ const verdictLabel: Record<Verdict, string> = {
       }
 
       @media (max-width: 600px) {
-        main {
-          padding: 80px 1.25rem 4rem;
-        }
 
         .page-header h1 {
           font-size: 1.75rem;
@@ -640,6 +537,35 @@ const verdictLabel: Record<Verdict, string> = {
           padding-left: 1rem;
         }
       }
-    </style>
-  </body>
-</html>
+    
+    /* —— The set's conventions (direction A) —— */
+    .page-header { margin-bottom: 3rem; }
+    .page-header h1 { font-size: 2.1rem; font-weight: 500; margin-bottom: 0; }
+    .lede { margin-top: 0.75rem; }
+    .note { margin-top: 0.9rem; }
+    .page-footer { margin-top: 3.5rem; padding-top: 1.1rem; border-top: 2px solid rgba(var(--ink-rgb), 0.55); }
+    @media (max-width: 600px) { .page-header h1 { font-size: 1.9rem; } }
+
+    .intro { margin-bottom: 2.5rem; padding-bottom: 0; border-bottom: none; }
+    .intro p, .move-description, .limits-intro, .limits-list li { font-size: 1rem; max-width: var(--measure); }
+    /* The invitation: a corner-ticked call-out, as on every sheet. */
+    .bring-your-own { position: relative; margin-bottom: 2.5rem; padding: 1rem 1.2rem 1.1rem; background: none; border: 1px solid rgba(var(--ink-rgb), 0.45); border-radius: 0; }
+    .bring-label, .legend-label, .field-label { font-family: var(--font-hand); font-size: 0.86rem; text-transform: none; letter-spacing: 0; color: var(--text-secondary); }
+    .bring-your-own p { font-size: 0.97rem; }
+    .legend { margin-bottom: 2.5rem; padding: 0.7rem 0; background: none; border: none; border-top: 1px solid rgba(var(--ink-rgb), 0.3); border-bottom: 1px solid rgba(var(--ink-rgb), 0.3); border-radius: 0; gap: 0.4rem 1.1rem; }
+    /* Verdicts are hand-lettered words in their colour, never boxed chips. Gold is kept for the one live thing, so expanding is drawn green. */
+    .verdict { font-family: var(--font-hand); font-size: 0.92rem; text-transform: none; letter-spacing: 0; padding: 0; border: none; border-radius: 0; background: none; }
+    .verdict-expanding { color: var(--c-green); }
+    .moves-list { gap: 0; }
+    .move { padding: 1.5rem 0 1.7rem; border-left: none; border-top: 2px solid rgba(var(--ink-rgb), 0.65); }
+    .move-name { font-family: var(--font-display); font-size: 1.4rem; }
+    .move-grid { gap: 0; margin-bottom: 1.2rem; border-top: 1px solid rgba(var(--ink-rgb), 0.16); }
+    .field { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: baseline; padding: 0.6rem 0; background: none; border: none; border-bottom: 1px solid rgba(var(--ink-rgb), 0.16); border-radius: 0; }
+    .field-label { margin-bottom: 0; }
+    .field p { font-size: 0.93rem; }
+    .move-reasoning { padding: 0.1rem 0 0.1rem 0.9rem; background: none; border: none; border-left: 2px solid var(--accent); border-radius: 0; max-width: var(--measure); }
+    .rule-limits { margin-top: 1rem; padding-top: 0.9rem; border-top: 2px solid rgba(var(--ink-rgb), 0.65); }
+    .limits-list li { border-left: 2px solid rgba(var(--ink-rgb), 0.45); }
+    @media (max-width: 600px) { .move { padding-left: 0; } .field { grid-template-columns: 1fr; gap: 0.1rem; } .move-name { font-size: 1.2rem; } }
+  </style>
+</Sheet>
