@@ -2,13 +2,13 @@
 
 _Published live (2026-12-09). Enters at `forming`. This is a conversation, printed in the order it happened. It began with an essay by Jordan Hall that takes a religious position this work does not share, and ended at two questions this work did not have: can it be taken back, and does it keep people distinct? It prints its strongest objections (§11) and says what it has not shown (§12). Nothing in `propositions.ts` changes because of this note; a climb there is a separate event._
 
-_Provenance. Tom Cassidy, 8 and 9 December 2026, first in conversation with a different AI model from the one this framework is usually worked through with, then with the usual one. Tom supplied the first conversation whole. His words are quoted and marked as his; typing slips are corrected and nothing else. The first model's side is condensed and marked [OTHER MODEL]; it also wrote a twelve-section essay from the conversation, which is not printed here (§5 quotes its two key sentences). The reading against the rest of this work, the objections and the sheet are by the usual assembler and are marked [ASSEMBLER]. Hall's essay is quoted in a few short lines and not reprinted: it is his._
+_Provenance. Tom Cassidy, 8 and 9 December 2026, first in conversation with a different AI model from the one this framework is usually worked through with, then with the usual one. Tom supplied the first conversation whole. His words are quoted and marked as his; typing slips are corrected and nothing else. The first model's side is condensed and marked [OTHER MODEL]; it also wrote a twelve-section essay from the conversation, which is not printed here (§5 quotes its two key sentences). The reading against the rest of this work, the objections and the sheet are by the usual assembler and are marked [ASSEMBLER]. Hall's essay, ["Modernity is the Antichrist"](https://deepcode.substack.com/p/modernity-is-the-antichrist) (Deep Code, 2026), is quoted in a few short lines and not reprinted: it is his._
 
 ---
 
 ## 1. The stimulus
 
-Tom came to it as a long-time reader of Hall, "though I don't share his religious position".
+Jordan Hall (also known as Jordan Greenhall) is a systems thinker and writer, closely associated with Game B. His essay is ["Modernity is the Antichrist"](https://deepcode.substack.com/p/modernity-is-the-antichrist). Tom came to it as a long-time reader of Hall, "though I don't share his religious position".
 
 [ASSEMBLER] Hall's essay puts forward a conjecture he says is probably not true and is fruitful anyway: that modernity is the best figure of the Biblical Antichrist. Stripped to its structure, the argument has three steps.
 
