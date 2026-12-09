@@ -97,6 +97,8 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
     blurb: 'Nine six-hat runs on GB electricity and heat, each seeing only the problem in plain terms. One paragraph per piece, then — outside the room — a comparison with the riff’s six principles. The room’s strongest convergence was coordinating demand with supply in time and place; co-location as a rule was the weakest. The distance to an achievable system could not be sized: the losses are partly measured, but no remedy has a cost.' },
   { slug: 'NOTES-the-recursive-ratchet', title: 'The recursive ratchet — what an essay about the Antichrist gave this work', kind: 'Conversation',
     blurb: 'A conversation printed in the order it happened. Jordan Hall’s essay, from a religious position this work does not share, tells a whole that grows its members from one that uses them up and makes them interchangeable. Read through CE’s ratchet, it gives Tom’s rule that more possibility now, bought with the power to generate more, is not permissible, and two questions that can be asked of a design today: can it be taken back, and does it keep people distinct? Sharpest objections on the face: nobody can make a pencil alone, and being interchangeable is sometimes freedom.' },
+  { slug: 'NOTES-the-reality-check', title: 'The reality check — the same evidence, read the other way', kind: 'Reading',
+    blurb: 'A reading of the Civilization Research Institute’s “Reality Check”, which finds no precedent for change adequate to the risks ahead. Its own account of what does work — change that threatens no major profit stream or actor — is “worse for none” observed by a source with every reason to deny it. The fork is one sentence each: the big problems require confrontation, or the search space has not been expanded enough. Sharpest objections on the face: the successes are small, and worse-for-none steps (the CFC replacements, the engine) can still push the cost off the table.' },
   { slug: 'BACKLOG', title: 'Things to have a pop at', kind: 'Register',
     blurb: 'The living list: spheres to run the lens on, artefacts to conceive, intellectual lines to close, forming nodes to grow.' },
 ];
@@ -112,7 +114,7 @@ const SECTIONS: { id: string; name: string; kinds: string[] }[] = [
   { id: 'treatments', name: 'Treatments', kinds: ['Treatment'] },
   { id: 'dossiers', name: 'Dossiers, surveys and packs', kinds: ['Dossier', 'Survey', 'Pack'] },
   { id: 'directions', name: 'Directions', kinds: ['Direction'] },
-  { id: 'conversations', name: 'Conversations, pictures, specimens and measurements', kinds: ['Conversation', 'Picture', 'Specimen', 'Measurement', 'Series'] },
+  { id: 'conversations', name: 'Conversations, pictures, specimens and measurements', kinds: ['Conversation', 'Reading', 'Picture', 'Specimen', 'Measurement', 'Series'] },
 ];
 const named = new Set(SECTIONS.flatMap(x => x.kinds));
 const grouped = SECTIONS.map((sec, i) => ({
