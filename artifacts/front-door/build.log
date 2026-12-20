@@ -1,0 +1,109 @@
+
+Auto-generating collections for folders in "src/content/" that are not defined as collections.
+This is deprecated, so you should define these collections yourself in "src/content.config.ts".
+The following collections have been auto-generated: board, carried, essay-1, frontier, open, room, runs
+
+04:10:07 [content] Syncing content
+04:10:07 [WARN] [glob-loader] No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src/content/essay-1"
+04:10:07 [WARN] [glob-loader] No files found matching "**/*.md,!**/_*/**/*.md,!**/_*.md" in directory "src/content/runs"
+04:10:09 [content] Synced content
+04:10:09 [types] Generated 2.49s
+04:10:09 [build] output: "server"
+04:10:09 [build] mode: "server"
+04:10:09 [build] directory: /home/tomcassidy/watson-work/configuration-economics/341-1-front-door-make-the-site-ready/dist/
+04:10:09 [build] adapter: @astrojs/vercel
+04:10:09 [build] Collecting build info...
+04:10:09 [build] ✓ Completed in 2.52s.
+04:10:09 [build] Building server entrypoints...
+04:10:11 [vite] ✓ built in 1.65s
+04:10:11 [build] ✓ Completed in 1.67s.
+
+ building client (vite) 
+04:10:11 [vite] transforming...
+04:10:11 [vite] ✓ 9 modules transformed.
+04:10:11 [vite] rendering chunks...
+04:10:11 [vite] computing gzip size...
+04:10:11 [vite] dist/client/_astro/Guide.astro_astro_type_script_index_0_lang.DG0YYPB1.js       4.20 kB │ gzip: 1.72 kB
+04:10:11 [vite] dist/client/_astro/GuidePanel.astro_astro_type_script_index_0_lang.OZZiKRBH.js  7.30 kB │ gzip: 2.82 kB
+04:10:11 [vite] ✓ built in 104ms
+
+ prerendering static routes 
+04:10:11 ▶ src/pages/board/[id].astro
+04:10:11   ├─ /board/2026-10-27-ogwen-warm-homes/index.html (+7ms) 
+04:10:11   ├─ /board/2026-10-27-schools-zenjin-hour/index.html (+2ms) 
+04:10:11   └─ /board/2026-10-27-town-mobility/index.html (+2ms) 
+04:10:11 ▶ src/pages/board/index.astro
+04:10:11   └─ /board/index.html (+3ms) 
+04:10:11 ▶ src/pages/canon/[slug].astro
+04:10:11   ├─ /canon/the-jeremy-vine-finding/index.html (+3ms) 
+04:10:11   └─ /canon/the-selection-primitive/index.html (+4ms) 
+04:10:11 ▶ src/pages/open/[slug].astro
+04:10:11   ├─ /open/BACKLOG/index.html (+3ms) 
+04:10:11   ├─ /open/NOTES-autonomous-fleet-frozen-cars/index.html (+2ms) 
+04:10:11   ├─ /open/NOTES-autonomous-fleet-six-hats/index.html (+4ms) 
+04:10:11   ├─ /open/NOTES-awel-aman-tawe-dossier/index.html (+2ms) 
+04:10:11   ├─ /open/NOTES-ce-rig-v1-world-design/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-cell-compounds/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-circular-to-helical/index.html (+2ms) 
+04:10:11   ├─ /open/NOTES-corris-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-dna-economy-ogwen/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-energy-geography-complementarity/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-explanation-layer/index.html (+2ms) 
+04:10:11   ├─ /open/NOTES-fintry-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-forest-school-walton/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-four-candidates-and-the-capture-rule/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-gigha-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-how-far-from-the-buffet-water/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-how-far-from-the-buffet/index.html (+3ms) 
+04:10:11   ├─ /open/NOTES-iterative-search-method/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-iterative-search-mobility/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-journal-paywall-specimen/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-lawrence-weston-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-mid-climb-survey/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-nantlle-dossier/index.html (+3ms) 
+04:10:11   ├─ /open/NOTES-nantlle-gbe-eoi-pack/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-observer-architecture/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-ogwen-six-hats/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-ratchet-cell-governance-ledger/index.html (+3ms) 
+04:10:11   ├─ /open/NOTES-ratchet-cell/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-razor-blade-case/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-re-establishment-ledger/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-recursive-fitness-and-bridge-test/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-saudi-legal-six-hats/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-second-cell/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-second-commodity/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-six-hat-method/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-ssi-currency-surface/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-ssi-six-hats/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-templederry-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-the-buffet-and-the-inheritance/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-the-ofcom-lid/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-the-reality-check/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-the-recursive-ratchet/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-torrs-new-mills-dossier/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-treatment-spec/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-1-wind-off-gas-on/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-2-demand-in-time/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-3-demand-in-place/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-4-transmission/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-5-waste-heat/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-6-new-estates/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-7-dark-still-week/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-8-siting-by-default/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-9-the-gap/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-series/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-energy-what-the-room-found/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-uk-legal-saudi-football/index.html (+1ms) 
+04:10:11   ├─ /open/NOTES-wildpoldsried-dossier/index.html (+1ms) 
+04:10:11   └─ /open/NOTES-worse-for-none/index.html (+1ms) 
+04:10:11 ▶ src/pages/research-frontier/option-space-formalisation.astro
+04:10:11   └─ /research-frontier/option-space-formalisation/index.html (+3ms) 
+04:10:11 ▶ src/pages/world-computer/carried.astro
+04:10:11   └─ /world-computer/carried/index.html (+5ms) 
+04:10:11 ✓ Completed in 229ms.
+
+04:10:11 [build] Rearranging server assets...
+04:10:11 [@astrojs/vercel] Bundling function ../../../../dist/server/entry.mjs
+04:10:12 [@astrojs/vercel] Copying static files to .vercel/output/static
+04:10:12 [build] Server built in 5.97s
+04:10:12 [build] Complete!
