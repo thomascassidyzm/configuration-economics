@@ -2,6 +2,8 @@
 
 A living register of candidate work: spheres to run the lens on, artefacts to conceive, intellectual lines to close, and forming nodes to grow. Not a commitment or a priority order — a place so nothing falls off the back of the conversation. Prune and reorder freely.
 
+- **Option-space measurability — bounded partial order** (2026-12-20, `forming`): [definition, rig enumeration and proposed roster qualifications](/open/NOTES-option-space-measurable). Conditional inclusion is measurable; the rig miniature is incomparable once early grain and regeneration both count. Next: Tom rules on bounded certificates and an explicit unknown verdict; then one household comparison with repair capacity and affected outsiders.
+
 ## Spheres to run the lens on (DNA-economy / World-Computer cells)
 
 - **Ogwen valley** — DONE (first six-hat run; `NOTES-ogwen-six-hats.md`). Next: fold Green's re-sequencing back into `NOTES-dna-economy-ogwen.md`.
