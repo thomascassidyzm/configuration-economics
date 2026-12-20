@@ -10,7 +10,8 @@ export function renderMath(latex: string, displayMode: boolean): string {
       throwOnError: false,
       errorColor: '#cc0000',
       strict: false,
-      trust: true,
+      // Guide answers are model output, not trusted document source.
+      trust: false,
       output: 'html',
     });
   } catch (error) {
