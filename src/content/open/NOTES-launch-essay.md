@@ -19,7 +19,7 @@ Tom names the major influences on this work, and asks that they be stated explic
 > James P Carse's Finite and Infinite Games
 > And Daniel Schmachtenberger himself's writings on economics, synergy, emergence and the consilience project
 
-Each leaves a visible mark below. Fuller's doing more with less is pattern intelligence: the same atoms and the same sunlight, arranged better. Landry's three-part structure is the shape of the larger project, with ontology and epistemology worked out in Distinction as Primitive and ethics, as selection over configurations, worked out here. Carse's infinite game, played to keep the play going, is what the ratchet protects. Schmachtenberger's work on the multipolar trap and on synergy and emergence sets the problem this essay addresses, which is why it is addressed to readers who already know it. The [lineage page](/lineage) maps the wider neighbours.
+Each leaves a visible mark below. Fuller's doing more with less is pattern intelligence: the same atoms and the same sunlight, arranged better. Landry's three-part structure is the shape of the larger project, with ontology and epistemology worked out in Distinction as Primitive and ethics, as selection over configurations, worked out here; the two tests of worse for none, symmetry and continuity, are his, and so is the refusal of compromise: expand the search space until a configuration serves both goods, rather than trade one against the other. Carse's infinite game, played to keep the play going, is what the ratchet protects. Schmachtenberger's work on the multipolar trap and on synergy and emergence sets the problem this essay addresses, which is why it is addressed to readers who already know it. The [lineage page](/lineage) maps the wider neighbours.
 
 ## The same atoms, arranged differently
 
@@ -69,13 +69,17 @@ It also distinguishes a rejected design from an implemented change. Searching ca
 
 ## Symmetry and continuity
 
-Tom names two lenses: symmetry and continuity. Symmetry asks who gains and loses in the arrangement now. Continuity asks whether their journey can continue. A better seat on a bus approaching a cliff answers only the first question, and only for the person sitting in it.
+Tom names two lenses, taken from Forrest Landry: symmetry and continuity. Symmetry asks who gains and loses in the arrangement now. Continuity asks whether their journey can continue. A better seat on a bus approaching a cliff answers only the first question, and only for the person sitting in it.
 
 The proposed design has to answer both. Asking a person to accept a loss today for a distant collective benefit leaves the familiar adoption problem intact. Giving everyone something attractive today by consuming the system's future leaves the cliff intact. CE searches for a move that improves present reach and preserves the conditions of further reach.
 
 The difficulty is sharper than a promise to look after everyone eventually. Nobody can collect evidence about every conceivable future. The worse-for-none note offers a narrower interpretation: open something without closing what others can reach. It also prints the objection that almost every real change uses land, energy or attention that could have supported something else. Applied literally, the rule might admit almost nothing. Loosened carelessly, it becomes a judgement that conceals the costs it was meant to expose.
 
-There is a second boundary: reach is not lead. Giving everyone access to a high shelf preserves the tall person's reach while reducing their advantage. If advantage itself is what they value, they have lost something real. The framework cannot promise to preserve every positional preference while also widening access. Its own notes carry that conflict; this essay does not resolve it.
+There is a second boundary: reach is not lead. Giving everyone access to a high shelf preserves the tall person's reach while reducing their advantage. Tom settles which of those the rule counts:
+
+> Incumbents losing relative status, cannot be deemed worse. Else uplifting people with less resource couldn't be considered good, when of course it is
+
+Worse for none counts what a person can do and become, not where they rank. The hard residue is where rank is the price of access, as when houses go to the highest bidder: there a fall in rank removes a real option, and the loss has to be met in options, by compensating it or by widening the scarce good. That residue is being worked in the open now.
 
 And the table must include more than those able to sign an agreement. A bridge's users cannot consent on behalf of the fish. The viable objective's scope is living systems, not merely the parties whose approval makes a deal possible. Symmetry and continuity remain forming interpretations of that wider demand, rather than a completed certification procedure.
 
