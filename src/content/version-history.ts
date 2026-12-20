@@ -5,7 +5,7 @@
 // summary of substantive moves at the version-grain.
 //
 // Convention (from src/lib/version.ts):
-//   Major: fundamental framework changes
+//   Major: launch milestones or fundamental framework changes
 //   Minor: new propositions, significant rewrites
 //   Patch: refinements, fixes, code improvements
 
@@ -24,6 +24,21 @@ export interface VersionEntry {
 }
 
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: 'v1.0.0',
+    date: '2026-12-20',
+    title: 'Launch — Change the configuration',
+    summary: 'Configuration Economics opens its 2026 work to new readers. The launch essay brings the argument together at forming: physical constraints, selection, worse-for-none, symmetry and continuity, and the recursive ratchet. This is a publication milestone, not an upgrade to any proposition. Option-space measurability remains open; the cells have not proved re-levelling, and preserving reach does not settle the loss of positional lead.',
+    changes: {
+      added: [
+        'Change the configuration — the forming launch essay at /open/NOTES-launch-essay, linked from /open and now the first reading link on the home page.',
+        'Carries into 2027 — forming propositions; the rig’s decisions on the finite horizon, pairwise conflict costs and narrative fidelity; and testing the two ratchet questions on a case.',
+      ],
+      revised: [
+        'The front door introduces the work to a reader arriving cold, with routes into the argument, drawings and unresolved measurement question.',
+      ],
+    },
+  },
   {
     version: 'v0.12.0',
     date: '2026-07-03',

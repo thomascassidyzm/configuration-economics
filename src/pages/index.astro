@@ -17,7 +17,8 @@ import ScopeMap from '../components/ScopeMap.astro';
     <p class="after-lede">The same atoms, a continuing supply of sunlight, and better ways of arranging what we have. Configuration Economics asks which changes expand what people can do next, without closing possibilities for others. That is a design aim, not a result already proved.</p>
 
     <nav class="start-reading" aria-label="Start reading">
-      <a href="/overview">Start with the argument →</a>
+      <a href="/open/NOTES-launch-essay">Read the launch essay: Change the configuration →</a>
+      <a href="/overview">Read the short overview</a>
       <a href="/blueprint">See it in drawings</a>
       <a href="/explore#option-space-measurability">What remains unshown</a>
     </nav>
@@ -32,6 +33,16 @@ import ScopeMap from '../components/ScopeMap.astro';
     <ScopeMap current="/" />
   </div>
 
+  <section class="carry-forward" aria-labelledby="carries-title">
+    <h2 id="carries-title">Carries into 2027</h2>
+    <p>v1.0 marks the launch, not a claim that the work is settled.</p>
+    <ul>
+      <li><a href="/explore?status=forming">The forming propositions</a>: develop and challenge the claims that are published but not yet load-bearing. Their status changes only when the evidence warrants it.</li>
+      <li><a href="/open/NOTES-ce-rig-v1-world-design">The rig’s three open forks</a>: keep the finite horizon and study where cooperation stops, or reopen the world design; add a direct cost of conflict between pairs, or keep the friction model; test behaviour alone, or also whether agents’ explanations match their actions.</li>
+      <li><a href="/open/NOTES-the-recursive-ratchet">Try the two ratchet questions on a case</a>: can it be taken back, and does it keep people distinct? Name the affected parties, withdrawal points and consequences over time; record whether the questions change the verdict.</li>
+    </ul>
+  </section>
+
   <p class="side-note">A living epistemic work: every claim carries its epistemic status, the argument can be read at several depths, and a guide will think it through with you at your own pace. Configuration Economics is my major project for 2026. After this year I'll keep it ticking along, and I hope some of you will come and share the interest.</p>
 
   <style>
@@ -45,6 +56,10 @@ import ScopeMap from '../components/ScopeMap.astro';
       .cover-fig { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
     }
     .cover-register { margin-top: 2.6rem; }
+    .carry-forward { margin-top: 2.6rem; max-width: var(--measure); }
+    .carry-forward h2 { margin-bottom: 0.75rem; }
+    .carry-forward ul { padding-left: 1.25rem; margin-top: 1rem; }
+    .carry-forward li { margin-bottom: 0.8rem; }
     .side-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: 560px; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.14); }
   </style>
 </Sheet>
