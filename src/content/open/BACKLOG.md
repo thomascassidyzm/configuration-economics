@@ -28,6 +28,8 @@ A living register of candidate work: spheres to run the lens on, artefacts to co
 
 ## Intellectual lines to close (what lets forming nodes climb)
 
+- **Incumbents and the ratchet** — independent desk result, 2026-12-20, `forming` ([note](/open/NOTES-incumbents-and-the-ratchet)): capacity preservation permits loss of rank but cannot guarantee consent from a holder who values command itself; rent-funded livelihood remains a real loss. Conditional impossibility result and compensation construction stated; no field or rig validation. Next: Tom to rule on the protected boundary, then price one bottleneck removal with credible compensation and an outsider ledger. Proposed roster questions are in the note; no statuses changed.
+
 - **The deep line** — distinguish *frozen* (built, not reaching) vs *unbuilt* (not assembled) vs *enclosed-because-funding* (the enclosure pays to create it). Shared across `held-value-not-reachable`, `coordination-bounds-reachability`. Drawing it is what lets these climb past `forming`.
 - **The selector / fitness-function specification** — externalise enough of the judgment that the firehose self-filters (the recursive-improvement thread). The Six-Hat method is a partial answer; the irreducibly-human part (truth/frame/aliveness) is the residue.
   - **The primitive itself now has a home: `docs/canonical/the-selection-primitive.md` (2026-08-30).** It settles where the primitive is stated — one node, two scales (selection over configurations in the world; selection over candidate configurations of the work itself), with the join stated explicitly and awaiting Tom's ruling — and it leaves the *specification* of the selector open, along with the global-vs-local measurement tension and the affirmative-vs-no-regret form.
