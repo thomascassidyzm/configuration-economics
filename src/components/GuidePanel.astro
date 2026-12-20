@@ -16,7 +16,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
   <header class="guide-header">
     <div class="guide-presence">
       <span class="guide-dot"></span>
-      <span class="guide-title">Guide</span>
+      <span class="guide-title">Alexander · AI guide</span>
     </div>
   </header>
 
@@ -33,7 +33,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 
   <div id="guide-messages" class="guide-messages">
     <div class="guide-welcome">
-      <p>I'm here to help you navigate this work. I can:</p>
+      <p>I’m Alexander, the AI guide to Configuration Economics. Ask in your own words, or choose a question below. My answers can be mistaken; the linked claims carry the work’s stated position.</p><p>I can:</p>
       <ul>
         <li>Explain concepts at your level</li>
         <li>Show connections between ideas</li>
@@ -61,6 +61,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       type="text"
       id="guide-input"
       class="guide-input"
+      aria-label="Ask Alexander about this section"
       placeholder="Ask about this section..."
       autocomplete="off"
     />
@@ -73,8 +74,8 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 </aside>
 
 <!-- Mobile: Floating Trigger -->
-<button id="guide-mobile-trigger" class="guide-mobile-trigger" aria-label="Open Guide">
-  <span class="guide-dot"></span>
+<button id="guide-mobile-trigger" class="guide-mobile-trigger" aria-label="Open Alexander, the AI guide" aria-controls="guide-panel" aria-expanded="false">
+  <span class="guide-dot"></span><span>Ask Alexander</span>
 </button>
 
 <style>
@@ -477,9 +478,14 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     position: fixed;
     bottom: 24px;
     right: 24px;
-    width: 48px;
+    min-width: 48px;
     height: 48px;
-    border-radius: 50%;
+    padding: 0 16px;
+    gap: 8px;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    border-radius: 24px;
     border: 1px solid rgba(var(--ink-rgb), 0.1);
     background: var(--depth-1);
     cursor: pointer;
@@ -638,9 +644,22 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       }
     }
 
+    function setMobileOpen(open: boolean) {
+      panel?.classList.toggle('mobile-open', open);
+      mobileTrigger?.setAttribute('aria-expanded', String(open));
+      mobileTrigger?.setAttribute('aria-label', open ? 'Close Alexander, the AI guide' : 'Open Alexander, the AI guide');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel?.classList.contains('mobile-open')) {
+        setMobileOpen(false);
+        mobileTrigger?.focus();
+      }
+    });
+
     // Mobile toggle
     mobileTrigger?.addEventListener('click', () => {
-      panel?.classList.toggle('mobile-open');
+      setMobileOpen(!panel?.classList.contains('mobile-open'));
     });
 
     // Click outside to close on mobile
@@ -650,7 +669,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
           !target.closest('#guide-panel') &&
           !target.closest('#guide-mobile-trigger') &&
           panel?.classList.contains('mobile-open')) {
-        panel?.classList.remove('mobile-open');
+        setMobileOpen(false);
       }
     });
 
@@ -806,7 +825,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       suggestionsContainer?.classList.add('hidden');
 
       if (window.innerWidth <= 1100) {
-        panel?.classList.add('mobile-open');
+        setMobileOpen(true);
       }
       if (input) {
         const shortPremise = premise.length > 80 ? premise.slice(0, 77) + '…' : premise;
@@ -954,7 +973,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
         typingEl.remove();
         const errorEl = document.createElement('div');
         errorEl.className = 'message assistant error';
-        errorEl.textContent = "I apologize, but I'm having trouble connecting. Please try again.";
+        errorEl.textContent = "Alexander could not connect. Your question is still in the conversation above; copy it to try again, or continue with the propositions.";
         messagesContainer?.appendChild(errorEl);
         scrollToBottom();
       }

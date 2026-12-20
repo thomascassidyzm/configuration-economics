@@ -46,6 +46,7 @@ export const REGISTER: SheetPart[] = [
 
 // Also in the set: named on the cover's closing line, refs in the X-series.
 export const ALSO: SheetRow[] = [
+  { ref: 'BP', href: '/blueprint', title: 'The blueprint', line: 'One idea, one drawing, with its limits beside it.' },
   { ref: 'X-01', href: '/format', title: 'The format', line: 'The sheets themselves, and the rules they are drawn to.' },
   { ref: 'X-02', href: '/polychess', title: 'Polychess', line: '' },
   { ref: 'X-03', href: '/changelog', title: 'Changelog', line: '' },

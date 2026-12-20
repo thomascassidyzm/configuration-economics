@@ -1,5 +1,5 @@
 ---
-// /canon — the canonical nodes: the settled, issued sheets of the set.
+// /canon — the canonical nodes: the reference statements of the set.
 // One home per load-bearing idea; everything else references the node and
 // does not restate it. The index copy is the hand-written roster below; the
 // markdown itself lives in docs/canonical/ (and, for the razor-blade case,
@@ -23,11 +23,11 @@ const NODES: { ref: string; href: string; title: string; blurb: string }[] = [
   description="One canonical statement per load-bearing idea."
   section="read the argument"
   refLabel="sheet R-04 · canon"
-  statusLabel="the issued sheets"
+  statusLabel="reference statements · status varies"
   guide
 >
   <h1>Canonical nodes</h1>
-  <p class="lede-note">One canonical statement per load-bearing idea. <strong>Everything else references the node and does not restate it</strong> — the never-twice rule applied to our own ideas, so that correcting an idea in its node propagates the correction by citation. Each node carries its own settledness on its face, and climbs on <a href="/motion">/motion</a> when it earns it.</p>
+  <p class="lede-note">These are the reference statements for the work’s central ideas. <strong>Canonical means the place to cite and correct an idea, not that it has been proved.</strong> Each statement separates what is held, what is proposed and what remains unresolved. Start with the <a href="/overview">overview</a> for the argument in order, or see the <a href="/explore">propositions</a> for individual claims and their current status.</p>
 
   <ul class="node-list">
     {NODES.map(d => (
@@ -39,7 +39,7 @@ const NODES: { ref: string; href: string; title: string; blurb: string }[] = [
     ))}
   </ul>
 
-  <p class="note standing">Split convention, flagged rather than settled: two of these nodes live in <code>docs/canonical/</code> and one in <code>src/content/open/</code>, because the razor-blade case was deliberately published as an open note. Whether they should converge on one home is an open call; until then this page is the single place that names them all.</p>
+  <p class="note standing">“Forming” means published thinking that has not yet earned a stronger status. “Ruled” records an author’s decision; it is not independent evidence. The <a href="/motion">status history</a> tracks changes to propositions.</p>
 
   <GuidePanel currentSection="Canonical nodes" />
 

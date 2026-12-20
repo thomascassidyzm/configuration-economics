@@ -174,6 +174,12 @@ const { pageTitle, description, section, refLabel, statusLabel, kind = 'inked', 
       /* Sheet-interior conventions, shared by every page in the set. */
       .sheet h1 { font-family: var(--font-display); font-weight: 500; font-size: 2.1rem; line-height: 1.15; max-width: 24ch; }
       .sheet .lede { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; color: var(--text-primary); max-width: 34ch; }
+      .sheet-body { min-width: 0; overflow-wrap: anywhere; }
+      .sheet pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+      @media (max-width: 640px) {
+        .tblock { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+        .tb-ref, .tb-status { grid-column: 1; grid-row: auto; text-align: left; overflow-wrap: anywhere; }
+      }
       .sheet p { max-width: var(--measure); }
       .sheet a { color: var(--accent); text-decoration: none; }
       .sheet a:hover { text-decoration: underline; }
