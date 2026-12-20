@@ -598,7 +598,7 @@ const counts = {
       revealLinkedProposition();
 
       // Premise attack: hand off to the GuidePanel's attackPremise entry point,
-      // which puts Alexander into premise-defense mode bound to this premise.
+      // which puts Alexander into premise stress-test mode bound to this premise.
       document.querySelectorAll<HTMLButtonElement>('.attack-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const w = window as any;
