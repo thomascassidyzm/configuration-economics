@@ -10,6 +10,17 @@ Three limits belong at the entrance. There is no rigorous global measure of opti
 
 For readers who already know Moloch and the asymmetry of making and breaking, the next question is practical: what would a configuration have to do before we should select it?
 
+## Influences
+
+Tom names the major influences on this work, and asks that they be stated explicitly:
+
+> Buckminster Fuller's 'do more with less' and general life objectives
+> Forrest Landry's choice metaphysics: ontology, epistemology and ethics
+> James P Carse's Finite and Infinite Games
+> And Daniel Schmachtenberger himself's writings on economics, synergy, emergence and the consilience project
+
+Each leaves a visible mark below. Fuller's doing more with less is pattern intelligence: the same atoms and the same sunlight, arranged better. Landry's three-part structure is the shape of the larger project, with ontology and epistemology worked out in Distinction as Primitive and ethics, as selection over configurations, worked out here. Carse's infinite game, played to keep the play going, is what the ratchet protects. Schmachtenberger's work on the multipolar trap and on synergy and emergence sets the problem this essay addresses, which is why it is addressed to readers who already know it. The [lineage page](/lineage) maps the wider neighbours.
+
 ## The same atoms, arranged differently
 
 Begin with the working equation: same atoms × constant solar flux × pattern intelligence. This is a way of locating the design problem, not a numerical formula. Matter can be rearranged. Energy keeps arriving. What we know how to arrange changes what becomes possible.
