@@ -12,14 +12,7 @@ For readers who already know Moloch and the asymmetry of making and breaking, th
 
 ## Influences
 
-Tom names the major influences on this work, and asks that they be stated explicitly:
-
-> Buckminster Fuller's 'do more with less' and general life objectives
-> Forrest Landry's choice metaphysics: ontology, epistemology and ethics
-> James P Carse's Finite and Infinite Games
-> And Daniel Schmachtenberger himself's writings on economics, synergy, emergence and the consilience project
-
-Each leaves a visible mark below. Fuller's doing more with less is pattern intelligence: the same atoms and the same sunlight, arranged better; and worse for none is his, from the aim of a world that works for 100% of humanity "without ecological offense or the disadvantage of anyone". Landry's three-part structure is the shape of the larger project, with ontology and epistemology worked out in Distinction as Primitive and ethics, as selection over configurations, worked out here; the two lenses, symmetry and continuity, are his, and so is the refusal of compromise: expand the search space until a configuration serves both goods, rather than trade one against the other. Carse's infinite game, played to keep the play going, is what the ratchet protects. Schmachtenberger's work on the multipolar trap and on synergy and emergence sets the problem this essay addresses, which is why it is addressed to readers who already know it. The [lineage page](/lineage) maps the wider neighbours.
+The major influences on this work are the ideas of Buckminster Fuller, James P Carse, Forrest Landry and Daniel Schmachtenberger.
 
 ## The same atoms, arranged differently
 
@@ -69,7 +62,7 @@ It also distinguishes a rejected design from an implemented change. Searching ca
 
 ## Symmetry and continuity
 
-Tom names two lenses, taken from Forrest Landry: symmetry and continuity. Symmetry asks who gains and loses in the arrangement now. Continuity asks whether their journey can continue. A better seat on a bus approaching a cliff answers only the first question, and only for the person sitting in it.
+Tom names two lenses: symmetry and continuity. Symmetry asks who gains and loses in the arrangement now. Continuity asks whether their journey can continue. A better seat on a bus approaching a cliff answers only the first question, and only for the person sitting in it.
 
 The proposed design has to answer both. Asking a person to accept a loss today for a distant collective benefit leaves the familiar adoption problem intact. Giving everyone something attractive today by consuming the system's future leaves the cliff intact. CE searches for a move that improves present reach and preserves the conditions of further reach.
 
