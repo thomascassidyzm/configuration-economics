@@ -1,0 +1,600 @@
+[
+  {
+    "branch": "origin/alexander/model-ladder",
+    "tip": "36a2be41383537ea6deed221506f63e57aae6b9d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/102-ce-site-three-design-directions-",
+    "tip": "df374ad08ce9cef3269632ba8e0824552374ef4a",
+    "unique": [
+      "36e555d26fa3e77b4f2473f4b4e29ae41df769ea",
+      "df374ad08ce9cef3269632ba8e0824552374ef4a"
+    ],
+    "decision": "delete",
+    "reason": "Unselected design prototypes superseded by the shipped direction-A sheet system (docs/design/SHEET-CONVERSION.md)."
+  },
+  {
+    "branch": "origin/cs/180-ce-round-3-control-sonnet-opus-o",
+    "tip": "a56b3090712bd346f16aaf744a33ac6e25f8d3e0",
+    "unique": [
+      "54b4ffebcbdb2527aaa376c14f1d6a8af061819d",
+      "b32c549e2d7f225b4e90cd92069e1358e869dbbd",
+      "f4b9abb08ab8bec9b9564a2ddfb3bc510cf2048d",
+      "4c9799c9f191bece9169ab306eec9fe014a73eb5",
+      "15133ad4f6b3222af6c4f053ea6c1111d0e1c640",
+      "9ebb4be62d88ae0c5ba12784660e9033e08f1594",
+      "e8ffc3148bfcf978765379f544655234b5a24add",
+      "9d7fee27562abe2457f2f7b035b3dc470ee40dfe",
+      "16e22a28f175a5e2ff6cd0a220fdcb3afbd66673",
+      "a56b3090712bd346f16aaf744a33ac6e25f8d3e0"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/981-967-ce-world-computer-next-move."
+  },
+  {
+    "branch": "origin/cs/200-ce-site-design-a-site-wide-cambe",
+    "tip": "e93c1d739909fde135e861c314ad8d2aa54d3d87",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/208-ce-sheets-essay-attack-objection",
+    "tip": "47f6e750e8c0fea5c3202dcd1ad2b8725476d6a8",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/210-ce-sheets-format-polychess-chang",
+    "tip": "3c4c8a95be24b768fa658c4be6bfa690054fc5b2",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/226-ce-seed-part4-cold-first",
+    "tip": "e5206c0e759ecee82166c5324c203cae203e8c88",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/243-ce-seed-part4-fixes",
+    "tip": "e7eef886a319e3e60c2cd7afeca82ce90e461ecc",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/263-ce-site-header-dark-mode-finish",
+    "tip": "f6529dadcc5f235011345e48cb769339f8c22d36",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/319-alexander-opus-cap-replay-fix",
+    "tip": "36a2be41383537ea6deed221506f63e57aae6b9d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/34-ce-haiku-5-5-fork-reconstruction",
+    "tip": "54b4ffebcbdb2527aaa376c14f1d6a8af061819d",
+    "unique": [
+      "54b4ffebcbdb2527aaa376c14f1d6a8af061819d"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/981-967-ce-world-computer-next-move."
+  },
+  {
+    "branch": "origin/cs/35-ce-site-fonts-and-section-organi",
+    "tip": "786babdb9d7da19e847454fd27e49f71d7825d1d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/36-ce-haiku-fork-reconstruction-rou",
+    "tip": "15133ad4f6b3222af6c4f053ea6c1111d0e1c640",
+    "unique": [
+      "54b4ffebcbdb2527aaa376c14f1d6a8af061819d",
+      "b32c549e2d7f225b4e90cd92069e1358e869dbbd",
+      "f4b9abb08ab8bec9b9564a2ddfb3bc510cf2048d",
+      "4c9799c9f191bece9169ab306eec9fe014a73eb5",
+      "15133ad4f6b3222af6c4f053ea6c1111d0e1c640"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/981-967-ce-world-computer-next-move."
+  },
+  {
+    "branch": "origin/cs/365-land-alexander-model-ladder-on-c",
+    "tip": "e199237580bdd53fa618989ad36a79bf239af35c",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/369-alexander-opus-cap-reserve-befor",
+    "tip": "f003b15ff2a3aaa15c7107edbe82d2ff6a92093b",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/382-alexander-opus-cap-ip-limit-shar",
+    "tip": "a19b707522c99fdfb648305b304317064f1e693d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/419-ce-local-energy-next-valleys",
+    "tip": "555589271271fad6df3e1b4d9de01c1973dad6d8",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/420-ce-local-energy-every-stakeholde",
+    "tip": "3369eb30e49f88f854ee1c7faf0fd6a85f0d6c6f",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/425-katex-trust-xss",
+    "tip": "cdeb8ceb45c0f8f6248c2c2ea2fe953fc4e97d12",
+    "unique": [
+      "cdeb8ceb45c0f8f6248c2c2ea2fe953fc4e97d12"
+    ],
+    "decision": "delete",
+    "reason": "Reviewed maths trust fix applied directly in a628dfa; old branch not merged."
+  },
+  {
+    "branch": "origin/cs/434-wc-room-three-seat-runs",
+    "tip": "e9ae0ac9508ed36b837603aa59801046e64e8b92",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/477-config-econ-readme-fix",
+    "tip": "c5d1c0a47f95d46a732b251a6e30af883aaf1d54",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/511-ce-blueprint-sheets-a-what-value",
+    "tip": "63086a386f72df36e1d092ea8cef883a8119d72d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/512-ce-blueprint-sheets-part-2-of-3-",
+    "tip": "efa1b4ecd3b1e94369e52ece26e54a567a564a5b",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/513-ce-blueprint-sheets-part-3-of-3-",
+    "tip": "a9de00a05bfde2d9c9c3ee2fdc7d1025f4d75d9a",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/518-ce-blueprint-sheet-12-the-next-b",
+    "tip": "7c2d5a946f8314564eaebd272b26203c0d751897",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/521-ce-blueprint-sheets-wave-2-part-",
+    "tip": "7f3b2a65a0dd9adc4013db228658e20cf3688332",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/522-ce-blueprint-sheets-wave-2-part-",
+    "tip": "58e13b16dcb249e0c43266b884280a54f425cc85",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/523-ce-blueprint-sheets-wave-2-part-",
+    "tip": "31be4a8be7231a7c0e2c1cc0c617d7c6d63fc1de",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/524-draw-three-other-thinkers-fairly",
+    "tip": "9293a59ebd31082e356dcfc894e6ef6f469e57ea",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/688-ce-lineage-convergence-not-inher",
+    "tip": "d25ee1f291eb9483b8ec75b32af08c6e06ec0d46",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/689-ce-open-note-journal-paywall-as-",
+    "tip": "281335f2afdd6a392a24cfc6e81c266f7c52a5f3",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/71-ce-dna-economy-helix-diagram-thr",
+    "tip": "865a9ebcc38abac3a703986c92db07ef0d20d368",
+    "unique": [
+      "865a9ebcc38abac3a703986c92db07ef0d20d368"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/79-ce-same-atoms-better-configurati."
+  },
+  {
+    "branch": "origin/cs/731-reading-the-process-session-001-",
+    "tip": "79fab00b252105f8a152480f69e217450aa7bf35",
+    "unique": [
+      "79fab00b252105f8a152480f69e217450aa7bf35"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/735-finish-the-world-computer-pages--2",
+    "tip": "a33aad025c80cfb39f06d475026556aea0c8637a",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/743-ce-six-hat-swarm-room-world-comp",
+    "tip": "f2edefc4a2795fba76efe1f7efdaaa8e35f445a4",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/748-room-quote-guard",
+    "tip": "b85726f894286d598641918000d7036b3fbdc584",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/752-quote-guard-signal-in-the-warnin",
+    "tip": "eac6772486470532614c4af43a486162240f0b14",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/767-ce-how-far-from-the-buffet-two-a",
+    "tip": "e5dec716fcd5b12803d6c9597041c8f6367f8659",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/773-registrar-audit-session-002",
+    "tip": "176b63b360631f62ac757b1387f9c40fcb9c86d4",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/778-world-computer-session-003-first",
+    "tip": "d040297a397beed30a770a67203b7bff9bffcc3b",
+    "unique": [
+      "ee71dd10482d8bcf4cb03747e9260da0ef1dc667",
+      "c415d9173d32d91ca1a4a36cae18ff4487fe716e",
+      "e8256772bb4b856159c8d3296306ac607d48e467",
+      "2c13c281a929bce249a45a6e5b39835fd2159693",
+      "a1d1c6d25a8416077fb7cd434736415185f69673",
+      "ddd619770adeb01ef7e42ef4b5d319dd668c46ad",
+      "c2a1d3077882f5c6bc0e61383f085270dc7abee0",
+      "6385b204307ed965e4725a036b7c1548e33a73fe",
+      "8aafbcdb8ee3da807e71fc34e32cc672e9f68056",
+      "9da0836d3f7da0451dce4dba4a0ce31f2eefd579",
+      "c9fbb843049b789f859cf282489dbd5e26f9c397",
+      "4d7fa27e84c6b6100d2287348afd435709ba3fa9",
+      "b88671d12ad4e909d5a5bed59de444d05a894126",
+      "0be58aeff696716469c3c56b300f7064a680448d",
+      "c73b1bf94d0c84ff668a89a898f48e8d7ece1221",
+      "d040297a397beed30a770a67203b7bff9bffcc3b"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/780-ce-room-make-it-watchable",
+    "tip": "1c3a642f7568b6e2af6a8c0e2c1fe10079be9bcf",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/79-ce-same-atoms-better-configurati",
+    "tip": "428066cd4a163f53ae2936c4d38f20e9325ec893",
+    "unique": [
+      "865a9ebcc38abac3a703986c92db07ef0d20d368",
+      "428066cd4a163f53ae2936c4d38f20e9325ec893"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/792-ce-the-ofcom-lid-specimen-and-th",
+    "tip": "229c9d00c5af84232011dddde076f109656a8cf1",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/793-ce-the-third-area-water-at-the-t",
+    "tip": "f70aca1666a458e43f23b0c0f7645b1f8febc021",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/796-ce-room-make-it-a-chat-room",
+    "tip": "50f7d166803ed7bc9a75d186c92ca57786b47cb6",
+    "unique": [
+      "edf7e587166786724f97c74f9bc9b8e4c6f11f9d",
+      "50f7d166803ed7bc9a75d186c92ca57786b47cb6"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/881-world-computer-room-make-it-read."
+  },
+  {
+    "branch": "origin/cs/810-ce-room-thinking-indicator",
+    "tip": "88996f3829829336143ed51ac99117fbc3e29c01",
+    "unique": [
+      "edf7e587166786724f97c74f9bc9b8e4c6f11f9d",
+      "50f7d166803ed7bc9a75d186c92ca57786b47cb6",
+      "88996f3829829336143ed51ac99117fbc3e29c01"
+    ],
+    "decision": "delete",
+    "reason": "All commits retained on origin/cs/881-world-computer-room-make-it-read."
+  },
+  {
+    "branch": "origin/cs/813-ce-room",
+    "tip": "968e6f027c1d33a7f05a8e72649e853b738981a0",
+    "unique": [
+      "968e6f027c1d33a7f05a8e72649e853b738981a0"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/849-ce-seed-v1-build-and-trial-cold",
+    "tip": "5874999081c03f223957d68c47cdfb169042b443",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/869-ce-seed-publish-to-production",
+    "tip": "665f977ebccf4e5b32813c0e3f97d649d6f40c25",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/870-ce-open-board-v1",
+    "tip": "cd0d6814167cf78807e41a9fd61b4ecc5456e7cc",
+    "unique": [
+      "d0475c46957a947283344a82d7a96b7ecae942fa"
+    ],
+    "decision": "delete",
+    "reason": "Superseded: the board implementation is on main, with later cold-first revisions; old patch would undo those revisions."
+  },
+  {
+    "branch": "origin/cs/871-alexander-absorb-ce-seed",
+    "tip": "2c478484d52a0e7d346fbf2e1bae3d84c58c0756",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/872-ce-site-phone-top-menu-on-every-",
+    "tip": "90502e660171e8b0f17026bc5728a80e8fd46419",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/876-alexander-fix-seed-not-revised-c",
+    "tip": "a674cc9b287fe4d8b5049efe72790b4ebc7b5ef4",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/881-world-computer-room-make-it-read",
+    "tip": "67c242efb65f59bb3cb651243d5cb1549e81ee0c",
+    "unique": [
+      "edf7e587166786724f97c74f9bc9b8e4c6f11f9d",
+      "50f7d166803ed7bc9a75d186c92ca57786b47cb6",
+      "88996f3829829336143ed51ac99117fbc3e29c01",
+      "7dc1d55bd58c027c2bb807d22af808aa07f7c445",
+      "67c242efb65f59bb3cb651243d5cb1549e81ee0c"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/882-land-open-board-live-alexander-k",
+    "tip": "ff61bb5d040bbeb92fc320b2186f1e49c968175d",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/891-ce-alexander-return-path-nav-lab",
+    "tip": "93d262569a81414807aad7b6c496c7cd92b9fdc8",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/894-ce-front-door-rethink-home-next-",
+    "tip": "eecdaeeeb7f35adc64e34403268553d4dfa9dd42",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/9-ce-site-readability-light-and-da",
+    "tip": "b34122a0e1631e07295132d20eec20f0056106f3",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/902-blue-hat-standing-stance-fuller-",
+    "tip": "25fac90e7aea7f6afeb8ebdefb1f15c4585666b0",
+    "unique": [
+      "25fac90e7aea7f6afeb8ebdefb1f15c4585666b0"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/925-config-economics",
+    "tip": "8e5ce0b88e3c2a008c5b63b856d29c6353842813",
+    "unique": [
+      "8e5ce0b88e3c2a008c5b63b856d29c6353842813"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/932-fold-in-c4-convergence-ruling",
+    "tip": "3334266b27cfb447af86ebd15bff7209b9b72c32",
+    "unique": [
+      "3334266b27cfb447af86ebd15bff7209b9b72c32"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/938-apply-925-canon-audit-fix",
+    "tip": "6c5586baf236e7d507efaf503457a5b7f9ae0c68",
+    "unique": [
+      "6c5586baf236e7d507efaf503457a5b7f9ae0c68"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/978-ce-uk-energy-series-on-the-world",
+    "tip": "f7de1a7a114b0443c15c53124641285ecfbd1bd6",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/981-967-ce-world-computer-next-move",
+    "tip": "e1d3b5075b26716be85f9ed491ba4d8d9b7db4cb",
+    "unique": [
+      "54b4ffebcbdb2527aaa376c14f1d6a8af061819d",
+      "b32c549e2d7f225b4e90cd92069e1358e869dbbd",
+      "f4b9abb08ab8bec9b9564a2ddfb3bc510cf2048d",
+      "4c9799c9f191bece9169ab306eec9fe014a73eb5",
+      "15133ad4f6b3222af6c4f053ea6c1111d0e1c640",
+      "9ebb4be62d88ae0c5ba12784660e9033e08f1594",
+      "e8ffc3148bfcf978765379f544655234b5a24add",
+      "9d7fee27562abe2457f2f7b035b3dc470ee40dfe",
+      "16e22a28f175a5e2ff6cd0a220fdcb3afbd66673",
+      "a56b3090712bd346f16aaf744a33ac6e25f8d3e0",
+      "f8803969939c2e3075bb8c0a7f411d5972307ec4",
+      "67dca29e4eb3b3f24145af4426f92616324df65e",
+      "e3828ec5aec1fbcb2f7b8020cd3d47e5e0646857",
+      "e1d3b5075b26716be85f9ed491ba4d8d9b7db4cb"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/993-ce-uk-energy-series-world-comput",
+    "tip": "0ea399b0c43a435f859940ab90b74dbb05533084",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/995-ce-world-computer-run-003-ce-as-",
+    "tip": "760353d2b9048e46119bfceaec4a809f6fa1b550",
+    "unique": [
+      "89341e6a3ad1ca7e54654f419fbfff81f6ae0215",
+      "e5232e8eedc54823f1ff48a73cec505a9f5f26fc",
+      "f745007093f22ad91efd70b6cdef77912428c86e",
+      "632f89f936fe7f04ec9328ca3139e07d38386f09",
+      "765e0524935264134a6256cf2cdf635321cbab02",
+      "4253a7f36c99408c87e56a19d1535bce7fbef592",
+      "760353d2b9048e46119bfceaec4a809f6fa1b550"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/cs/ce-room-buffet-note",
+    "tip": "94139a73a7e9c55cef6d1685951803b096e2d41e",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/cs/ce-room-hall-ratchet",
+    "tip": "c8e265fe25d6b71e3ad2a5e24c31de0e90ac866a",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  },
+  {
+    "branch": "origin/docs/967-freshness-2026-10-12",
+    "tip": "1b5d5d8792cb630356a5bfe013b7db2703797307",
+    "unique": [
+      "1b5d5d8792cb630356a5bfe013b7db2703797307"
+    ],
+    "decision": "delete",
+    "reason": "Superseded: CLAUDE.md now uses the short context index; proposed world-computer.astro path no longer exists."
+  },
+  {
+    "branch": "origin/feat/ce-rig-v0",
+    "tip": "fe633928cf3d89bce207554aa0c3a15e1aef445b",
+    "unique": [
+      "4dc9e0793a42867381d23f55498f0b02ca279bc8",
+      "fe633928cf3d89bce207554aa0c3a15e1aef445b"
+    ],
+    "decision": "retain",
+    "reason": "Unique work: listed for review, not merged."
+  },
+  {
+    "branch": "origin/preview/welcome-note",
+    "tip": "70aa6f64784f796f1b4faa88e744f35f013437b5",
+    "unique": [],
+    "decision": "delete",
+    "reason": "No unmatched patches against origin/main (git cherry)."
+  }
+]

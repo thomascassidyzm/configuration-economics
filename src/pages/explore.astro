@@ -44,8 +44,8 @@ const counts = {
       <header class="page-header">
         <h1>Propositions</h1>
         <p class="lede">Each node is self-contained and meaningful in isolation.</p>
-        <p class="note">Logic is present but not foregrounded. Expand to see the underlying structure.</p>
-        <p class="note">Each proposition carries an epistemic status: <span class="status status-forming inline">forming</span> <span class="status status-established inline">established</span> <span class="status status-derived inline">derived</span> <span class="status status-contested inline">contested</span> <span class="status status-open inline">open</span>. <span class="status status-forming inline">forming</span> is the entry rung — published and live, not yet load-bearing. There is no backstage: a node enters here and climbs in public.</p>
+        <p class="note">These are the individual claims behind the argument. Open a claim’s logic to see its premises and conclusion.</p>
+        <p class="note">Each proposition carries an epistemic status: <span class="status status-forming inline">forming</span> <span class="status status-established inline">established</span> <span class="status status-derived inline">derived</span> <span class="status status-contested inline">contested</span> <span class="status status-open inline">open</span>. <span class="status status-forming inline">forming</span> is the entry rung — published and live, not yet load-bearing. Established means treated here as well supported; derived means argued from other claims; contested means disputed; open means unresolved. These labels describe this work’s assessment, not independent certification.</p>
         <p class="note">Open a proposition's logic and you can <strong>attack any single premise</strong> — the guide will steelman the attack, respond, concede, and trace what the premise touches. See worked examples on <a href="/attack" class="inline-link">/attack</a>.</p>
       </header>
 
@@ -584,6 +584,18 @@ const counts = {
           setFilter(filter);
         });
       });
+
+      // A shared link must reveal its target even when a status filter hides it.
+      function revealLinkedProposition() {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = document.getElementById(id);
+        if (!target?.classList.contains('proposition')) return;
+        if (container?.getAttribute('data-filter') !== 'all' &&
+            container?.getAttribute('data-filter') !== target.dataset.status) setFilter('all');
+        target.scrollIntoView();
+      }
+      window.addEventListener('hashchange', revealLinkedProposition);
+      revealLinkedProposition();
 
       // Premise attack: hand off to the GuidePanel's attackPremise entry point,
       // which puts Alexander into premise-defense mode bound to this premise.

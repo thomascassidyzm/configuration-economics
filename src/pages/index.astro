@@ -1,8 +1,5 @@
 ---
-// The front door as the set's cover sheet: the work's name, the statement,
-// the first drawing mounted beside it, then the register of sheets (ScopeMap,
-// shared with the Overview so the front door and the page after it stay in
-// step). Content is unchanged apart from the approved cover sentence.
+// Cover sheet: orient a new reader before offering the full register.
 import { VERSION, BUILD } from '../lib/version';
 import Sheet from '../layouts/Sheet.astro';
 import ScopeMap from '../components/ScopeMap.astro';
@@ -17,11 +14,17 @@ import ScopeMap from '../components/ScopeMap.astro';
   <div class="cover-top">
     <h1>Configuration Economics</h1>
     <p class="lede">In order to persist, at some point we need to move from living off energy savings to energy income.</p>
-    <p class="after-lede">Configuration Economics explores how we might do this. It is drawn as a set of sheets: one idea per sheet, plain words on the drawing, and every claim carrying how settled it is.</p>
+    <p class="after-lede">The same atoms, a continuing supply of sunlight, and better ways of arranging what we have. Configuration Economics asks which changes expand what people can do next, without closing possibilities for others. That is a design aim, not a result already proved.</p>
+
+    <nav class="start-reading" aria-label="Start reading">
+      <a href="/overview">Start with the argument →</a>
+      <a href="/blueprint">See it in drawings</a>
+      <a href="/explore#option-space-measurability">What remains unshown</a>
+    </nav>
 
     <figure class="mounted cover-fig">
       <a href="/open/NOTES-circular-to-helical"><img src="/sheets/sheet-1-the-coil.svg" width="780" height="1240" alt="A hand-drawn blueprint titled: how things get better, without using more stuff. A coil of three turns climbs and ends in an arrow, labelled up equals more things you can do next. A sun at the side sends one ray to each turn, labelled turns up every day, nothing else is added. Other labels: the same stuff going round again, nothing new dug up. The lift: each time round the stuff is put together a bit better; the sun can't do this part, someone has to work it out. Each turn is wider: one better way makes the next easier to find. A box reads: the rule for every turn, better for someone, worse for no one; that's the aim, it can be hard to find. In the corner, the other two ways: use it up, goes up, runs out; round and round, runs down, slowly." /></a>
-      <figcaption>sheet 1 · the coil — start here, then take any sheet from the register below</figcaption>
+      <figcaption>sheet 1 · the coil — tap for the argument behind the drawing</figcaption>
     </figure>
   </div>
 
@@ -32,12 +35,14 @@ import ScopeMap from '../components/ScopeMap.astro';
   <p class="side-note">A living epistemic work: every claim carries its epistemic status, the argument can be read at several depths, and a guide will think it through with you at your own pace. Configuration Economics is my major project for 2026. After this year I'll keep it ticking along, and I hope some of you will come and share the interest.</p>
 
   <style>
+    .start-reading { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+    .start-reading a { width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
     .after-lede { margin-top: 1rem; color: var(--text-secondary); }
     .cover-fig { margin-left: 0; }
     /* Desktop: the cover reads as a drawing mounted beside the set's name. */
     @media (min-width: 900px) {
-      .cover-top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 3rem; align-items: start; align-content: start; grid-template-rows: auto auto 1fr; }
-      .cover-fig { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+      .cover-top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 3rem; align-items: start; align-content: start; grid-template-rows: auto auto auto 1fr; }
+      .cover-fig { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
     }
     .cover-register { margin-top: 2.6rem; }
     .side-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: 560px; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.14); }

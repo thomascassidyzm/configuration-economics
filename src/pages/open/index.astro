@@ -105,6 +105,19 @@ const META: { slug: string; title: string; kind: string; blurb: string }[] = [
     blurb: 'The living list: spheres to run the lens on, artefacts to conceive, intellectual lines to close, forming nodes to grow.' },
 ];
 
+// Every published note remains discoverable even before it receives an editorial blurb.
+const listed = new Set(META.map(note => note.slug));
+const notes = import.meta.glob('../../content/open/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+for (const [path, content] of Object.entries(notes)) {
+  const slug = path.split('/').pop()!.replace(/\.md$/, '');
+  if (!listed.has(slug)) META.push({
+    slug,
+    title: content.match(/^#\s+(.+)$/m)?.[1] ?? slug,
+    kind: 'Working note',
+    blurb: 'Published working material. Read the note for its claims, evidence and unresolved questions.',
+  });
+}
+
 // Sections of the index. A section is a set of KINDS, never a list of notes: a
 // note lands in its section by the kind it already carries above, and keeps its
 // place in the order it was published. A kind no section names falls into the
@@ -137,6 +150,16 @@ const grouped = SECTIONS.map((sec, i) => ({
 
       <h1>Open</h1>
       <p class="lede-note">The work in the open. <strong>Applications, evaluations, the method, and the register — published as they happen, not after they settle.</strong> A Living Epistemic Work keeps no backstage: the propositions climb in public on <a href="/motion" style="color:var(--accent)">/motion</a>, and the working that produces them lives here, uncertainty on its face.</p>
+      <section class="first-reading" aria-labelledby="first-reading-title">
+        <h2 id="first-reading-title">A first route through the working ideas</h2>
+        <p>These notes enter at <strong>forming</strong>: they develop the argument without upgrading the propositions.</p>
+        <ol>
+          <li><a href="/open/NOTES-worse-for-none">Worse for none</a> — who could lose, today and over time?</li>
+          <li><a href="/open/NOTES-the-recursive-ratchet">The recursive ratchet</a> — can a gain be taken back, and does it keep people distinct?</li>
+          <li><a href="/open/NOTES-the-reality-check">The reality check</a> — the same evidence, read as a design problem.</li>
+        </ol>
+        <p>For the argument before the working notes, start with the <a href="/overview">overview</a>.</p>
+      </section>
       <nav class="jump" aria-label="Sections of this page">
         {grouped.map(sec => (<a href={`#${sec.id}`}>{sec.name}</a>))}
       </nav>
@@ -173,6 +196,10 @@ const grouped = SECTIONS.map((sec, i) => ({
   <GuidePanel currentSection="Open" />
 
   <style>
+    .first-reading { margin: 0 0 2rem; }
+    .first-reading h2 { margin-bottom: 0.6rem; }
+    .first-reading ol { padding-left: 1.25rem; margin: 0.75rem 0; }
+    .first-reading li { margin-bottom: 0.5rem; }
     .lede-note { color: var(--text-secondary); border-left: 2px solid rgba(var(--c-teal-rgb), 0.4); padding-left: 1.2rem; margin: 1.25rem 0 2rem; max-width: var(--measure); }
     .lede-note strong { color: var(--text-primary); font-weight: 400; }
     /* The page is long, so it opens with its own contents and is cut into headed sections. */
