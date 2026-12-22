@@ -1,8 +1,12 @@
-# When compounding levels up — the missing distribution rule
+# Better for everyone doesn't mean equal, and needn't
 
-_Published live (2026-12-20). Kind: Working. Status: `forming`. An independent mathematical read, with a reproducible two-person model. The conditional results below are **derived within the stated model**; their application to cells remains **forming**. No proposition changes status. No field evidence is claimed._
+_Published live (2026-12-20); reframed 2026-12-22 after Tom ruled that relative distribution is not something CE needs. Kind: Working. Status: `forming`. An independent mathematical read, with a reproducible two-person model. The conditional results below are **derived within the stated model**; their application to cells remains **forming**. No proposition changes status. No field evidence is claimed._
 
-**Worse-for-none transitions do not, by themselves, level capacity. Even when everybody gains durable capacity at every step, compounding can widen the gap.** Levelling needs an additional rule: those with less must gain more in absolute capacity, repeatedly, without creating a larger reversed gap. Held capacity makes those gains survive withdrawal; it does not determine who gets them.
+**CE does not need the gap between people to close. It needs everyone to be doing better.** The premise is already in the work: [same atoms × constant solar flux × pattern intelligence = more reachable configurations](/open/NOTES-circular-to-helical). There is no fixed pile to share out, so somebody else having more is not, in itself, a loss to anyone. Tom has ruled the same way about [incumbents](/open/NOTES-incumbents-and-the-ratchet): losing relative status cannot be deemed worse. A smaller lead is not a loss, and neither is a bigger one.
+
+The first version of this note called a distribution rule "missing". That was the wrong word. The mathematics below stands, and it shows why CE should not *promise* equality: everybody can gain durable capacity at every step while the gap widens. Closing the gap takes an additional rule, and CE does not require one. The rest of the note is for anyone who chooses levelling as a further aim in a particular cell.
+
+Two of its distinctions matter whether or not anyone wants levelling. **Held, not rented:** a gain that disappears when a supplier walks away has not durably made anyone better off. **Everyone means everyone:** people outside the cell count too, not only its members.
 
 Assumption: compare a fixed population in one declared capacity dimension, using a common physical or operational unit and a fixed resource budget. This is a deliberately narrower question than measuring all possibility space.
 
@@ -58,7 +62,7 @@ D(T) ≤ D(0) × product over t < T of (1 − q_t).
 
 For differentiable `g_t`, the easy sufficient check is `−1 ≤ g_t'(x) ≤ −q_t`. This is a statement about **net capacity additions declining with existing capacity**. It is much stronger than diminishing marginal returns in production. For example, `g(x) = 0.5√x` is concave, but increases with x: better-equipped people get larger absolute additions and the gap grows. A higher percentage return for the poorer person does not establish absolute catch-up.
 
-These are elementary accounting and contraction results, not a new economic law. They locate the extra premise that CE must earn.
+These are elementary accounting and contraction results, not a new economic law. They locate the extra premise that any claim of levelling would need. CE does not make that claim.
 
 ## 3. A minimal mechanism: inherit the means to reach a common capability
 
@@ -126,11 +130,11 @@ The fading-delivery arm narrows the gap at every round but never equalises. Here
 
 The rental arm deliberately matches the held arm's visible trajectory. On withdrawing the discretionary supplier after round twenty, its retained capacities are still **`(10,40)`**, gap **`30`**. The held arm retains **`(89.058,92.705)`**, gap **`3.647`**, conditional on the funded maintenance and replacement arrangements. Rental may be useful and its provision need not have destroyed prior capacity; it simply has not transferred the generator. Withdrawal is a stress scenario, not an admissible worse-for-none step.
 
-## 5. What a cell would have to change
+## 5. What a cell would have to change, if it chose to level
 
 [The ratchet cell](/open/NOTES-ratchet-cell) already admits that the acute fuel-poverty cohort needs funded outreach and a performing benefit fund. Its [governance ledger](/open/NOTES-ratchet-cell-governance-ledger) identifies the roofless non-participant's possible loss as unmeasured. Those are exactly the missing terms in this model: effective access, conversion costs and the surplus left after displaced costs.
 
-I would make the cell's levelling claim conditional on a budgeted **capability-deficit allocation rule**, tested on people outside its current membership as well as inside. A membership cap that excludes the least equipped can make the members' gap contract while the area's gap grows. A cheaper second commodity proves inheritance of rails; it does not prove that the least equipped inherited them.
+If a cell claims to level, that claim should be conditional on a budgeted **capability-deficit allocation rule**, tested on people outside its current membership as well as inside. A membership cap that excludes the least equipped can make the members' gap contract while the area's gap grows. A cheaper second commodity proves inheritance of rails; it does not prove that the least equipped inherited them.
 
 The recursive mechanism is credible where people acquire the means to repair, adapt and extend the provision themselves or through a network they can continue to use. It requires knowledge, decision rights, practical access and a funded alternative to any withdrawing supplier. A dividend alone is not that evidence. Ownership alone is not that evidence either: permanently held assets can compound unequally, as the proportional-growth counterexample shows.
 
@@ -152,7 +156,7 @@ For each participant, record present service access separately from the demonstr
 
 Compare the deficit-directed held-capacity design with ordinary service provision or rollout, using a feasible phased or matched comparison. Random allocation of rollout order would strengthen causal inference where acceptable; group means alone still cannot certify worse-for-none. Do not remove essential provision to test a failure: use a safe operator handover or a bounded exercise with immediate fallback.
 
-The first cell would have to show all of the following in its declared scope:
+A cell that claims levelling would have to show all of the following in its declared scope. For CE's own test, everyone doing better, item 2 is not required:
 
 1. **No measured loss:** a person-level account of changes, including participation time, fees and liabilities, plus the non-member and environmental cost ledger. State measurement uncertainty and every unknown; an average gain is insufficient.
 2. **Absolute catch-up:** lower-baseline people gain more retained capacity, and the full cohort's absolute gap decreases by more than the measurement uncertainty. Report the floor, gap, ratio, individual trajectories and exclusions together.
@@ -160,7 +164,7 @@ The first cell would have to show all of the following in its declared scope:
 4. **Recursion:** the second activity actually operates using inherited infrastructure, at lower recorded founding cost than a credible standalone comparison, and the least-equipped participants can use or extend it. A design document does not count as a second activity.
 5. **Persistence:** at least a further measured cycle after support ends, on a schedule covering the service's material seasonal and replacement risks. Report whether catch-up delivery is sustained, fading or zero. Two cycles establish a local repeated result, not asymptotic convergence.
 
-Real-world success would be a causally credible, bounded demonstration of these five observations. A persistent increase in retained capacity with no gap reduction would support the ratchet while **failing levelling**. Falling ratios with widening absolute gaps would fail levelling. Losses outside the membership would fail worse-for-none. A result dependent on one revocable provider would leave the held-capacity mechanism unshown.
+Real-world success would be a causally credible, bounded demonstration of these five observations. A persistent increase in retained capacity with no gap reduction would support the ratchet, which is what CE asks for, while **failing levelling**, which it does not. Falling ratios with widening absolute gaps would fail levelling. Losses outside the membership would fail worse-for-none. A result dependent on one revocable provider would leave the held-capacity mechanism unshown.
 
 ## 8. The strongest objection and the remaining gaps
 
@@ -176,8 +180,8 @@ The capacity-only recurrence also omits shocks, strategic behaviour and heteroge
 
 For Tom to rule on; `propositions.ts` is unchanged:
 
-- **`the-cell-compounds` — keep `forming`.** Add an `openQuestions` distinction between cheaper subsequent founding, distribution of retained gains within the cell, and access for non-members and new cells. Ask which rule makes absolute capacity gaps contract after all costs.
+- **`the-cell-compounds` — keep `forming`.** Add an `openQuestions` distinction between cheaper subsequent founding, distribution of retained gains within the cell, and access for non-members and new cells. Gap contraction is not a requirement.
 - **`configuration-generates-configuration` — keep `contested`.** Add: “Does accumulated capacity generate larger absolute additions for those already ahead, and under what access and allocation conditions does shared inheritance instead produce catch-up?”
 - No upgrade to **`option-space-measurability` (`open`)** or **`viable-objective` (`contested`)** follows from this bounded model.
 
-**The sentence CE can defend now:** worse-for-none preserves a floor; compounding levels capacity only where a feasible, sustained rule makes retained gains catch up. The recursive ratchet tells us what must survive. It does not supply the distribution rule.
+**The sentence CE can defend now:** worse-for-none preserves a floor; compounding levels capacity only where a feasible, sustained rule makes retained gains catch up. The recursive ratchet tells us what must survive. It does not supply a distribution rule, and CE does not need one.
