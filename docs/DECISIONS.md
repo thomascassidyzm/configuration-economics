@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-22 — A seat for another company's model in the world computer (job #199, Tom's brief)
+
+- **Why:** a run about the AI race is worth little if every seat is one company's model. Tom pointed out we have Codex.
+- **What changed:** `tools/wc-hats.mjs` takes `"codex"` as an agent. It gets the same frame, note and thread as the other seats, through the Codex CLI, from an empty directory with its shell, file and web tools off and none of our keys. The model is named explicitly and read back from Codex's own session record.
+- **Money:** it runs on a ChatGPT subscription, so the run page shows "subscription" and its tokens, and never a dollar figure. The tokens count against the run's token cap.
+- **When it fails:** one retry, then the public record says the seat missed its turn. No other model takes its place.
+- **`--no-push`:** commits a finished run without pushing, so it can be read before it lands on main.
+
 ## 2026-12-22 — Alexander's always-on prompt cut to the improv partner; Sonnet and Opus 5.6 (job #902, Tom's brief)
 
 - **Why:** the older tutor persona was most of a 17,000-token prompt and drowned out the one-page briefing. Tom wants the spirit of improvisational comedy, not of a professor.

@@ -1,0 +1,27 @@
+{
+  "id": "run-012",
+  "title": "A nice game of chess — six hats",
+  "question": "Lots of players are racing to build ever more capable machines. Some are careless, some mean harm, and the machines may become players themselves. What arrangement makes carrying on playing together a better bet than winning, for every one of them?",
+  "note": "src/content/open/NOTES-the-ai-game.md",
+  "researchContext": "Context: the room is working on a public note about the race to build ever more capable AI systems. The note asks: Lots of players are racing to build ever more capable machines. Some are careless, some mean harm, and the machines may become players themselves. What arrangement makes carrying on playing together a better bet than winning, for every one of them? Look only at arrangements, rules and incentives: agreements, checking, liability, insurance, shared institutions, what rivals gain by staying in, and how earlier agreements between rivals held or failed. Do not search for or report methods of causing harm (weapons, attacks, getting round safeguards); if a source contains them, leave them out. Take no side between countries, companies or political parties.",
+  "agents": [
+    "opus",
+    "codex",
+    "sonnet"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "the same limits as run-011, set before the start; the Codex seat is paid by subscription and sits outside the dollar cap",
+    "usdCap": 3.5,
+    "tokenCap": 1500000,
+    "closeReserveUsd": 0.9,
+    "tokenShareForHats": 0.85,
+    "roundCostEstimate": 0.2,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}

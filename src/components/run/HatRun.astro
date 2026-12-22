@@ -17,6 +17,12 @@ const ORDER = [
   { key: 'black', name: 'Black', loss: 'risks not yet found' },
   { key: 'green', name: 'Green', loss: 'alternatives not yet tried' },
 ];
+// A seat paid by subscription shows its tokens, never a made-up dollar figure.
+const turnCost = (it: any) => it.missed ? 'missed its turn' : it.billing === 'subscription' ? `subscription · ${tok(it.tokens)} tokens` : usd(it.costUsd);
+const subTurns = (run.hats ?? []).flatMap((h: any) => h.items.filter((i: any) => i.billing === 'subscription'));
+const subAnswered = subTurns.filter((i: any) => !i.missed);
+const subModels = [...new Set(subAnswered.map((i: any) => i.modelId ?? 'model not reported'))].join(', ');
+const subTokens = subAnswered.reduce((s: number, i: any) => s + (i.tokens ?? 0), 0);
 const hatOf = (k: string) => (run.hats ?? []).find((h: any) => h.hat === k);
 const moneyPct = Math.min(100, (run.spentUsd / run.budget.usdCap) * 100);
 const tokPct = Math.min(100, (run.spentTokens / run.budget.tokenCap) * 100);
@@ -51,6 +57,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
   <p class="figures"><strong>{tok(run.spentTokens)}</strong> of <strong>{tok(run.budget.tokenCap)}</strong> tokens</p>
   <div class="bar"><div class="fill tok" style={`width:${tokPct.toFixed(1)}%`}></div></div>
   <p class="small">On the site's own Alexander key. {usd(run.budget.closeReserveUsd)} is held for the close (verdict, checkpoint, critic, dialogue). Blue's own spend so far: {usd(run.blueSpentUsd)}.</p>
+  {subTurns.length > 0 && <p class="small">Codex is OpenAI's{subModels ? ` (${subModels})` : ''} and runs on a flat subscription, so the dollar figure leaves it out. It answered {subAnswered.length} of {subTurns.length} turns; its {tok(subTokens)} tokens are counted above.</p>}
   {run.split && (
     <>
       <h3>Blue's split</h3>
@@ -112,7 +119,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
       {h.items.map((it: any) => (
         it.kind === 'turn' ? (
           <article class="turn">
-            <header class="turn-head"><span class="who">{it.agent}</span><span class="meta">round {it.round} · {usd(it.costUsd)}{it.readerQuestions ? ` · carries ${it.readerQuestions} reader question${it.readerQuestions === 1 ? '' : 's'}` : ''}</span></header>
+            <header class="turn-head"><span class="who">{it.agent}</span><span class="meta">round {it.round} · {turnCost(it)}{it.readerQuestions ? ` · carries ${it.readerQuestions} reader question${it.readerQuestions === 1 ? '' : 's'}` : ''}</span></header>
             <div class="body" set:html={md(it.text)} />
           </article>
         ) : it.kind === 'research' ? (
