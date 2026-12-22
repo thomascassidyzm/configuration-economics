@@ -76,10 +76,10 @@ describe('buildUserTurn — tier instructions sit AFTER the last breakpoint', ()
 });
 
 describe('selectTier — the distinction-distance ladder', () => {
-  it('serves a plain question on Sonnet at low effort', () => {
+  it('serves a plain question on Opus at low effort', () => {
     const d = selectTier({ message: 'explain this section in simple terms' });
-    expect(d.family).toBe('sonnet');
-    expect(d.model).toBe(MODELS.sonnet);
+    expect(d.family).toBe('opus');
+    expect(d.model).toBe(MODELS.opus);
     expect(d.effort).toBe('low');
     expect(d.tier).toBe('base');
     expect(d.reason).toBe('none');
@@ -88,7 +88,7 @@ describe('selectTier — the distinction-distance ladder', () => {
   it('escalates on the explicit Deeper button', () => {
     const d = selectTier({ message: 'anything', escalate: true });
     expect(d.tier).toBe('deep');
-    expect(d.effort).toBe('xhigh');
+    expect(d.effort).toBe('high');
     expect(d.reason).toBe('explicit-deeper');
     expect(d.explicit).toBe(true);
   });
@@ -186,7 +186,7 @@ describe('selectTier — the distinction-distance ladder', () => {
       expect(['low', 'high', 'xhigh']).toContain(d.effort);
       expect(d.maxTokens).toBeGreaterThanOrEqual(2048);
       // The body's rungs are one model: climbing them must not void the cache.
-      expect(d.family).toBe('sonnet');
+      expect(d.family).toBe('opus');
     }
     expect(rungs[0].maxTokens).toBeLessThan(rungs[2].maxTokens);
   });
@@ -254,11 +254,11 @@ describe('slug references that begin with an article', () => {
   });
 });
 
-describe('the three families — Haiku greets, Sonnet carries, Opus only when stuck', () => {
+describe('the three families — Haiku greets, Opus carries, capped when stuck', () => {
   // The live specimen from the CE preview, 2026-10-22: the reader's FIRST
   // "I don't understand", re-asking the question just answered, reached Opus.
   // That is Sonnet-high territory; Opus waits for confusion said twice.
-  it('keeps the first confused re-ask on Sonnet even with Opus headroom', () => {
+  it('answers the first confused re-ask on Opus at high effort', () => {
     const d = selectTier({
       message: "I don't understand what you mean by configuration value.",
       history: [
@@ -268,7 +268,7 @@ describe('the three families — Haiku greets, Sonnet carries, Opus only when st
       opusAllowed: true,
     });
     expect(d.reason).toBe('repeated-confusion');
-    expect(d.family).toBe('sonnet');
+    expect(d.family).toBe('opus');
     expect(d.effort).toBe('high');
   });
 
@@ -290,14 +290,14 @@ describe('the three families — Haiku greets, Sonnet carries, Opus only when st
     }
   });
 
-  it('puts a substantive opening question on Sonnet, not Haiku', () => {
+  it('puts a substantive opening question on Opus, not Haiku', () => {
     const d = selectTier({ message: 'how does the least-action principle fit the treatise?' });
-    expect(d.family).toBe('sonnet');
+    expect(d.family).toBe('opus');
   });
 
   it('never greets after the opening turn', () => {
     const d = selectTier({ message: 'hello', history: confusedHistory });
-    expect(d.family).toBe('sonnet');
+    expect(d.family).toBe('opus');
   });
 
   it('reaches Opus on repeated confusion only when the session has proven headroom', () => {
@@ -316,19 +316,19 @@ describe('the three families — Haiku greets, Sonnet carries, Opus only when st
     }
   });
 
-  it('never sends the Deeper button or a comparison to Opus', () => {
-    expect(selectTier({ message: 'x', escalate: true, opusAllowed: true }).family).toBe('sonnet');
-    expect(selectTier({ message: 'compare §4.2 with §8.1', opusAllowed: true }).family).toBe('sonnet');
+  it('sends the Deeper button and comparisons to Opus', () => {
+    expect(selectTier({ message: 'x', escalate: true, opusAllowed: true }).family).toBe('opus');
+    expect(selectTier({ message: 'compare §4.2 with §8.1', opusAllowed: true }).family).toBe('opus');
   });
 
-  it('declines Opus quietly when the escalated budget is spent', () => {
+  it('falls back to the base rung quietly when the escalated budget is spent', () => {
     const d = selectTier({
       message: stillConfused,
       history: confusedHistory,
       opusAllowed: true,
       escalatedBudgetSpent: true,
     });
-    expect(d.family).toBe('sonnet');
+    expect(d.family).toBe('opus');
     expect(d.tier).toBe('base');
   });
 

@@ -82,11 +82,20 @@ export type Rung = 'greet' | 'base' | 'high' | 'xhigh' | 'stuck';
 
 // max_tokens caps thinking AND text together, so the dearer rungs need real
 // headroom or answers truncate mid-sentence.
+//
+// 2026-12-22, Tom ("maybe he's starting on too low a model"): Opus carries the
+// everyday answers at low effort (`base`) and the deeper ones at high (`xhigh`:
+// the Deeper button, comparisons, a first re-ask), after the same four
+// questions were put to both live. Opus is twice Sonnet's price, and one
+// family means one cache for the whole conversation. Notes elsewhere in this
+// file that describe Sonnet as the body model predate this. The cap on the
+// `stuck` rung still applies; past it, or with the
+// counter store down, a stuck reader gets Sonnet at `high`.
 export const RUNGS: Record<Rung, { family: Family; effort: Effort; maxTokens: number; tier: Tier }> = {
   greet: { family: 'haiku', effort: 'low', maxTokens: 2048, tier: 'base' },
   base: { family: 'opus', effort: 'low', maxTokens: 2048, tier: 'base' },
   high: { family: 'sonnet', effort: 'high', maxTokens: 8192, tier: 'deep' },
-  xhigh: { family: 'sonnet', effort: 'xhigh', maxTokens: 12288, tier: 'deep' },
+  xhigh: { family: 'opus', effort: 'high', maxTokens: 12288, tier: 'deep' },
   stuck: { family: 'opus', effort: 'high', maxTokens: 8192, tier: 'deep' },
 };
 
@@ -243,8 +252,8 @@ export function selectTier(input: {
     };
   };
 
-  // The Deeper button — the reader asked, in as many words. Sonnet at xhigh,
-  // never Opus: Opus is for the reader who is stuck, not the one who is keen.
+  // The Deeper button — the reader asked, in as many words. Opus at high effort.
+  // (rung `xhigh`; the reader waits for this one, so no higher.)
   // Strict equality, so 'true', 1 and 'opus' all fall through to base.
   if (input.escalate === true) return at('xhigh', 'explicit-deeper', true);
 
@@ -267,7 +276,7 @@ export function selectTier(input: {
   const refs = sectionRefs(message);
   const comparing = COMPARISON_VERB.test(message);
   if (refs.length >= 2 || (refs.length >= 1 && comparing) || (comparing && NAMED_TARGET.test(message))) {
-    return at('high', 'cross-section-comparison', false);
+    return at('xhigh', 'cross-section-comparison', false);
   }
 
   // Rung 2b — repeated confusion. Two independent readings of "coming back at
@@ -281,7 +290,7 @@ export function selectTier(input: {
     // at them: Opus territory. Confusion once, corroborated only by a
     // similar earlier question, is the first "I don't get it" — Sonnet high.
     if (priorConfusion) return stuck();
-    if (priorSimilar) return at('high', 'repeated-confusion', false);
+    if (priorSimilar) return at('xhigh', 'repeated-confusion', false);
   }
 
   // Three consecutive user turns circling one point, even politely worded.
