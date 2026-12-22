@@ -3,6 +3,7 @@
 // board. This is the context a pick-up brief points back to.
 import { marked } from 'marked';
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 import { loadBoard } from '../../lib/board';
 
 export const prerender = true;
@@ -59,4 +60,5 @@ const { run, html, parent } = Astro.props;
     .answer :global(hr) { border: 0; border-top: 1px solid rgba(var(--ink-rgb), 0.12); margin: 2rem 0; }
     @media (max-width: 640px) { .answer { padding: 1.25rem 1.1rem; } }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="The Open Board" />
 </Sheet>

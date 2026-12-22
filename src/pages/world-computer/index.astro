@@ -13,6 +13,7 @@
 // The thread is read live from the store the runner writes to; nothing here
 // waits for a build. The six-hat sessions it grew out of are at /world-computer/hats.
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 import { getRun, listRuns } from '../../lib/run-store';
 import type { Run } from '../../lib/run-store';
 import SeatRun from '../../components/run/SeatRun.astro';
@@ -258,4 +259,5 @@ const live = !!run && LIVE_STATES.includes(run.state);
       .ask button { border-radius:0; background:var(--c-sun); color:#1a1a1a; font-family:var(--font-hand); font-size:0.95rem; }
       .how, .others { border-top:1px solid rgba(var(--ink-rgb), 0.3); padding-top:0.9rem; }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="The world computer" />
 </Sheet>

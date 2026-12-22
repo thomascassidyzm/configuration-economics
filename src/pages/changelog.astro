@@ -7,6 +7,7 @@
 import { VERSION_HISTORY } from '../content/version-history';
 import { VERSION } from '../lib/version';
 import Sheet from '../layouts/Sheet.astro';
+import GuidePanel from '../components/GuidePanel.astro';
 
 function renderInline(text: string): string {
   // Minimal markdown: backticks → <code>. Escape HTML first.
@@ -119,4 +120,5 @@ function renderInline(text: string): string {
       .version h2 { font-size: 1.45rem; }
     }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="Changelog" />
 </Sheet>

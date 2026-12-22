@@ -6,6 +6,7 @@
 // src/content/board/.
 import { marked } from 'marked';
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 import { loadBoard, seedPasteText, pickUpBrief } from '../../lib/board';
 import seedRaw from '../../content/seed.md?raw';
 
@@ -123,4 +124,5 @@ const ISSUE = 'https://github.com/thomascassidyzm/configuration-economics/issues
         });
       });
     </script>
+  <GuidePanel slot="after-sheet" float currentSection="The Open Board" />
 </Sheet>

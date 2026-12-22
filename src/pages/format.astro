@@ -7,6 +7,7 @@
 // specimen classes (.guide-header, .suggestion…) share names with the real
 // Guide component mounted below.
 import Sheet from '../layouts/Sheet.astro';
+import GuidePanel from '../components/GuidePanel.astro';
 import Guide from '../components/Guide.astro';
 ---
 
@@ -380,4 +381,5 @@ import Guide from '../components/Guide.astro';
     }
     @media (prefers-reduced-motion: reduce) { .mode-card, .intent-option { transition: none; } }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="Format" />
 </Sheet>

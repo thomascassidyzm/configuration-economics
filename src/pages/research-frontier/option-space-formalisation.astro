@@ -11,6 +11,7 @@
 
 import { marked } from 'marked';
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 
 export const prerender = true;
 
@@ -72,4 +73,5 @@ const html = marked.parse(body, { async: false }) as string;
     .frontier-content th { font-family: var(--font-hand); font-weight: 400; font-size: 0.82rem; color: var(--text-secondary); border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.6); }
     .page-footer { margin-top: 4rem; padding-top: 1.1rem; border-top: 1.5px dashed rgba(var(--ink-rgb), 0.4); color: var(--text-muted); font-size: 0.9rem; }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="Option space formalisation" />
 </Sheet>

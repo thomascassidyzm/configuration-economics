@@ -6,13 +6,14 @@
 interface Props {
   currentSection?: string;
   epistemicStatus?: string;
+  float?: boolean; // never dock: the "Ask Alexander" button at every width
 }
 
-const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props;
+const { currentSection = 'Essay 1', epistemicStatus = 'Overview', float = false } = Astro.props;
 ---
 
 <!-- Desktop: Persistent Panel -->
-<aside id="guide-panel" class="guide-panel" data-default-section={currentSection}>
+<aside id="guide-panel" class:list={["guide-panel", { float }]} data-default-section={currentSection}>
   <header class="guide-header">
     <div class="guide-presence">
       <span class="guide-dot"></span>
@@ -74,7 +75,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
 </aside>
 
 <!-- Mobile: Floating Trigger -->
-<button id="guide-mobile-trigger" class="guide-mobile-trigger" aria-label="Open Alexander, the AI guide" aria-controls="guide-panel" aria-expanded="false">
+<button id="guide-mobile-trigger" class:list={["guide-mobile-trigger", { float }]} aria-label="Open Alexander, the AI guide" aria-controls="guide-panel" aria-expanded="false">
   <span class="guide-dot"></span><span>Ask Alexander</span>
 </button>
 
@@ -519,6 +520,29 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       display: flex;
     }
   }
+
+  /* float: the same, at every width */
+  .guide-panel.float {
+    position: fixed;
+    top: auto;
+    bottom: 80px;
+    right: 16px;
+    width: calc(100vw - 32px);
+    max-width: 380px;
+    max-height: 70vh;
+    border-radius: 12px;
+    border: 1px solid rgba(var(--ink-rgb), 0.1);
+    display: none;
+    box-shadow: 0 10px 40px rgba(var(--shade-rgb), calc(0.4 * var(--shade-k)));
+  }
+
+  .guide-panel.float.mobile-open {
+    display: flex;
+  }
+
+  .guide-mobile-trigger.float {
+    display: flex;
+  }
 </style>
 
 <style is:global>
@@ -665,13 +689,17 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
     // Click outside to close on mobile
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
-      if (window.innerWidth <= 1100 &&
+      if (isFloating() &&
           !target.closest('#guide-panel') &&
           !target.closest('#guide-mobile-trigger') &&
           panel?.classList.contains('mobile-open')) {
         setMobileOpen(false);
       }
     });
+
+    function isFloating(): boolean {
+      return window.innerWidth <= 1100 || !!panel?.classList.contains('float');
+    }
 
     // Infer the reader's current collapse mode from URL pathname.
     // Pages can override by setting window.currentMode explicitly.
@@ -689,7 +717,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       if (path.startsWith('/objections')) return 'objections';
       if (path.startsWith('/attack')) return 'attack';
       if (path.startsWith('/practice')) return 'overview';
-      if (path.startsWith('/changelog')) return 'overview';
+      if (/^\/(changelog|blueprint|board|world-computer)/.test(path)) return 'overview';
       return 'essay';
     }
 
@@ -824,7 +852,7 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview' } = Astro.props
       if (welcome) welcome.remove();
       suggestionsContainer?.classList.add('hidden');
 
-      if (window.innerWidth <= 1100) {
+      if (isFloating()) {
         setMobileOpen(true);
       }
       if (input) {

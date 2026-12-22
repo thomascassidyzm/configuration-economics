@@ -11,6 +11,7 @@ import { readLiveRoom } from '../../lib/room-live';
 import { loadRoom, SEATS, hatRotation, rotationDefects, conductorCadence, panelDefects, parseHatStance } from '../../lib/room';
 import type { RoomItem, RoomTurn } from '../../lib/room';
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 
 /**
  * The strip, cut into grounds. A run of turns under one hat is ONE ground, so
@@ -463,4 +464,5 @@ const lastSession = sessions.length ? sessions[sessions.length - 1].id : 0;
       .charter > div > p:first-child { border-left:2px solid rgba(var(--ink-rgb), 0.25); padding-left:0.9rem; color:var(--text-muted); }
       .charter > div > p:first-child em { font-style:normal; color:inherit; }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="World computer · six hats" />
 </Sheet>

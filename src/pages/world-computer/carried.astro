@@ -20,6 +20,7 @@
 // latency is the experiment rather than a defect to smooth away.
 import { loadRoom } from '../../lib/room';
 import Sheet from '../../layouts/Sheet.astro';
+import GuidePanel from '../../components/GuidePanel.astro';
 
 // Not real-time, and rendered that way: this page has no poll and no
 // auto-refresh. It changes when a turn is committed, like any other page.
@@ -210,4 +211,5 @@ const asOf = span.length > 1 ? `${span[0]} to ${span[span.length - 1]}` : span[0
       .charter > div > p:first-child { border-left:2px solid rgba(var(--ink-rgb), 0.25); padding-left:0.9rem; color:var(--text-muted); }
       .charter > div > p:first-child em { font-style:normal; color:inherit; }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="World computer · the carried arm" />
 </Sheet>

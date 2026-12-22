@@ -3,6 +3,7 @@
 // person could redraw to explain the idea to someone else. Drawn by tools/sheets.mjs (one file
 // per sheet in tools/sheets/); add a row here when a sheet is added.
 import Sheet from '../layouts/Sheet.astro';
+import GuidePanel from '../components/GuidePanel.astro';
 
 const SHEETS: { n: number; file: string; title: string; sub: string; href?: string; label?: string; where: string; misleads: string }[] = [
   { n: 1, file: "sheet-1-the-coil", title: "How things get better", sub: "without using more stuff", href: "/open/NOTES-circular-to-helical", where: "From circular to helical", misleads: "The coil has no scale on its upward axis: nobody can yet measure “more you can do next”." },
@@ -76,4 +77,5 @@ const SHEETS: { n: number; file: string; title: string; sub: string; href?: stri
     .bp p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.35rem; }
     .bp p strong { color: var(--text-primary); font-weight: 600; }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="The blueprint" />
 </Sheet>

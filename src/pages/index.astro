@@ -2,6 +2,7 @@
 // Cover sheet: orient a new reader before offering the full register.
 import { VERSION, BUILD } from '../lib/version';
 import Sheet from '../layouts/Sheet.astro';
+import GuidePanel from '../components/GuidePanel.astro';
 import ScopeMap from '../components/ScopeMap.astro';
 ---
 <Sheet
@@ -62,4 +63,5 @@ import ScopeMap from '../components/ScopeMap.astro';
     .carry-forward li { margin-bottom: 0.8rem; }
     .side-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: 560px; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(var(--ink-rgb), 0.14); }
   </style>
+  <GuidePanel slot="after-sheet" float currentSection="Front page" />
 </Sheet>
