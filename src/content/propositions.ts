@@ -196,7 +196,7 @@ Guaranteeing participation does not mean promising comfort, abundance, or unifor
 
 When participation is bounded by physical reality rather than enforced scarcity, contribution can be aligned with what actually improves future conditions rather than with what merely satisfies accounting proxies.
 
-Scarcity remains. Trade-offs remain. What changes is how they are handled.`,
+Throughput stays bounded. Scarcity is mostly a configuration, and configurations can be changed.`,
     logic: {
       claim: 'Economies that maintain long-term social stability tend to decouple basic participation from labour performance.',
       premises: [
