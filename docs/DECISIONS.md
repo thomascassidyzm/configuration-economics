@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-22 — Alexander's always-on prompt cut to the improv partner; Sonnet and Opus 5.6 (job #902, Tom's brief)
+
+- **Why:** the older tutor persona was most of a 17,000-token prompt and drowned out the one-page briefing. Tom wants the spirit of improvisational comedy, not of a professor.
+- **What changed:** `src/lib/guide-prompt.ts` says each thing once, names all five statuses (`forming` was missing), and leaves detail to the pages he can read. Notes for each reading mode are sent only to readers in that mode, in the per-section layer. `src/lib/guide-tools.ts` groups propositions by status and lists notebook ids without the `NOTES-` prefix; both forms resolve and every page is still reachable. The briefing remains the authority on stance and tone; its one worked example was being repeated verbatim, so it now describes the rhythm instead.
+- **Models:** `claude-sonnet-5-6` and `claude-opus-5-6`; Haiku and the escalation ladder are unchanged.
+- **Removed:** `src/content/GUIDE_SYSTEM_PROMPT.md`, an unused v0.1. The README points at the live files.
+- **Better × simpler × cheaper:** shorter, lighter answers; one voice instead of two; a much smaller cached prefix on every call.
+
 ## 2026-12-06 — Phone header as a drawing title; dark mode checked on every route (job #263, Tom's brief)
 
 - **Phone header (640px and under):** the top strip is two lines, like a drawing title: the full mark on one line, the sheet name beneath it in mono, and the light/dark switch reduced to its glyph in a round button at the right. Nothing wraps at 390px or 320px. Desktop is unchanged (the switch keeps its word there).

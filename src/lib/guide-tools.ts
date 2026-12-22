@@ -113,9 +113,16 @@ for (const prop of PROPOSITIONS) {
   PROPOSITION_KEYS.set(normaliseKey(prop.id), prop.id);
 }
 
+// Notebook ids are listed without their shared prefix; both forms resolve.
+const NOTE_PREFIX = 'NOTES-';
+function shortSlug(slug: string): string {
+  return slug.startsWith(NOTE_PREFIX) ? slug.slice(NOTE_PREFIX.length) : slug;
+}
+
 const DOC_KEYS = new Map<string, DocEntry>();
 for (const entry of [...SEED_ENTRIES, ...FRONTIER_ENTRIES, ...OPEN_ENTRIES]) {
   DOC_KEYS.set(normaliseKey(entry.slug), entry);
+  DOC_KEYS.set(normaliseKey(shortSlug(entry.slug)), entry);
 }
 
 function renderProposition(id: string): string | null {
@@ -130,6 +137,18 @@ function renderProposition(id: string): string | null {
   return out;
 }
 
+// The part of a title its id does not already say. "The Fintry dossier —
+// owning output, not electrons" beside `fintry-dossier` needs only the second
+// half; "Camping rules" beside `camping-rules` needs nothing.
+function indexGloss({ slug, title }: DocEntry): string {
+  const said = new Set([...slug.toLowerCase().split('-'), 'the', 'a', 'an', 'of', 'and', 's']);
+  const repeats = (text: string) =>
+    (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).every((word) => said.has(word));
+  if (repeats(title)) return '';
+  const [head, ...rest] = title.split(/\s+—\s+|:\s+/);
+  return rest.length > 0 && repeats(head) ? rest.join(', ') : title;
+}
+
 /**
  * The MAP: every section, proposition and published document, by key. Small,
  * structural, and generated — nobody has to remember to edit it when content
@@ -141,22 +160,22 @@ export function buildSiteIndex(): string {
     out += `- §${meta.number} \`${meta.id}\` — ${meta.title} [${meta.epistemicStatus}]\n`;
   }
 
-  out += `\n### Propositions (${PROPOSITIONS.length}) — read any by its id\n\n`;
-  out += PROPOSITIONS.map((p) => `\`${p.id}\` [${p.epistemicStatus}]`).join(', ') + '\n';
-
-  if (SEED_ENTRIES.length > 0) {
-    out += `\n### The Seed (\`/seed\` — the portable brief)\n\n`;
-    for (const d of SEED_ENTRIES) out += `- \`${d.slug}\` — ${d.title}\n`;
+  out += `\n### Propositions (${PROPOSITIONS.length}), by status\n\n`;
+  for (const status of [...new Set(PROPOSITIONS.map((p) => p.epistemicStatus))]) {
+    const ids = PROPOSITIONS.filter((p) => p.epistemicStatus === status).map((p) => `\`${p.id}\``);
+    out += `- ${status}: ${ids.join(', ')}\n`;
   }
 
-  if (FRONTIER_ENTRIES.length > 0) {
-    out += `\n### Research-frontier documents\n\n`;
-    for (const d of FRONTIER_ENTRIES) out += `- \`${d.slug}\` — ${d.title}\n`;
-  }
+  out += `\n### Documents\n\n`;
+  for (const d of SEED_ENTRIES) out += `- \`${d.slug}\`: the Seed, page \`/seed\`\n`;
+  for (const d of FRONTIER_ENTRIES) out += `- \`${d.slug}\`: ${d.title}\n`;
 
   if (OPEN_ENTRIES.length > 0) {
-    out += `\n### Open notebook (\`/open\` — published working documents)\n\n`;
-    for (const d of OPEN_ENTRIES) out += `- \`${d.slug}\` — ${d.title}\n`;
+    out += `\n### Open notebook (page \`/open/${NOTE_PREFIX}<id>\`; the backlog is \`/open/BACKLOG\`)\n\n`;
+    for (const d of OPEN_ENTRIES) {
+      const gloss = indexGloss(d);
+      out += `- \`${shortSlug(d.slug)}\`${gloss ? `: ${gloss}` : ''}\n`;
+    }
   }
 
   return out;
@@ -261,29 +280,9 @@ export function runGuideTool(name: string, input: unknown): ToolRunResult {
  * Carries the generated index, so the map is always current.
  */
 export function buildReadingInstructions(): string {
-  return `## READING THIS SITE ON DEMAND
+  return `## READING THE SITE
 
-You have a tool, \`read_section\`, that returns the live text of any essay
-section, proposition or published document listed below. The text is read from
-the same deployment that renders the page, so it is always current.
-
-**Use the tool before saying you do not have something.** If a reader asks you
-to compare the section they are on with another one, quote another section,
-work from a proposition's full premises, or follow a cross-reference, read it
-first and then answer from the actual text. Saying "I don't have that section"
-when it is in the index below is a failure — it is one lookup away.
-
-The honest refusal still stands, and it matters: if something genuinely is not
-in the index below, it is not on this site, and you say so plainly rather than
-inventing it. What you must never do is refuse over content that IS here.
-
-Reading is for grounding your own answer, not for reciting. The rule in
-PEDAGOGICAL APPROACH stands: do not read a section back to a reader who is
-looking at it — build from it.
-
-You may read up to ${MAX_TOOL_ROUNDS} times per question, so read what you need
-in one go where you can — the tool accepts one id per call, but you may make
-several calls in the same turn.
+\`read_section\` returns the live text of anything listed here. Look before you say you don't have something, and before you quote, compare or lean on the detail of a page; one id per call, several calls at once if you like, up to ${MAX_TOOL_ROUNDS} rounds a question. If it isn't listed here and isn't one of the pages above, it isn't on the site, and you say so. Read to get it right, then talk; don't recite.
 
 ${buildSiteIndex()}`;
 }

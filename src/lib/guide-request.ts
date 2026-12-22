@@ -56,8 +56,8 @@
 // version id lives, so moving to the next release is a three-line edit.
 export const MODELS = {
   haiku: 'claude-haiku-5-5',
-  sonnet: 'claude-sonnet-5-5',
-  opus: 'claude-opus-5-5',
+  sonnet: 'claude-sonnet-5-6',
+  opus: 'claude-opus-5-6',
 } as const;
 export type Family = keyof typeof MODELS;
 
@@ -74,9 +74,8 @@ export type Family = keyof typeof MODELS;
 //     TTL), so the return costs nothing. Opus is capped per session (below), so
 //     that write is bounded per session too.
 //
-// Effort is set explicitly on every rung: Sonnet defaults to `high` and Haiku
-// and Opus to `medium` if nothing is said, which would silently price trivial
-// questions at the dear rate.
+// Effort is set explicitly on every rung: all three default to `medium` if
+// nothing is said, which would silently price trivial questions above `low`.
 export type Tier = 'base' | 'deep';
 export type Effort = 'low' | 'high' | 'xhigh';
 export type Rung = 'greet' | 'base' | 'high' | 'xhigh' | 'stuck';
