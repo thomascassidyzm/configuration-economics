@@ -505,7 +505,9 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview', float = false 
       right: 16px;
       width: calc(100vw - 32px);
       max-width: 380px;
-      max-height: 70vh;
+      height: calc(100vh - 170px);
+    height: calc(100dvh - 170px);
+    max-height: 640px;
       border-radius: 12px;
       border: 1px solid rgba(var(--ink-rgb), 0.1);
       display: none;
@@ -519,6 +521,14 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview', float = false 
     .guide-mobile-trigger {
       display: flex;
     }
+
+    /* Floating, the panel is small: the room goes to the conversation. */
+    .guide-panel .guide-context { display: none; }
+    .guide-panel .guide-header { padding: 12px 18px; }
+    .guide-panel .guide-messages { padding: 16px 18px; min-height: 0; }
+    .guide-panel .guide-suggestions { padding: 10px 18px; }
+    .guide-panel .guide-input-form { padding: 12px 18px; flex-shrink: 0; }
+    .guide-panel .guide-input { font-size: 16px; min-width: 0; } /* under 16px, iOS zooms the page on focus */
   }
 
   /* float: the same, at every width */
@@ -529,7 +539,9 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview', float = false 
     right: 16px;
     width: calc(100vw - 32px);
     max-width: 380px;
-    max-height: 70vh;
+    height: calc(100vh - 170px);
+    height: calc(100dvh - 170px);
+    max-height: 640px;
     border-radius: 12px;
     border: 1px solid rgba(var(--ink-rgb), 0.1);
     display: none;
@@ -543,6 +555,14 @@ const { currentSection = 'Essay 1', epistemicStatus = 'Overview', float = false 
   .guide-mobile-trigger.float {
     display: flex;
   }
+
+  /* Floating, the panel is small: the room goes to the conversation. */
+  .guide-panel.float .guide-context { display: none; }
+  .guide-panel.float .guide-header { padding: 12px 18px; }
+  .guide-panel.float .guide-messages { padding: 16px 18px; min-height: 0; }
+  .guide-panel.float .guide-suggestions { padding: 10px 18px; }
+  .guide-panel.float .guide-input-form { padding: 12px 18px; flex-shrink: 0; }
+  .guide-panel.float .guide-input { font-size: 16px; min-width: 0; } /* under 16px, iOS zooms the page on focus */
 </style>
 
 <style is:global>
