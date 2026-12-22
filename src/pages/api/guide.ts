@@ -274,8 +274,8 @@ export const POST: APIRoute = async ({ request }) => {
     // requests on one session otherwise all pass the cap check while the first
     // is still waiting on Anthropic. No slot left, or the shared counter is
     // down → the same turn at Sonnet.
-    const opusHold = decision.family === 'opus' ? await reserveOpus(session, SITE) : null;
-    if (decision.family === 'opus' && !opusHold) {
+    const opusHold = decision.rung === 'stuck' ? await reserveOpus(session, SITE) : null;
+    if (decision.rung === 'stuck' && !opusHold) {
       decision = selectTier({ message, history, escalate, opusAllowed: false });
     }
 

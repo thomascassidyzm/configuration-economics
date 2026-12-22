@@ -84,7 +84,7 @@ export type Rung = 'greet' | 'base' | 'high' | 'xhigh' | 'stuck';
 // headroom or answers truncate mid-sentence.
 export const RUNGS: Record<Rung, { family: Family; effort: Effort; maxTokens: number; tier: Tier }> = {
   greet: { family: 'haiku', effort: 'low', maxTokens: 2048, tier: 'base' },
-  base: { family: 'sonnet', effort: 'low', maxTokens: 2048, tier: 'base' },
+  base: { family: 'opus', effort: 'low', maxTokens: 2048, tier: 'base' },
   high: { family: 'sonnet', effort: 'high', maxTokens: 8192, tier: 'deep' },
   xhigh: { family: 'sonnet', effort: 'xhigh', maxTokens: 12288, tier: 'deep' },
   stuck: { family: 'opus', effort: 'high', maxTokens: 8192, tier: 'deep' },
