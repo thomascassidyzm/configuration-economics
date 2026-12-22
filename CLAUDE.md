@@ -26,7 +26,9 @@ The viable objective is a no-regret criterion over moves (keep R_living open), n
   restraint is a feature.
 - Epistemic rungs: `forming`, `established`, `derived`, `contested`, `open`.
 - Never hard-code counts or rosters in prose — read `propositions.ts` or the directory.
-- Alexander (the Guide) prompt: `src/lib/guide-prompt.ts`; endpoint `src/pages/api/guide.ts`.
+- Alexander (the Guide) prompt: `src/lib/guide-prompt.ts`; endpoint `src/pages/api/guide.ts`. When a landing changes how
+  the work thinks or talks, update his briefing `src/content/alexander-briefing.md` in the same commit (replace, don't
+  append; keep it under a page), then run `node tools/rehearse-alexander.mjs` and read the answers.
 - Register: calm, invitational, legible; no preaching, no urgency — let the physics speak.
 - Design: the site is one bound set of drawings and every page is a sheet (`src/layouts/Sheet.astro`; recipe
   `docs/design/SHEET-CONVERSION.md`). Light paper by default, dark follows the device. Newsreader / Source Sans 3 /
