@@ -174,17 +174,17 @@ The question, therefore, is no longer how to ensure everyone works, but how to e
     id: 'universal-participation',
     keyPoints: [
       'Participation must be bounded honestly within physical limits',
-      'No promise of unlimited consumption or infinite growth',
+      'No promise of unlimited throughput',
       'Everyone retains the right to exist, learn, care, and contribute',
-      'Exclusion as a control mechanism disappears; scarcity and trade-offs remain',
+      'Exclusion as a control mechanism disappears; throughput stays bounded, what we can make of it does not',
     ],
     content: `If participation is foundational, it must be bounded honestly.
 
-A stable economy cannot promise unlimited consumption, infinite growth, or unconditional abundance. It can promise access to a fair share of what the system can sustainably provide.
+Throughput is bounded. What we can make of it isn't. Scarcity is mostly a configuration, and configurations can be changed.
 
 Universal participation means that every person retains the right to exist, learn, care, and contribute within the physical envelope defined by energy income, material limits, and ecological stability. It does not guarantee comfort, equality of outcome, or freedom from trade-offs.
 
-Scarcity remains. Choices remain. What disappears is **exclusion as a control mechanism**—the use of deprivation as a means of coordination.
+Choices remain. What disappears is **exclusion as a control mechanism**—the use of deprivation as a means of coordination.
 
 Within this baseline, differentiated contribution remains possible and desirable. Scarce, difficult, or necessary work can still be rewarded. What changes is that rewards are no longer the price of admission to life itself.
 
