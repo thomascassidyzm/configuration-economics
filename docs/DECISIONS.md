@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-22 — The world computer's Claude seats run on the subscriptions, never on API money (job #208, Tom's brief)
+
+- **Why:** Tom, on learning the room billed its Claude seats to the paid API: "Well they absolutely should not do that. That's nonsense". His Claude and Codex accounts are all on monthly subscriptions.
+- **What changed:** in `tools/wc-hats.mjs` every Claude role (agents, Blue, clerk, researcher, writer, critic) answers through the Claude Code CLI on the account the command surface's own router picks, moving to the next open one when an account is at its limit. The direct API call and the key requirement are gone. The child process gets an environment built from nothing, so a key set outside cannot reach it. No subscription open, or an account on paid overage: the run stops and says so.
+- **Isolation:** each seat starts in an empty, plainly named `/tmp` directory with no settings, memory, MCP or tools. It sees the engine's words plus the CLI's own short note (that directory, the operating system, the model, the date). The researcher has web search and nothing else; it no longer opens pages itself.
+- **Budget:** in tokens. The cap is checked before every call. Specs set `tokenCap` and, if they wish, `closeReserveTokens`, `roundTokenEstimate`, `researchTokenEstimate`; the dollar fields are ignored. New records carry `billing: "subscription"` and no dollar figures; records up to run-012 keep theirs and render as before.
+- **Check:** `node tools/wc-hats.mjs <spec.json> --probe` asks each seat what it can see and runs one research call, writing nothing.
+- **Better × simpler × cheaper:** nothing extra to pay per run; one budget instead of two; the estate's existing router instead of a second one.
+
 ## 2026-12-22 — A seat for another company's model in the world computer (job #199, Tom's brief)
 
 - **Why:** a run about the AI race is worth little if every seat is one company's model. Tom pointed out we have Codex.

@@ -9,6 +9,10 @@ const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, 
 const md = (s: string) => marked.parse(esc(s ?? ''), { async: false }) as string;
 const usd = (n?: number) => `$${(n ?? 0).toFixed(n && n < 0.01 ? 3 : 2)}`;
 const tok = (n?: number) => (n ?? 0) >= 1e6 ? `${((n ?? 0) / 1e6).toFixed(2)}M` : `${Math.round((n ?? 0) / 1000)}k`;
+// Runs since 2026-12-22 are budgeted in tokens and every seat is on a subscription;
+// earlier records carry dollars and are shown exactly as they were recorded.
+const sub = run.billing === 'subscription';
+const amt = (dollars?: number, tokens?: number) => sub ? `${tok(tokens)} tokens` : usd(dollars);
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 
 const ORDER = [
@@ -18,13 +22,13 @@ const ORDER = [
   { key: 'green', name: 'Green', loss: 'alternatives not yet tried' },
 ];
 // A seat paid by subscription shows its tokens, never a made-up dollar figure.
-const turnCost = (it: any) => it.missed ? 'missed its turn' : it.billing === 'subscription' ? `subscription · ${tok(it.tokens)} tokens` : usd(it.costUsd);
+const turnCost = (it: any) => it.missed ? 'missed its turn' : sub ? amt(0, it.tokens) : it.billing === 'subscription' ? `subscription · ${tok(it.tokens)} tokens` : usd(it.costUsd);
 const subTurns = (run.hats ?? []).flatMap((h: any) => h.items.filter((i: any) => i.billing === 'subscription'));
 const subAnswered = subTurns.filter((i: any) => !i.missed);
 const subModels = [...new Set(subAnswered.map((i: any) => i.modelId ?? 'model not reported'))].join(', ');
 const subTokens = subAnswered.reduce((s: number, i: any) => s + (i.tokens ?? 0), 0);
 const hatOf = (k: string) => (run.hats ?? []).find((h: any) => h.hat === k);
-const moneyPct = Math.min(100, (run.spentUsd / run.budget.usdCap) * 100);
+const moneyPct = sub ? 0 : Math.min(100, (run.spentUsd / run.budget.usdCap) * 100);
 const tokPct = Math.min(100, (run.spentTokens / run.budget.tokenCap) * 100);
 const where = run.state === 'opening' ? 'Blue is opening'
   : run.state === 'running' ? `${(hatOf(run.currentHat)?.name ?? '')} hat · round ${hatOf(run.currentHat)?.rounds ?? 0}`
@@ -52,12 +56,14 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
 
 <section class="panel budget" aria-label="Budget">
   <h2>Budget <span class="h2-note">one per run · {esc(run.budget.setBy)}</span></h2>
-  <p class="figures"><strong>{usd(run.spentUsd)}</strong> of <strong>{usd(run.budget.usdCap)}</strong></p>
-  <div class="bar"><div class="fill" style={`width:${moneyPct.toFixed(1)}%`}></div></div>
+  {!sub && <p class="figures"><strong>{usd(run.spentUsd)}</strong> of <strong>{usd(run.budget.usdCap)}</strong></p>}
+  {!sub && <div class="bar"><div class="fill" style={`width:${moneyPct.toFixed(1)}%`}></div></div>}
   <p class="figures"><strong>{tok(run.spentTokens)}</strong> of <strong>{tok(run.budget.tokenCap)}</strong> tokens</p>
   <div class="bar"><div class="fill tok" style={`width:${tokPct.toFixed(1)}%`}></div></div>
-  <p class="small">On the site's own Alexander key. {usd(run.budget.closeReserveUsd)} is held for the close (verdict, checkpoint, critic, dialogue). Blue's own spend so far: {usd(run.blueSpentUsd)}.</p>
-  {subTurns.length > 0 && <p class="small">Codex is OpenAI's{subModels ? ` (${subModels})` : ''} and runs on a flat subscription, so the dollar figure leaves it out. It answered {subAnswered.length} of {subTurns.length} turns; its {tok(subTokens)} tokens are counted above.</p>}
+  {sub
+    ? <p class="small">Every seat runs on a flat subscription, so the budget is in tokens. {tok(run.budget.closeReserveTokens)} is held for the close (verdict, checkpoint, critic, dialogue). Blue's own spend so far: {tok(run.blueSpentTokens)}.</p>
+    : <p class="small">On the site's own Alexander key. {usd(run.budget.closeReserveUsd)} is held for the close (verdict, checkpoint, critic, dialogue). Blue's own spend so far: {usd(run.blueSpentUsd)}.</p>}
+  {!sub && subTurns.length > 0 && <p class="small">Codex is OpenAI's{subModels ? ` (${subModels})` : ''} and runs on a flat subscription, so the dollar figure leaves it out. It answered {subAnswered.length} of {subTurns.length} turns; its {tok(subTokens)} tokens are counted above.</p>}
   {run.split && (
     <>
       <h3>Blue's split</h3>
@@ -68,17 +74,17 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
             <li class={`hat-${o.key}`}>
               <span class="dot"></span>
               <span class="s-name">{o.name}</span>
-              <span class="s-usd">{usd(h?.shareUsd ?? run.split[o.key].usd)}{h ? <em> · spent {usd(h.spentUsd)}</em> : null}</span>
+              <span class="s-usd">{amt(h?.shareUsd ?? run.split[o.key].usd, h?.shareTokens ?? run.split[o.key].tokens)}{h ? <em> · spent {amt(h.spentUsd, h.spentTokens)}</em> : null}</span>
               <span class="s-why">{run.split[o.key].reason}</span>
             </li>
           );
         })}
       </ul>
-      <p class="small">Pool: <strong>{usd(run.pool)}</strong></p>
+      <p class="small">Pool: <strong>{amt(run.pool, run.pool)}</strong></p>
       {run.poolMoves?.length > 0 && (
         <ul class="moves">
           {run.poolMoves.map((m: any) => (
-            <li>{m.kind === 'return' ? `${ORDER.find(o => o.key === m.hat)?.name} returned ${usd(m.usd)} to the pool` : m.kind === 'grant' ? `Blue moved ${usd(m.usd)} from the pool to ${ORDER.find(o => o.key === m.hat)?.name}` : m.kind === 'refused' ? `Blue kept the pool from ${ORDER.find(o => o.key === m.hat)?.name}` : `${usd(m.usd)} left unallocated`}{m.reason ? <em> · {m.reason}</em> : null}</li>
+            <li>{m.kind === 'return' ? `${ORDER.find(o => o.key === m.hat)?.name} returned ${amt(m.usd, m.tokens)} to the pool` : m.kind === 'grant' ? `Blue moved ${amt(m.usd, m.tokens)} from the pool to ${ORDER.find(o => o.key === m.hat)?.name}` : m.kind === 'refused' ? `Blue kept the pool from ${ORDER.find(o => o.key === m.hat)?.name}` : `${amt(m.usd, m.tokens)} left unallocated`}{m.reason ? <em> · {m.reason}</em> : null}</li>
           ))}
         </ul>
       )}
@@ -114,7 +120,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
           <svg viewBox={`0 0 ${sp.W} ${sp.H}`} class="spark" aria-hidden="true"><path d={sp.d} />{sp.pts.map((p: any) => <circle cx={p.x} cy={p.y} r="2.5" />)}</svg>
           <span class="trail">{h.loss.map((l: any) => l.loss).join(' → ')}</span>
         </div>
-        <p class="small">{h.state === 'running' ? `round ${h.rounds} · running` : h.stopReason} · {usd(h.spentUsd)} of {usd(h.shareUsd)}</p>
+        <p class="small">{h.state === 'running' ? `round ${h.rounds} · running` : h.stopReason} · {amt(h.spentUsd, h.spentTokens)} of {amt(h.shareUsd, h.shareTokens)}</p>
       </header>
       {h.items.map((it: any) => (
         it.kind === 'turn' ? (
@@ -129,7 +135,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
             {it.sources?.length > 0 && <p class="r-sources">{it.sources.map((s: string) => <a href={s} rel="noopener nofollow" target="_blank">{host(s)}</a>)}</p>}
             {it.state !== 'running' && (
               <details id={`loop-${it.label}`}>
-                <summary>the full loop · {it.model} · {usd(it.costUsd)}</summary>
+                <summary>the full loop · {it.model} · {amt(it.costUsd, it.tokens)}</summary>
                 <p class="r-q"><strong>Question.</strong> {it.question}</p>
                 <ol class="steps">{(it.loop ?? []).map((s: any) => <li><span>{s.step}</span> {s.what}</li>)}</ol>
                 {it.full && <div class="r-full" set:html={md(it.full)} />}
@@ -169,7 +175,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
 
 {run.dialogue?.lines?.length > 0 && (
   <section class="dialogue" aria-label="The dialogue">
-    <h2>The dialogue <span class="h2-note">the run, told · {run.dialogue.model} · {usd(run.dialogue.costUsd)}</span></h2>
+    <h2>The dialogue <span class="h2-note">the run, told · {run.dialogue.model} · {amt(run.dialogue.costUsd, run.dialogue.tokens)}</span></h2>
     <p class="small">Written from the hats' findings after the run, for readers. Salviati presents, Sagredo asks as the outsider, Simplicio voices the Black hat at full strength. It adds no finding of its own.</p>
     {run.dialogue.lines.map((l: any) => (
       <p class={`line ${String(l.speaker).toLowerCase()}`}><span class="spk">{l.speaker}.</span> {l.text}</p>
@@ -180,7 +186,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
 {run.checkpoint && (
   <section class="panel checkpoint" aria-label="Checkpoint">
     <h2>The note's checkpoint</h2>
-    <p>The note rewritten from the hats' findings ({run.checkpoint.model}, {usd(run.checkpoint.costUsd)}).</p>
+    <p>The note rewritten from the hats' findings ({run.checkpoint.model}, {amt(run.checkpoint.costUsd, run.checkpoint.tokens)}).</p>
     {run.checkpoint.changed ? (
       <details id="diff">
         <summary>what the run changed, word by word</summary>
@@ -192,7 +198,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
 
 {run.critic && (
   <section class={`panel critic ${run.critic.pass ? 'pass' : 'fail'}`} aria-label="Held-out critic">
-    <h2>Held-out critic <span class="h2-note">{run.critic.model} · never saw the thread · {usd(run.critic.costUsd)}</span></h2>
+    <h2>Held-out critic <span class="h2-note">{run.critic.model} · never saw the thread · {amt(run.critic.costUsd, run.critic.tokens)}</span></h2>
     <p class="verdict"><strong>{run.critic.pass ? 'Passed' : 'Did not pass'}</strong>{run.critic.score != null && <> · {run.critic.score}/10 (5 = no better than the original)</>}</p>
     <p>{run.critic.verdict}</p>
     {run.critic.better?.length ? <><h3>Better</h3><ul>{run.critic.better.map((b: string) => <li>{b}</li>)}</ul></> : null}
