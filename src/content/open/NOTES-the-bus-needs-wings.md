@@ -36,7 +36,25 @@ And the thing that is speeding up the bus can help build them.
 
 The third is the hard one. If machines do most of the work, what keeps everybody aboard? Our best go so far is that everyone should own a share of the kit that turns sunshine and know-how into dinner. Own it, rather than be given it, because a gift can be stopped.
 
-But if that share is only a cheque, all we've done is make the back seat comfier. It becomes a wing when it lets people *build* something they couldn't before. We haven't worked out how yet.
+But if that share is only a cheque, all we've done is make the back seat comfier. It becomes a wing when it lets people *build* something they couldn't before. Here's our first go at how.
+
+## Pass the spanner
+
+_Added 25 December 2026._
+
+Tom: "smart people should build things segues into smart people should get teams of agents to build things".
+
+An agent is an AI you can hand a job to. And if you've got a team of them, perhaps you don't need to be "smart people" at all. Building used to be the hard part: you had to be able to code, or draw, or raise the money. Agents take a lot of that away. What's left is noticing what's missing, caring enough to do something about it, and being able to tell when it's any good. A nurse knows exactly what's wrong with the ward.
+
+So try a third line: *anybody who has spotted something worth building should get a team of agents.*
+
+With a cheque you can buy things. With a team of agents you can build things. So perhaps part of everybody's share should come as building power, as well as money.
+
+What should you build with it? In 1970 a ten-year-old boy wrote to Buckminster Fuller, and Fuller wrote back about what to do. Tom's version of the answer, from memory:
+
+> "That which seems to you to be worth doing, that no one else seems to be paying attention to"
+
+Everybody is standing somewhere different, so everybody can see something the rest of us have missed. That's a good reason to want *all* the passengers building, and not only the ones at the front.
 
 ## Some games are for carrying on
 
@@ -49,6 +67,9 @@ With AI, plenty of people think they *can* win. So there's another thing to lear
 - Nobody has shown that the wings will be ready in time, or that they'll hold the whole bus.
 - Nobody knows quite where the edge is. We think it's made of things that can't be undone, like a species that's gone for good.
 - Doing more with less has often ended up with us doing *more*, and using more altogether.
+- Most people's agents are rented. Whoever owns them can put the price up or switch them off. [A lift is not the same as legs](/open/NOTES-the-recursive-ratchet).
+- Teams of agents can also build a mountain of tat, and quicker ways to fight over the seats. "Is it a seat, a road or a wing?" matters more when building is cheap.
+- Sometimes nobody else is paying attention because it's a bad idea. Start small, and find out.
 - Somebody who has a jetpack may not care about the bus. We [put that to a room of AI models](/world-computer?run=run-012) and they didn't crack it. Nor have we.
 
 If you can see how to build a bit of wing, pass the spanner.
