@@ -1,0 +1,23 @@
+{
+  "id": "run-013",
+  "title": "Where would you start? — six hats",
+  "question": "Anybody with an idea can now put a team of AI agents to work on something that isn't working as well as it could. Which areas of life are the best candidates to start on, what makes an area a good candidate, and what is the first small thing somebody could try in each?",
+  "note": "src/content/open/NOTES-where-to-start.md",
+  "researchContext": "Context: the room is working on a public note for ordinary people anywhere in the world. The note asks: Anybody with an idea can now put a team of AI agents to work on something that isn't working as well as it could. Which areas of life are the best candidates to start on, what makes an area a good candidate, and what is the first small thing somebody could try in each? Look for public evidence, from any country: how big a problem is, who it touches, and what happened when somebody tried something small. Take no side between political parties and do not promote campaigns. Do not offer medical, legal or financial advice.",
+  "agents": [
+    "opus",
+    "codex",
+    "sonnet"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "the same token cap as run-012, set before the start; every seat is paid by subscription",
+    "tokenCap": 1500000,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 6
+  }
+}

@@ -1,5 +1,12 @@
 # Decisions
 
+## 2026-12-26 — The world computer's researcher can open public web pages (job #502, Tom's brief)
+
+- **Why:** with search alone, facts came back from search summaries and stayed unverified.
+- **What changed:** in `tools/wc-hats.mjs` the researcher has WebFetch beside WebSearch: at most 6 pages and 8 searches a question. Still no files, shell, memory or MCP. The run page lists each page opened, and each that would not open.
+- **Isolation:** every page passes `tools/public-web-only.mjs` first, a Claude Code hook that refuses addresses on this machine, the local network or the tailnet, and refuses when in doubt. Without it, a page-opening seat on this box could be steered to internal pages. `--probe` tries private addresses and shows the refusals.
+- **Better × simpler × cheaper:** facts read at source; one small file and one setting; a few thousand more subscription tokens per question.
+
 ## 2026-12-22 — The world computer's Claude seats run on the subscriptions, never on API money (job #208, Tom's brief)
 
 - **Why:** Tom, on learning the room billed its Claude seats to the paid API: "Well they absolutely should not do that. That's nonsense". His Claude and Codex accounts are all on monthly subscriptions.
