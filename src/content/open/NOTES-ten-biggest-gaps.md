@@ -4,11 +4,13 @@ _Status: `forming`. A question for the [world computer](/world-computer?run=run-
 
 _Moved on 2026-12-26 by a [six-hat run](/world-computer?run=run-015): water, basic healthcare and lead moved up on larger headcounts or stronger evidence, two figures were corrected, and the first jobs keep personal data away from the agents._
 
+_Corrected by hand the same day: the reading figure now says which part is an estimate made after school closures, and Sri Lanka's 2023 figure links to the page that states it._
+
 Which ten areas of daily life fall furthest short of what people already know how to do, and what could AI agents and a few local people do first? The order is a reasoned judgement, not a measurement. The headcounts differ in year and measure, so they cannot rank the areas on their own.
 
 ## 1. Children learning to read
 
-Schools count enrolment, not reading, and lessons run ahead of children. About 70% of 10-year-olds in low- and middle-income countries were in learning poverty in 2022 ([World Bank](https://www.worldbank.org/en/brief/2022/10/12/ending-learning-poverty)). It stays first because it starts everything else. Sobral, Brazil, combined tests, structured lessons and coaching. It rose from bottom-ranked to first over 2005–2017 ([World Bank](https://blogs.worldbank.org/en/education/there-no-magic-formula-brazils-ceara-and-sobral-success-reduce-learning-poverty)), though causation is not settled.
+Schools count enrolment, not reading, and lessons run ahead of children. In low- and middle-income countries, about 57% of 10-year-olds could not read a simple text before the pandemic. An estimate made in 2022 put it near 70% after school closures ([World Bank](https://www.worldbank.org/en/brief/2022/10/12/ending-learning-poverty)). It stays first because it starts everything else. Sobral, Brazil, combined tests, structured lessons and coaching. It rose from bottom-ranked to first over 2005–2017 ([World Bank](https://blogs.worldbank.org/en/education/there-no-magic-formula-brazils-ceara-and-sobral-success-reduce-learning-poverty)), though causation is not settled.
 
 - **Agents:** per-school reading reports that compare schools with similar pupils.
 - **Local team:** one-to-one reading checks in a few schools.
@@ -62,7 +64,7 @@ Nets and surveillance lapse when funding moves on. Malaria caused an estimated 6
 
 ## 7. Safe childbirth
 
-Women reach skilled help, blood or medicines too late. About 260,000 women died in 2023 ([UNICEF](https://data.unicef.org/topic/maternal-health/maternal-mortality/)). Each loss is severe, but the numbers are smaller than above. Sri Lanka's maternal mortality was about 500–600 per 100,000 births around 1950 ([CGD](https://www.cgdev.org/page/case-6-saving-mothers-lives-sri-lanka)). It was 25 in 2023 ([WHO](https://www.who.int/publications/i/item/9789240108462)). Midwives were one part of a wider package.
+Women reach skilled help, blood or medicines too late. About 260,000 women died in 2023 ([UNICEF](https://data.unicef.org/topic/maternal-health/maternal-mortality/)). Each loss is severe, but the numbers are smaller than above. Sri Lanka's maternal mortality was about 500–600 per 100,000 births around 1950 ([CGD](https://www.cgdev.org/page/case-6-saving-mothers-lives-sri-lanka)). It was 25 in 2023 ([WHO](https://www.who.int/srilanka/news/detail/04-04-2025-world-health-day-2025--healthy-beginnings--hopeful-futures)). Midwives were one part of a wider package.
 
 - **Agents:** map travel times to clinics that can handle an emergency birth.
 - **Local team:** check that each clinic has trained staff on call, blood in stock and a transfer route.

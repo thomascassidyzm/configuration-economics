@@ -1,5 +1,12 @@
 # Decisions
 
+## 2026-12-26 — The world computer can answer first (job #634, finishing #629)
+
+- **Why:** runs 013 and 014 were asked for ranked areas and gave back rules for making a list. The hats only ever edited the question note, so nobody had to commit to an answer.
+- **What changed:** with `"answerFirst": true` in a spec, each seat writes its own ranked ten alone, the clerk matches names, and the order is the sum of the seats' ranks. That draft becomes the note, each entry gets a research question, and the hats improve the answer. `priorResearch` hands the seats an earlier run's sourced findings. Other specs run as before.
+- **The critic:** its check on facts stays. In this mode it is told that ranking for a stated reason is what was asked. A failed answer is corrected once and read by a fresh critic; both readings are on the run page.
+- **Better × simpler × cheaper:** an actual answer; one switch in the same engine; about the same tokens as run-014 (1.88M against 1.85M).
+
 ## 2026-12-26 — The world computer's researcher can open public web pages (job #502, Tom's brief)
 
 - **Why:** with search alone, facts came back from search summaries and stayed unverified.
