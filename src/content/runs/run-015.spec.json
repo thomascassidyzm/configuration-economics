@@ -1,0 +1,27 @@
+{
+  "id": "run-015",
+  "title": "The ten biggest gaps in everyday life, in order — six hats",
+  "question": "Across the whole world, which ten areas of life have the biggest gap between how well they work now and how well they could work with what people already know and have? Put them in order, and say for each what is stuck, who has already made it work somewhere, and what a team of AI agents plus a few determined local people could do about it first.",
+  "note": "src/content/open/NOTES-ten-biggest-gaps.md",
+  "researchContext": "Find evidence for a worldwide comparison of everyday problems. Check the scale of the unmet need and a measured improvement in a named place. Give direct links and dates. Distinguish results from promises. Avoid party politics, campaign alliances and personal medical, legal or financial advice.",
+  "agents": [
+    "opus",
+    "codex",
+    "sonnet"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "Two million tokens agreed before the run, all seats on subscriptions.",
+    "tokenCap": 2000000,
+    "maxRoundsPerHat": 2,
+    "maxResearch": 18,
+    "closeReserveTokens": 170000,
+    "researchTokenEstimate": 90000
+  },
+  "answerFirst": true,
+  "priorResearch": "run-014"
+}

@@ -1,6 +1,6 @@
 # Where are the ten biggest gaps in everyday life?
 
-_Status: `forming`. A question for the [world computer](/world-computer?run=run-014)._
+_Status: `forming`. A question for the [world computer](/world-computer?run=run-015)._
 
 Across the whole world, which ten areas of life have the biggest gap between how well they work now and how well they could work with what people already know and have? Put them in order, and say for each what is stuck, who has already made it work somewhere, and what a team of AI agents plus a few determined local people could do about it first.
 

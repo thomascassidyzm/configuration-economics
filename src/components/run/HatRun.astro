@@ -201,6 +201,7 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
     <h2>Held-out critic <span class="h2-note">{run.critic.model} · never saw the thread · {amt(run.critic.costUsd, run.critic.tokens)}</span></h2>
     <p class="verdict"><strong>{run.critic.pass ? 'Passed' : 'Did not pass'}</strong>{run.critic.score != null && <> · {run.critic.score}/10 (5 = no better than the original)</>}</p>
     <p>{run.critic.verdict}</p>
+    {run.firstCritic && <details id="first-critic"><summary>The first reading {run.firstCritic.pass ? 'passed' : 'did not pass'} ({run.firstCritic.score}/10); the answer was corrected once and read afresh</summary><p>{run.firstCritic.verdict}</p><ul>{[...(run.firstCritic.unsupported ?? []), ...(run.firstCritic.worse ?? [])].map((b: string) => <li>{b}</li>)}</ul></details>}
     {run.critic.better?.length ? <><h3>Better</h3><ul>{run.critic.better.map((b: string) => <li>{b}</li>)}</ul></> : null}
     {run.critic.worse?.length ? <><h3>Worse</h3><ul>{run.critic.worse.map((b: string) => <li>{b}</li>)}</ul></> : null}
     {run.critic.unsupported?.length ? <><h3>Unsupported</h3><ul>{run.critic.unsupported.map((b: string) => <li>{b}</li>)}</ul></> : null}

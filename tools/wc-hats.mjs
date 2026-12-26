@@ -36,6 +36,11 @@
 // a held-out critic that never saw the thread passed it. Research never
 // publishes. Everything else is published live, the hat thread included.
 //
+// ANSWER FIRST ("answerFirst": true in the spec), for a question that wants an
+// answer rather than a better design note. Before any hat, each seat writes its
+// own ranked list alone; the lists are counted, the note becomes that draft, and
+// every entry is researched. The hats then improve the answer, not the question.
+//
 // Usage (the live store's KV_* secrets load inside the unit, never on its command line):
 //   set -a; . ~/.secrets/ce-room.env; set +a
 //   node tools/wc-hats.mjs src/content/runs/run-002.spec.json [--publish] [--no-push]
@@ -99,6 +104,9 @@ const HAT_ORDER = ['white', 'yellow', 'black', 'green'];
 // ---- the record ---------------------------------------------------------------
 const NOTE_PATH = join(ROOT, spec.note);
 const original = readFileSync(NOTE_PATH, 'utf-8');
+// What the room works on. Under answerFirst it becomes the draft answer.
+let working = original;
+const ANSWER = !!spec.answerFirst;
 const fam = k => MODELS[k].family;
 const run = {
   engine: 'hats',
@@ -329,7 +337,10 @@ The room is working on ONE design note, below. Rules:
 - Nobody in this room can contact any real person or organisation; never propose that as a step of the run.
 - Everything you write is published the moment you write it.`;
 
-const roomSystem = () => `${FRAME}\n\nTHE DESIGN NOTE:\n\n${original}`;
+const ANSWER_FRAME = `
+
+THE NOTE BELOW IS A DRAFT ANSWER, and the finished piece answers the question it opens with. Work on the answer itself: the ten entries, their order, their facts, their first jobs. Name the entry you mean. Do not write rules for how such a list should be made. The order is a reasoned judgement and is labelled as one, so putting one area ahead of another for a stated reason is wanted; facts still need a source.`;
+const roomSystem = () => `${FRAME}${ANSWER ? ANSWER_FRAME : ''}\n\nTHE DESIGN NOTE:\n\n${working}`;
 
 function hatThread(h) {
   return h.items.map(it =>
@@ -404,7 +415,7 @@ async function blueOpen() {
   const t = await blue(`THE DESIGN NOTE:\n\n${original}\n\nThe run's question, as Tom framed it: ${run.question}
 
 The run has ONE budget of ${run.budget.tokenCap.toLocaleString('en-GB')} tokens. ${CLOSE_RESERVE.toLocaleString('en-GB')} is held back for the close (your verdict, the full checkpoint, the held-out critic and the dialogue). You split the remaining ${avail.toLocaleString('en-GB')} tokens across four hats, each a bounded run with its own loss:
-- White: loss = unchecked facts. Research loops (about ${RESEARCH_TOKENS.toLocaleString('en-GB')} tokens each) are usually spent here.${spec.seedResearch?.length ? ` Allow for ${spec.seedResearch.length} opening searches in White plus at least one full round.` : ''}
+- White: loss = unchecked facts. Research loops (about ${RESEARCH_TOKENS.toLocaleString('en-GB')} tokens each) are usually spent here.${spec.seedResearch?.length ? ` Allow for ${spec.seedResearch.length} opening searches in White plus at least one full round.` : ''}${ANSWER ? ' The three agents first write a ranked draft answer; White then checks all ten entries with one research loop each, so White needs at least ' + (10 * RESEARCH_TOKENS + 2 * ROUND_TOKENS).toLocaleString('en-GB') + ' tokens.' : ''}
 - Yellow: loss = value not yet found.
 - Black: loss = risks not yet found.
 - Green: loss = alternatives not yet tried.
@@ -419,6 +430,15 @@ Return ONLY JSON:
   const scale = sum > avail ? avail / sum : 1;
   run.split = {};
   for (const k of HAT_ORDER) run.split[k] = { tokens: Math.round(Math.max(0, Number(j.split?.[k]?.tokens) || 0) * scale), reason: String(j.split?.[k]?.reason || '') };
+  if (ANSWER) { // White must be able to check all ten entries, whatever Blue proposed.
+    const floor = 10 * RESEARCH_TOKENS + 2 * ROUND_TOKENS;
+    if (run.split.white.tokens < floor) {
+      const rest = HAT_ORDER.slice(1).reduce((s, k) => s + run.split[k].tokens, 0);
+      const left = Math.max(0, avail - floor);
+      for (const k of HAT_ORDER.slice(1)) run.split[k].tokens = Math.round(run.split[k].tokens * Math.min(1, left / rest));
+      run.split.white = { tokens: Math.min(floor, avail), reason: `${run.split.white.reason} (Raised by the engine so that every entry can be checked.)` };
+    }
+  }
   sum = HAT_ORDER.reduce((s, k) => s + run.split[k].tokens, 0);
   run.pool = Math.max(0, avail - sum);
   if (run.pool > 500) run.poolMoves.push({ kind: 'unallocated', hat: null, tokens: run.pool, reason: 'left unallocated at the opening', at: new Date().toISOString() });
@@ -465,7 +485,7 @@ async function clerk(h, round) {
     : `"items" lists every load-bearing fact (one the note's recommendation depends on). "checked" only if a research result or a source cited in the thread confirms it; resting on the note's own unverified desk work is "unchecked".`;
   const { text, tokens } = await call(spec.clerk, {
     system: 'You keep the ledger for a public thinking room. You measure; you take no side and add no ideas.',
-    user: `THE DESIGN NOTE:\n\n${original}\n\nTHE ${def.name.toUpperCase()} HAT THREAD (round ${round} just ended):\n\n${hatThread(h) || '(empty: the baseline, before any turn)'}\n\n${prev ? `PREVIOUS LEDGER (keep ids stable, update, add):\n${JSON.stringify({ items: prev.items, leads: prev.leads })}\n\n` : ''}Return ONLY JSON: ${shape}\nRules: ${rules}`,
+    user: `THE DESIGN NOTE:\n\n${working}\n\nTHE ${def.name.toUpperCase()} HAT THREAD (round ${round} just ended):\n\n${hatThread(h) || '(empty: the baseline, before any turn)'}\n\n${prev ? `PREVIOUS LEDGER (keep ids stable, update, add):\n${JSON.stringify({ items: prev.items, leads: prev.leads })}\n\n` : ''}Return ONLY JSON: ${shape}\nRules: ${rules}`,
     effort: 'low',
   });
   h.spentTokens += tokens;
@@ -527,6 +547,74 @@ async function takeReaderQuestions() {
 // Whatever the shares say, the hats never eat into the close reserve.
 const hatsHeadroom = () => run.budget.tokenCap - CLOSE_RESERVE - run.spentTokens;
 
+// ---- answer first: each seat's own list, the count, the draft --------------------------
+/** Checked examples from an earlier run, so its research is used rather than bought again. */
+function priorExamples() {
+  if (!spec.priorResearch) return '';
+  const old = JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'runs', `${spec.priorResearch}.json`), 'utf-8'));
+  return old.hats.flatMap(x => x.items).filter(i => i.kind === 'research' && i.sources?.length)
+    .map(i => `- ${i.line} (${i.sources.join(' | ')})`).join('\n');
+}
+async function answerFirst(h) {
+  const found = priorExamples();
+  const ask = `${original}
+
+${found ? `Some examples already looked up, with sources. They are material, not a menu; most areas of life are not covered here:\n${found}\n` : ''}
+Before any discussion, write your OWN ranked answer. You have not seen the other two agents' lists. Look across the whole of life before choosing. Commit to ten areas, biggest gap first, each a distinct area. The order is your judgement and will be labelled so. Name a place you are confident is real; it will be researched next, so give no figure you are unsure of.
+Return ONLY JSON: {"areas":[{"area":"<short plain name>","why":"<one sentence: why it sits here and not lower>","stuck":"<one sentence>","place":"<who made it work, and where>","first":"<one sentence: first job for the agents and for the local people>"}]} with exactly ten areas.`;
+  const system = 'You are one of three agents in a public thinking room. Plain British English. Never invent a source. Everything you write is published.';
+  const lists = {};
+  await Promise.all(spec.agents.map(async k => {
+    let tokens = 0;
+    for (let go = 0; go < 2 && !lists[k]; go++) {
+      try {
+        const a = k === 'codex' ? await callCodex(k, system, ask, 'medium') : await call(k, { system, user: ask, effort: 'medium' });
+        tokens += a.tokens;
+        const areas = parseJson(a.text).areas;
+        if (areas?.length !== 10) throw new Error(`gave ${areas?.length} areas, not ten`);
+        lists[k] = { areas, modelId: a.modelId };
+      } catch (e) { if (e.fatal) throw e; console.error(`wc-hats: ${fam(k)}'s list: ${e.message}`); }
+    }
+    h.spentTokens += tokens;
+    h.items.push({ kind: 'turn', round: 0, agent: fam(k), model: fam(k), asks: [], billing: 'subscription', tokens, modelId: lists[k]?.modelId || null, missed: !lists[k],
+      text: lists[k] ? `Its own ten, written alone:\n\n${lists[k].areas.map((a, i) => `${i + 1}. **${a.area}**: ${a.why} *Works in:* ${a.place}`).join('\n')}` : '(No usable list came back after two tries.)' });
+    await save();
+  }));
+  const seats = spec.agents.filter(k => lists[k]);
+  if (seats.length < 2) throw new Error('fewer than two seats wrote a list, so there is nothing to count');
+
+  // The clerk only matches names; the order is arithmetic on the seats' own ranks.
+  const match = await call(spec.clerk, { effort: 'low', system: 'You keep the ledger for a public thinking room. You measure; you take no side and add no ideas.',
+    user: `Three agents each ranked ten areas of life. Group entries that are the same area under different names; keep different areas apart. Every entry goes in exactly one group, and a group holds at most one entry per agent.\n\n${seats.map(k => `${k}:\n${lists[k].areas.map((a, i) => `${i + 1}. ${a.area} (${a.stuck})`).join('\n')}`).join('\n\n')}\n\nReturn ONLY JSON: {"groups":[{"area":"<short plain name>","ranks":{${seats.map(k => `"${k}":<rank or null>`).join(',')}}}]}` });
+  h.spentTokens += match.tokens;
+  const groups = parseJson(match.text).groups.map(g => {
+    const ranks = Object.fromEntries(seats.map(k => [k, Number(g.ranks?.[k]) || null]));
+    const given = Object.values(ranks).filter(Boolean);
+    return { area: g.area, ranks, points: given.reduce((s, n) => s + 11 - n, 0), best: Math.min(99, ...given) };
+  });
+  for (const k of seats) {
+    const seen = groups.map(g => g.ranks[k]).filter(Boolean).sort((a, b) => a - b);
+    if (seen.join() !== '1,2,3,4,5,6,7,8,9,10') throw new Error(`the clerk's matching lost or repeated an entry from ${fam(k)}`);
+  }
+  groups.sort((a, b) => b.points - a.points || a.best - b.best);
+  const ten = groups.slice(0, 10);
+  const row = g => `${g.area}: ${g.points} points (${seats.map(k => `${fam(k)} ${g.ranks[k] ?? 'left it out'}`).join(', ')})`;
+  run.draft = { groups };
+  h.items.push({ kind: 'turn', round: 0, agent: 'The count', model: run.clerkModel, asks: [], billing: 'subscription', tokens: match.tokens, modelId: null,
+    text: `First place earns 10 points, tenth earns 1. ${run.clerkModel} matched the names; the order is the sum.\n\n${ten.map((g, i) => `${i + 1}. ${row(g)}`).join('\n')}${groups.length > 10 ? `\n\nJust outside: ${groups.slice(10).map(row).join('; ')}.` : ''}` });
+  await save();
+
+  const entries = ten.map(g => ({ area: g.area, said: seats.filter(k => g.ranks[k]).map(k => ({ seat: fam(k), ...lists[k].areas[g.ranks[k] - 1] })) }));
+  const d = await call(spec.writer, { effort: 'medium', system: 'You write plain British English for readers on a phone. You add no fact of your own.',
+    user: `Write the draft answer to the note below, as markdown, about 900 words. Keep its title line and status line. Then two or three sentences: the question in brief, and that the order is a reasoned judgement, not a measurement. Then ten entries in EXACTLY the order given, each headed "## <number>. <area>" and about 75 words: what is stuck; who made it work and where; a first job for the agents and one for the local people; one line on what could go wrong. Say in passing why it sits where it does. Link a source only if it appears below; mark other claims "(to be checked)".\n\nTHE NOTE:\n${original}\n\nTHE ORDER AND WHAT EACH AGENT SAID:\n${JSON.stringify(entries, null, 1)}\n\nEXAMPLES WITH SOURCES:\n${found || '(none)'}\n\nReturn the note and nothing else.` });
+  h.spentTokens += d.tokens;
+  const text = d.text.replace(/^```(markdown|md)?\n|\n```$/g, '').trim() + '\n';
+  if ((text.match(/^## \d+\./gm) || []).length !== 10) throw new Error('the draft answer does not have ten numbered entries');
+  working = text; run.draft.text = text;
+  await save();
+  return entries.map((e, i) => `Entry ${i + 1}, ${e.area}. The room says it has been made to work here: ${[...new Set(e.said.map(x => x.place))].join('; or ')}. Pick the best documented one. What measurably changed there, by how much and by when, and is there a serious doubt about it? Also give the latest worldwide figure for how many people the problem still affects. If none of the places holds up, name one better documented place.`);
+}
+
 // ---- one hat = one bounded run ------------------------------------------------------
 async function runHat(key) {
   const def = HATS[key];
@@ -534,10 +622,11 @@ async function runHat(key) {
   run.hats.push(h); run.currentHat = key; await save();
 
   if (key === 'white') {
-    for (const question of spec.seedResearch || []) {
+    const seeds = ANSWER ? await answerFirst(h) : spec.seedResearch || [];
+    for (const question of seeds) {
       const need = RESEARCH_TOKENS + ROUND_TOKENS;
       if (h.shareTokens - h.spentTokens < need || hatsHeadroom() < need) break;
-      await research(h, question, 'Opening question');
+      await research(h, question, ANSWER ? 'The draft' : 'Opening question');
     }
   }
   await clerk(h, 0); // the baseline: what the hat starts with
@@ -572,7 +661,16 @@ async function close() {
   await blueClose(); await save();
 
   // The checkpoint: the note as it should now stand, written from the hats' findings.
-  const ck = await call(spec.writer, {
+  const moved = `_Moved on ${new Date().toISOString().slice(0, 10)} by a [six-hat run](/world-computer?run=${run.id}): <one plain sentence on what changed>._`;
+  const findings = `BLUE'S VERDICT: ${run.verdict.text}\nRECOMMEND: ${run.verdict.recommend}\n\nWHAT EACH HAT FOUND:\n${priorCheckpoints()}\n\nRESEARCH:\n${allResearch() || '(none)'}`;
+  const answerRules = `- About 900 words in all, plain British English, easy on a phone. Title line, status line, the italic line "${moved}", then two or three sentences with the question in brief and that the order is a reasoned judgement, not a measurement.
+- Exactly ten entries in order, each headed "## <number>. <area>", about 75 words each: what is stuck; one real place where it works, with what changed there and a source link; a first job for the agents and one for the local people; one line on what could go wrong. Say in passing why it sits where it does.
+- Every figure and every claim about a place carries a link from the research beside it, or the word "unverified". Drop what you cannot support. Keep the caveat a source itself gives, briefly.
+- Move an entry only when a finding gives a reason, and say the reason in that entry.
+- No advice on personal medical, legal or money matters, no party politics, no rules about how lists should be made.
+- Output the note and nothing else.`;
+  const ck = await call(spec.writer, ANSWER ? { system: roomSystem(), effort: 'medium',
+    user: `Write the finished answer, starting from the draft and using what the hats found.\n${answerRules}\n\n${findings}` } : {
     system: roomSystem(),
     user: `Write the CHECKPOINT: the design note as it should now stand, in full, as markdown, after a six-hat run.
 - Start from the note exactly as given. Change only what the hats' findings support: fold in research results with their source URLs inline, add risks and alternatives that bear on a recommendation, and drop or soften claims that were contradicted or could not be checked.
@@ -586,26 +684,41 @@ BLUE'S VERDICT: ${run.verdict.text}\nRECOMMEND: ${run.verdict.recommend}\n\nWHAT
   });
   let checkpoint = ck.text.replace(/^```(markdown|md)?\n|\n```$/g, '').trim() + '\n';
   if (!checkpoint.startsWith('# ')) checkpoint = original;
-  const ckFile = join(process.env.CS_SCRATCH || '/tmp', `${run.id}-checkpoint.md`);
-  writeFileSync(ckFile, checkpoint);
-  const d = spawnSync('git', ['diff', '--no-index', '--no-color', '--word-diff=plain', '-U0', '--', NOTE_PATH, ckFile], { encoding: 'utf-8' });
-  const diff = d.stdout.split('\n').filter(l => !/^(diff --git|index |--- |\+\+\+ )/.test(l)).join('\n').trim();
-  run.checkpoint = { text: checkpoint, diff, changed: checkpoint !== original, tokens: ck.tokens, model: run.writerModel };
-  await save();
+  const record = async tokens => {
+    const ckFile = join(process.env.CS_SCRATCH || '/tmp', `${run.id}-checkpoint.md`);
+    writeFileSync(ckFile, checkpoint);
+    const d = spawnSync('git', ['diff', '--no-index', '--no-color', '--word-diff=plain', '-U0', '--', NOTE_PATH, ckFile], { encoding: 'utf-8' });
+    const diff = d.stdout.split('\n').filter(l => !/^(diff --git|index |--- |\+\+\+ )/.test(l)).join('\n').trim();
+    run.checkpoint = { text: checkpoint, diff, changed: checkpoint !== original, tokens, model: run.writerModel };
+    await save();
+  };
+  await record(ck.tokens);
 
   // The held-out critic: the original and the checkpoint only.
   run.state = 'critic'; await save();
-  try {
+  const ANSWER_TEST = `The original asks a question; the checkpoint answers it. Pass it only if ALL hold: it answers what was asked (ten areas in order, each with what is stuck, one real place where it works, first jobs and what could go wrong); every load-bearing factual claim is linked to a source or honestly marked unverified; its caveats are kept beside the claims they limit; no first job would leave the people it is meant for worse off. The order is meant to be a reasoned judgement and is labelled so: do not fail it for ranking, only for a ranking reason that states an unsupported fact. A place's figures are facts and get no such allowance.`;
+  const judge = async () => {
+   try {
     const cr = await call(spec.critic, {
       system: 'You score design-note revisions. Be exact and unsentimental.',
-      user: `You are a held-out critic. You have NOT seen the work that produced this revision; judge it on the page alone.\n\nORIGINAL NOTE:\n\n${original}\n\nCHECKPOINT (proposed revision):\n\n${checkpoint}\n\nPass it only if ALL hold: it is better on balance; every new or changed load-bearing claim is sourced or honestly marked unverified; it leaves no party with fewer options than the original did; it drops no true caveat. Return ONLY JSON:\n{"pass":true|false,"score":<0-10, 5 = no better than the original>,"better":["..."],"worse":["..."],"unsupported":["..."],"verdict":"<two sentences>"}`,
+      user: `You are a held-out critic. You have NOT seen the work that produced this revision; judge it on the page alone.\n\nORIGINAL NOTE:\n\n${original}\n\nCHECKPOINT (proposed revision):\n\n${checkpoint}\n\n${ANSWER ? ANSWER_TEST : 'Pass it only if ALL hold: it is better on balance; every new or changed load-bearing claim is sourced or honestly marked unverified; it leaves no party with fewer options than the original did; it drops no true caveat.'} Return ONLY JSON:\n{"pass":true|false,"score":<0-10, 5 = no better than the original>,"better":["..."],"worse":["..."],"unsupported":["..."],"verdict":"<two sentences>"}`,
       effort: 'medium',
     });
     run.critic = { ...parseJson(cr.text), model: run.criticModel, tokens: cr.tokens };
   } catch (e) {
     run.critic = { pass: false, score: null, verdict: `the critic failed: ${String(e.message).slice(0, 200)}`, model: run.criticModel, tokens: 0 };
+   }
+   await save();
+  };
+  await judge();
+  // An answer gets one correction, then a fresh critic who is not told there was a first.
+  if (ANSWER && !run.critic.pass && run.critic.score !== null) {
+    run.firstCritic = run.critic;
+    const fix = await call(spec.writer, { system: roomSystem(), effort: 'medium',
+      user: `Correct the finished answer below. A reader who checked it found these faults:\n${JSON.stringify({ worse: run.critic.worse, unsupported: run.critic.unsupported, verdict: run.critic.verdict })}\nFix each one from the research, or drop the claim, or mark it unverified. Change nothing else.\n${answerRules}\n\nTHE ANSWER:\n${checkpoint}\n\nRESEARCH:\n${allResearch()}` });
+    const t = fix.text.replace(/^```(markdown|md)?\n|\n```$/g, '').trim() + '\n';
+    if (t.startsWith('# ')) { checkpoint = t; await record(ck.tokens + fix.tokens); await judge(); }
   }
-  await save();
 
   // The dialogue: publication, rendered from the findings, never fed back.
   run.state = 'dialogue'; await save();
