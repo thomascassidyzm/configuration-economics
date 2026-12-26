@@ -4,6 +4,8 @@ _Published live (2026-12-26). Status: `forming`. A question for the [world compu
 
 _Moved on 2026-12-26 by a [six-hat run](/world-computer?run=run-013): the note now ranks tests instead of areas, built around a four-question check on a small first step, with any areas shown only as unranked examples; it drops the "start on Monday" and "no permission" claims and adds what research found and did not find._
 
+See also [Where are the ten biggest gaps in everyday life?](/open/NOTES-ten-biggest-gaps)
+
 Anybody with an idea can now put a team of AI agents to work on something that isn't working as well as it could. **Which areas of life are the best candidates to start on, what makes an area a good candidate, and what is the first small thing somebody could try in each?**
 
 Tom, who started this work, put it like this: "The world computer is achievable for any of us with an idea to explore an area of interest that doesn't seem to be working optimally." And: "The first thing is to meta it up a bit. Which areas could be candidates for a treatment".

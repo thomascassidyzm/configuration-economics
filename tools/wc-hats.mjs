@@ -404,7 +404,7 @@ async function blueOpen() {
   const t = await blue(`THE DESIGN NOTE:\n\n${original}\n\nThe run's question, as Tom framed it: ${run.question}
 
 The run has ONE budget of ${run.budget.tokenCap.toLocaleString('en-GB')} tokens. ${CLOSE_RESERVE.toLocaleString('en-GB')} is held back for the close (your verdict, the full checkpoint, the held-out critic and the dialogue). You split the remaining ${avail.toLocaleString('en-GB')} tokens across four hats, each a bounded run with its own loss:
-- White: loss = unchecked facts. Research loops (about ${RESEARCH_TOKENS.toLocaleString('en-GB')} tokens each) are usually spent here.
+- White: loss = unchecked facts. Research loops (about ${RESEARCH_TOKENS.toLocaleString('en-GB')} tokens each) are usually spent here.${spec.seedResearch?.length ? ` Allow for ${spec.seedResearch.length} opening searches in White plus at least one full round.` : ''}
 - Yellow: loss = value not yet found.
 - Black: loss = risks not yet found.
 - Green: loss = alternatives not yet tried.
@@ -533,6 +533,13 @@ async function runHat(key) {
   const h = { hat: key, name: def.name, lossName: def.loss, shareTokens: run.split[key].tokens, spentTokens: 0, state: 'running', rounds: 0, loss: [], items: [], ledger: null, checkpoint: null, stopReason: null };
   run.hats.push(h); run.currentHat = key; await save();
 
+  if (key === 'white') {
+    for (const question of spec.seedResearch || []) {
+      const need = RESEARCH_TOKENS + ROUND_TOKENS;
+      if (h.shareTokens - h.spentTokens < need || hatsHeadroom() < need) break;
+      await research(h, question, 'Opening question');
+    }
+  }
   await clerk(h, 0); // the baseline: what the hat starts with
   for (let round = 1; round <= spec.budget.maxRoundsPerHat; round++) {
     if (hatsHeadroom() < ROUND_TOKENS) { h.stopReason = 'the run budget left for hats is spent; the close reserve is untouched'; break; }

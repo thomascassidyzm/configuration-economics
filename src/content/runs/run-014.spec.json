@@ -1,0 +1,37 @@
+{
+  "id": "run-014",
+  "title": "Where are the ten biggest gaps in everyday life? — six hats",
+  "question": "Across the whole world, which ten areas of life have the biggest gap between how well they work now and how well they could work with what people already know and have? Put them in order, and say for each what is stuck, who has already made it work somewhere, and what a team of AI agents plus a few determined local people could do about it first.",
+  "note": "src/content/open/NOTES-ten-biggest-gaps.md",
+  "researchContext": "Find evidence for a worldwide comparison of everyday problems. Check the scale of the unmet need and a measured improvement in a named place. Give direct links and dates. Distinguish results from promises. Avoid party politics, campaign alliances and personal medical, legal or financial advice.",
+  "agents": [
+    "opus",
+    "codex",
+    "sonnet"
+  ],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "Two million tokens agreed before the run, all seats on subscriptions.",
+    "tokenCap": 2000000,
+    "maxRoundsPerHat": 3,
+    "maxResearch": 18
+  },
+  "seedResearch": [
+    "In East Africa, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In South Asia, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In South America, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In northern Europe, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In South-East Asia, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In West Africa, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In North America, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In the Pacific, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In southern Europe, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In Central America, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In East Asia, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order.",
+    "In southern Africa, where has a local team solved or substantially reduced an everyday problem still widespread elsewhere? Find two well documented cases in different parts of life. Give each outcome and its source in the same order."
+  ]
+}
