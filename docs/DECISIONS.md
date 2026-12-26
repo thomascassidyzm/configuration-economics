@@ -3,7 +3,7 @@
 ## 2026-12-26 — The world computer's researcher can open public web pages (job #502, Tom's brief)
 
 - **Why:** with search alone, facts came back from search summaries and stayed unverified.
-- **What changed:** in `tools/wc-hats.mjs` the researcher has WebFetch beside WebSearch: at most 6 pages and 8 searches a question. Still no files, shell, memory or MCP. The run page lists each page opened, and each that would not open.
+- **What changed:** in `tools/wc-hats.mjs` the researcher has WebFetch beside WebSearch: at most 6 pages and 8 searches a question. Still no files, shell, memory or MCP. The run page lists each page it tried to open; a site that answers with a refusal page can still show there as opened (run-013, R3 to R5), so read the research line for what was actually read.
 - **Isolation:** every page passes `tools/public-web-only.mjs` first, a Claude Code hook that refuses addresses on this machine, the local network or the tailnet, and refuses when in doubt. Without it, a page-opening seat on this box could be steered to internal pages. `--probe` tries private addresses and shows the refusals.
 - **Better × simpler × cheaper:** facts read at source; one small file and one setting; a few thousand more subscription tokens per question.
 
