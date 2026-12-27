@@ -2,6 +2,8 @@
 
 _Status: `forming`. A question for the [world computer](/world-computer?run=run-015)._
 
+_This list is of well-known gaps, which many people already work on. For ideas hardly anybody seems to be pursuing, see [What could be arranged in a completely different and far better way?](/open/NOTES-what-could-be-arranged-differently)_
+
 _Moved on 2026-12-26 by a [six-hat run](/world-computer?run=run-015): water, basic healthcare and lead moved up on larger headcounts or stronger evidence, two figures were corrected, and the first jobs keep personal data away from the agents._
 
 _Corrected by hand the same day: the reading figure now says which part is an estimate made after school closures, and Sri Lanka's 2023 figure links to the page that states it._

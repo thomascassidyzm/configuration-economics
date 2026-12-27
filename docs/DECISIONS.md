@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-27 — The world computer can look for what others miss (job #675, Tom's brief)
+
+- **Why:** Tom on run-015's list: "These are things that people are already paying attention to". He then asked for blue-sky thinking about things nobody calls a problem.
+- **What changed:** `"answerFirst": "overlooked"` (`tools/wc-overlooked.mjs`) and `"bluesky"` (`tools/wc-bluesky.mjs`). The seats think up many ideas from dealt prompts, mark each other's, and the best are searched to find anybody already doing them. The critic searches too, and an entry already well attended, or in blue-sky mode too weak, fails the answer.
+- **Result:** run-016 did not pass (6/10) and its note carries no answer. Run-017 passed (8/10) with three entries. A hand search afterwards found French law close to the second, which the run had missed; the note says so.
+- **Known limits:** each run searched for 8 or fewer of its 150 ideas, because one search costs about 18,000 tokens. The Green hat had no turns in either run. Run-016 ended 89,166 tokens over its cap.
+- **Better × simpler × cheaper:** better, fresher ideas; the same engine with two wording files; not cheaper yet, at 1.68M and 2.09M tokens. The cost per idea searched is the next thing to fix.
+
 ## 2026-12-26 — The world computer can answer first (job #634, finishing #629)
 
 - **Why:** runs 013 and 014 were asked for ranked areas and gave back rules for making a list. The hats only ever edited the question note, so nobody had to commit to an answer.
