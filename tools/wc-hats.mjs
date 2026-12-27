@@ -50,6 +50,12 @@
 // tries again under other names and languages; the seats drop what is trivial and
 // rank what is left. The critic searches the web too. tools/wc-overlooked.mjs.
 //
+// BLUE SKY ("answerFirst": "bluesky"): the same steps, but the seats start from
+// ordinary things nobody complains about and imagine a completely different way to
+// arrange each. The kill search looks for anybody pursuing that same arrangement,
+// and the critic fails the timid and the vague, never the merely unproven.
+// tools/wc-bluesky.mjs holds the words.
+//
 // Usage (the live store's KV_* secrets load inside the unit, never on its command line):
 //   set -a; . ~/.secrets/ce-room.env; set +a
 //   node tools/wc-hats.mjs src/content/runs/run-002.spec.json [--publish] [--no-push]
@@ -117,7 +123,9 @@ const original = readFileSync(NOTE_PATH, 'utf-8');
 // What the room works on. Under answerFirst it becomes the draft answer.
 let working = original;
 const ANSWER = !!spec.answerFirst;
-const OVERLOOKED = spec.answerFirst === 'overlooked';
+const BLUESKY = spec.answerFirst === 'bluesky'; // overlooked's steps, asked of things that seem to work fine
+const OVERLOOKED = BLUESKY || spec.answerFirst === 'overlooked';
+const KIT = OVERLOOKED ? OV.kit(spec.answerFirst) : null;
 const fam = k => MODELS[k].family;
 const run = {
   engine: 'hats',
@@ -351,7 +359,7 @@ The room is working on ONE design note, below. Rules:
 const ANSWER_FRAME = `
 
 THE NOTE BELOW IS A DRAFT ANSWER, and the finished piece answers the question it opens with. Work on the answer itself: the ten entries, their order, their facts, their first jobs. Name the entry you mean. Do not write rules for how such a list should be made. The order is a reasoned judgement and is labelled as one, so putting one area ahead of another for a stated reason is wanted; facts still need a source.`;
-const roomSystem = () => `${FRAME}${OVERLOOKED ? OV.FRAME : ANSWER ? ANSWER_FRAME : ''}\n\nTHE DESIGN NOTE:\n\n${working}`;
+const roomSystem = () => `${FRAME}${OVERLOOKED ? KIT.FRAME : ANSWER ? ANSWER_FRAME : ''}\n\nTHE DESIGN NOTE:\n\n${working}`;
 
 function hatThread(h) {
   return h.items.map(it =>
@@ -681,7 +689,7 @@ async function close() {
   // The checkpoint: the note as it should now stand, written from the hats' findings.
   const moved = `_Moved on ${new Date().toISOString().slice(0, 10)} by a [six-hat run](/world-computer?run=${run.id}): <one plain sentence on what changed>._`;
   const findings = `BLUE'S VERDICT: ${run.verdict.text}\nRECOMMEND: ${run.verdict.recommend}\n\nWHAT EACH HAT FOUND:\n${priorCheckpoints()}\n\nRESEARCH:\n${allResearch() || '(none)'}`;
-  const answerRules = OVERLOOKED ? OV.answerRules(moved, run) : `- About 900 words in all, plain British English, easy on a phone. Title line, status line, the italic line "${moved}", then two or three sentences with the question in brief and that the order is a reasoned judgement, not a measurement.
+  const answerRules = OVERLOOKED ? KIT.answerRules(moved, run) : `- About 900 words in all, plain British English, easy on a phone. Title line, status line, the italic line "${moved}", then two or three sentences with the question in brief and that the order is a reasoned judgement, not a measurement.
 - Exactly ten entries in order, each headed "## <number>. <area>", about 75 words each: what is stuck; one real place where it works, with what changed there and a source link; a first job for the agents and one for the local people; one line on what could go wrong. Say in passing why it sits where it does.
 - Every figure and every claim about a place carries a link from the research beside it, or the word "unverified". Drop what you cannot support. Keep the caveat a source itself gives, briefly.
 - Move an entry only when a finding gives a reason, and say the reason in that entry.
@@ -714,16 +722,16 @@ BLUE'S VERDICT: ${run.verdict.text}\nRECOMMEND: ${run.verdict.recommend}\n\nWHAT
 
   // The held-out critic: the original and the checkpoint only.
   run.state = 'critic'; await save();
-  const ANSWER_TEST = OVERLOOKED ? OV.CRITIC_TEST : `The original asks a question; the checkpoint answers it. Pass it only if ALL hold: it answers what was asked (ten areas in order, each with what is stuck, one real place where it works, first jobs and what could go wrong); every load-bearing factual claim is linked to a source or honestly marked unverified; its caveats are kept beside the claims they limit; no first job would leave the people it is meant for worse off. The order is meant to be a reasoned judgement and is labelled so: do not fail it for ranking, only for a ranking reason that states an unsupported fact. A place's figures are facts and get no such allowance.`;
+  const ANSWER_TEST = OVERLOOKED ? KIT.CRITIC_TEST : `The original asks a question; the checkpoint answers it. Pass it only if ALL hold: it answers what was asked (ten areas in order, each with what is stuck, one real place where it works, first jobs and what could go wrong); every load-bearing factual claim is linked to a source or honestly marked unverified; its caveats are kept beside the claims they limit; no first job would leave the people it is meant for worse off. The order is meant to be a reasoned judgement and is labelled so: do not fail it for ranking, only for a ranking reason that states an unsupported fact. A place's figures are facts and get no such allowance.`;
   const judge = async () => {
    try {
     const cr = await call(spec.critic, {
       system: 'You score design-note revisions. Be exact and unsentimental.',
-      user: `You are a held-out critic. You have NOT seen the work that produced this revision; judge it on the page alone.\n\nORIGINAL NOTE:\n\n${original}\n\nCHECKPOINT (proposed revision):\n\n${checkpoint}\n\n${ANSWER ? ANSWER_TEST : 'Pass it only if ALL hold: it is better on balance; every new or changed load-bearing claim is sourced or honestly marked unverified; it leaves no party with fewer options than the original did; it drops no true caveat.'} Return ONLY JSON:\n{"pass":true|false,"score":<0-10, 5 = no better than the original>,"better":["..."],"worse":["..."],"unsupported":["..."],${OVERLOOKED ? '"attended":[{"entry":"<heading>","who":"<who is already on it>","link":"<url>"}],' : ''}"verdict":"<two sentences>"}`,
+      user: `You are a held-out critic. You have NOT seen the work that produced this revision; judge it on the page alone.\n\nORIGINAL NOTE:\n\n${original}\n\nCHECKPOINT (proposed revision):\n\n${checkpoint}\n\n${ANSWER ? ANSWER_TEST : 'Pass it only if ALL hold: it is better on balance; every new or changed load-bearing claim is sourced or honestly marked unverified; it leaves no party with fewer options than the original did; it drops no true caveat.'} Return ONLY JSON:\n{"pass":true|false,"score":<0-10, 5 = no better than the original>,"better":["..."],"worse":["..."],"unsupported":["..."],${OVERLOOKED ? '"attended":[{"entry":"<heading>","who":"<who is already on it>","link":"<url>"}],' : ''}${BLUESKY ? '"weak":[{"entry":"<heading>","why":"<one sentence>"}],' : ''}"verdict":"<two sentences>"}`,
       effort: 'medium', search: OVERLOOKED,
     });
     run.critic = { ...parseJson(cr.text), model: run.criticModel, tokens: cr.tokens };
-    if (run.critic.attended?.length) run.critic.pass = false;
+    if (run.critic.attended?.length || run.critic.weak?.length) run.critic.pass = false;
   } catch (e) {
     run.critic = { pass: false, score: null, verdict: `the critic failed: ${String(e.message).slice(0, 200)}`, model: run.criticModel, tokens: 0 };
    }
@@ -734,7 +742,7 @@ BLUE'S VERDICT: ${run.verdict.text}\nRECOMMEND: ${run.verdict.recommend}\n\nWHAT
   if (ANSWER && !run.critic.pass && run.critic.score !== null) {
     run.firstCritic = run.critic;
     const fix = await call(spec.writer, { system: roomSystem(), effort: 'medium',
-      user: `Correct the finished answer below. A reader who checked it found these faults:\n${JSON.stringify({ worse: run.critic.worse, unsupported: run.critic.unsupported, verdict: run.critic.verdict, attended: run.critic.attended })}\n${OVERLOOKED ? 'Take out every entry listed as attended, renumber the rest, and add it to the list of what was already taken, with the link. ' : ''}Fix each one from the research, or drop the claim, or mark it unverified. Change nothing else.\n${answerRules}\n\nTHE ANSWER:\n${checkpoint}\n\nRESEARCH:\n${allResearch()}` });
+      user: `Correct the finished answer below. A reader who checked it found these faults:\n${JSON.stringify({ worse: run.critic.worse, unsupported: run.critic.unsupported, verdict: run.critic.verdict, attended: run.critic.attended, weak: run.critic.weak })}\n${OVERLOOKED ? 'Take out every entry listed as attended, renumber the rest, and add it to the list of what was already taken, with the link. ' : ''}${BLUESKY ? 'Where an entry is listed as weak, make it exact or bolder in the spirit of the draft if you can do so in a sentence; if not, take it out. ' : ''}Fix each one from the research, or drop the claim, or mark it unverified. Change nothing else.\n${answerRules}\n\nTHE ANSWER:\n${checkpoint}\n\nRESEARCH:\n${allResearch()}` });
     const t = fix.text.replace(/^```(markdown|md)?\n|\n```$/g, '').trim() + '\n';
     if (t.startsWith('# ')) { checkpoint = t; await record(ck.tokens + fix.tokens); await judge(); }
   }
