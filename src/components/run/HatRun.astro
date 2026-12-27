@@ -201,10 +201,11 @@ const diffLines = (run.checkpoint?.diff ?? '').split('\n').filter((l: string) =>
     <h2>Held-out critic <span class="h2-note">{run.critic.model} · never saw the thread · {amt(run.critic.costUsd, run.critic.tokens)}</span></h2>
     <p class="verdict"><strong>{run.critic.pass ? 'Passed' : 'Did not pass'}</strong>{run.critic.score != null && <> · {run.critic.score}/10 (5 = no better than the original)</>}</p>
     <p>{run.critic.verdict}</p>
-    {run.firstCritic && <details id="first-critic"><summary>The first reading {run.firstCritic.pass ? 'passed' : 'did not pass'} ({run.firstCritic.score}/10); the answer was corrected once and read afresh</summary><p>{run.firstCritic.verdict}</p><ul>{[...(run.firstCritic.unsupported ?? []), ...(run.firstCritic.worse ?? [])].map((b: string) => <li>{b}</li>)}</ul></details>}
+    {run.firstCritic && <details id="first-critic"><summary>The first reading {run.firstCritic.pass ? 'passed' : 'did not pass'} ({run.firstCritic.score}/10); the answer was corrected once and read afresh</summary><p>{run.firstCritic.verdict}</p><ul>{[...(run.firstCritic.attended ?? []).map((a: any) => `Already attended: ${a.entry}, by ${a.who}`), ...(run.firstCritic.unsupported ?? []), ...(run.firstCritic.worse ?? [])].map((b: string) => <li>{b}</li>)}</ul></details>}
     {run.critic.better?.length ? <><h3>Better</h3><ul>{run.critic.better.map((b: string) => <li>{b}</li>)}</ul></> : null}
     {run.critic.worse?.length ? <><h3>Worse</h3><ul>{run.critic.worse.map((b: string) => <li>{b}</li>)}</ul></> : null}
     {run.critic.unsupported?.length ? <><h3>Unsupported</h3><ul>{run.critic.unsupported.map((b: string) => <li>{b}</li>)}</ul></> : null}
+    {run.critic.attended?.length ? <><h3>Already attended</h3><ul>{run.critic.attended.map((b: any) => <li>{b.entry}: {b.who}{/^https?:/.test(b.link ?? '') ? <> (<a href={b.link} rel="noopener nofollow" target="_blank">{host(b.link)}</a>)</> : null}</li>)}</ul></> : null}
     <p class="moved">{run.published ? <>The note in <a href={`/open/${run.noteSlug}`}>/open</a> moved to this checkpoint.</> : run.critic.pass && run.checkpoint?.changed ? <>The critic passed it; the note moves when this record lands.</> : <>The note in /open did not move: it moves only when a run changed it and the critic passed it.</>}</p>
   </section>
 )}

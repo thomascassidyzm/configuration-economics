@@ -1,0 +1,25 @@
+{
+  "id": "run-016",
+  "title": "What is worth doing that no one seems to be paying attention to? — six hats",
+  "question": "What is worth doing that no one seems to be paying attention to? Find specific things, anywhere in the world, that matter to a lot of people or matter a great deal to some, where an honest search finds hardly anybody working on them.",
+  "note": "src/content/open/NOTES-what-nobody-is-looking-at.md",
+  "researchContext": "The room is testing a short list of things that look overlooked. Look for who is already working on them, under any name and in any country, and for sound figures. Give direct links and dates. Say what you searched for. Avoid party politics, campaign alliances and personal medical, legal or financial advice.",
+  "agents": ["opus", "codex", "sonnet"],
+  "blue": "sonnet",
+  "clerk": "sonnet",
+  "researcher": "sonnet",
+  "deepResearcher": "opus",
+  "writer": "opus",
+  "critic": "fable",
+  "budget": {
+    "setBy": "Two million tokens agreed before the run, all seats on subscriptions.",
+    "tokenCap": 2000000,
+    "maxRoundsPerHat": 1,
+    "maxResearch": 45,
+    "closeReserveTokens": 300000,
+    "researchTokenEstimate": 80000,
+    "huntTokens": 1400000,
+    "wantStanding": 9
+  },
+  "answerFirst": "overlooked"
+}
