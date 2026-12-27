@@ -20,10 +20,12 @@
     "tokenCap": 2000000,
     "maxRoundsPerHat": 1,
     "maxResearch": 45,
-    "closeReserveTokens": 300000,
-    "researchTokenEstimate": 80000,
-    "huntTokens": 1400000,
-    "wantStanding": 9
+    "closeReserveTokens": 450000,
+    "researchTokenEstimate": 60000,
+    "huntTokens": 1230000,
+    "wantStanding": 9,
+    "loopSearches": 2,
+    "loopPages": 1
   },
   "answerFirst": "bluesky"
 }
